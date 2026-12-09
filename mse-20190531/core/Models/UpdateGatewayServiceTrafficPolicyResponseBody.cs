@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The details of the data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;GatewayUniqueId\&quot;: \&quot;gw-2b8ebd75dc554c37a4279ba9917379f2\&quot;, \&quot;Id\&quot;: 417, \&quot;GatewayTrafficPolicy\&quot;: {\&quot;LoadBalancerSettings\&quot;: {\&quot;LoadbalancerType\&quot;: \&quot;ROUND_ROBIN\&quot;}, \&quot;TlsSetting\&quot;: {\&quot;TlsMode\&quot;: \&quot;DISABLE\&quot;}}}</para>
+        /// <para>{&quot;GatewayUniqueId&quot;: &quot;gw-2b8ebd75dc554c37a4279ba9917379f2&quot;, &quot;Id&quot;: 417, &quot;GatewayTrafficPolicy&quot;: {&quot;LoadBalancerSettings&quot;: {&quot;LoadbalancerType&quot;: &quot;ROUND_ROBIN&quot;}, &quot;TlsSetting&quot;: {&quot;TlsMode&quot;: &quot;DISABLE&quot;}}}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

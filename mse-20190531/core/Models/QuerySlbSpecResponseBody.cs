@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The name of the instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Standard I</para>
+            /// <para>标准型I</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The message returned. If the request is successful, a success message is returned. If the request fails, an error message is returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The request is processed successfully.</para>
+        /// <para>请求处理成功</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

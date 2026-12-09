@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The description of the namespace that you want to create for Microservices Governance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test namespace 1.</para>
+        /// <para>测试命名空间1。</para>
         /// </summary>
         [NameInMap("Describe")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public List<CreateNamespaceRequestTag> Tag { get; set; }
         public class CreateNamespaceRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\:// or https\://.</para>
+            /// <para>The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>namespaceTagKey</para>

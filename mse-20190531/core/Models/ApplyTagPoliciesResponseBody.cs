@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public List<ApplyTagPoliciesResponseBodyData> Data { get; set; }
         public class ApplyTagPoliciesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether it is a primary key.</para>
+            /// <para>Indicates whether the item is a primary key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? CarryData { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the feature is enabled. Valid values:</para>
+            /// <para>Specifies whether the feature is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>true</c>: Enabled.</description></item>
             /// <item><description><c>false</c>: Disabled.</description></item>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The tag rules.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;_base\&quot;: {\&quot;rate\&quot;: 100, \&quot;remove\&quot;: true}, \&quot;blue\&quot;: {\&quot;rate\&quot;: 0}}</para>
+            /// <para>{&quot;_base&quot;: {&quot;rate&quot;: 100, &quot;remove&quot;: true}, &quot;blue&quot;: {&quot;rate&quot;: 0}}</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]

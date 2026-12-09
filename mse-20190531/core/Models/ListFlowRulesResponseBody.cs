@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>The fallback behavior.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;{\&quot;appName\&quot;:\&quot;spring-cloud-a\&quot;,\&quot;fallbackBehavior\&quot;:{\&quot;webFallbackMode\&quot;:0,\&quot;webRespContentType\&quot;:0,\&quot;webRespMessage\&quot;:\&quot;Blocked\&quot;,\&quot;webRespStatusCode\&quot;:429},\&quot;id\&quot;:977,\&quot;name\&quot;:\&quot;Fallback\&quot;,\&quot;namespace\&quot;:\&quot;default\&quot;,\&quot;resourceClassification\&quot;:1}&quot;</para>
+                /// <para>&quot;{&quot;appName&quot;:&quot;spring-cloud-a&quot;,&quot;fallbackBehavior&quot;:{&quot;webFallbackMode&quot;:0,&quot;webRespContentType&quot;:0,&quot;webRespMessage&quot;:&quot;Blocked&quot;,&quot;webRespStatusCode&quot;:429},&quot;id&quot;:977,&quot;name&quot;:&quot;Fallback&quot;,&quot;namespace&quot;:&quot;default&quot;,&quot;resourceClassification&quot;:1}&quot;</para>
                 /// </summary>
                 [NameInMap("FallbackObject")]
                 [Validation(Required=false)]
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>The reserved field.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;origin\&quot;:\&quot;default\&quot;}</para>
+                /// <para>{&quot;origin&quot;:&quot;default&quot;}</para>
                 /// </summary>
                 [NameInMap("TrafficTags")]
                 [Validation(Required=false)]

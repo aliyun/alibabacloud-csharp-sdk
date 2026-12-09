@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The content of the configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>attribute1=1221111\r\nattribute2=Chinese\r\nattribute3=abc11\r\nattribute4=1.00111</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]

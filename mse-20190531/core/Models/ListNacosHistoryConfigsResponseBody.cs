@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The configuration ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>23fdsf</para>
+            /// <para>123</para>
             /// </summary>
             [NameInMap("Id")]
             [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The message that is returned for the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The request is processed successfully.</para>
+        /// <para>请求处理成功</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

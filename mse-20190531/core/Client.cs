@@ -1478,7 +1478,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an associated domain to a gateway.</para>
+        /// <para>Adds an associated domain name to a gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1570,7 +1570,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an associated domain to a gateway.</para>
+        /// <para>Adds an associated domain name to a gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1662,7 +1662,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an associated domain to a gateway.</para>
+        /// <para>Adds an associated domain name to a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1680,7 +1680,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an associated domain to a gateway.</para>
+        /// <para>Adds an associated domain name to a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7466,6 +7466,194 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a draft version of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateNacosSkillDraftRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateNacosSkillDraftResponse
+        /// </returns>
+        public CreateNacosSkillDraftResponse CreateNacosSkillDraftWithOptions(CreateNacosSkillDraftRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BasedOnVersion))
+            {
+                query["BasedOnVersion"] = request.BasedOnVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillCard))
+            {
+                query["SkillCard"] = request.SkillCard;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetVersion))
+            {
+                query["TargetVersion"] = request.TargetVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateNacosSkillDraft",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateNacosSkillDraftResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a draft version of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateNacosSkillDraftRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateNacosSkillDraftResponse
+        /// </returns>
+        public async Task<CreateNacosSkillDraftResponse> CreateNacosSkillDraftWithOptionsAsync(CreateNacosSkillDraftRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BasedOnVersion))
+            {
+                query["BasedOnVersion"] = request.BasedOnVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillCard))
+            {
+                query["SkillCard"] = request.SkillCard;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetVersion))
+            {
+                query["TargetVersion"] = request.TargetVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateNacosSkillDraft",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateNacosSkillDraftResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a draft version of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateNacosSkillDraftRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateNacosSkillDraftResponse
+        /// </returns>
+        public CreateNacosSkillDraftResponse CreateNacosSkillDraft(CreateNacosSkillDraftRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateNacosSkillDraftWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a draft version of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateNacosSkillDraftRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateNacosSkillDraftResponse
+        /// </returns>
+        public async Task<CreateNacosSkillDraftResponse> CreateNacosSkillDraftAsync(CreateNacosSkillDraftRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateNacosSkillDraftWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a namespace for Microservices Governance.</para>
         /// </summary>
         /// 
@@ -9018,7 +9206,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a blacklists and whitelists entry.</para>
+        /// <para>Deletes blacklists and whitelists.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9072,7 +9260,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a blacklists and whitelists entry.</para>
+        /// <para>Deletes blacklists and whitelists.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9126,7 +9314,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a blacklists and whitelists entry.</para>
+        /// <para>Deletes blacklists and whitelists.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9144,7 +9332,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a blacklists and whitelists entry.</para>
+        /// <para>Deletes blacklists and whitelists.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12309,6 +12497,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes an MCP Server.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除 Nacos MCP Server。</para>
+        /// <h2>前提条件</h2>
+        /// <para>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteNacosMcpServerRequest
         /// </param>
@@ -12362,6 +12557,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes an MCP Server.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除 Nacos MCP Server。</para>
+        /// <h2>前提条件</h2>
+        /// <para>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteNacosMcpServerRequest
@@ -12417,6 +12619,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes an MCP Server.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除 Nacos MCP Server。</para>
+        /// <h2>前提条件</h2>
+        /// <para>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteNacosMcpServerRequest
         /// </param>
@@ -12434,6 +12643,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes an MCP Server.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除 Nacos MCP Server。</para>
+        /// <h2>前提条件</h2>
+        /// <para>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteNacosMcpServerRequest
@@ -12630,6 +12846,162 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified skill in the target Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteNacosSkillResponse
+        /// </returns>
+        public DeleteNacosSkillResponse DeleteNacosSkillWithOptions(DeleteNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteNacosSkillResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified skill in the target Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteNacosSkillResponse
+        /// </returns>
+        public async Task<DeleteNacosSkillResponse> DeleteNacosSkillWithOptionsAsync(DeleteNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteNacosSkillResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified skill in the target Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteNacosSkillResponse
+        /// </returns>
+        public DeleteNacosSkillResponse DeleteNacosSkill(DeleteNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteNacosSkillWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified skill in the target Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteNacosSkillResponse
+        /// </returns>
+        public async Task<DeleteNacosSkillResponse> DeleteNacosSkillAsync(DeleteNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteNacosSkillWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes an MSE namespace.</para>
         /// </summary>
         /// 
@@ -12769,6 +13141,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes a plug-in configuration.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除网关插件配置。</para>
+        /// <h2>适用范围</h2>
+        /// <para>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeletePluginConfigRequest
         /// </param>
@@ -12818,6 +13197,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes a plug-in configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除网关插件配置。</para>
+        /// <h2>适用范围</h2>
+        /// <para>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeletePluginConfigRequest
@@ -12869,6 +13255,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes a plug-in configuration.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除网关插件配置。</para>
+        /// <h2>适用范围</h2>
+        /// <para>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeletePluginConfigRequest
         /// </param>
@@ -12886,6 +13279,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes a plug-in configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除网关插件配置。</para>
+        /// <h2>适用范围</h2>
+        /// <para>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeletePluginConfigRequest
@@ -13465,6 +13865,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes hot spot parameter protection rules for HTTP requests.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteWebFlowRulesRequest
         /// </param>
@@ -13518,6 +13925,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes hot spot parameter protection rules for HTTP requests.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteWebFlowRulesRequest
@@ -13573,6 +13987,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes hot spot parameter protection rules for HTTP requests.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteWebFlowRulesRequest
         /// </param>
@@ -13591,6 +14012,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes hot spot parameter protection rules for HTTP requests.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>删除热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteWebFlowRulesRequest
         /// </param>
@@ -13608,6 +14036,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Deletes a ZooKeeper data node.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>释放 ZooKeeper 数据节点。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteZnodeRequest
@@ -13663,6 +14098,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes a ZooKeeper data node.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>释放 ZooKeeper 数据节点。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteZnodeRequest
         /// </param>
@@ -13717,6 +14159,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes a ZooKeeper data node.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>释放 ZooKeeper 数据节点。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteZnodeRequest
         /// </param>
@@ -13735,6 +14184,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Deletes a ZooKeeper data node.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>释放 ZooKeeper 数据节点。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteZnodeRequest
         /// </param>
@@ -13752,6 +14208,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>开启或关闭 HTTP/2。
+        /// <b>响应说明</b>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<c>Success=true</c> 表示请求成功，<c>Data=true</c> 表示已开启 HTTP/2（<c>Data=false</c> 表示已关闭）。不要依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableHttp2Request
@@ -13803,6 +14265,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>开启或关闭 HTTP/2。
+        /// <b>响应说明</b>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<c>Success=true</c> 表示请求成功，<c>Data=true</c> 表示已开启 HTTP/2（<c>Data=false</c> 表示已关闭）。不要依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EnableHttp2Request
         /// </param>
@@ -13853,6 +14321,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>开启或关闭 HTTP/2。
+        /// <b>响应说明</b>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<c>Success=true</c> 表示请求成功，<c>Data=true</c> 表示已开启 HTTP/2（<c>Data=false</c> 表示已关闭）。不要依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EnableHttp2Request
         /// </param>
@@ -13870,6 +14344,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>开启或关闭 HTTP/2。
+        /// <b>响应说明</b>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<c>Success=true</c> 表示请求成功，<c>Data=true</c> 表示已开启 HTTP/2（<c>Data=false</c> 表示已关闭）。不要依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableHttp2Request
@@ -14582,6 +15062,178 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await FetchLosslessRuleListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Forcibly publishes a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForcePublishNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForcePublishNacosSkillVersionResponse
+        /// </returns>
+        public ForcePublishNacosSkillVersionResponse ForcePublishNacosSkillVersionWithOptions(ForcePublishNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateLatestLabel))
+            {
+                query["UpdateLatestLabel"] = request.UpdateLatestLabel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ForcePublishNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ForcePublishNacosSkillVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Forcibly publishes a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForcePublishNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForcePublishNacosSkillVersionResponse
+        /// </returns>
+        public async Task<ForcePublishNacosSkillVersionResponse> ForcePublishNacosSkillVersionWithOptionsAsync(ForcePublishNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateLatestLabel))
+            {
+                query["UpdateLatestLabel"] = request.UpdateLatestLabel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ForcePublishNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ForcePublishNacosSkillVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Forcibly publishes a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForcePublishNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForcePublishNacosSkillVersionResponse
+        /// </returns>
+        public ForcePublishNacosSkillVersionResponse ForcePublishNacosSkillVersion(ForcePublishNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ForcePublishNacosSkillVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Forcibly publishes a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForcePublishNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForcePublishNacosSkillVersionResponse
+        /// </returns>
+        public async Task<ForcePublishNacosSkillVersionResponse> ForcePublishNacosSkillVersionAsync(ForcePublishNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ForcePublishNacosSkillVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -16037,6 +16689,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Retrieves the parameter settings of a gateway.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>获取网关配置。
+        /// <b>响应说明</b>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <c>Success</c> 字段和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求结果，不要仅依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetGatewayConfigRequest
         /// </param>
@@ -16082,6 +16740,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Retrieves the parameter settings of a gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>获取网关配置。
+        /// <b>响应说明</b>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <c>Success</c> 字段和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求结果，不要仅依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetGatewayConfigRequest
@@ -16129,6 +16793,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Retrieves the parameter settings of a gateway.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>获取网关配置。
+        /// <b>响应说明</b>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <c>Success</c> 字段和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求结果，不要仅依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetGatewayConfigRequest
         /// </param>
@@ -16146,6 +16816,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Retrieves the parameter settings of a gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>获取网关配置。
+        /// <b>响应说明</b>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <c>Success</c> 字段和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求结果，不要仅依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetGatewayConfigRequest
@@ -18410,6 +19086,162 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the details of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetNacosSkillDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetNacosSkillDetailResponse
+        /// </returns>
+        public GetNacosSkillDetailResponse GetNacosSkillDetailWithOptions(GetNacosSkillDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetNacosSkillDetail",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetNacosSkillDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetNacosSkillDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetNacosSkillDetailResponse
+        /// </returns>
+        public async Task<GetNacosSkillDetailResponse> GetNacosSkillDetailWithOptionsAsync(GetNacosSkillDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetNacosSkillDetail",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetNacosSkillDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetNacosSkillDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetNacosSkillDetailResponse
+        /// </returns>
+        public GetNacosSkillDetailResponse GetNacosSkillDetail(GetNacosSkillDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetNacosSkillDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetNacosSkillDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetNacosSkillDetailResponse
+        /// </returns>
+        public async Task<GetNacosSkillDetailResponse> GetNacosSkillDetailAsync(GetNacosSkillDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetNacosSkillDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the Query Governance overview information.</para>
         /// </summary>
         /// 
@@ -20098,7 +20930,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Subscribes to the services imported to the gateway.</para>
+        /// <para>Subscribes to and imports services for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -20178,7 +21010,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Subscribes to the services imported to the gateway.</para>
+        /// <para>Subscribes to and imports services for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -20258,7 +21090,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Subscribes to the services imported to the gateway.</para>
+        /// <para>Subscribes to and imports services for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20276,7 +21108,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Subscribes to the services imported to the gateway.</para>
+        /// <para>Subscribes to and imports services for a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21610,7 +22442,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules of an application.</para>
+        /// <para>Retrieves the routing rules of an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21648,7 +22480,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules of an application.</para>
+        /// <para>Retrieves the routing rules of an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21686,7 +22518,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules of an application.</para>
+        /// <para>Retrieves the routing rules of an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21704,7 +22536,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the routing rules of an application.</para>
+        /// <para>Retrieves the routing rules of an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23173,6 +24005,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Queries Eureka instances.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Eureka 实例列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListEurekaInstancesRequest
         /// </param>
@@ -23210,6 +24049,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Queries Eureka instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Eureka 实例列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEurekaInstancesRequest
@@ -23249,6 +24095,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Queries Eureka instances.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Eureka 实例列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListEurekaInstancesRequest
         /// </param>
@@ -23266,6 +24119,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Queries Eureka instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Eureka 实例列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEurekaInstancesRequest
@@ -23886,7 +24746,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway authentication rules.</para>
+        /// <para>Retrieves the list of gateway authentication rules.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -23954,7 +24814,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway authentication rules.</para>
+        /// <para>Retrieves the list of gateway authentication rules.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -24022,7 +24882,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway authentication rules.</para>
+        /// <para>Retrieves the list of gateway authentication rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24040,7 +24900,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway authentication rules.</para>
+        /// <para>Retrieves the list of gateway authentication rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25805,6 +26665,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Query isolation rules.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询隔离规则列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListIsolationRulesRequest
         /// </param>
@@ -25874,6 +26741,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Query isolation rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询隔离规则列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIsolationRulesRequest
@@ -25945,6 +26819,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Query isolation rules.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询隔离规则列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListIsolationRulesRequest
         /// </param>
@@ -25962,6 +26843,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Query isolation rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询隔离规则列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListIsolationRulesRequest
@@ -26524,7 +27412,7 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
+        /// <para>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26613,7 +27501,7 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
+        /// <para>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26702,7 +27590,7 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
+        /// <para>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26727,7 +27615,7 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
+        /// <para>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26961,6 +27849,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Retrieves a list of MCP servers.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos MCP Server 列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListNacosMcpServersRequest
         /// </param>
@@ -27026,6 +27921,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Retrieves a list of MCP servers.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos MCP Server 列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListNacosMcpServersRequest
@@ -27093,6 +27995,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Retrieves a list of MCP servers.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos MCP Server 列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListNacosMcpServersRequest
         /// </param>
@@ -27111,6 +28020,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Retrieves a list of MCP servers.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos MCP Server 列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListNacosMcpServersRequest
         /// </param>
@@ -27122,6 +28038,226 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListNacosMcpServersWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists skills.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNacosSkillsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNacosSkillsResponse
+        /// </returns>
+        public ListNacosSkillsResponse ListNacosSkillsWithOptions(ListNacosSkillsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderBy))
+            {
+                query["OrderBy"] = request.OrderBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Owner))
+            {
+                query["Owner"] = request.Owner;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Search))
+            {
+                query["Search"] = request.Search;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListNacosSkills",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListNacosSkillsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists skills.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNacosSkillsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNacosSkillsResponse
+        /// </returns>
+        public async Task<ListNacosSkillsResponse> ListNacosSkillsWithOptionsAsync(ListNacosSkillsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderBy))
+            {
+                query["OrderBy"] = request.OrderBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Owner))
+            {
+                query["Owner"] = request.Owner;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Search))
+            {
+                query["Search"] = request.Search;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListNacosSkills",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListNacosSkillsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists skills.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNacosSkillsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNacosSkillsResponse
+        /// </returns>
+        public ListNacosSkillsResponse ListNacosSkills(ListNacosSkillsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListNacosSkillsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists skills.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListNacosSkillsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListNacosSkillsResponse
+        /// </returns>
+        public async Task<ListNacosSkillsResponse> ListNacosSkillsAsync(ListNacosSkillsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListNacosSkillsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -27805,6 +28941,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Obtains the custom behavior of traffic protection.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询流量防护行为列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// ListSentinelBlockFallbackDefinitionsRequest
         /// </param>
@@ -27864,6 +29007,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Obtains the custom behavior of traffic protection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询流量防护行为列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ListSentinelBlockFallbackDefinitionsRequest
@@ -27925,6 +29075,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Obtains the custom behavior of traffic protection.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询流量防护行为列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListSentinelBlockFallbackDefinitionsRequest
         /// </param>
@@ -27942,6 +29099,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Obtains the custom behavior of traffic protection.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询流量防护行为列表。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListSentinelBlockFallbackDefinitionsRequest
@@ -28257,6 +29421,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Queries hot parameter protection rules for HTTP requests.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWebFlowRulesRequest
         /// </param>
@@ -28326,6 +29497,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Queries hot parameter protection rules for HTTP requests.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWebFlowRulesRequest
@@ -28397,6 +29575,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Queries hot parameter protection rules for HTTP requests.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWebFlowRulesRequest
         /// </param>
@@ -28414,6 +29599,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Queries hot parameter protection rules for HTTP requests.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询热点参数防护规则（HTTP 请求）。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWebFlowRulesRequest
@@ -28889,6 +30081,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Modifies the information about a cluster for which Microservice Governance is enabled.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改接入 MSE 治理中心的 Kubernetes 集群。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// ModifyGovernanceKubernetesClusterRequest
         /// </param>
@@ -28950,6 +30149,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Modifies the information about a cluster for which Microservice Governance is enabled.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改接入 MSE 治理中心的 Kubernetes 集群。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ModifyGovernanceKubernetesClusterRequest
@@ -29013,6 +30219,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Modifies the information about a cluster for which Microservice Governance is enabled.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改接入 MSE 治理中心的 Kubernetes 集群。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyGovernanceKubernetesClusterRequest
         /// </param>
@@ -29030,6 +30243,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Modifies the information about a cluster for which Microservice Governance is enabled.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改接入 MSE 治理中心的 Kubernetes 集群。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyGovernanceKubernetesClusterRequest
@@ -29398,6 +30618,350 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Takes a specified version offline.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OfflineNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OfflineNacosSkillResponse
+        /// </returns>
+        public OfflineNacosSkillResponse OfflineNacosSkillWithOptions(OfflineNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OfflineNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OfflineNacosSkillResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Takes a specified version offline.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OfflineNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OfflineNacosSkillResponse
+        /// </returns>
+        public async Task<OfflineNacosSkillResponse> OfflineNacosSkillWithOptionsAsync(OfflineNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OfflineNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OfflineNacosSkillResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Takes a specified version offline.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OfflineNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OfflineNacosSkillResponse
+        /// </returns>
+        public OfflineNacosSkillResponse OfflineNacosSkill(OfflineNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return OfflineNacosSkillWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Takes a specified version offline.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OfflineNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OfflineNacosSkillResponse
+        /// </returns>
+        public async Task<OfflineNacosSkillResponse> OfflineNacosSkillAsync(OfflineNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await OfflineNacosSkillWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OnlineNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OnlineNacosSkillResponse
+        /// </returns>
+        public OnlineNacosSkillResponse OnlineNacosSkillWithOptions(OnlineNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OnlineNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OnlineNacosSkillResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OnlineNacosSkillRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OnlineNacosSkillResponse
+        /// </returns>
+        public async Task<OnlineNacosSkillResponse> OnlineNacosSkillWithOptionsAsync(OnlineNacosSkillRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OnlineNacosSkill",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OnlineNacosSkillResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OnlineNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OnlineNacosSkillResponse
+        /// </returns>
+        public OnlineNacosSkillResponse OnlineNacosSkill(OnlineNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return OnlineNacosSkillWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// OnlineNacosSkillRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OnlineNacosSkillResponse
+        /// </returns>
+        public async Task<OnlineNacosSkillResponse> OnlineNacosSkillAsync(OnlineNacosSkillRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await OnlineNacosSkillWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Subscribes to the notification feature if a risk is detected during a health check.</para>
         /// </summary>
         /// 
@@ -29698,6 +31262,178 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await PreserveHeaderFormatWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishNacosSkillVersionResponse
+        /// </returns>
+        public PublishNacosSkillVersionResponse PublishNacosSkillVersionWithOptions(PublishNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateLatestLabel))
+            {
+                query["UpdateLatestLabel"] = request.UpdateLatestLabel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PublishNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PublishNacosSkillVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishNacosSkillVersionResponse
+        /// </returns>
+        public async Task<PublishNacosSkillVersionResponse> PublishNacosSkillVersionWithOptionsAsync(PublishNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateLatestLabel))
+            {
+                query["UpdateLatestLabel"] = request.UpdateLatestLabel;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PublishNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PublishNacosSkillVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishNacosSkillVersionResponse
+        /// </returns>
+        public PublishNacosSkillVersionResponse PublishNacosSkillVersion(PublishNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return PublishNacosSkillVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a skill version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishNacosSkillVersionResponse
+        /// </returns>
+        public async Task<PublishNacosSkillVersionResponse> PublishNacosSkillVersionAsync(PublishNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await PublishNacosSkillVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -30118,7 +31854,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lane groups.</para>
+        /// <para>Queries all swimlane groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30164,7 +31900,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lane groups.</para>
+        /// <para>Queries all swimlane groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30210,7 +31946,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lane groups.</para>
+        /// <para>Queries all swimlane groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30228,7 +31964,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all lane groups.</para>
+        /// <para>Queries all swimlane groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30934,7 +32670,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a cluster.</para>
+        /// <para>Queries the cluster configuration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30996,7 +32732,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a cluster.</para>
+        /// <para>Queries the cluster configuration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31058,7 +32794,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a cluster.</para>
+        /// <para>Queries the cluster configuration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31076,7 +32812,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration of a cluster.</para>
+        /// <para>Queries the cluster configuration information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31814,8 +33550,15 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the grayscale configuration of a Nacos canary release environment.</para>
+        /// <para>Queries the Nacos grayscale configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos 灰度配置。</para>
+        /// <h2>前提条件</h2>
+        /// <para>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryNacosGrayConfigRequest
@@ -31884,8 +33627,15 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the grayscale configuration of a Nacos canary release environment.</para>
+        /// <para>Queries the Nacos grayscale configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos 灰度配置。</para>
+        /// <h2>前提条件</h2>
+        /// <para>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryNacosGrayConfigRequest
@@ -31954,8 +33704,15 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the grayscale configuration of a Nacos canary release environment.</para>
+        /// <para>Queries the Nacos grayscale configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos 灰度配置。</para>
+        /// <h2>前提条件</h2>
+        /// <para>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryNacosGrayConfigRequest
@@ -31972,8 +33729,15 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the grayscale configuration of a Nacos canary release environment.</para>
+        /// <para>Queries the Nacos grayscale configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>查询 Nacos 灰度配置。</para>
+        /// <h2>前提条件</h2>
+        /// <para>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryNacosGrayConfigRequest
@@ -32526,6 +34290,170 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Re-edits a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RedraftNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RedraftNacosSkillVersionResponse
+        /// </returns>
+        public RedraftNacosSkillVersionResponse RedraftNacosSkillVersionWithOptions(RedraftNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RedraftNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RedraftNacosSkillVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Re-edits a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RedraftNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RedraftNacosSkillVersionResponse
+        /// </returns>
+        public async Task<RedraftNacosSkillVersionResponse> RedraftNacosSkillVersionWithOptionsAsync(RedraftNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RedraftNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RedraftNacosSkillVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Re-edits a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RedraftNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RedraftNacosSkillVersionResponse
+        /// </returns>
+        public RedraftNacosSkillVersionResponse RedraftNacosSkillVersion(RedraftNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RedraftNacosSkillVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Re-edits a version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RedraftNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RedraftNacosSkillVersionResponse
+        /// </returns>
+        public async Task<RedraftNacosSkillVersionResponse> RedraftNacosSkillVersionAsync(RedraftNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RedraftNacosSkillVersionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes a single application.</para>
         /// </summary>
         /// 
@@ -32965,6 +34893,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Restarts a registry.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>重启注册配置中心集群。
+        /// <b>响应说明</b>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <c>Success</c> 和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求是否成功，不要依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// RestartClusterRequest
         /// </param>
@@ -33022,6 +34956,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Restarts a registry.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>重启注册配置中心集群。
+        /// <b>响应说明</b>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <c>Success</c> 和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求是否成功，不要依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartClusterRequest
@@ -33081,6 +35021,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Restarts a registry.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>重启注册配置中心集群。
+        /// <b>响应说明</b>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <c>Success</c> 和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求是否成功，不要依赖 HTTP 状态码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// RestartClusterRequest
         /// </param>
@@ -33098,6 +35044,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Restarts a registry.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>重启注册配置中心集群。
+        /// <b>响应说明</b>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <c>Success</c> 和 <c>ErrorCode</c>（成功为 <c>Success</c>）判断请求是否成功，不要依赖 HTTP 状态码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RestartClusterRequest
@@ -33390,6 +35342,170 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await SelectGatewaySlbWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a skill draft for review.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitNacosSkillVersionResponse
+        /// </returns>
+        public SubmitNacosSkillVersionResponse SubmitNacosSkillVersionWithOptions(SubmitNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitNacosSkillVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a skill draft for review.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitNacosSkillVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitNacosSkillVersionResponse
+        /// </returns>
+        public async Task<SubmitNacosSkillVersionResponse> SubmitNacosSkillVersionWithOptionsAsync(SubmitNacosSkillVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillVersion))
+            {
+                query["SkillVersion"] = request.SkillVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitNacosSkillVersion",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitNacosSkillVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a skill draft for review.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitNacosSkillVersionResponse
+        /// </returns>
+        public SubmitNacosSkillVersionResponse SubmitNacosSkillVersion(SubmitNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitNacosSkillVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a skill draft for review.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitNacosSkillVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitNacosSkillVersionResponse
+        /// </returns>
+        public async Task<SubmitNacosSkillVersionResponse> SubmitNacosSkillVersionAsync(SubmitNacosSkillVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitNacosSkillVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -34045,6 +36161,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates the blacklists and whitelists of a gateway.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新网关黑白名单。
+        /// <b>注意：全量替换语义</b>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateBlackWhiteListRequest
         /// </param>
@@ -34126,6 +36248,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates the blacklists and whitelists of a gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新网关黑白名单。
+        /// <b>注意：全量替换语义</b>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateBlackWhiteListRequest
@@ -34209,6 +36337,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates the blacklists and whitelists of a gateway.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新网关黑白名单。
+        /// <b>注意：全量替换语义</b>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateBlackWhiteListRequest
         /// </param>
@@ -34226,6 +36360,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates the blacklists and whitelists of a gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新网关黑白名单。
+        /// <b>注意：全量替换语义</b>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateBlackWhiteListRequest
@@ -34825,6 +36965,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates the configurations of an instance.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新 Nacos 配置。
+        /// <b>异步生效说明</b>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateConfigRequest
         /// </param>
@@ -34976,6 +37122,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates the configurations of an instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新 Nacos 配置。
+        /// <b>异步生效说明</b>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateConfigRequest
@@ -35129,6 +37281,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates the configurations of an instance.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新 Nacos 配置。
+        /// <b>异步生效说明</b>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateConfigRequest
         /// </param>
@@ -35146,6 +37304,12 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates the configurations of an instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新 Nacos 配置。
+        /// <b>异步生效说明</b>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateConfigRequest
@@ -35333,6 +37497,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a throttling rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新流控规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateFlowRuleRequest
         /// </param>
@@ -35410,6 +37581,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates a throttling rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新流控规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateFlowRuleRequest
@@ -35489,6 +37667,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a throttling rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新流控规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateFlowRuleRequest
         /// </param>
@@ -35507,6 +37692,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a throttling rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新流控规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateFlowRuleRequest
         /// </param>
@@ -35522,7 +37714,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates gateway authentication.</para>
+        /// <para>Updates the gateway authentication.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -35678,7 +37870,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates gateway authentication.</para>
+        /// <para>Updates the gateway authentication.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -35834,7 +38026,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates gateway authentication.</para>
+        /// <para>Updates the gateway authentication.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35852,7 +38044,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates gateway authentication.</para>
+        /// <para>Updates the gateway authentication.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37726,7 +39918,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of a gateway.</para>
+        /// <para>Updates gateway parameters.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -37786,7 +39978,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of a gateway.</para>
+        /// <para>Updates gateway parameters.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -37846,7 +40038,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of a gateway.</para>
+        /// <para>Updates gateway parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37864,7 +40056,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configurations of a gateway.</para>
+        /// <para>Updates gateway parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40313,6 +42505,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates an isolation rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新隔离规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateIsolationRuleRequest
         /// </param>
@@ -40382,6 +42581,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates an isolation rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新隔离规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIsolationRuleRequest
@@ -40453,6 +42659,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates an isolation rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新隔离规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateIsolationRuleRequest
         /// </param>
@@ -40470,6 +42683,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates an isolation rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新隔离规则。</para>
+        /// <h2>前提条件</h2>
+        /// <para>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateIsolationRuleRequest
@@ -42182,6 +44402,670 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Updates the business tags.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillBizTagsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillBizTagsResponse
+        /// </returns>
+        public UpdateNacosSkillBizTagsResponse UpdateNacosSkillBizTagsWithOptions(UpdateNacosSkillBizTagsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizTags))
+            {
+                query["BizTags"] = request.BizTags;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillBizTags",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillBizTagsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the business tags.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillBizTagsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillBizTagsResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillBizTagsResponse> UpdateNacosSkillBizTagsWithOptionsAsync(UpdateNacosSkillBizTagsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizTags))
+            {
+                query["BizTags"] = request.BizTags;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillBizTags",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillBizTagsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the business tags.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillBizTagsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillBizTagsResponse
+        /// </returns>
+        public UpdateNacosSkillBizTagsResponse UpdateNacosSkillBizTags(UpdateNacosSkillBizTagsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateNacosSkillBizTagsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the business tags.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillBizTagsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillBizTagsResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillBizTagsResponse> UpdateNacosSkillBizTagsAsync(UpdateNacosSkillBizTagsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateNacosSkillBizTagsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a draft.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillDraftRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillDraftResponse
+        /// </returns>
+        public UpdateNacosSkillDraftResponse UpdateNacosSkillDraftWithOptions(UpdateNacosSkillDraftRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillCard))
+            {
+                query["SkillCard"] = request.SkillCard;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillDraft",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillDraftResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a draft.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillDraftRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillDraftResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillDraftResponse> UpdateNacosSkillDraftWithOptionsAsync(UpdateNacosSkillDraftRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillCard))
+            {
+                query["SkillCard"] = request.SkillCard;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillDraft",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillDraftResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a draft.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillDraftRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillDraftResponse
+        /// </returns>
+        public UpdateNacosSkillDraftResponse UpdateNacosSkillDraft(UpdateNacosSkillDraftRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateNacosSkillDraftWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a draft.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillDraftRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillDraftResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillDraftResponse> UpdateNacosSkillDraftAsync(UpdateNacosSkillDraftRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateNacosSkillDraftWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the version labels.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillLabelsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillLabelsResponse
+        /// </returns>
+        public UpdateNacosSkillLabelsResponse UpdateNacosSkillLabelsWithOptions(UpdateNacosSkillLabelsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
+            {
+                query["Labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillLabels",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillLabelsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the version labels.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillLabelsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillLabelsResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillLabelsResponse> UpdateNacosSkillLabelsWithOptionsAsync(UpdateNacosSkillLabelsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
+            {
+                query["Labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillLabels",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillLabelsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the version labels.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillLabelsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillLabelsResponse
+        /// </returns>
+        public UpdateNacosSkillLabelsResponse UpdateNacosSkillLabels(UpdateNacosSkillLabelsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateNacosSkillLabelsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the version labels.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillLabelsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillLabelsResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillLabelsResponse> UpdateNacosSkillLabelsAsync(UpdateNacosSkillLabelsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateNacosSkillLabelsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the visibility.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillScopeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillScopeResponse
+        /// </returns>
+        public UpdateNacosSkillScopeResponse UpdateNacosSkillScopeWithOptions(UpdateNacosSkillScopeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillScope",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillScopeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the visibility.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillScopeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillScopeResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillScopeResponse> UpdateNacosSkillScopeWithOptionsAsync(UpdateNacosSkillScopeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillName))
+            {
+                query["SkillName"] = request.SkillName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNacosSkillScope",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNacosSkillScopeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the visibility.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillScopeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillScopeResponse
+        /// </returns>
+        public UpdateNacosSkillScopeResponse UpdateNacosSkillScope(UpdateNacosSkillScopeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateNacosSkillScopeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the visibility.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateNacosSkillScopeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNacosSkillScopeResponse
+        /// </returns>
+        public async Task<UpdateNacosSkillScopeResponse> UpdateNacosSkillScopeAsync(UpdateNacosSkillScopeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateNacosSkillScopeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates the configuration of a plug-in.</para>
         /// </summary>
         /// 
@@ -42401,6 +45285,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a certificate.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新域名证书。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateSSLCertRequest
         /// </param>
@@ -42454,6 +45345,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <summary>
         /// <para>Updates a certificate.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新域名证书。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSSLCertRequest
@@ -42509,6 +45407,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a certificate.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新域名证书。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateSSLCertRequest
         /// </param>
@@ -42527,6 +45432,13 @@ namespace AlibabaCloud.SDK.Mse20190531
         /// <para>Updates a certificate.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新域名证书。</para>
+        /// <h2>前提条件</h2>
+        /// <para>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateSSLCertRequest
         /// </param>
@@ -42542,7 +45454,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</para>
+        /// <para>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -42630,7 +45542,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</para>
+        /// <para>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -42718,7 +45630,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</para>
+        /// <para>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42736,7 +45648,7 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</para>
+        /// <para>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43434,6 +46346,186 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpgradeClusterWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UploadNacosSkillViaOssRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UploadNacosSkillViaOssResponse
+        /// </returns>
+        public UploadNacosSkillViaOssResponse UploadNacosSkillViaOssWithOptions(UploadNacosSkillViaOssRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OssObjectName))
+            {
+                query["OssObjectName"] = request.OssObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Overwrite))
+            {
+                query["Overwrite"] = request.Overwrite;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetVersion))
+            {
+                query["TargetVersion"] = request.TargetVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UploadNacosSkillViaOss",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UploadNacosSkillViaOssResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UploadNacosSkillViaOssRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UploadNacosSkillViaOssResponse
+        /// </returns>
+        public async Task<UploadNacosSkillViaOssResponse> UploadNacosSkillViaOssWithOptionsAsync(UploadNacosSkillViaOssRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMsg))
+            {
+                query["CommitMsg"] = request.CommitMsg;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamespaceId))
+            {
+                query["NamespaceId"] = request.NamespaceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OssObjectName))
+            {
+                query["OssObjectName"] = request.OssObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Overwrite))
+            {
+                query["Overwrite"] = request.Overwrite;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetVersion))
+            {
+                query["TargetVersion"] = request.TargetVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UploadNacosSkillViaOss",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UploadNacosSkillViaOssResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UploadNacosSkillViaOssRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UploadNacosSkillViaOssResponse
+        /// </returns>
+        public UploadNacosSkillViaOssResponse UploadNacosSkillViaOss(UploadNacosSkillViaOssRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UploadNacosSkillViaOssWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UploadNacosSkillViaOssRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UploadNacosSkillViaOssResponse
+        /// </returns>
+        public async Task<UploadNacosSkillViaOssResponse> UploadNacosSkillViaOssAsync(UploadNacosSkillViaOssRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UploadNacosSkillViaOssWithOptionsAsync(request, runtime);
         }
 
     }

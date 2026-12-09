@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The name of the source instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Source cluster</para>
+        /// <para>来源集群</para>
         /// </summary>
         [NameInMap("OriginInstanceName")]
         [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The description of the task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This is a description.</para>
+        /// <para>这是一段描述</para>
         /// </summary>
         [NameInMap("ProjectDesc")]
         [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The name of the destination instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Target cluster</para>
+        /// <para>目标集群</para>
         /// </summary>
         [NameInMap("TargetClusterName")]
         [Validation(Required=false)]

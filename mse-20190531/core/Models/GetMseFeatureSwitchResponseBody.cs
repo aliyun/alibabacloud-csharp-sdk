@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The response result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;nacos_config_encrypt\&quot;: False}</para>
+        /// <para>{&quot;nacos_config_encrypt&quot;: False}</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]

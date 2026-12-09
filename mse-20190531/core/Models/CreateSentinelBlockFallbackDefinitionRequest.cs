@@ -93,8 +93,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The target resource type.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1 Web
-        /// 2 Rpc</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("ResourceClassification")]
         [Validation(Required=false)]

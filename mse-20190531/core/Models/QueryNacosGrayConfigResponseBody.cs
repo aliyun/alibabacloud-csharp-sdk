@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public QueryNacosGrayConfigResponseBodyData Data { get; set; }
         public class QueryNacosGrayConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The application name.</para>
+            /// <para>The name of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>spring-cloud-a</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The configuration content.</para>
+            /// <para>The content of the configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>text</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The DataId of the configuration.</para>
+            /// <para>The data ID of the configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.yaml</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string GrayRulePriority { get; set; }
 
             /// <summary>
-            /// <para>The canary release type. Valid values: Beta or Tag.</para>
+            /// <para>The type of the canary release. Valid values: Beta, Tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Tags</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Group { get; set; }
 
             /// <summary>
-            /// <para>The last modification time of the configuration.</para>
+            /// <para>The time when the configuration was last modified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742277568000</para>

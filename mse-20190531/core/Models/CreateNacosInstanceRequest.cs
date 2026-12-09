@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The node metadata of the instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;grayversion\&quot;:\&quot;1.0\&quot;,\&quot;preserved.register.source\&quot;:\&quot;SPRING_CLOUD\&quot;,\&quot;management.context-path\&quot;:\&quot;\&quot;}</para>
+        /// <para>{&quot;grayversion&quot;:&quot;1.0&quot;,&quot;preserved.register.source&quot;:&quot;SPRING_CLOUD&quot;,&quot;management.context-path&quot;:&quot;&quot;}</para>
         /// </summary>
         [NameInMap("Metadata")]
         [Validation(Required=false)]

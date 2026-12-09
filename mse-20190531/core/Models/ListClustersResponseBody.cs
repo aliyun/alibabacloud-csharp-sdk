@@ -217,6 +217,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
             /// <summary>
             /// <para>The tags bound to the instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;env&quot;:&quot;test&quot;}</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]

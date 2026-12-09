@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class ListNacosConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned information. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese</description></item>
         /// <item><description>en: English</description></item>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.</para>
+        /// <para>The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The extended request parameters. JSON format is supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;appGroup\&quot;:\&quot;sm_zk_asi_na610\&quot;,\&quot;appName\&quot;:\&quot;sm-zk\&quot;,\&quot;appStage\&quot;:\&quot;PUBLISH\&quot;,\&quot;appUnit\&quot;:\&quot;center\&quot;,\&quot;bucId\&quot;:\&quot;193554\&quot;,\&quot;bucName\&quot;:\&quot;Alibaba Mobile Business Group-UC\&quot;,\&quot;provider\&quot;:\&quot;aliyun\&quot;}</para>
+        /// <para>{&quot;appGroup&quot;:&quot;sm_zk_asi_na610&quot;,&quot;appName&quot;:&quot;sm-zk&quot;,&quot;appStage&quot;:&quot;PUBLISH&quot;,&quot;appUnit&quot;:&quot;center&quot;,&quot;bucId&quot;:&quot;193554&quot;,&quot;bucName&quot;:&quot;Alibaba Mobile Business Group-UC&quot;,&quot;provider&quot;:&quot;aliyun&quot;}</para>
         /// </summary>
         [NameInMap("RequestPars")]
         [Validation(Required=false)]

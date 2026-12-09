@@ -27,8 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string App { get; set; }
 
             /// <summary>
-            /// <para>The timeout period of the instance.\
-            /// After the specified timeout period expires, the service is unavailable by default and is deleted.</para>
+            /// <para>The timeout period of the instance.<br>After the specified timeout period expires, the service is unavailable by default and is deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90</para>
@@ -118,8 +117,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The maximum interval between two heartbeat checks after a heartbeat check times out.\
-            /// Default value: 10.</para>
+            /// <para>The maximum interval between two heartbeat checks after a heartbeat check times out.<br>Default value: 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

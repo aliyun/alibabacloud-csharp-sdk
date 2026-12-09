@@ -12,8 +12,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese</description></item>
-        /// <item><description>en: English</description></item>
+        /// <item><description><para>zh: Chinese.</para>
+        /// </description></item>
+        /// <item><description><para>en: English.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway.</para>
+        /// <para>The gateway ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>421</para>
@@ -34,14 +36,20 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The detailed configurations of the gateway.</para>
+        /// <para>The details of the gateway options.</para>
         /// <list type="bullet">
-        /// <item><description><b>TraceDetails</b>: the sampling description of Managed Service for OpenTelemetry. Content: TraceEnabled indicates whether Managed Service for OpenTelemetry is activated. Sample indicates the sampling rate of Managed Service for OpenTelemetry.</description></item>
-        /// <item><description><b>LogConfigDetails</b>: the description of Simple Log Service. Content: LogEnabled indicates whether Simple Log Service is activated. ProjectName indicates the Simple Log Service project to which logs are delivered. LogStoreName indicates the name of the Logstore.</description></item>
-        /// <item><description><b>EnableHardwareAcceleration</b>: indicates whether hardware acceleration is enabled.</description></item>
-        /// <item><description><b>DisableHttp2Alpn</b>: indicates whether the HTTP/2 protocol is disabled.</description></item>
-        /// <item><description><b>EnableWaf</b>: indicates whether Web Application Firewall (WAF) is enabled.</description></item>
+        /// <item><description><para><b>TraceDetails</b>: the XTrace sampling description. Content: TraceEnabled specifies whether XTrace is enabled, and Sample specifies the sampling rate of XTrace.</para>
+        /// </description></item>
+        /// <item><description><para><b>LogConfigDetails</b>: the log delivery service description. Content: LogEnabled specifies whether log delivery to Simple Log Service (SLS) is enabled, ProjectName specifies the destination project for log delivery, and LogStoreName specifies the name of the Logstore.</para>
+        /// </description></item>
+        /// <item><description><para><b>EnableHardwareAcceleration</b>: specifies whether to enable hardware acceleration.</para>
+        /// </description></item>
+        /// <item><description><para><b>DisableHttp2Alpn</b>: specifies whether to disable the HTTP/2 protocol.</para>
+        /// </description></item>
+        /// <item><description><para><b>EnableWaf</b>: specifies whether to enable Web Application Firewall (WAF).</para>
+        /// </description></item>
         /// </list>
+        /// <para>Note: When this parameter is provided, it must include both the TraceDetails and LogConfigDetails sub-objects. Sub-fields such as TraceDetails.TraceEnable are required. If they are missing, InvalidParameter is returned.</para>
         /// </summary>
         [NameInMap("GatewayOption")]
         [Validation(Required=false)]

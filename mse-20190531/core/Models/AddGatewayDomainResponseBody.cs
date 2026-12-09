@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Request processed successfully</para>
+        /// <para>The request is processed successfully</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

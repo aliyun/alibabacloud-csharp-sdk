@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The tags of the configuration. Multiple tags are separated by commas.</para>
+            /// <para>The tags of the configuration. Separate multiple tags with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>tag1,tag2</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Request processed successfully</para>
+        /// <para>The request is processed successfully</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -149,9 +149,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>The request result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The request is successful.</description></item>
+        /// <item><description><c>true</c>: The request succeeds.</description></item>
         /// <item><description><c>false</c>: The request fails.</description></item>
         /// </list>
         /// 

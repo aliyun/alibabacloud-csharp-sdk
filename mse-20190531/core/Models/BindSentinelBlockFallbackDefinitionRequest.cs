@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>Interface Name: The resource to which the rule applies. It must match the interface name in the console\&quot;s interface details.</para>
+        /// <para>Interface Name: The resource to which the rule applies. It must match the interface name in the console&quot;s interface details.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class DeleteGatewayAuthResponseBody : TeaModel {
         /// <summary>
-        /// <para>The code returned in synchronization with the Success parameter. When Success is true, the value is 200.</para>
+        /// <para>The status code that is synchronized with the Success parameter. If Success is true, the value of Code is 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public DeleteGatewayAuthResponseBodyData Data { get; set; }
         public class DeleteGatewayAuthResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The application ID registered for the service. This parameter is used for OIDC or IDaaS.</para>
+            /// <para>The application ID registered in the service. This parameter is used for OIDC or IDaaS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-app</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string ClientId { get; set; }
 
             /// <summary>
-            /// <para>The application secret registered for the service. This parameter is used for OIDC or IDaaS.</para>
+            /// <para>The application secret registered in the service. This parameter is used for OIDC or IDaaS.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxx</para>
+            /// <para>example****secret</para>
             /// </summary>
             [NameInMap("ClientSecret")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string CookieDomain { get; set; }
 
             /// <summary>
-            /// <para>The gateway ID.</para>
+            /// <para>The ID of the gateway.</para>
             /// 
             /// <b>Example:</b>
             /// <para>399</para>
@@ -107,10 +107,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The authorization blacklist and whitelist mode. Valid values:</para>
+            /// <para>The authorization blacklists and whitelists pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.</description></item>
-            /// <item><description>false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.</description></item>
+            /// <item><description>true: whitelist pattern. Hosts and paths in the list can be accessed without verification, while all other hosts and paths require verification.</description></item>
+            /// <item><description>false: blacklist pattern. Hosts and paths in the list require verification, while all other hosts and paths can be accessed directly.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,10 +121,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? IsWhite { get; set; }
 
             /// <summary>
-            /// <para>The issuer used when the authentication type is JWT or OIDC:</para>
+            /// <para>This parameter is used when the authentication type is JWT or OIDC:</para>
             /// <list type="bullet">
-            /// <item><description>JWT: the iss (issuer) claim of the JWT, which represents the issuer.</description></item>
-            /// <item><description>OIDC: the iss (issuer) claim of the OIDC, which represents the issuer.</description></item>
+            /// <item><description>JWT: the iss (issuer) claim of the JWT, which indicates the issuer.</description></item>
+            /// <item><description>OIDC: the iss (issuer) claim of the OIDC token, which indicates the issuer.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string LoginUrl { get; set; }
 
             /// <summary>
-            /// <para>The authentication name.</para>
+            /// <para>The name of the authentication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -193,8 +193,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <summary>
             /// <para>The enabling status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: enabled.</description></item>
-            /// <item><description>false: disabled.</description></item>
+            /// <item><description><para>false: disabled.</para>
+            /// </description></item>
+            /// <item><description><para>true: enabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -205,7 +207,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? Status { get; set; }
 
             /// <summary>
-            /// <para>The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: <c>Authorization: Bearer token</c>.</para>
+            /// <para>The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, <c>Authorization: Bearer token</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Authorization</para>
@@ -237,9 +239,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <summary>
             /// <para>The position of the JWT token. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>HEADER: transmitted through the header.
-            /// The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: <c>Authorization: Bearer token</c>.</description></item>
+            /// <item><description>HEADER: The token is transmitted in the header.</description></item>
             /// </list>
+            /// <para>The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HEADER</para>
@@ -254,7 +256,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <item><description>JWT</description></item>
             /// <item><description>OIDC</description></item>
             /// <item><description>IDaaS</description></item>
-            /// <item><description>ExternalAuthZ: custom authentication service.</description></item>
+            /// <item><description>ExternalAuthZ: a self-managed authentication service.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -299,8 +301,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request is successful.</description></item>
-        /// <item><description>false: The request fails.</description></item>
+        /// <item><description><c>true</c>: The request is successful.                                </description></item>
+        /// <item><description><c>false</c>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

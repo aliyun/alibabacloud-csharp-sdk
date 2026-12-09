@@ -89,6 +89,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The routing rules.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;gray&quot;:{&quot;Enable&quot;:true,&quot;Name&quot;:&quot;gray&quot;,&quot;Rate&quot;:10}}</para>
         /// </summary>
         [NameInMap("Rules")]
         [Validation(Required=false)]

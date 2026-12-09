@@ -12,9 +12,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese.</description></item>
-        /// <item><description>en: English.</description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
+        /// <para>Default value: zh.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -24,7 +25,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The Function Compute service alias. This parameter is required when the service source is Function Compute.</para>
+        /// <para>The alias of the FC service. This parameter is required when the service source is FC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-alias</para>
@@ -34,7 +35,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string FcAlias { get; set; }
 
         /// <summary>
-        /// <para>The Function Compute service name. This parameter is required when the service source is Function Compute.</para>
+        /// <para>The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.</para>
         /// 
         /// <b>Example:</b>
         /// <para>guide</para>
@@ -44,7 +45,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string FcServiceName { get; set; }
 
         /// <summary>
-        /// <para>The Function Compute service version. This parameter is required when the service source is Function Compute.</para>
+        /// <para>The version of the FC service. This parameter is required when the service source is FC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LATEST</para>
@@ -64,17 +65,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GatewayUniqueId { get; set; }
 
         /// <summary>
-        /// <para>The service list.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>DNS</para>
+        /// <para>The list of services.</para>
         /// </summary>
         [NameInMap("ServiceList")]
         [Validation(Required=false)]
         public string ServiceListShrink { get; set; }
 
         /// <summary>
-        /// <para>The service source ID. This parameter is used when you add a service from a specified source.</para>
+        /// <para>The ID of the service source. This parameter is used when you add services from a specified source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -84,12 +82,12 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? SourceId { get; set; }
 
         /// <summary>
-        /// <para>The service source. Valid values:</para>
+        /// <para>The source of the service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>MSE: Microservices Engine (MSE Nacos).</description></item>
-        /// <item><description>K8s: Container Service for Kubernetes (ACK).</description></item>
-        /// <item><description>VIP: Fixed address.</description></item>
-        /// <item><description>DNS: DNS domain name.</description></item>
+        /// <item><description>MSE: Microservices Engine (MSE Nacos)</description></item>
+        /// <item><description>K8s: Container Service for Kubernetes (ACK)</description></item>
+        /// <item><description>VIP: Fixed address</description></item>
+        /// <item><description>DNS: DNS domain name</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

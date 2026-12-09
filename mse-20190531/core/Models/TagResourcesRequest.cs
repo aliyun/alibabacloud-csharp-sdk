@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \<c>aliyun\\</c> or \<c>acs:\\</c>. The tag key cannot contain \<c>http\\://\\</c> or \<c>https\\://\\</c>.</para>
+            /// <para>The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>

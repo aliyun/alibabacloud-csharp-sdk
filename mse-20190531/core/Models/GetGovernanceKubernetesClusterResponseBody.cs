@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The information about namespaces.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;Name\&quot;:\&quot;ack-onepilot\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;default\&quot;,\&quot;Tags\&quot;:{\&quot;mse-enable\&quot;:\&quot;enabled\&quot;}},{\&quot;Name\&quot;:\&quot;kube-node-lease\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;kube-public\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;kube-system\&quot;,\&quot;Tags\&quot;:null}]</para>
+            /// <para>[{&quot;Name&quot;:&quot;ack-onepilot&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;default&quot;,&quot;Tags&quot;:{&quot;mse-enable&quot;:&quot;enabled&quot;}},{&quot;Name&quot;:&quot;kube-node-lease&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;kube-public&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;kube-system&quot;,&quot;Tags&quot;:null}]</para>
             /// </summary>
             [NameInMap("NamespaceInfos")]
             [Validation(Required=false)]

@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>The error reason.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The current import configuration format is invalid.</para>
+                /// <para>The format of the imported configuration is invalid.</para>
                 /// </summary>
                 [NameInMap("Reason")]
                 [Validation(Required=false)]

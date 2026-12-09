@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The version of the service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;name\&quot;:\&quot;app\&quot;,\&quot;labels\&quot;:[{\&quot;key\&quot;:\&quot;app\&quot;,\&quot;value\&quot;:\&quot;demo-server\&quot;}]}</para>
+        /// <para>{&quot;name&quot;:&quot;app&quot;,&quot;labels&quot;:[{&quot;key&quot;:&quot;app&quot;,&quot;value&quot;:&quot;demo-server&quot;}]}</para>
         /// </summary>
         [NameInMap("ServiceVersion")]
         [Validation(Required=false)]

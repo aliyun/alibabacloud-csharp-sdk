@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The content of the configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>text</para>
+        /// <para>asdf</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]

@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
     public class ListAppBySwimmingLaneGroupTagsResponseBody : TeaModel {
         /// <summary>
         /// <para>The data returned in the response.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;gray&quot;:[{&quot;AppId&quot;:&quot;123456abcde@12345abcde&quot;,&quot;AppName&quot;:&quot;example-app-name&quot;,&quot;Namespace&quot;:&quot;default&quot;,&quot;RegionId&quot;:&quot;cn-hangzhou&quot;,&quot;UserId&quot;:&quot;12345&quot;}]}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

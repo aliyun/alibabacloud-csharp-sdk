@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class GetNacosMcpServerRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values: zh (default): Chinese. en: English.</para>
+        /// <para>The language in which the response is displayed. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese. This is the default value.</description></item>
+        /// <item><description>en: English.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>

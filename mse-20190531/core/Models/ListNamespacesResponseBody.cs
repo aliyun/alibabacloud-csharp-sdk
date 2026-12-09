@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>Creation time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-09-02T09:49:48.000+0000</para>
+                /// <para>1725270588000</para>
                 /// </summary>
                 [NameInMap("CreateTime")]
                 [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>Update time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-09-02T09:49:48.000+0000</para>
+                /// <para>1725270588000</para>
                 /// </summary>
                 [NameInMap("UpdateTime")]
                 [Validation(Required=false)]
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>Creation time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-09-02T09:49:48.000+0000</para>
+                /// <para>1725270588000</para>
                 /// </summary>
                 [NameInMap("CreateTime")]
                 [Validation(Required=false)]
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>Update time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-09-02T09:49:48.000+0000</para>
+                /// <para>1725270588000</para>
                 /// </summary>
                 [NameInMap("UpdateTime")]
                 [Validation(Required=false)]

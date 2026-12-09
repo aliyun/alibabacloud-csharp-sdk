@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>The metadata of the cluster.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>111</para>
+                /// <para>{&quot;env&quot;:&quot;test&quot;}</para>
                 /// </summary>
                 [NameInMap("Metadata")]
                 [Validation(Required=false)]
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The metadata of the service.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>111</para>
+            /// <para>{&quot;env&quot;:&quot;test&quot;}</para>
             /// </summary>
             [NameInMap("Metadata")]
             [Validation(Required=false)]

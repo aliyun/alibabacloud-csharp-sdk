@@ -48,6 +48,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
             /// <summary>
             /// <para>The labels of the listener.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;env&quot;:&quot;test&quot;}</para>
             /// </summary>
             [NameInMap("Labels")]
             [Validation(Required=false)]

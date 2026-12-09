@@ -78,9 +78,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The response headers allowed.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>ioecr</para>
             /// </summary>
             [NameInMap("ExposeHeaders")]
             [Validation(Required=false)]

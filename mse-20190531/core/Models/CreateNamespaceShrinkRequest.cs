@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The description of the namespace that you want to create for Microservices Governance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test namespace 1.</para>
+        /// <para>测试命名空间1。</para>
         /// </summary>
         [NameInMap("Describe")]
         [Validation(Required=false)]

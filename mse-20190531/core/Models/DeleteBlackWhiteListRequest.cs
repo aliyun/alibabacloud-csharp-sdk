@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class DeleteBlackWhiteListRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values: zh (default): Chinese, en: English.</para>
+        /// <para>The language of the response. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese. This is the default value.</description></item>
+        /// <item><description>en: English.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -40,7 +44,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GatewayUniqueId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the blacklists and whitelists entry.</para>
+        /// <para>The ID of the blacklists and whitelists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>120</para>

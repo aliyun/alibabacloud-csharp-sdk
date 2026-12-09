@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The metadata of the service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;192.168.0.xxx:80\&quot;]</para>
+        /// <para>[&quot;192.168.0.xxx:80&quot;]</para>
         /// </summary>
         [NameInMap("MetaInfo")]
         [Validation(Required=false)]

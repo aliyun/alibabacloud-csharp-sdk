@@ -365,7 +365,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>Matching rules</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/rpc/compute \&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:true}}</para>
+                /// <para>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/rpc/compute &quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:true}}</para>
                 /// </summary>
                 [NameInMap("Predicates")]
                 [Validation(Required=false)]

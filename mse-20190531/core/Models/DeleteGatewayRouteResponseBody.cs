@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The matching rules.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/metas\&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:false}}</para>
+            /// <para>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/metas&quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:false}}</para>
             /// </summary>
             [NameInMap("Predicates")]
             [Validation(Required=false)]

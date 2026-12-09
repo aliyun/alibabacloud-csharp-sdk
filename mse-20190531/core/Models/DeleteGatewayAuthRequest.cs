@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class DeleteGatewayAuthRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>zh: Chinese. This is the default value.</description></item>
-        /// <item><description>en: English.</description></item>
-        /// </list>
+        /// <para>The language of the response. Valid values: zh (Chinese, default) and en (English).</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>

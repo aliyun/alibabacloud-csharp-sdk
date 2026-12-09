@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class UpdateServiceSourceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned information. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese.</description></item>
         /// <item><description>en: English.</description></item>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway.</para>
+        /// <para>The gateway ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>429</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the gateway.</para>
+        /// <para>The unique ID of the gateway. Note: This parameter is actually required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cdd1bb9bfb8341e9805f931a3ba1f4c6</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GatewayUniqueId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service source.</para>
+        /// <para>The service source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>63</para>
@@ -64,10 +64,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The configurations of Ingress resources.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>zh</para>
+        /// <para>The Ingress configurations.</para>
         /// </summary>
         [NameInMap("IngressOptionsRequest")]
         [Validation(Required=false)]
@@ -84,17 +81,18 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>An array of service root paths.</para>
+        /// <para>The array of service root paths.</para>
         /// </summary>
         [NameInMap("PathList")]
         [Validation(Required=false)]
         public string PathListShrink { get; set; }
 
         /// <summary>
-        /// <para>The service source. Valid values:</para>
+        /// <para>The source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>K8s: ACK cluster.</description></item>
-        /// <item><description>MSE: Nacos instance.</description></item>
+        /// <item><description>K8s: container service.</description></item>
+        /// <item><description>MSE: Nacos.
+        /// Note: This parameter is actually required.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -105,10 +103,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The type of the service source. Valid values:</para>
+        /// <para>The type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>K8s: ACK cluster.</description></item>
-        /// <item><description>NACOS: Nacos instance.</description></item>
+        /// <item><description>K8s: container service.</description></item>
+        /// <item><description>NACOS: Nacos.
+        /// Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

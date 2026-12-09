@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The proportion.</para>
+                    /// <para>The percentage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public int? Rate { get; set; }
 
                     /// <summary>
-                    /// <para>The applicable routes of the rule.</para>
+                    /// <para>The applicable routes for the rule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRules Rules { get; set; }
                     public class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRules : TeaModel {
                         /// <summary>
-                        /// <para>The Dubbo rule.</para>
+                        /// <para>The Dubbo rules.</para>
                         /// </summary>
                         [NameInMap("dubbo")]
                         [Validation(Required=false)]
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                             public string AppId { get; set; }
 
                             /// <summary>
-                            /// <para>The list of parameter arguments.</para>
+                            /// <para>The list of parameter content.</para>
                             /// </summary>
                             [NameInMap("argumentItems")]
                             [Validation(Required=false)]
@@ -215,6 +215,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
                                 /// <summary>
                                 /// <para>The expression. For more information, see the descriptions of other fields.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>.name</para>
                                 /// </summary>
                                 [NameInMap("expr")]
                                 [Validation(Required=false)]
@@ -238,7 +241,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                                 public List<string> NameList { get; set; }
 
                                 /// <summary>
-                                /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</para>
+                                /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>rawvalue</para>
@@ -248,7 +251,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                                 public string Operator { get; set; }
 
                                 /// <summary>
-                                /// <para>The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.</para>
+                                /// <para>The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>10</para>
@@ -280,7 +283,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                             }
 
                             /// <summary>
-                            /// <para>The logical relationship among the following items. Valid values: AND and OR.</para>
+                            /// <para>The logical operation relationship among the following items. Valid values: AND and OR.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>AND</para>
@@ -356,7 +359,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                         }
 
                         /// <summary>
-                        /// <para>The Spring Cloud rule.</para>
+                        /// <para>The Spring Cloud rules.</para>
                         /// </summary>
                         [NameInMap("springcloud")]
                         [Validation(Required=false)]
@@ -373,7 +376,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                             public string AppId { get; set; }
 
                             /// <summary>
-                            /// <para>The logical relationship among the following items. Valid values: AND and OR.</para>
+                            /// <para>The logical operation relationship among the following items. Valid values: AND and OR.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>AND</para>
@@ -471,7 +474,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                                 public List<string> NameList { get; set; }
 
                                 /// <summary>
-                                /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</para>
+                                /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>rawvalue</para>
@@ -481,7 +484,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                                 public string Operator { get; set; }
 
                                 /// <summary>
-                                /// <para>The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.</para>
+                                /// <para>The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>20</para>
@@ -633,7 +636,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>true</c>: The request is successful.</description></item>
-        /// <item><description><c>false</c>: The request fails.</description></item>
+        /// <item><description><c>false</c>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

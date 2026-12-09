@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The request is processed successfully.</para>
+        /// <para>Request processed successfully</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The request result. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The request succeeded.</description></item>
+        /// <item><description><c>true</c>: The request was successful.</description></item>
         /// <item><description><c>false</c>: The request failed.</description></item>
         /// </list>
         /// 

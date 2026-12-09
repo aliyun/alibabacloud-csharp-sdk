@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The description of user header settings.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;status\&quot;:\&quot;on\&quot;,\&quot;headerOpItems\&quot;:[{\&quot;directionType\&quot;:\&quot;Request\&quot;,\&quot;opType\&quot;:\&quot;Update\&quot;,\&quot;key\&quot;:\&quot;hosts\&quot;,\&quot;value\&quot;:\&quot;test.com\&quot;}]}</para>
+        /// <para>{&quot;status&quot;:&quot;on&quot;,&quot;headerOpItems&quot;:[{&quot;directionType&quot;:&quot;Request&quot;,&quot;opType&quot;:&quot;Update&quot;,&quot;key&quot;:&quot;hosts&quot;,&quot;value&quot;:&quot;test.com&quot;}]}</para>
         /// </summary>
         [NameInMap("HeaderOpJSON")]
         [Validation(Required=false)]

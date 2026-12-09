@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class UpdateGatewayRouteWafStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned. A value of 200 indicates that the request is successful.</para>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public UpdateGatewayRouteWafStatusResponseBodyData Data { get; set; }
         public class UpdateGatewayRouteWafStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration for cross-origin resource sharing (CORS).</para>
+            /// <para>The CORS configuration.</para>
             /// </summary>
             [NameInMap("Cors")]
             [Validation(Required=false)]
             public UpdateGatewayRouteWafStatusResponseBodyDataCors Cors { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataCors : TeaModel {
                 /// <summary>
-                /// <para>The credentials allowed.</para>
+                /// <para>Specifies whether to allow credentials.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -44,19 +44,17 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public bool? AllowCredentials { get; set; }
 
                 /// <summary>
-                /// <para>The headers allowed.</para>
+                /// <para>The allowed headers.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>content-type</para>
                 /// </summary>
                 [NameInMap("AllowHeaders")]
                 [Validation(Required=false)]
                 public string AllowHeaders { get; set; }
 
                 /// <summary>
-                /// <para>The methods allowed.</para>
+                /// <para>The allowed methods.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH</para>
@@ -66,19 +64,17 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string AllowMethods { get; set; }
 
                 /// <summary>
-                /// <para>The origins allowed.</para>
+                /// <para>The allowed origins.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para><a href="https://example.com">https://example.com</a></para>
                 /// </summary>
                 [NameInMap("AllowOrigins")]
                 [Validation(Required=false)]
                 public string AllowOrigins { get; set; }
 
                 /// <summary>
-                /// <para>The response headers.</para>
+                /// <para>The exposed headers.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -110,7 +106,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string TimeUnit { get; set; }
 
                 /// <summary>
-                /// <para>The unit number.</para>
+                /// <para>The time value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -152,7 +148,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string DestinationType { get; set; }
 
             /// <summary>
-            /// <para>The information about service mocking.</para>
+            /// <para>The mock information.</para>
             /// </summary>
             [NameInMap("DirectResponse")]
             [Validation(Required=false)]
@@ -162,7 +158,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <para>The mock return value.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;key\&quot;:\&quot;h68d13466.sqa.eu95\&quot;,\&quot;dims\&quot;:\&quot;groupName=All}]</para>
+                /// <para>[{&quot;key&quot;:&quot;h68d13466.sqa.eu95&quot;,&quot;dims&quot;:&quot;groupName=All}]</para>
                 /// </summary>
                 [NameInMap("Body")]
                 [Validation(Required=false)]
@@ -181,7 +177,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The domain ID.</para>
+            /// <para>The domain name ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>235</para>
@@ -191,7 +187,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? DomainId { get; set; }
 
             /// <summary>
-            /// <para>The list of domain IDs.</para>
+            /// <para>The list of domain name IDs.</para>
             /// </summary>
             [NameInMap("DomainIdList")]
             [Validation(Required=false)]
@@ -208,24 +204,24 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The domain names.</para>
+            /// <para>The list of domain names.</para>
             /// </summary>
             [NameInMap("DomainNameList")]
             [Validation(Required=false)]
             public List<string> DomainNameList { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether WAF is activated.</para>
+            /// <para>Specifies whether to enable WAF.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>0</para>
+            /// <para>false</para>
             /// </summary>
             [NameInMap("EnableWaf")]
             [Validation(Required=false)]
             public bool? EnableWaf { get; set; }
 
             /// <summary>
-            /// <para>The ID of the gateway.</para>
+            /// <para>The gateway ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>102</para>
@@ -265,7 +261,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The information about the rewrite policy.</para>
+            /// <para>The rewrite policy information.</para>
             /// </summary>
             [NameInMap("HTTPRewrite")]
             [Validation(Required=false)]
@@ -282,7 +278,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string Host { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP request path.</para>
+                /// <para>The path of the HTTP request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/test/client</para>
@@ -292,7 +288,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The path type of the HTTP request.</para>
+                /// <para>The type of the HTTP request path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PRE</para>
@@ -322,7 +318,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The replacement.</para>
+                /// <para>The substitution.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -334,21 +330,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The header settings.</para>
+            /// <para>The header operation information.</para>
             /// </summary>
             [NameInMap("HeaderOp")]
             [Validation(Required=false)]
             public UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp HeaderOp { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp : TeaModel {
                 /// <summary>
-                /// <para>The policy.</para>
+                /// <para>The operation policies.</para>
                 /// </summary>
                 [NameInMap("HeaderOpItems")]
                 [Validation(Required=false)]
                 public List<UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems> HeaderOpItems { get; set; }
                 public class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems : TeaModel {
                     /// <summary>
-                    /// <para>The request or response.</para>
+                    /// <para>The direction type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Response</para>
@@ -378,7 +374,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string OpType { get; set; }
 
                     /// <summary>
-                    /// <para>The header value.</para>
+                    /// <para>The configured value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -402,7 +398,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The ID of the route.</para>
+            /// <para>The route ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -412,7 +408,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The name of the route.</para>
+            /// <para>The message route name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -422,24 +418,24 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The matching rule.</para>
+            /// <para>The matching rules.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/metas\&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:false}}</para>
+            /// <para>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/metas&quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:false}}</para>
             /// </summary>
             [NameInMap("Predicates")]
             [Validation(Required=false)]
             public string Predicates { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the redirection.</para>
+            /// <para>The redirect configuration.</para>
             /// </summary>
             [NameInMap("Redirect")]
             [Validation(Required=false)]
             public UpdateGatewayRouteWafStatusResponseBodyDataRedirect Redirect { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataRedirect : TeaModel {
                 /// <summary>
-                /// <para>The response code returned.</para>
+                /// <para>The response code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -449,7 +445,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public int? Code { get; set; }
 
                 /// <summary>
-                /// <para>The hostname.</para>
+                /// <para>The host.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ww.al.c</para>
@@ -478,7 +474,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public UpdateGatewayRouteWafStatusResponseBodyDataRetry Retry { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataRetry : TeaModel {
                 /// <summary>
-                /// <para>The number of retries allowed for a request.</para>
+                /// <para>The maximum number of retries allowed for a given request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -495,7 +491,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public List<string> HttpCodes { get; set; }
 
                 /// <summary>
-                /// <para>The retry condition.</para>
+                /// <para>The retry conditions.</para>
                 /// </summary>
                 [NameInMap("RetryOn")]
                 [Validation(Required=false)]
@@ -514,7 +510,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The sequence number of the route.</para>
+            /// <para>The route order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -524,21 +520,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? RouteOrder { get; set; }
 
             /// <summary>
-            /// <para>The information about route matching.</para>
+            /// <para>The route predicates.</para>
             /// </summary>
             [NameInMap("RoutePredicates")]
             [Validation(Required=false)]
             public UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates RoutePredicates { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates : TeaModel {
                 /// <summary>
-                /// <para>The information about matching based on request headers.</para>
+                /// <para>The request header matching rules.</para>
                 /// </summary>
                 [NameInMap("HeaderPredicates")]
                 [Validation(Required=false)]
                 public List<UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates> HeaderPredicates { get; set; }
                 public class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates : TeaModel {
                     /// <summary>
-                    /// <para>The key of the request header.</para>
+                    /// <para>The request header key.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>alibo</para>
@@ -548,7 +544,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Key { get; set; }
 
                     /// <summary>
-                    /// <para>The matching type.</para>
+                    /// <para>The match type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PRE</para>
@@ -558,7 +554,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the request header.</para>
+                    /// <para>The value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>200</para>
@@ -570,21 +566,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 }
 
                 /// <summary>
-                /// <para>The information about method matching.</para>
+                /// <para>The matching methods.</para>
                 /// </summary>
                 [NameInMap("MethodPredicates")]
                 [Validation(Required=false)]
                 public List<string> MethodPredicates { get; set; }
 
                 /// <summary>
-                /// <para>The information about route matching.</para>
+                /// <para>The route predicates.</para>
                 /// </summary>
                 [NameInMap("PathPredicates")]
                 [Validation(Required=false)]
                 public UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates PathPredicates { get; set; }
                 public class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether case sensitivity is ignored.</para>
+                    /// <para>Specifies whether to ignore case.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -604,7 +600,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Path { get; set; }
 
                     /// <summary>
-                    /// <para>The matching type.</para>
+                    /// <para>The match type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PRE</para>
@@ -623,7 +619,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public List<UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates> QueryPredicates { get; set; }
                 public class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates : TeaModel {
                     /// <summary>
-                    /// <para>The name of the parameter.</para>
+                    /// <para>The parameter name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>instanceId</para>
@@ -643,7 +639,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the parameter.</para>
+                    /// <para>The match value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -657,14 +653,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The information about services.</para>
+            /// <para>The services.</para>
             /// </summary>
             [NameInMap("RouteServices")]
             [Validation(Required=false)]
             public List<UpdateGatewayRouteWafStatusResponseBodyDataRouteServices> RouteServices { get; set; }
             public class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices : TeaModel {
                 /// <summary>
-                /// <para>The name of the group to which the service belongs.</para>
+                /// <para>The service group name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEFAULT_GROUP</para>
@@ -674,7 +670,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string GroupName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the service.</para>
+                /// <para>The service name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test-aixue-gray</para>
@@ -704,7 +700,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public int? Percent { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the service.</para>
+                /// <para>The service ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>547</para>
@@ -714,7 +710,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public long? ServiceId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the service.</para>
+                /// <para>The service name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>b-service</para>
@@ -724,7 +720,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string ServiceName { get; set; }
 
                 /// <summary>
-                /// <para>The source type of the service.</para>
+                /// <para>The service source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>K8s</para>
@@ -734,7 +730,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The version of the service.</para>
+                /// <para>The service version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1</para>
@@ -746,17 +742,17 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             }
 
             /// <summary>
-            /// <para>The information about services.</para>
+            /// <para>The services.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;Percent\&quot;:100,\&quot;ServiceId\&quot;:126}]</para>
+            /// <para>[{&quot;Percent&quot;:100,&quot;ServiceId&quot;:126}]</para>
             /// </summary>
             [NameInMap("Services")]
             [Validation(Required=false)]
             public string Services { get; set; }
 
             /// <summary>
-            /// <para>The status of the route.</para>
+            /// <para>The route status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -793,7 +789,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string TimeUnit { get; set; }
 
                 /// <summary>
-                /// <para>The unit number.</para>
+                /// <para>The time value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -807,7 +803,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -817,7 +813,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -837,9 +833,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>The request result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The request was successful.</description></item>
+        /// <item><description><c>true</c>: The request is successful.</description></item>
         /// <item><description><c>false</c>: The request failed.</description></item>
         /// </list>
         /// 

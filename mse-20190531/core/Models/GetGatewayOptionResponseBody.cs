@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;LogConfigDetails\&quot;: {\&quot;LogEnabled\&quot;: False}, \&quot;TraceDetails\&quot;: {\&quot;TraceEnabled\&quot;: False}}</para>
+        /// <para>{&quot;LogConfigDetails&quot;: {&quot;LogEnabled&quot;: False}, &quot;TraceDetails&quot;: {&quot;TraceEnabled&quot;: False}}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

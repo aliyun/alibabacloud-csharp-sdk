@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese.</description></item>
-        /// <item><description>en: English.</description></item>
+        /// <item><description>zh: Chinese</description></item>
+        /// <item><description>en: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go). This parameter is ignored for Serverless Edition.</para>
+        /// <para>The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go).</para>
+        /// <para>This parameter is ignored for the Serverless Edition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>POSTPAY</para>
@@ -35,6 +36,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The engine specifications. Valid values:</para>
+        /// <para>[Professional edition]</para>
+        /// <list type="bullet">
+        /// <item><description><c>MSE_SC_2_4_60_c</c>: 2 vCPUs and 4 GiB of memory</description></item>
+        /// <item><description><c>MSE_SC_1_2_60_c</c>: 1 vCPU and 2 GiB of memory</description></item>
+        /// <item><description><c>MSE_SC_4_8_60_c</c>: 4 vCPUs and 8 GiB of memory</description></item>
+        /// <item><description><c>MSE_SC_8_16_60_c</c>: 8 vCPUs and 16 GiB of memory</description></item>
+        /// <item><description><c>MSE_SC_16_32_60_c</c>: 16 vCPUs and 32 GiB of memory</description></item>
+        /// </list>
+        /// <para>[Developer edition]</para>
+        /// <list type="bullet">
+        /// <item><description><c>MSE_SC_1_2_60_c</c>: 1 vCPU and 2 GiB of memory</description></item>
+        /// <item><description><c>MSE_SC_2_4_60_c</c>: 2 vCPUs and 4 GiB of memory</description></item>
+        /// </list>
+        /// <para>[Serverless edition]</para>
+        /// <para>Ignore this parameter. You can also set this parameter to <c>MSE_SC_SERVERLESS</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,6 +73,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The cluster version. Valid values:</para>
+        /// <para>[Professional edition]</para>
+        /// <list type="bullet">
+        /// <item><description><c>NACOS_2_0_0</c>: indicates Nacos 2.x.x.</description></item>
+        /// <item><description><c>ZooKeeper_3_8_0</c>: indicates ZooKeeper 3.8.x.</description></item>
+        /// </list>
+        /// <para>[Developer edition]</para>
+        /// <list type="bullet">
+        /// <item><description><c>NACOS_2_0_0</c>: indicates Nacos 2.x.</description></item>
+        /// <item><description><c>ZooKeeper_3_8_0</c>: indicates ZooKeeper 3.8.x.</description></item>
+        /// </list>
+        /// <para>[Serverless edition]</para>
+        /// <list type="bullet">
+        /// <item><description><c>NACOS_2_0_0</c>: indicates Nacos 2.x.</description></item>
+        /// <item><description><c>ZooKeeper_3_8_0</c>: indicates ZooKeeper 3.8.x.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +98,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ClusterVersion { get; set; }
 
         /// <summary>
-        /// <para>The network access type. Valid values: <c>slb</c> and <c>single_eni</c>. In some regions, Developer Edition supports only <c>single_eni</c>.</para>
+        /// <para>The network access type. Valid values: <c>slb</c> and <c>single_eni</c>. In some regions, the Developer Edition supports only <c>single_eni</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>slb</para>
@@ -138,7 +169,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The instance edition. This parameter is required unless otherwise specified. Valid values:</para>
+        /// <para>The edition of the instance. This parameter is required unless otherwise specified. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>mse_pro</c>: Professional Edition.</description></item>
         /// <item><description><c>mse_dev</c>: Developer Edition.</description></item>
@@ -181,7 +212,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string PrivateSlbSpecification { get; set; }
 
         /// <summary>
-        /// <para>The bandwidth of the Internet-facing Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to <c>slb</c>. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 1 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.</para>
+        /// <para>The public network bandwidth of the Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to <c>slb</c>. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 0 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -231,7 +262,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestPars { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. For more information, see <a href="https://help.aliyun.com/document_detail/457230.html">View the basic information of a resource group</a>.</para>
+        /// <para>The resource group ID. For more information, see <a href="https://help.aliyun.com/document_detail/457230.html">Basic information of a resource group</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekzcqmoay3dlyq</para>
@@ -241,7 +272,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to <c>single_eni</c>. Valid values:</para>
+        /// <para>The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to <c>single_eni</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enterprise</para>

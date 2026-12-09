@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class QueryAllSwimmingLaneGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The code is used only to synchronize with success.</para>
+        /// <para>The code, which is used only to synchronize with the success status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,17 +20,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[{id:100,name:&quot;test&quot;}]</para>
+        /// <para>The data overview.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryAllSwimmingLaneGroupResponseBodyData> Data { get; set; }
         public class QueryAllSwimmingLaneGroupResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The application IDs.</para>
+            /// <para>The list of application IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>abcde@abcde,abcde@abcde</para>
@@ -40,11 +37,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string AppIds { get; set; }
 
             /// <summary>
-            /// <para>The routing mode for end-to-end canary release:</para>
+            /// <para>The end-to-end canary release mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: routing based on request content</para>
+            /// <item><description><para>0: Route by request content.</para>
             /// </description></item>
-            /// <item><description><para>1: routing based on percentages</para>
+            /// <item><description><para>1: Route by proportion.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -56,7 +53,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? CanaryModel { get; set; }
 
             /// <summary>
-            /// <para>The type of the ingress application and the ID of the ingress application.</para>
+            /// <para>The type and ID of the entry application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mse:abcde@abcde</para>
@@ -66,7 +63,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string EntryApp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the lane group.</para>
+            /// <para>The ID of the swimlane group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -76,7 +73,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The side at which canary release for messaging is enabled.</para>
+            /// <para>The side where message canary release is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Client</para>
@@ -86,7 +83,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string MessageQueueFilterSide { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether canary release for messaging is enabled.</para>
+            /// <para>Specifies whether message canary release is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -96,7 +93,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? MessageQueueGrayEnable { get; set; }
 
             /// <summary>
-            /// <para>The name of a lane group.</para>
+            /// <para>The name of the swimlane group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>swimmingGroup</para>
@@ -106,7 +103,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The MSE namespace to which the lane belongs.</para>
+            /// <para>The MSE namespace to which the swimlane belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -116,7 +113,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>This parameter is deprecated</para>
+            /// <para><b>[Deprecated]</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;/a&quot;]</para>
@@ -126,7 +123,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Paths { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether to record the request details (metrics of end-to-end canary release).</para>
+            /// <para>Specifies whether to record request details for end-to-end canary release observability.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -136,7 +133,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? RecordCanaryDetail { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -146,7 +143,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The canary version. Valid values: 0 and 2. Recommended value: 2.</para>
+            /// <para>The end-to-end canary release version. Valid values: 0 and 2 (recommended).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -156,7 +153,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? SwimVersion { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to which the lane belongs.</para>
+            /// <para>The ID of the user to which the swimlane belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345</para>
@@ -168,7 +165,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         }
 
         /// <summary>
-        /// <para>The dynamic part in the error message.</para>
+        /// <para>The placeholder in the dynamic error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified parameter is invalid.</para>
@@ -198,16 +195,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message that is returned for the request.</para>
+        /// <para>The returned message.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the request is successful, a success message is returned.</para>
-        /// </description></item>
-        /// <item><description><para>If the request fails, an error message is returned.</para>
-        /// </description></item>
+        /// <item><description>If the request is successful, a success message is returned.</description></item>
+        /// <item><description>If the request fails, an error message is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>The request is processed successfully.</para>
+        /// <para>The request is processed successfully</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -224,12 +219,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

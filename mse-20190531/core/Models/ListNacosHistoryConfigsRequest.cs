@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The extended request parameter in the JSON format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;appGroup\&quot;:\&quot;aliyun-phecda-service-staging\&quot;,\&quot;appName\&quot;:\&quot;aliyun-phecda-service\&quot;,\&quot;appStage\&quot;:\&quot;DAILY\&quot;,\&quot;appUnit\&quot;:\&quot;center\&quot;,\&quot;bucId\&quot;:\&quot;250858\&quot;,\&quot;bucName\&quot;:\&quot; Alibaba Cloud\&quot;,\&quot;provider\&quot;:\&quot;aliyun\&quot;}</para>
+        /// <para>{&quot;appGroup&quot;:&quot;aliyun-phecda-service-staging&quot;,&quot;appName&quot;:&quot;aliyun-phecda-service&quot;,&quot;appStage&quot;:&quot;DAILY&quot;,&quot;appUnit&quot;:&quot;center&quot;,&quot;bucId&quot;:&quot;250858&quot;,&quot;bucName&quot;:&quot;阿里云&quot;,&quot;provider&quot;:&quot;aliyun&quot;}</para>
         /// </summary>
         [NameInMap("RequestPars")]
         [Validation(Required=false)]

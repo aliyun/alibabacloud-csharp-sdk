@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class DeleteBlackWhiteListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.</para>
+        /// <para>The code used only to synchronize with the success status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The ID of the blacklists and whitelists entry.</para>
+            /// <para>The ID of the blacklists and whitelists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the entry is a whitelist.</para>
+            /// <para>Indicates whether the list is a whitelist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? IsWhite { get; set; }
 
             /// <summary>
-            /// <para>Deprecated.</para>
+            /// <para><b>[Deprecated]</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -107,14 +107,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The granularity at which the blacklist or whitelist takes effect. Valid values:</para>
+            /// <para>The effective granularity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>GATEWAY: gateway-wide</para>
-            /// </description></item>
-            /// <item><description><para>DOMAIN: domain name</para>
-            /// </description></item>
-            /// <item><description><para>ROUTE: route</para>
-            /// </description></item>
+            /// <item><description>GATEWAY: The gateway level.</description></item>
+            /// <item><description>DOMAIN: The domain name level.</description></item>
+            /// <item><description>ROUTE: The route level.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,21 +124,19 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <summary>
             /// <para>The enabling status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: disabled</para>
-            /// </description></item>
-            /// <item><description><para>1: enabled</para>
-            /// </description></item>
+            /// <item><description>0: Disabled.</description></item>
+            /// <item><description>1: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>1</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]
             public bool? Status { get; set; }
 
             /// <summary>
-            /// <para>Deprecated. A fixed value.</para>
+            /// <para><b>[Deprecated]</b> The fixed value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IP</para>
@@ -183,10 +178,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: The request was successful.</description></item>
-        /// <item><description><c>false</c>: The request failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

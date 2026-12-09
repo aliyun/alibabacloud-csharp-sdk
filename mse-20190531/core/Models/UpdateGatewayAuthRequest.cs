@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class UpdateGatewayAuthRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values: zh (default): Chinese. en: English.</para>
+        /// <para>The language of the returned result. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese. This is the default value.</description></item>
+        /// <item><description>en: English.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,31 +24,31 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The YAML configuration for complex mode.</para>
+        /// <para>The YAML configuration for the complex mode.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>\&quot;\&quot;</para>
+        /// <para>&quot;&quot;</para>
         /// </summary>
         [NameInMap("AuthResourceConfig")]
         [Validation(Required=false)]
         public string AuthResourceConfig { get; set; }
 
         /// <summary>
-        /// <para>The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.</para>
+        /// <para>The list of authorization rules for authentication. Multiple rule conditions have an &quot;OR&quot; relationship, and multiple matching items within a rule condition have an &quot;AND&quot; relationship.</para>
         /// </summary>
         [NameInMap("AuthResourceList")]
         [Validation(Required=false)]
         public List<UpdateGatewayAuthRequestAuthResourceList> AuthResourceList { get; set; }
         public class UpdateGatewayAuthRequestAuthResourceList : TeaModel {
             /// <summary>
-            /// <para>The request headers of the rule. Currently only used for custom authentication.</para>
+            /// <para>The request headers of the rule. This parameter is currently only used for custom authentication.</para>
             /// </summary>
             [NameInMap("AuthResourceHeaderList")]
             [Validation(Required=false)]
             public List<UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList> AuthResourceHeaderList { get; set; }
             public class UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList : TeaModel {
                 /// <summary>
-                /// <para>The request header name.</para>
+                /// <para>The name of the request header.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>x-req</para>
@@ -60,8 +64,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 /// <item><description>NOT_EQUAL: not equal to.</description></item>
                 /// <item><description>EXIST: exists.</description></item>
                 /// <item><description>NOT_EXIST: does not exist.</description></item>
-                /// <item><description>INCLUDE: contains.</description></item>
-                /// <item><description>EXCLUDE: does not contain.</description></item>
+                /// <item><description>INCLUDE: includes.</description></item>
+                /// <item><description>EXCLUDE: excludes.</description></item>
                 /// <item><description>PREFIX: prefix.</description></item>
                 /// <item><description>SUFFIX: suffix.</description></item>
                 /// <item><description>REGREX: regular expression.</description></item>
@@ -97,7 +101,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? DomainId { get; set; }
 
             /// <summary>
-            /// <para>The resource record ID.</para>
+            /// <para>The ID of the resource record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -107,10 +111,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:</para>
+            /// <para>Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: case sensitivity is enabled.</description></item>
-            /// <item><description>false: case sensitivity is disabled.</description></item>
+            /// <item><description>true: case-sensitive.</description></item>
+            /// <item><description>false: case-insensitive.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("IgnoreCase")]
@@ -118,7 +122,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? IgnoreCase { get; set; }
 
             /// <summary>
-            /// <para>The matching type for the request path. Valid values:</para>
+            /// <para>The matching type of the request path. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>EQUAL: exact match.</description></item>
             /// <item><description>PRE: prefix match.</description></item>
@@ -159,7 +163,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public int? AuthResourceMode { get; set; }
 
         /// <summary>
-        /// <para>The application ID registered with the service. This parameter is used for OIDC/IDaaS.</para>
+        /// <para>The application ID registered in the service. This parameter is used for OIDC or IDaaS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app_mnvxaavggw7hcdcnr6usi6***</para>
@@ -169,7 +173,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The application secret registered with the OIDC authentication service.</para>
+        /// <para>The application secret registered in the OIDC authentication service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****</para>
@@ -179,8 +183,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ClientSecret { get; set; }
 
         /// <summary>
-        /// <para>The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.</para>
-        /// <para>Example: If you set <c>Cookie-domain=a.example.com</c>, the cookie is sent to the domain name <c>a.example.com</c>. If you set <c>Cookie-domain=.example.com</c>, the cookie is sent to all subdomains of <c>example.com</c>.</para>
+        /// <para>The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.</para>
+        /// <para>For example, if you set <c>Cookie-domain=a.example.com</c>, the cookie is sent to the <c>a.example.com</c> domain name. If you set <c>Cookie-domain=.example.com</c>, the cookie is sent to all subdomains of <c>example.com</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test.com</para>
@@ -190,7 +194,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string CookieDomain { get; set; }
 
         /// <summary>
-        /// <para>The list of resource record IDs to delete.</para>
+        /// <para>The list of IDs of the deleted resource records.</para>
         /// </summary>
         [NameInMap("DeleteResourceIdList")]
         [Validation(Required=false)]
@@ -204,21 +208,21 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public UpdateGatewayAuthRequestExternalAuthZJSON ExternalAuthZJSON { get; set; }
         public class UpdateGatewayAuthRequestExternalAuthZJSON : TeaModel {
             /// <summary>
-            /// <para>The allowed request header names.</para>
+            /// <para>The names of the allowed request headers.</para>
             /// </summary>
             [NameInMap("AllowRequestHeaders")]
             [Validation(Required=false)]
             public List<string> AllowRequestHeaders { get; set; }
 
             /// <summary>
-            /// <para>The allowed response header names.</para>
+            /// <para>The names of the allowed response headers.</para>
             /// </summary>
             [NameInMap("AllowUpstreamHeaders")]
             [Validation(Required=false)]
             public List<string> AllowUpstreamHeaders { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of bytes for the body.</para>
+            /// <para>The maximum number of bytes for the request body.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4000000</para>
@@ -230,8 +234,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <summary>
             /// <para>The custom authentication mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.</description></item>
-            /// <item><description>false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.</description></item>
+            /// <item><description>true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.</description></item>
+            /// <item><description>false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -242,7 +246,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? IsRestrict { get; set; }
 
             /// <summary>
-            /// <para>The path of the authentication API provided by the authentication service. The API path must use prefix matching.</para>
+            /// <para>The path of the authentication API provided by the authentication service. The API path must be prefix-matched.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/auth</para>
@@ -252,7 +256,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string PrefixPath { get; set; }
 
             /// <summary>
-            /// <para>The authentication service ID.</para>
+            /// <para>The ID of the authentication service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>37396</para>
@@ -272,7 +276,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public int? Timeout { get; set; }
 
             /// <summary>
-            /// <para>The header in which the token is located in the request message. Common values include Authorization and Cookie.</para>
+            /// <para>The header in the request message that contains the token. Common headers include Authorization and Cookie.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Authorization</para>
@@ -282,7 +286,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string TokenKey { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to re-match routes after authentication is complete.</para>
+            /// <para>Specifies whether to rematch the route after authentication is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -292,7 +296,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? WithRematchRoute { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow carrying the body.</para>
+            /// <para>Specifies whether to allow the request body.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -314,7 +318,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GatewayUniqueId { get; set; }
 
         /// <summary>
-        /// <para>The authentication rule ID.</para>
+        /// <para>The ID of the authentication rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>719</para>
@@ -324,10 +328,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The authorization blacklist/whitelist mode. Valid values:</para>
+        /// <para>The authorization blacklist and whitelist mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.</description></item>
-        /// <item><description>false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.</description></item>
+        /// <item><description>true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.</description></item>
+        /// <item><description>false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -338,10 +342,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public bool? IsWhite { get; set; }
 
         /// <summary>
-        /// <para>Used when the authentication type is JWT or OIDC:</para>
+        /// <para>The issuer. This parameter is used when the authentication type is JWT or OIDC.</para>
         /// <list type="bullet">
-        /// <item><description>JWT: the iss (issuer) in JWT claims, which specifies the token issuer.</description></item>
-        /// <item><description>OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.</description></item>
+        /// <item><description>JWT: specifies the <c>iss</c> (issuer) claim in the JWT.</description></item>
+        /// <item><description>OIDC: specifies the <c>iss</c> (issuer) claim in the OIDC token.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -362,7 +366,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Jwks { get; set; }
 
         /// <summary>
-        /// <para>The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.</para>
+        /// <para>The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://daxxxxcn.aliyunidaas.com/">https://daxxxxcn.aliyunidaas.com/</a></para>
@@ -382,7 +386,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.</para>
+        /// <para>The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://test-.com/oauth2/callback">https://test-.com/oauth2/callback</a></para>
@@ -399,7 +403,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public List<string> ScopesList { get; set; }
 
         /// <summary>
-        /// <para>The enabled status. Valid values:</para>
+        /// <para>The enabling status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>false: disabled.</description></item>
         /// <item><description>true: enabled.</description></item>
@@ -413,7 +417,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public bool? Status { get; set; }
 
         /// <summary>
-        /// <para>Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.</para>
+        /// <para>The subject. This parameter is used when the authentication type is JWT. It specifies the <c>sub</c> (subject) claim in the JWT. Make sure that the value of the <c>sub</c> field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-app</para>
@@ -423,8 +427,8 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Sub { get; set; }
 
         /// <summary>
-        /// <para>The location where the JWT token is stored.</para>
-        /// <para>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: <c>Authorization: Bearer token</c>.</para>
+        /// <para>The name of the JWT token.</para>
+        /// <para>The token parameter to be verified. By default, the token is prefixed with <c>Bearer</c> and placed in the <c>Authorization</c> header, for example, <c>Authorization: Bearer token</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Authorization</para>
@@ -435,7 +439,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The prefix of the JWT token.</para>
-        /// <para>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: <c>Authorization: Bearer token</c>.</para>
+        /// <para>The token parameter to be verified. By default, the token is prefixed with <c>Bearer</c> and placed in the <c>Authorization</c> header, for example, <c>Authorization: Bearer token</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Bearer</para>
@@ -455,11 +459,11 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public bool? TokenPass { get; set; }
 
         /// <summary>
-        /// <para>The JWT token type. Valid values:</para>
+        /// <para>The JWT token position. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>HEADER: transmitted through a header.</description></item>
+        /// <item><description>HEADER: transmitted through the HTTP header.</description></item>
         /// </list>
-        /// <para>The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.</para>
+        /// <para>The token parameter to be verified. By default, the token is prefixed with <c>Bearer</c> and placed in the <c>Authorization</c> header, for example, <c>Authorization: Bearer token</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HEADER</para>
@@ -474,7 +478,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <item><description>JWT</description></item>
         /// <item><description>OIDC</description></item>
         /// <item><description>IDaaS</description></item>
-        /// <item><description>ExternalAuthZ: a self-managed authentication service.</description></item>
+        /// <item><description>ExternalAuthZ: self-managed authentication service</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

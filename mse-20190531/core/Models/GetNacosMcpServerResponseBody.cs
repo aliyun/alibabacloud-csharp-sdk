@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class GetNacosMcpServerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the gateway is enabled.</para>
+            /// <para>Specifies whether the gateway is enabled.</para>
             /// <list type="bullet">
             /// <item><description><para>true: Enabled.</para>
             /// </description></item>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The exposed protocol type.</para>
+            /// <para>The externally exposed protocol type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-sse</para>
@@ -149,6 +149,27 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
             /// <summary>
             /// <para>The local MCP server configuration.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///     &quot;mcpServers&quot;:
+            ///     {
+            ///         &quot;amap-mcp-server&quot;:
+            ///         {
+            ///             &quot;description&quot;: &quot;Amap map service&quot;,
+            ///             &quot;command&quot;: &quot;npx&quot;,
+            ///             &quot;args&quot;:
+            ///             [
+            ///                 &quot;-y&quot;,
+            ///                 &quot;@amap/amap-maps-mcp-server&quot;
+            ///             ],
+            ///             &quot;env&quot;:
+            ///             {
+            ///                 &quot;AMAP_MAPS_API_KEY&quot;: &quot;<API_KEY>&quot;
+            ///             }
+            ///         }
+            ///     }
+            /// }</para>
             /// </summary>
             [NameInMap("LocalServerConfig")]
             [Validation(Required=false)]
@@ -241,6 +262,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public class GetNacosMcpServerResponseBodyDataToolSpec : TeaModel {
                 /// <summary>
                 /// <para>The list of security authentication schemes in the MCP tool definition.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[]</para>
                 /// </summary>
                 [NameInMap("SecuritySchemes")]
                 [Validation(Required=false)]
@@ -285,6 +309,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
                     /// <summary>
                     /// <para>The input schema of the tool.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;name&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;description&quot;:&quot;name&quot;}}}</para>
                     /// </summary>
                     [NameInMap("InputSchema")]
                     [Validation(Required=false)]
@@ -303,7 +330,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 }
 
                 /// <summary>
-                /// <para>The tool metadata map.</para>
+                /// <para>The metadata map of the tool.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;example-tool&quot;: {&quot;Enabled&quot;: true, &quot;Templates&quot;: {&quot;http&quot;: {&quot;requestTemplate&quot;: {&quot;url&quot;: &quot;<a href="https://api.example.com/endpoint/%7B%7B.args.NewArg1%7D%7D">https://api.example.com/endpoint/{{.args.NewArg1}}</a>&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;headers&quot;: [{&quot;key&quot;: &quot;Authorization&quot;, &quot;value&quot;: &quot;Bearer {{.security.token}}&quot;}]}, &quot;responseTemplate&quot;: {&quot;body&quot;: &quot;{{.}}&quot;}, &quot;argsPosition&quot;: {&quot;NewArg1&quot;: &quot;path&quot;}}}}}</para>
                 /// </summary>
                 [NameInMap("ToolsMeta")]
                 [Validation(Required=false)]

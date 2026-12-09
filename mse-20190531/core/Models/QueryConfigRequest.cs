@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class QueryConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en: English</para>
-        /// </description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mse-09k1q11****</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>A reserved field.</para>
+        /// <para>The reserved field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string ConfigType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mse_prepaid_public_cn-st2212****</para>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the runtime configuration.</para>
+        /// <para>Specifies whether runtime configuration is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public bool? NeedRunningConf { get; set; }
 
         /// <summary>
-        /// <para>The extended request parameters in the JSON format.</para>
+        /// <para>The extended request parameters in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

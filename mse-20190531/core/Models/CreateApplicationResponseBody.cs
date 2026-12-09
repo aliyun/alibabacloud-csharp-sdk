@@ -21,9 +21,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The data.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>data</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -63,7 +60,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The extra information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;rpcTypes\&quot;:[\&quot;dubbo\&quot;,\&quot;springCloud\&quot;]}</para>
+            /// <para>{&quot;rpcTypes&quot;:[&quot;dubbo&quot;,&quot;springCloud&quot;]}</para>
             /// </summary>
             [NameInMap("ExtraInfo")]
             [Validation(Required=false)]

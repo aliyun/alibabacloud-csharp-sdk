@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             public List<RulesValueRulesSpringcloud> Springcloud { get; set; }
             public class RulesValueRulesSpringcloud : TeaModel {
                 /// <summary>
-                /// <para>The logical operator used between the following items. Valid values: AND and OR.</para>
+                /// <para>The logical operator for the items. Valid values: AND and OR.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AND</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string Condition { get; set; }
 
                 /// <summary>
-                /// <para>The list of matching conditions for REST requests.</para>
+                /// <para>The list of REST request matching conditions.</para>
                 /// </summary>
                 [NameInMap("restItems")]
                 [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public string Datum { get; set; }
 
                     /// <summary>
-                    /// <para>The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.</para>
+                    /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rawvalue</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public int? Remainder { get; set; }
 
                     /// <summary>
-                    /// <para>The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.</para>
+                    /// <para>The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string TriggerPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The service name (interface).</para>
+                /// <para>The name of the service (interface).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HelloService</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public List<string> ParamTypes { get; set; }
 
                 /// <summary>
-                /// <para>The logical operator used between the following items. Valid values: AND and OR.</para>
+                /// <para>The logical operator for the items. Valid values: AND and OR.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AND</para>
@@ -367,14 +367,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                 public string Condition { get; set; }
 
                 /// <summary>
-                /// <para>The list of parameter content.</para>
+                /// <para>The list of parameter contents.</para>
                 /// </summary>
                 [NameInMap("argumentItems")]
                 [Validation(Required=false)]
                 public List<RulesValueRulesDubboArgumentItems> ArgumentItems { get; set; }
                 public class RulesValueRulesDubboArgumentItems : TeaModel {
                     /// <summary>
-                    /// <para>The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.</para>
+                    /// <para>The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rawvalue</para>
@@ -431,7 +431,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public int? Remainder { get; set; }
 
                     /// <summary>
-                    /// <para>The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.</para>
+                    /// <para>The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -441,7 +441,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     public int? Rate { get; set; }
 
                     /// <summary>
-                    /// <para>The position of the parameter, starting from 0.</para>
+                    /// <para>The index of the parameter, starting from 0.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -452,13 +452,16 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
                     /// <summary>
                     /// <para>The expression. See other field descriptions for details.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>.name</para>
                     /// </summary>
                     [NameInMap("expr")]
                     [Validation(Required=false)]
                     public string Expr { get; set; }
 
                     /// <summary>
-                    /// <para>The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.</para>
+                    /// <para>The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1,2,3</para>

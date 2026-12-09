@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The returned data.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[1,2,3]</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
                     /// <para>The value.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>x</para>
+                    /// <para>gray</para>
                     /// </summary>
                     [NameInMap("datum")]
                     [Validation(Required=false)]
@@ -356,7 +356,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
             /// <para>The information about the gateway. This parameter is used when an MSE cloud-native gateway or a cloud-native API Gateway instance is used as the ingress.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;GatewayUniqueId\&quot;:\&quot;gw-cf815503e0a8441b8956d8e349fa8fb5\&quot;,\&quot;Percentage\&quot;:0,\&quot;RouteIdList\&quot;:[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\&quot;CanaryModel\&quot;:1,\&quot;Conditions\&quot;:[]}</para>
+            /// <para>{&quot;GatewayUniqueId&quot;:&quot;gw-cf815503e0a8441b8956d8e349fa8fb5&quot;,&quot;Percentage&quot;:0,&quot;RouteIdList&quot;:[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],&quot;CanaryModel&quot;:1,&quot;Conditions&quot;:[]}</para>
             /// </summary>
             [NameInMap("GatewaySwimmingLaneRouteJson")]
             [Validation(Required=false)]

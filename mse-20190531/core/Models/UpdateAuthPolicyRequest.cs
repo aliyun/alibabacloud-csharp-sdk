@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>The content of the service authentication rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;all\&quot;:true,\&quot;appIds\&quot;:[\&quot;f6xqzbao96@4adfaf3c92c947a\&quot;],\&quot;black\&quot;:false}]</para>
+        /// <para>[{&quot;all&quot;:true,&quot;appIds&quot;:[&quot;f6xqzbao96@4adfaf3c92c947a&quot;],&quot;black&quot;:false}]</para>
         /// </summary>
         [NameInMap("AuthRule")]
         [Validation(Required=false)]

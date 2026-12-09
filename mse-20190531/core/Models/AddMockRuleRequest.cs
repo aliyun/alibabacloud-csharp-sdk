@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;appName\&quot;:\&quot;provide\&quot;,\&quot;appId\&quot;:\&quot;bst8l6o735@f6d8aaf6e56e67d\&quot;}]</para>
+        /// <para>[{&quot;appName&quot;:&quot;provide&quot;,&quot;appId&quot;:&quot;bst8l6o735@f6d8aaf6e56e67d&quot;}]</para>
         /// </summary>
         [NameInMap("ConsumerAppIds")]
         [Validation(Required=false)]

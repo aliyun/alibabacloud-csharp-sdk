@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public class ExportZookeeperDataResponseBodyData : TeaModel {
             /// <summary>
             /// <para>The task content.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;oss&quot;:&quot;zookeeperData/export/example/backup.tar.gz&quot;}</para>
             /// </summary>
             [NameInMap("ContentMap")]
             [Validation(Required=false)]
