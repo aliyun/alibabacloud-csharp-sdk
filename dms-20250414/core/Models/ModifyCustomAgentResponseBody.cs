@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The custom agent type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Default: The built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.</description></item>
-            /// <item><description>Common: A regular custom agent.</description></item>
+            /// <item><description>Default: The system-built-in custom agent. Each workspace can have at most one Default agent, and it cannot be deleted.</description></item>
+            /// <item><description>Common: A common custom agent.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The main Alibaba Cloud account ID.</para>
+            /// <para>The primary Alibaba Cloud account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16738266********</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CallbackArgs { get; set; }
 
                 /// <summary>
-                /// <para>The prompt for generating parameters to invoke callback tool calling.</para>
+                /// <para>The prompt for generating callback tool calling parameters to invoke.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>send web report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CreatorUserName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the custom agent.</para>
+            /// <para>The custom agent ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca-4y3ca4khkcu**********ysf</para>
@@ -188,13 +188,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public ModifyCustomAgentResponseBodyDataExecutionConfig ExecutionConfig { get; set; }
             public class ModifyCustomAgentResponseBodyDataExecutionConfig : TeaModel {
                 /// <summary>
-                /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.</b> Valid values: [0, 1].</para>
-                /// <para>Descriptions of specific values:</para>
+                /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].</para>
+                /// <para>The following are descriptions of some tendency values:</para>
                 /// <list type="bullet">
                 /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
                 /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
                 /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-                /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.</description></item>
+                /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.</description></item>
                 /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
                 /// </list>
                 /// 
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public double? ClarificationTendency { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to disable appending data sources during the session.</para>
+                /// <para>Specifies whether to prohibit appending data sources in the session.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>Analysis framework:</para>
             /// <ol>
             /// <item><description>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
-            /// <item><description>Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.</description></item>
+            /// <item><description>Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</description></item>
             /// <item><description>Conduct funnel analysis based on user behavior paths (browse -&gt; add to cart -&gt; pay) to locate churn points</description></item>
             /// </ol>
             /// </summary>
@@ -328,8 +328,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The access type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>mcp: access through MCP</description></item>
-                /// <item><description>dms_kb: access through the DMS knowledge base</description></item>
+                /// <item><description>mcp: Access through MCP.</description></item>
+                /// <item><description>dms_kb: Access through the DMS knowledge base.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -401,8 +401,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The knowledge semantic type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>sql_template: SQL template.</description></item>
-                /// <item><description>ossie_model: Ossie semantic view.</description></item>
+                /// <item><description>sql_template: SQL template</description></item>
+                /// <item><description>ossie_model: Ossie semantic view</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The next run time of the scheduled task.</para>
             /// <list type="bullet">
-            /// <item><description>Timestamp format.</description></item>
+            /// <item><description>UNIX timestamp format.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -466,6 +466,45 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             [NameInMap("OfflineTime")]
             [Validation(Required=false)]
             public string OfflineTime { get; set; }
+
+            /// <summary>
+            /// <para>The ontology configuration list.</para>
+            /// </summary>
+            [NameInMap("OntologyConfigList")]
+            [Validation(Required=false)]
+            public List<ModifyCustomAgentResponseBodyDataOntologyConfigList> OntologyConfigList { get; set; }
+            public class ModifyCustomAgentResponseBodyDataOntologyConfigList : TeaModel {
+                /// <summary>
+                /// <para>The ontology business workspace ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_43bd****9ef</para>
+                /// </summary>
+                [NameInMap("BusinessSpaceId")]
+                [Validation(Required=false)]
+                public string BusinessSpaceId { get; set; }
+
+                /// <summary>
+                /// <para>The ontology instance ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>4z9dcgqhz*******t2bgu</para>
+                /// </summary>
+                [NameInMap("InstanceUuid")]
+                [Validation(Required=false)]
+                public string InstanceUuid { get; set; }
+
+                /// <summary>
+                /// <para>The ontology knowledge space ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_d2bbf****986</para>
+                /// </summary>
+                [NameInMap("KnowledgeSpaceId")]
+                [Validation(Required=false)]
+                public string KnowledgeSpaceId { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The list of recommended questions.</para>
@@ -547,7 +586,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             }
 
             /// <summary>
-            /// <para>The status of the custom agent.</para>
+            /// <para>The custom agent status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RELEASED</para>
@@ -560,7 +599,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The text report format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+            /// <para>The text report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
             /// </summary>
             [NameInMap("TextReportConfig")]
             [Validation(Required=false)]
@@ -577,7 +616,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The web report format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+            /// <para>The web report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
             /// </summary>
             [NameInMap("WebReportConfig")]
             [Validation(Required=false)]
@@ -586,11 +625,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The web report theme. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>default: Default.</description></item>
-            /// <item><description>journal: Journal.</description></item>
-            /// <item><description>legacy: Legacy.</description></item>
-            /// <item><description>neobrutalism: Neobrutalism.</description></item>
-            /// <item><description>infographic: Infographic.</description></item>
+            /// <item><description>default: default</description></item>
+            /// <item><description>journal: journal</description></item>
+            /// <item><description>legacy: legacy</description></item>
+            /// <item><description>neobrutalism: neobrutalism</description></item>
+            /// <item><description>infographic: infographic</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

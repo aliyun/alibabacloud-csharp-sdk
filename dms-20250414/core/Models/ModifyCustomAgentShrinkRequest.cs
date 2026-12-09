@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string CallbackConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the custom agent.</para>
+        /// <para>The custom agent ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The specified data scope in <b>JSON character string format</b>.</para>
         /// <list type="bullet">
-        /// <item><description>General metric descriptions<list type="bullet">
-        /// <item><description>tableFlag: true indicates that the data scope is specified.</description></item>
+        /// <item><description>General parameter description:<list type="bullet">
+        /// <item><description>tableFlag: true indicates a specified data scope.</description></item>
         /// <item><description>scope: personal is a fixed value.</description></item>
         /// <item><description>personal: parameters for file and database types.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para><b>File type</b>: Pass parameters in the following format:</para>
+        /// <para><b>File type</b>, pass parameters in the following format:</para>
         /// <list type="bullet">
         /// <item><description>DataSourceType: remote_data_center is a fixed value.</description></item>
         /// <item><description>FileId: the file ID.</description></item>
@@ -73,17 +73,17 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         ///   }
         /// }
         /// </c></pre>
-        /// <para><b>Database type</b>: Pass parameters in the following format:</para>
+        /// <para><b>Database type</b>, pass parameters in the following format:</para>
         /// <list type="bullet">
         /// <item><description>DataSourceType: database is a fixed value.</description></item>
-        /// <item><description>DmsInstanceId: the DMS instance ID returned by the data center API.</description></item>
-        /// <item><description>DmsDatabaseId: the DMS database ID returned by the data center API.</description></item>
-        /// <item><description>FileId: <b>[Deprecated]</b> The instance name.</description></item>
-        /// <item><description>DbName: the database name returned by the data center API.</description></item>
-        /// <item><description>Database: the database name returned by the data center API.</description></item>
-        /// <item><description>Tables: the table names returned by the data center API.</description></item>
-        /// <item><description>TableIds: the table IDs returned by the data center API.</description></item>
-        /// <item><description>Engine: the DPI engine type, such as mysql or postgresql.</description></item>
+        /// <item><description>DmsInstanceId: the DMS instance ID returned by the data center operation.</description></item>
+        /// <item><description>DmsDatabaseId: the DMS database ID returned by the data center operation.</description></item>
+        /// <item><description>FileId: the instance name (deprecated).</description></item>
+        /// <item><description>DbName: the database name returned by the data center operation.</description></item>
+        /// <item><description>Database: the database name returned by the data center operation.</description></item>
+        /// <item><description>Tables: the table names returned by the data center operation.</description></item>
+        /// <item><description>TableIds: the table IDs returned by the data center operation.</description></item>
+        /// <item><description>Engine: the engine type (mysql, postgresql).</description></item>
         /// <item><description>RegionId: the current region.</description></item>
         /// </list>
         /// <pre><c>{
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <para>Analysis framework:</para>
         /// <ol>
         /// <item><description>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
-        /// <item><description>Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.</description></item>
+        /// <item><description>Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</description></item>
         /// <item><description>Conduct funnel analysis based on user behavior paths (browse -&gt; add to cart -&gt; pay) to locate churn points</description></item>
         /// </ol>
         /// </summary>
@@ -205,6 +205,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The ontology configuration list.</para>
+        /// </summary>
+        [NameInMap("OntologyConfigList")]
+        [Validation(Required=false)]
+        public string OntologyConfigListShrink { get; set; }
+
+        /// <summary>
         /// <para>The list of recommended questions.</para>
         /// <list type="bullet">
         /// <item><description>You can configure up to 10 recommended questions.</description></item>
@@ -238,7 +245,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+        /// <para>The text report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
         /// </summary>
         [NameInMap("TextReportConfig")]
         [Validation(Required=false)]
@@ -258,7 +265,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+        /// <para>The web report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
         /// </summary>
         [NameInMap("WebReportConfig")]
         [Validation(Required=false)]
@@ -267,11 +274,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The web report theme. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>default: Default.</description></item>
-        /// <item><description>journal: Journal.</description></item>
-        /// <item><description>legacy: Legacy.</description></item>
-        /// <item><description>neobrutalism: Neobrutalism.</description></item>
-        /// <item><description>infographic: Infographic.</description></item>
+        /// <item><description>default: default</description></item>
+        /// <item><description>journal: journal</description></item>
+        /// <item><description>legacy: legacy</description></item>
+        /// <item><description>neobrutalism: neobrutalism</description></item>
+        /// <item><description>infographic: infographic</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

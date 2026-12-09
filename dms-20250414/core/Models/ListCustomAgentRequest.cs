@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListCustomAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The custom agent type. Valid values:</para>
+        /// <para>The custom agent type.</para>
         /// <list type="bullet">
-        /// <item><description>Default: built-in custom agent</description></item>
-        /// <item><description>Common: regular custom agent</description></item>
+        /// <item><description>Default: System built-in custom agent.</description></item>
+        /// <item><description>Common: Regular custom agent.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string AgentType { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1.</para>
+        /// <para>The page number. Pages start from page 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query all published custom agents. Default value: false.</para>
+        /// <para>Specifies whether to query all custom agents in the released state. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -54,17 +54,17 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public bool? QueryAllReleased { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. Supports fuzzy search for custom agent names and descriptions.</para>
+        /// <para>The search keyword. Supports fuzzy search by custom agent name and description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test Agent</para>
+        /// <para>测试Agent</para>
         /// </summary>
         [NameInMap("SearchKey")]
         [Validation(Required=false)]
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The custom agent status.</para>
+        /// <para>The status of the custom agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RELEASED</para>

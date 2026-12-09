@@ -1904,6 +1904,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 request.KnowledgeSemanticConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OntologyConfigList))
+            {
+                request.OntologyConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, "OntologyConfigList", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RecommendQuestionList))
             {
                 request.RecommendQuestionListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RecommendQuestionList, "RecommendQuestionList", "json");
@@ -1964,6 +1968,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
             {
                 query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OntologyConfigListShrink))
+            {
+                query["OntologyConfigList"] = request.OntologyConfigListShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecommendQuestionListShrink))
             {
@@ -2052,6 +2060,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 request.KnowledgeSemanticConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OntologyConfigList))
+            {
+                request.OntologyConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, "OntologyConfigList", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RecommendQuestionList))
             {
                 request.RecommendQuestionListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RecommendQuestionList, "RecommendQuestionList", "json");
@@ -2112,6 +2124,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
             {
                 query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OntologyConfigListShrink))
+            {
+                query["OntologyConfigList"] = request.OntologyConfigListShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecommendQuestionListShrink))
             {
@@ -5870,7 +5886,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a custom agent by custom agent ID.</para>
+        /// <para>Retrieves the details of a custom agent by custom agent ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5916,7 +5932,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a custom agent by custom agent ID.</para>
+        /// <para>Retrieves the details of a custom agent by custom agent ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5962,7 +5978,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a custom agent by custom agent ID.</para>
+        /// <para>Retrieves the details of a custom agent by custom agent ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5980,7 +5996,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a custom agent by custom agent ID.</para>
+        /// <para>Retrieves the details of a custom agent by custom agent ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12850,7 +12866,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all custom agents in personal and team workspaces.</para>
+        /// <para>ListCustomAgent retrieves all custom agents in personal and workspace spaces</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12916,7 +12932,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all custom agents in personal and team workspaces.</para>
+        /// <para>ListCustomAgent retrieves all custom agents in personal and workspace spaces</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12982,7 +12998,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all custom agents in personal and team workspaces.</para>
+        /// <para>ListCustomAgent retrieves all custom agents in personal and workspace spaces</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13000,7 +13016,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all custom agents in personal and team workspaces.</para>
+        /// <para>ListCustomAgent retrieves all custom agents in personal and workspace spaces</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14126,10 +14142,10 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of historical session descriptions for Data Agent.</para>
+        /// <para>Retrieves a list of historical Data Agent session descriptions.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListDataAgentSessionRequest
         /// </param>
         /// <param name="runtime">
@@ -14139,9 +14155,15 @@ namespace AlibabaCloud.SDK.Dms20250414
         /// <returns>
         /// ListDataAgentSessionResponse
         /// </returns>
-        public ListDataAgentSessionResponse ListDataAgentSessionWithOptions(ListDataAgentSessionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListDataAgentSessionResponse ListDataAgentSessionWithOptions(ListDataAgentSessionRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListDataAgentSessionShrinkRequest request = new ListDataAgentSessionShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ExcludeSessionEntries))
+            {
+                request.ExcludeSessionEntriesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExcludeSessionEntries, "ExcludeSessionEntries", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateEndTime))
             {
@@ -14162,6 +14184,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DMSUnit))
             {
                 query["DMSUnit"] = request.DMSUnit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeSessionEntriesShrink))
+            {
+                query["ExcludeSessionEntries"] = request.ExcludeSessionEntriesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsSaved))
             {
@@ -14212,10 +14238,10 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of historical session descriptions for Data Agent.</para>
+        /// <para>Retrieves a list of historical Data Agent session descriptions.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListDataAgentSessionRequest
         /// </param>
         /// <param name="runtime">
@@ -14225,9 +14251,15 @@ namespace AlibabaCloud.SDK.Dms20250414
         /// <returns>
         /// ListDataAgentSessionResponse
         /// </returns>
-        public async Task<ListDataAgentSessionResponse> ListDataAgentSessionWithOptionsAsync(ListDataAgentSessionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListDataAgentSessionResponse> ListDataAgentSessionWithOptionsAsync(ListDataAgentSessionRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListDataAgentSessionShrinkRequest request = new ListDataAgentSessionShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ExcludeSessionEntries))
+            {
+                request.ExcludeSessionEntriesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExcludeSessionEntries, "ExcludeSessionEntries", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateEndTime))
             {
@@ -14248,6 +14280,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DMSUnit))
             {
                 query["DMSUnit"] = request.DMSUnit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeSessionEntriesShrink))
+            {
+                query["ExcludeSessionEntries"] = request.ExcludeSessionEntriesShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsSaved))
             {
@@ -14298,7 +14334,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of historical session descriptions for Data Agent.</para>
+        /// <para>Retrieves a list of historical Data Agent session descriptions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14316,7 +14352,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of historical session descriptions for Data Agent.</para>
+        /// <para>Retrieves a list of historical Data Agent session descriptions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16722,7 +16758,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a custom agent in a personal or team workspace.</para>
+        /// <para>Modifies a custom agent in a personal space or workspace.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -16755,6 +16791,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.KnowledgeSemanticConfigList))
             {
                 request.KnowledgeSemanticConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OntologyConfigList))
+            {
+                request.OntologyConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, "OntologyConfigList", "json");
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RecommendQuestionList))
             {
@@ -16812,6 +16852,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
             {
                 query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OntologyConfigListShrink))
+            {
+                query["OntologyConfigList"] = request.OntologyConfigListShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecommendQuestionListShrink))
             {
@@ -16866,7 +16910,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a custom agent in a personal or team workspace.</para>
+        /// <para>Modifies a custom agent in a personal space or workspace.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -16899,6 +16943,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.KnowledgeSemanticConfigList))
             {
                 request.KnowledgeSemanticConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OntologyConfigList))
+            {
+                request.OntologyConfigListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, "OntologyConfigList", "json");
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RecommendQuestionList))
             {
@@ -16957,6 +17005,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 query["Name"] = request.Name;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OntologyConfigListShrink))
+            {
+                query["OntologyConfigList"] = request.OntologyConfigListShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecommendQuestionListShrink))
             {
                 query["RecommendQuestionList"] = request.RecommendQuestionListShrink;
@@ -17010,7 +17062,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a custom agent in a personal or team workspace.</para>
+        /// <para>Modifies a custom agent in a personal space or workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17028,7 +17080,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a custom agent in a personal or team workspace.</para>
+        /// <para>Modifies a custom agent in a personal space or workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">

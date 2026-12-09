@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The type of the custom agent. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.</description></item>
-        /// <item><description>Common: a common custom agent.</description></item>
+        /// <item><description>Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.</description></item>
+        /// <item><description>Common: A regular custom agent.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public CreateCustomAgentRequestCallbackConfig CallbackConfig { get; set; }
         public class CreateCustomAgentRequestCallbackConfig : TeaModel {
             /// <summary>
-            /// <para>The parameters to invoke the callback tool.</para>
+            /// <para>The callback tool invocation parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ID&quot;:&quot;test&quot;}</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CallbackArgs { get; set; }
 
             /// <summary>
-            /// <para>The prompt for generating parameters to invoke the callback tool.</para>
+            /// <para>The prompt for generating callback tool invocation parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>send web report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CallbackPrompt { get; set; }
 
             /// <summary>
-            /// <para>The timing to invoke the callback tool.</para>
+            /// <para>The invocation timing for the callback tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -85,8 +85,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The creation source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Default (leave empty): created by using a form.</description></item>
-        /// <item><description>SmartNew: intelligent development.</description></item>
+        /// <item><description>Default: Created by using a form. This is the default value if the parameter is left empty.</description></item>
+        /// <item><description>SmartNew: Created by using intelligent development.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -107,23 +107,23 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string DMSUnit { get; set; }
 
         /// <summary>
-        /// <para>The specified data scope in <b>JSON string format</b>.</para>
+        /// <para>The specified data scope in <b>JSON character string format</b>.</para>
         /// <list type="bullet">
-        /// <item><description>General parameter description:<list type="bullet">
+        /// <item><description>Common parameter descriptions:<list type="bullet">
         /// <item><description>tableFlag: true indicates that the data scope is specified.</description></item>
-        /// <item><description>scope: personal is a fixed value.</description></item>
-        /// <item><description>personal: the parameters passed for file and database types.</description></item>
+        /// <item><description>scope: personal, which is a fixed value.</description></item>
+        /// <item><description>personal: The parameters passed for file and database types.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <para><b>File type</b>. Pass parameters in the following format:</para>
         /// <list type="bullet">
-        /// <item><description>DataSourceType: remote_data_center is a fixed value.</description></item>
-        /// <item><description>FileId: the file ID.</description></item>
-        /// <item><description>Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.</description></item>
-        /// <item><description>Tables: the table names returned by the ListDataCenterTable operation.</description></item>
-        /// <item><description>TableIds: the table IDs returned by the ListDataCenterTable operation.</description></item>
-        /// <item><description>RegionId: the current region.</description></item>
+        /// <item><description>DataSourceType: remote_data_center, which is a fixed value.</description></item>
+        /// <item><description>FileId: The file ID.</description></item>
+        /// <item><description>Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.</description></item>
+        /// <item><description>Tables: The table names returned by the ListDataCenterTable operation.</description></item>
+        /// <item><description>TableIds: The table IDs returned by the ListDataCenterTable operation.</description></item>
+        /// <item><description>RegionId: The current region.</description></item>
         /// </list>
         /// <pre><c>{
         ///   &quot;tableFlag&quot;: true,
@@ -144,16 +144,16 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// </c></pre>
         /// <para><b>Database type</b>. Pass parameters in the following format:</para>
         /// <list type="bullet">
-        /// <item><description>DataSourceType: database is a fixed value.</description></item>
-        /// <item><description>DmsInstanceId: the DMS instance ID returned by the data center operation.</description></item>
-        /// <item><description>DmsDatabaseId: the DMS database ID returned by the data center operation.</description></item>
-        /// <item><description>FileId: the instance name. (Deprecated)</description></item>
-        /// <item><description>DbName: the database name returned by the data center operation.</description></item>
-        /// <item><description>Database: the database name returned by the data center operation.</description></item>
-        /// <item><description>Tables: the table names returned by the data center operation.</description></item>
-        /// <item><description>TableIds: the table IDs returned by the data center operation.</description></item>
-        /// <item><description>Engine: the engine type (mysql or postgresql).</description></item>
-        /// <item><description>RegionId: the current region.</description></item>
+        /// <item><description>DataSourceType: database, which is a fixed value.</description></item>
+        /// <item><description>DmsInstanceId: The DMS instance ID returned by the data center operation.</description></item>
+        /// <item><description>DmsDatabaseId: The DMS database ID returned by the data center operation.</description></item>
+        /// <item><description>FileId: The instance name. <b>[Deprecated]</b></description></item>
+        /// <item><description>DbName: The database name returned by the data center operation.</description></item>
+        /// <item><description>Database: The database name returned by the data center operation.</description></item>
+        /// <item><description>Tables: The table names returned by the data center operation.</description></item>
+        /// <item><description>TableIds: The table IDs returned by the data center operation.</description></item>
+        /// <item><description>Engine: The engine type, such as mysql or postgresql.</description></item>
+        /// <item><description>RegionId: The current region.</description></item>
         /// </list>
         /// <pre><c>{
         ///   &quot;tableFlag&quot;: true,
@@ -213,13 +213,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public CreateCustomAgentRequestExecutionConfig ExecutionConfig { get; set; }
         public class CreateCustomAgentRequestExecutionConfig : TeaModel {
             /// <summary>
-            /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].</para>
+            /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.</b> Valid values: [0, 1].</para>
             /// <para>The following are descriptions of some tendency values:</para>
             /// <list type="bullet">
             /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
             /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
             /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-            /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</description></item>
+            /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</description></item>
             /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
             /// </list>
             /// 
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public bool? ForbiddenAppendDataSource { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to disable user inquiries during the process.</para>
+            /// <para>Specifies whether to prohibit user inquiries during the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -283,16 +283,16 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The instruction.</para>
+        /// <para>The instructions.</para>
         /// <list type="bullet">
-        /// <item><description>Input limit: up to 10,000 characters.</description></item>
+        /// <item><description>Input limit: A maximum of 10,000 characters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Core metric definitions:</para>
         /// <ol>
         /// <item><description>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</description></item>
-        /// <item><description>Order volume is the number of valid orders placed per day.</description></item>
+        /// <item><description>Order volume refers to the number of valid orders placed per day.</description></item>
         /// <item><description>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</description></item>
         /// <item><description>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</description></item>
         /// </ol>
@@ -304,14 +304,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The knowledge.</para>
         /// <list type="bullet">
-        /// <item><description>Input limit: up to 10,000 characters.</description></item>
+        /// <item><description>Input limit: A maximum of 10,000 characters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Core metric definitions:</para>
         /// <ol>
         /// <item><description>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</description></item>
-        /// <item><description>Order volume is the number of valid orders placed per day.</description></item>
+        /// <item><description>Order volume refers to the number of valid orders placed per day.</description></item>
         /// <item><description>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</description></item>
         /// <item><description>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</description></item>
         /// </ol>
@@ -328,10 +328,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public List<CreateCustomAgentRequestKnowledgeConfigList> KnowledgeConfigList { get; set; }
         public class CreateCustomAgentRequestKnowledgeConfigList : TeaModel {
             /// <summary>
-            /// <para>The access type. If you do not specify this parameter, the default value is mcp. Valid values:</para>
+            /// <para>The access type. If this parameter is not specified, the default value is mcp. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>mcp: access by using MCP. You must pass the McpServerId parameter.</description></item>
-            /// <item><description>dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.</description></item>
+            /// <item><description>mcp: Access by using MCP. The McpServerId parameter must be passed.</description></item>
+            /// <item><description>dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -427,9 +427,48 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The ontology configuration list.</para>
+        /// </summary>
+        [NameInMap("OntologyConfigList")]
+        [Validation(Required=false)]
+        public List<CreateCustomAgentRequestOntologyConfigList> OntologyConfigList { get; set; }
+        public class CreateCustomAgentRequestOntologyConfigList : TeaModel {
+            /// <summary>
+            /// <para>The ontology business space ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sp_43bd****9ef</para>
+            /// </summary>
+            [NameInMap("BusinessSpaceId")]
+            [Validation(Required=false)]
+            public string BusinessSpaceId { get; set; }
+
+            /// <summary>
+            /// <para>The ontology instance ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>4z9dcgqhz*******t2bgu</para>
+            /// </summary>
+            [NameInMap("InstanceUuid")]
+            [Validation(Required=false)]
+            public string InstanceUuid { get; set; }
+
+            /// <summary>
+            /// <para>The ontology knowledge space ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sp_d2bbf****986</para>
+            /// </summary>
+            [NameInMap("KnowledgeSpaceId")]
+            [Validation(Required=false)]
+            public string KnowledgeSpaceId { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The list of recommended questions.</para>
         /// <list type="bullet">
-        /// <item><description>You can configure up to 10 recommended questions.</description></item>
+        /// <item><description>You can configure a maximum of 10 recommended questions.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("RecommendQuestionList")]
@@ -454,7 +493,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public CreateCustomAgentRequestScheduleTaskConfig ScheduleTaskConfig { get; set; }
         public class CreateCustomAgentRequestScheduleTaskConfig : TeaModel {
             /// <summary>
-            /// <para>The cron expression for periodic scheduling.</para>
+            /// <para>The cron expression for time-based scheduling.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 0 ? * 1-7</para>
@@ -464,7 +503,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CronExpression { get; set; }
 
             /// <summary>
-            /// <para>The query for the periodic task.</para>
+            /// <para>The question for the scheduled task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Analyze this data and provide a brief report</para>
@@ -489,7 +528,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <para>The text report format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</para>
+        /// <para>The text report requires that all numbers be written in Chinese characters instead of Arabic numerals</para>
         /// </summary>
         [NameInMap("TextReportConfig")]
         [Validation(Required=false)]
@@ -506,7 +545,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <para>The web report format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</para>
+        /// <para>The web report requires that all numbers be written in Chinese characters instead of Arabic numerals</para>
         /// </summary>
         [NameInMap("WebReportConfig")]
         [Validation(Required=false)]

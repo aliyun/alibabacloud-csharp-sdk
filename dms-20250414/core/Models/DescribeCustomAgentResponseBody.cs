@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The type of the custom agent. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Default: The system-built-in custom agent.</description></item>
-            /// <item><description>Common: A common custom agent.</description></item>
+            /// <item><description>Default: system-built-in custom agent</description></item>
+            /// <item><description>Common: regular custom agent</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The primary Alibaba Cloud account ID.</para>
+            /// <para>The ID of the primary Alibaba Cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16738266********</para>
@@ -51,14 +51,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string AliyunUid { get; set; }
 
             /// <summary>
-            /// <para>The callback configuration.</para>
+            /// <para>The callback feature configuration item.</para>
             /// </summary>
             [NameInMap("CallbackConfig")]
             [Validation(Required=false)]
             public DescribeCustomAgentResponseBodyDataCallbackConfig CallbackConfig { get; set; }
             public class DescribeCustomAgentResponseBodyDataCallbackConfig : TeaModel {
                 /// <summary>
-                /// <para>The callback tool invocation parameters.</para>
+                /// <para>The parameters to invoke the callback tool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;ID&quot;:&quot;test&quot;}</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CallbackArgs { get; set; }
 
                 /// <summary>
-                /// <para>The prompt for generating callback tool invocation parameters.</para>
+                /// <para>The prompt for generating parameters to invoke the callback tool.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>send web report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CallbackPrompt { get; set; }
 
                 /// <summary>
-                /// <para>The timing of callback tool invocation.</para>
+                /// <para>The timing for callback tool calling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CreatorUserName { get; set; }
 
             /// <summary>
-            /// <para>The custom agent ID.</para>
+            /// <para>The ID of the custom agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca-4y3ca4khkcu**********ysf</para>
@@ -201,11 +201,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].</para>
                 /// <para>The following are descriptions of some tendency values:</para>
                 /// <list type="bullet">
-                /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
-                /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
-                /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-                /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</description></item>
-                /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
+                /// <item><description>0.0: No questions asked. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
+                /// <item><description>0.1: Plan confirmation only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
+                /// <item><description>0.4: Questions asked when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
+                /// <item><description>0.7: Questions asked when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</description></item>
+                /// <item><description>1.0: Full alignment throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public bool? SkipSqlConfirm { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to skip the web report rendering confirmation.</para>
+                /// <para>Specifies whether to skip the web report generation confirmation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -334,8 +334,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The access type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>mcp: Accessed through MCP.</description></item>
-                /// <item><description>dms_kb: Accessed through the DMS knowledge base.</description></item>
+                /// <item><description>mcp: accessed through MCP</description></item>
+                /// <item><description>dms_kb: accessed through DMS knowledge base</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -407,8 +407,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The knowledge semantic type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>sql_template: SQL template.</description></item>
-                /// <item><description>ossie_model: Ossie semantic view.</description></item>
+                /// <item><description>sql_template: SQL template</description></item>
+                /// <item><description>ossie_model: Ossie semantic view</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -471,6 +471,45 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string OfflineTime { get; set; }
 
             /// <summary>
+            /// <para>The ontology configuration list.</para>
+            /// </summary>
+            [NameInMap("OntologyConfigList")]
+            [Validation(Required=false)]
+            public List<DescribeCustomAgentResponseBodyDataOntologyConfigList> OntologyConfigList { get; set; }
+            public class DescribeCustomAgentResponseBodyDataOntologyConfigList : TeaModel {
+                /// <summary>
+                /// <para>The ontology business space ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_43bd****9ef</para>
+                /// </summary>
+                [NameInMap("BusinessSpaceId")]
+                [Validation(Required=false)]
+                public string BusinessSpaceId { get; set; }
+
+                /// <summary>
+                /// <para>The ontology instance ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>4z9dcgqhz*******t2bgu</para>
+                /// </summary>
+                [NameInMap("InstanceUuid")]
+                [Validation(Required=false)]
+                public string InstanceUuid { get; set; }
+
+                /// <summary>
+                /// <para>The ontology knowledge space ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_d2bbf****986</para>
+                /// </summary>
+                [NameInMap("KnowledgeSpaceId")]
+                [Validation(Required=false)]
+                public string KnowledgeSpaceId { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The list of recommended questions. You can configure up to 10 recommended questions.</para>
             /// </summary>
             [NameInMap("RecommendQuestionList")]
@@ -488,7 +527,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The referenced historical session ID.</para>
+            /// <para>The ID of the referenced historical session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5xyz...</para>
@@ -525,7 +564,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CronExpression { get; set; }
 
                 /// <summary>
-                /// <para>The question for the scheduled task.</para>
+                /// <para>The query for the scheduled task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Analyze the data and provide the report</para>
@@ -535,7 +574,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string Query { get; set; }
 
                 /// <summary>
-                /// <para>The referenced historical session ID.</para>
+                /// <para>The ID of the referenced historical session.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4m24*****mg7j2v</para>
@@ -586,11 +625,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The web report theme. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>default: Default.</description></item>
-            /// <item><description>journal: Journal.</description></item>
-            /// <item><description>legacy: Legacy.</description></item>
-            /// <item><description>neobrutalism: Neobrutalism.</description></item>
-            /// <item><description>infographic: Infographic.</description></item>
+            /// <item><description>default: default</description></item>
+            /// <item><description>journal: journal</description></item>
+            /// <item><description>legacy: classic</description></item>
+            /// <item><description>neobrutalism: stylized</description></item>
+            /// <item><description>infographic: infographic</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -643,10 +682,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.                                 </description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.                                 </description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

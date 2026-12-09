@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListDataAgentSessionRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the session creation time range.</para>
+        /// <para>The end time for session creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1770912000000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public long? CreateEndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the session creation time range.</para>
+        /// <para>The start time for session creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1770825600000</para>
@@ -60,6 +60,16 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string DMSUnit { get; set; }
 
         /// <summary>
+        /// <para>The session types to exclude.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;SDK&quot;]</para>
+        /// </summary>
+        [NameInMap("ExcludeSessionEntries")]
+        [Validation(Required=false)]
+        public List<string> ExcludeSessionEntries { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to retrieve only favorited sessions.</para>
         /// 
         /// <b>Example:</b>
@@ -70,11 +80,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public bool? IsSaved { get; set; }
 
         /// <summary>
-        /// <para>The mode. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Analysis</description></item>
-        /// <item><description>Coding</description></item>
-        /// </list>
+        /// <para>The mode. Valid values: Analysis, Coding.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Analysis</para>
@@ -94,7 +100,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

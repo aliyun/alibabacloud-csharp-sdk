@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the session is favorited by the current logged-in user in the workspace.</para>
+            /// <para>Specifies whether the session is favorited by the current logged-on user in the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string File { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the session is favorited by the current logged-in user.</para>
+            /// <para>Specifies whether the session is favorited by the current logged-on user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public bool? Saved { get; set; }
 
             /// <summary>
-            /// <para>The session configuration item.</para>
+            /// <para>The session configurations.</para>
             /// </summary>
             [NameInMap("SessionConfig")]
             [Validation(Required=false)]
@@ -94,9 +94,9 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CustomAgentId { get; set; }
 
                 /// <summary>
-                /// <para>The stage of the custom agent. Valid values:</para>
+                /// <para>The usage stage of the custom agent. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>debug</b>: Debug stage.</description></item>
+                /// <item><description><b>debug</b>: Debugging stage.</description></item>
                 /// <item><description><b>prod</b>: Production stage.</description></item>
                 /// </list>
                 /// 
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CustomAgentStage { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable web search.</para>
+                /// <para>Specifies whether web search is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ASK_DATA</b>: Ask data mode.</description></item>
+                /// <item><description><b>ASK_DATA</b>: Data query mode.</description></item>
                 /// <item><description><b>ANALYSIS</b>: Analysis mode.</description></item>
                 /// <item><description><b>INSIGHT</b>: Insight mode.</description></item>
                 /// </list>
@@ -147,8 +147,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The name of the user OSS bucket.</para>
-                /// <para>Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.</para>
+                /// <para>The name of the user&quot;s OSS bucket. Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user-oss-bucket</para>
@@ -202,7 +201,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The error code returned when the request fails.</para>
+        /// <para>The error code returned when a request exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -252,10 +251,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -266,7 +265,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

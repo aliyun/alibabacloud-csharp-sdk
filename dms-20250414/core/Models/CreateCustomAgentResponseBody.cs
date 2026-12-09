@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The parent Alibaba Cloud account ID.</para>
+            /// <para>The ID of the primary Alibaba Cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16738266********</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public CreateCustomAgentResponseBodyDataCallbackConfig CallbackConfig { get; set; }
             public class CreateCustomAgentResponseBodyDataCallbackConfig : TeaModel {
                 /// <summary>
-                /// <para>The parameters used to invoke the callback tool.</para>
+                /// <para>The parameters to invoke the callback tool via tool calling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;ID&quot;:&quot;test&quot;}</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CallbackArgs { get; set; }
 
                 /// <summary>
-                /// <para>The prompt used to generate parameters to invoke the callback tool.</para>
+                /// <para>The prompt used to generate parameters to invoke the callback tool via tool calling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>send web report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CallbackPrompt { get; set; }
 
                 /// <summary>
-                /// <para>The timing to invoke the callback tool.</para>
+                /// <para>The timing to invoke the callback tool via tool calling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -188,13 +188,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public CreateCustomAgentResponseBodyDataExecutionConfig ExecutionConfig { get; set; }
             public class CreateCustomAgentResponseBodyDataExecutionConfig : TeaModel {
                 /// <summary>
-                /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].</para>
+                /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.</b> Valid values: [0, 1].</para>
                 /// <para>The following are descriptions of some tendency values:</para>
                 /// <list type="bullet">
                 /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
                 /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
                 /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-                /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</description></item>
+                /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</description></item>
                 /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
                 /// </list>
                 /// 
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public bool? ForbiddenAppendDataSource { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to disable user inquiries during the process.</para>
+                /// <para>Specifies whether to prohibit user inquiries during the process.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -283,8 +283,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <b>Example:</b>
             /// <para>Analysis framework:</para>
             /// <ol>
-            /// <item><description>Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
-            /// <item><description>Segment data by new and existing customers, channels, and regions to identify growth sources and shortcomings.</description></item>
+            /// <item><description>Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
+            /// <item><description>Segment data by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</description></item>
             /// <item><description>Conduct funnel analysis based on the user behavior path (browse -&gt; add to cart -&gt; pay) to locate churn points</description></item>
             /// </ol>
             /// </summary>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string Instruction { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a scheduled task is configured.</para>
+            /// <para>Specifies whether a scheduled task is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>Core metric definitions:</para>
             /// <ol>
             /// <item><description>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</description></item>
-            /// <item><description>Order volume is the number of valid orders placed per day.</description></item>
+            /// <item><description>Order volume refers to the number of valid orders placed per day.</description></item>
             /// <item><description>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</description></item>
             /// <item><description>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</description></item>
             /// </ol>
@@ -328,8 +328,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <summary>
                 /// <para>The access type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>mcp: Accessed through MCP.</description></item>
-                /// <item><description>dms_kb: Accessed through the DMS knowledge base.</description></item>
+                /// <item><description>mcp: MCP access.</description></item>
+                /// <item><description>dms_kb: DMS knowledge base access.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -468,9 +468,48 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string OfflineTime { get; set; }
 
             /// <summary>
+            /// <para>The ontology configuration list.</para>
+            /// </summary>
+            [NameInMap("OntologyConfigList")]
+            [Validation(Required=false)]
+            public List<CreateCustomAgentResponseBodyDataOntologyConfigList> OntologyConfigList { get; set; }
+            public class CreateCustomAgentResponseBodyDataOntologyConfigList : TeaModel {
+                /// <summary>
+                /// <para>The ontology business space ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_43bd****9ef</para>
+                /// </summary>
+                [NameInMap("BusinessSpaceId")]
+                [Validation(Required=false)]
+                public string BusinessSpaceId { get; set; }
+
+                /// <summary>
+                /// <para>The ontology instance ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>4z9dcgqhz*******t2bgu</para>
+                /// </summary>
+                [NameInMap("InstanceUuid")]
+                [Validation(Required=false)]
+                public string InstanceUuid { get; set; }
+
+                /// <summary>
+                /// <para>The ontology knowledge space ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sp_d2bbf****986</para>
+                /// </summary>
+                [NameInMap("KnowledgeSpaceId")]
+                [Validation(Required=false)]
+                public string KnowledgeSpaceId { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The list of recommended questions.</para>
             /// <list type="bullet">
-            /// <item><description>You can configure up to 10 recommended questions.</description></item>
+            /// <item><description>You can configure a maximum of 10 recommended questions.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("RecommendQuestionList")]
@@ -515,7 +554,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public CreateCustomAgentResponseBodyDataScheduleTaskConfig ScheduleTaskConfig { get; set; }
             public class CreateCustomAgentResponseBodyDataScheduleTaskConfig : TeaModel {
                 /// <summary>
-                /// <para>The cron expression for periodic scheduling.</para>
+                /// <para>The cron expression for time-based scheduling.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0 0 0 ? * 1-7</para>
@@ -525,7 +564,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string CronExpression { get; set; }
 
                 /// <summary>
-                /// <para>The query for the periodic task.</para>
+                /// <para>The question for the scheduled task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Analyze this data and provide a brief report</para>
@@ -560,7 +599,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The text report format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</para>
+            /// <para>The text report requires that all numbers be written in Chinese characters instead of Arabic numerals</para>
             /// </summary>
             [NameInMap("TextReportConfig")]
             [Validation(Required=false)]
@@ -577,7 +616,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The web report format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</para>
+            /// <para>The web report requires that all numbers be written in Chinese characters instead of Arabic numerals</para>
             /// </summary>
             [NameInMap("WebReportConfig")]
             [Validation(Required=false)]

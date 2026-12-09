@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListCustomAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned struct.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public List<ListCustomAgentResponseBodyDataContent> Content { get; set; }
             public class ListCustomAgentResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The type of the custom agent. Valid values:</para>
+                /// <para>The custom agent type.</para>
                 /// <list type="bullet">
-                /// <item><description>Default: System-built-in custom agent.</description></item>
+                /// <item><description>Default: System built-in custom agent.</description></item>
                 /// <item><description>Common: Regular custom agent.</description></item>
                 /// </list>
                 /// 
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string AgentType { get; set; }
 
                 /// <summary>
-                /// <para>The Alibaba Cloud parent account ID.</para>
+                /// <para>The Alibaba Cloud primary account ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16738266********</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public ListCustomAgentResponseBodyDataContentCallbackConfig CallbackConfig { get; set; }
                 public class ListCustomAgentResponseBodyDataContentCallbackConfig : TeaModel {
                     /// <summary>
-                    /// <para>The parameters to invoke the callback tool calling.</para>
+                    /// <para>The callback tool invocation parameters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;ID&quot;:&quot;test&quot;}</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public string CallbackArgs { get; set; }
 
                     /// <summary>
-                    /// <para>The prompt for generating parameters to invoke the callback tool calling.</para>
+                    /// <para>The prompt for generating callback tool invocation parameters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>send report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public string CallbackPrompt { get; set; }
 
                     /// <summary>
-                    /// <para>The timing to invoke the callback tool calling.</para>
+                    /// <para>The callback tool invocation timing.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string DataJson { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the agent is displayed by default.</para>
+                /// <para>Indicates whether this is the default agent to display.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -205,14 +205,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public ListCustomAgentResponseBodyDataContentExecutionConfig ExecutionConfig { get; set; }
                 public class ListCustomAgentResponseBodyDataContentExecutionConfig : TeaModel {
                     /// <summary>
-                    /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].
-                    /// The following are descriptions of some tendency values:</para>
+                    /// <para>The tendency of the agent to ask clarifying questions. This parameter takes effect only when <b>SkipAskHuman=false</b> and <b>SkipPlan=false</b>. Valid values: [0, 1].
+                    /// The following are some typical values:</para>
                     /// <list type="bullet">
-                    /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
-                    /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
-                    /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-                    /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</description></item>
-                    /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
+                    /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions and executes directly after generating the plan without confirmation.</description></item>
+                    /// <item><description>0.1: Confirm plan only. The agent only asks for confirmation of the generated plan without additional questions about requirements or details.</description></item>
+                    /// <item><description>0.4: Ask questions when the task is blocked. The agent handles tasks autonomously by default and only asks questions when the task cannot proceed or be completed.</description></item>
+                    /// <item><description>0.7: Ask questions when key definitions are ambiguous. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business definitions, or acceptance criteria.</description></item>
+                    /// <item><description>1.0: Full-process alignment. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or alternative approaches.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public bool? ForbiddenAppendDataSource { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to disable user inquiries during the process.</para>
+                    /// <para>Specifies whether to prohibit user inquiries during the process.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public bool? SkipSqlConfirm { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to skip the confirmation for generating the web report.</para>
+                    /// <para>Specifies whether to skip the web report confirmation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -295,22 +295,20 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string GmtModified { get; set; }
 
                 /// <summary>
-                /// <para>The instructions.</para>
+                /// <para>The instruction.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Analysis framework:</para>
-                /// <ol>
-                /// <item><description>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
-                /// <item><description>Segment data by new and returning customers, channels, and regions to identify growth drivers and weaknesses.</description></item>
-                /// <item><description>Conduct funnel analysis based on the user behavior path (browse -&gt; add to cart -&gt; pay) to locate churn points</description></item>
-                /// </ol>
+                /// <para>分析框架：
+                /// 1、需按日、周、月维度监控核心指标（GMV、订单量、UV、转化率），分析趋势变化及同比/环比波动；
+                /// 2、划分新老客、渠道、地域进行拆解，识别增长来源与短板；
+                /// 3、结合用户行为路径（浏览→加购→支付）开展漏斗分析，定位流失环节；</para>
                 /// </summary>
                 [NameInMap("Instruction")]
                 [Validation(Required=false)]
                 public string Instruction { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether a scheduled task is configured.</para>
+                /// <para>Indicates whether a scheduled task is configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -323,13 +321,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The knowledge.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Core metric definitions:</para>
-                /// <ol>
-                /// <item><description>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</description></item>
-                /// <item><description>Order volume refers to the number of valid orders placed per day.</description></item>
-                /// <item><description>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</description></item>
-                /// <item><description>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</description></item>
-                /// </ol>
+                /// <para>核心指标定义：
+                /// 1、GMV（成交总额）指订单金额总和，含已支付及未支付成功订单；
+                /// 2、订单量为每日有效下单笔数；
+                /// 3、UV（独立访客）指访问网站或APP的去重用户数；
+                /// 4、转化率=支付订单数 / UV，反映流量转化效率；</para>
                 /// </summary>
                 [NameInMap("Knowledge")]
                 [Validation(Required=false)]
@@ -343,10 +339,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public List<ListCustomAgentResponseBodyDataContentKnowledgeConfigList> KnowledgeConfigList { get; set; }
                 public class ListCustomAgentResponseBodyDataContentKnowledgeConfigList : TeaModel {
                     /// <summary>
-                    /// <para>The access type. Valid values:</para>
+                    /// <para>The access type.</para>
                     /// <list type="bullet">
-                    /// <item><description>mcp: Access through MCP.</description></item>
-                    /// <item><description>dms_kb: Access through DMS knowledge base.</description></item>
+                    /// <item><description>mcp: Access via MCP.</description></item>
+                    /// <item><description>dms_kb: Access via DMS knowledge base.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -367,7 +363,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public string KbUuid { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the MCP server.</para>
+                    /// <para>The MCP server ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>nhdpt9adf6ac**********ca</para>
@@ -379,7 +375,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 }
 
                 /// <summary>
-                /// <para>The list of knowledge semantic configurations.</para>
+                /// <para>The knowledge semantic configuration list.</para>
                 /// </summary>
                 [NameInMap("KnowledgeSemanticConfigList")]
                 [Validation(Required=false)]
@@ -416,7 +412,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public string KnowledgeUuid { get; set; }
 
                     /// <summary>
-                    /// <para>The knowledge semantic type. Valid values:</para>
+                    /// <para>The knowledge semantic type.</para>
                     /// <list type="bullet">
                     /// <item><description>sql_template: SQL template.</description></item>
                     /// <item><description>ossie_model: Ossie semantic view.</description></item>
@@ -455,7 +451,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The name of the custom agent.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sample agent name</para>
+                /// <para>Agent测试名称</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -482,9 +478,48 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public string OfflineTime { get; set; }
 
                 /// <summary>
+                /// <para>The ontology configuration list.</para>
+                /// </summary>
+                [NameInMap("OntologyConfigList")]
+                [Validation(Required=false)]
+                public List<ListCustomAgentResponseBodyDataContentOntologyConfigList> OntologyConfigList { get; set; }
+                public class ListCustomAgentResponseBodyDataContentOntologyConfigList : TeaModel {
+                    /// <summary>
+                    /// <para>The ontology business space ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sp_43bd****9ef</para>
+                    /// </summary>
+                    [NameInMap("BusinessSpaceId")]
+                    [Validation(Required=false)]
+                    public string BusinessSpaceId { get; set; }
+
+                    /// <summary>
+                    /// <para>The ontology instance ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>4z9dcgqhz*******t2bgu</para>
+                    /// </summary>
+                    [NameInMap("InstanceUuid")]
+                    [Validation(Required=false)]
+                    public string InstanceUuid { get; set; }
+
+                    /// <summary>
+                    /// <para>The ontology knowledge space ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sp_d2bbf****986</para>
+                    /// </summary>
+                    [NameInMap("KnowledgeSpaceId")]
+                    [Validation(Required=false)]
+                    public string KnowledgeSpaceId { get; set; }
+
+                }
+
+                /// <summary>
                 /// <para>The list of recommended questions.</para>
                 /// <list type="bullet">
-                /// <item><description>You can configure up to 10 recommended questions.</description></item>
+                /// <item><description>Up to 10 recommended questions can be configured.</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("RecommendQuestionList")]
@@ -529,7 +564,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 public ListCustomAgentResponseBodyDataContentScheduleTaskConfig ScheduleTaskConfig { get; set; }
                 public class ListCustomAgentResponseBodyDataContentScheduleTaskConfig : TeaModel {
                     /// <summary>
-                    /// <para>The cron expression for time-based scheduling.</para>
+                    /// <para>The cron expression for scheduled execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0 0 0 ? * 1-7</para>
@@ -539,17 +574,17 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                     public string CronExpression { get; set; }
 
                     /// <summary>
-                    /// <para>The question for the scheduled task.</para>
+                    /// <para>The query for the scheduled task.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Analyze this data and provide a brief report</para>
+                    /// <para>分析一下这份数据，给出简报</para>
                     /// </summary>
                     [NameInMap("Query")]
                     [Validation(Required=false)]
                     public string Query { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the referenced historical session.</para>
+                    /// <para>The referenced historical session ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4m24*****mg7j2v</para>
@@ -574,7 +609,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The text report format.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The text report requires all numbers to be written in Chinese characters instead of Arabic numerals</para>
+                /// <para>文字报告要求所有数字不使用阿拉伯数字，全部转为中文数字</para>
                 /// </summary>
                 [NameInMap("TextReportConfig")]
                 [Validation(Required=false)]
@@ -591,14 +626,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
                 /// <para>The web report format.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The web report requires all numbers to be written in Chinese characters instead of Arabic numerals</para>
+                /// <para>网页报告要求所有数字不使用阿拉伯数字，全部转为中文数字</para>
                 /// </summary>
                 [NameInMap("WebReportConfig")]
                 [Validation(Required=false)]
                 public string WebReportConfig { get; set; }
 
                 /// <summary>
-                /// <para>The web report theme. Valid values:</para>
+                /// <para>The web report theme.</para>
                 /// <list type="bullet">
                 /// <item><description>default: Default.</description></item>
                 /// <item><description>journal: Journal.</description></item>
@@ -647,7 +682,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -699,10 +734,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.                                 </description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

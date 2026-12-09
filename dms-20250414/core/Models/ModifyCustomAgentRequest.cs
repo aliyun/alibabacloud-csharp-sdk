@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public ModifyCustomAgentRequestCallbackConfig CallbackConfig { get; set; }
         public class ModifyCustomAgentRequestCallbackConfig : TeaModel {
             /// <summary>
-            /// <para>The callback tool calling parameters used to invoke the callback tool.</para>
+            /// <para>The parameters to invoke the callback tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ID&quot;:&quot;test&quot;}</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CallbackArgs { get; set; }
 
             /// <summary>
-            /// <para>The prompt for generating callback tool calling parameters to invoke the callback tool.</para>
+            /// <para>The prompt for generating parameters to invoke the callback tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>send web report to <a href="mailto:123456@163.com">123456@163.com</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CallbackPrompt { get; set; }
 
             /// <summary>
-            /// <para>The timing of callback tool calling to invoke the callback tool.</para>
+            /// <para>The timing to invoke the callback tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The ID of the custom agent.</para>
+        /// <para>The custom agent ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,14 +92,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The specified data scope in <b>JSON character string format</b>.</para>
         /// <list type="bullet">
-        /// <item><description>General metric descriptions<list type="bullet">
-        /// <item><description>tableFlag: true indicates that the data scope is specified.</description></item>
+        /// <item><description>General parameter description:<list type="bullet">
+        /// <item><description>tableFlag: true indicates a specified data scope.</description></item>
         /// <item><description>scope: personal is a fixed value.</description></item>
         /// <item><description>personal: parameters for file and database types.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para><b>File type</b>: Pass parameters in the following format:</para>
+        /// <para><b>File type</b>, pass parameters in the following format:</para>
         /// <list type="bullet">
         /// <item><description>DataSourceType: remote_data_center is a fixed value.</description></item>
         /// <item><description>FileId: the file ID.</description></item>
@@ -125,17 +125,17 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         ///   }
         /// }
         /// </c></pre>
-        /// <para><b>Database type</b>: Pass parameters in the following format:</para>
+        /// <para><b>Database type</b>, pass parameters in the following format:</para>
         /// <list type="bullet">
         /// <item><description>DataSourceType: database is a fixed value.</description></item>
-        /// <item><description>DmsInstanceId: the DMS instance ID returned by the data center API.</description></item>
-        /// <item><description>DmsDatabaseId: the DMS database ID returned by the data center API.</description></item>
-        /// <item><description>FileId: <b>[Deprecated]</b> The instance name.</description></item>
-        /// <item><description>DbName: the database name returned by the data center API.</description></item>
-        /// <item><description>Database: the database name returned by the data center API.</description></item>
-        /// <item><description>Tables: the table names returned by the data center API.</description></item>
-        /// <item><description>TableIds: the table IDs returned by the data center API.</description></item>
-        /// <item><description>Engine: the DPI engine type, such as mysql or postgresql.</description></item>
+        /// <item><description>DmsInstanceId: the DMS instance ID returned by the data center operation.</description></item>
+        /// <item><description>DmsDatabaseId: the DMS database ID returned by the data center operation.</description></item>
+        /// <item><description>FileId: the instance name (deprecated).</description></item>
+        /// <item><description>DbName: the database name returned by the data center operation.</description></item>
+        /// <item><description>Database: the database name returned by the data center operation.</description></item>
+        /// <item><description>Tables: the table names returned by the data center operation.</description></item>
+        /// <item><description>TableIds: the table IDs returned by the data center operation.</description></item>
+        /// <item><description>Engine: the engine type (mysql, postgresql).</description></item>
         /// <item><description>RegionId: the current region.</description></item>
         /// </list>
         /// <pre><c>{
@@ -196,13 +196,13 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public ModifyCustomAgentRequestExecutionConfig ExecutionConfig { get; set; }
         public class ModifyCustomAgentRequestExecutionConfig : TeaModel {
             /// <summary>
-            /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.</b> Valid values: [0, 1].</para>
-            /// <para>Descriptions of specific values:</para>
+            /// <para>The tendency of the agent to ask follow-up questions to clarify requirements. <b>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</b>. Valid values: [0, 1].</para>
+            /// <para>The following are descriptions of some tendency values:</para>
             /// <list type="bullet">
             /// <item><description>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</description></item>
             /// <item><description>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</description></item>
             /// <item><description>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</description></item>
-            /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.</description></item>
+            /// <item><description>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.</description></item>
             /// <item><description>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</description></item>
             /// </list>
             /// 
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public double? ClarificationTendency { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to disable appending data sources during the session.</para>
+            /// <para>Specifies whether to prohibit appending data sources in the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -275,7 +275,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <para>Analysis framework:</para>
         /// <ol>
         /// <item><description>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</description></item>
-        /// <item><description>Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.</description></item>
+        /// <item><description>Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</description></item>
         /// <item><description>Conduct funnel analysis based on user behavior paths (browse -&gt; add to cart -&gt; pay) to locate churn points</description></item>
         /// </ol>
         /// </summary>
@@ -312,8 +312,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The access type. If you do not specify this parameter, the default value is mcp. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>mcp: Access through MCP. You must specify the McpServerId parameter.</description></item>
-            /// <item><description>dms_kb: Access through DMS knowledge base. You must specify the KbUuid parameter.</description></item>
+            /// <item><description>mcp: Access through MCP. You must pass the McpServerId parameter.</description></item>
+            /// <item><description>dms_kb: Access through DMS knowledge base. You must pass the KbUuid parameter.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -385,8 +385,8 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <summary>
             /// <para>The knowledge semantic type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>sql_template: SQL template.</description></item>
-            /// <item><description>ossie_model: Ossie semantic view.</description></item>
+            /// <item><description>sql_template: SQL template</description></item>
+            /// <item><description>ossie_model: Ossie semantic view</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -407,6 +407,45 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// <para>The ontology configuration list.</para>
+        /// </summary>
+        [NameInMap("OntologyConfigList")]
+        [Validation(Required=false)]
+        public List<ModifyCustomAgentRequestOntologyConfigList> OntologyConfigList { get; set; }
+        public class ModifyCustomAgentRequestOntologyConfigList : TeaModel {
+            /// <summary>
+            /// <para>The business space ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sp_43bd****9ef</para>
+            /// </summary>
+            [NameInMap("BusinessSpaceId")]
+            [Validation(Required=false)]
+            public string BusinessSpaceId { get; set; }
+
+            /// <summary>
+            /// <para>The ontology instance ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>4z9dcgqhz*******t2bgu</para>
+            /// </summary>
+            [NameInMap("InstanceUuid")]
+            [Validation(Required=false)]
+            public string InstanceUuid { get; set; }
+
+            /// <summary>
+            /// <para>The ontology knowledge space ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sp_d2bbf****986</para>
+            /// </summary>
+            [NameInMap("KnowledgeSpaceId")]
+            [Validation(Required=false)]
+            public string KnowledgeSpaceId { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The list of recommended questions.</para>
@@ -474,7 +513,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+        /// <para>The text report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
         /// </summary>
         [NameInMap("TextReportConfig")]
         [Validation(Required=false)]
@@ -494,7 +533,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals</para>
+        /// <para>The web report requires that all numbers be spelled out as words instead of using Arabic numerals</para>
         /// </summary>
         [NameInMap("WebReportConfig")]
         [Validation(Required=false)]
@@ -503,11 +542,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         /// <summary>
         /// <para>The web report theme. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>default: Default.</description></item>
-        /// <item><description>journal: Journal.</description></item>
-        /// <item><description>legacy: Legacy.</description></item>
-        /// <item><description>neobrutalism: Neobrutalism.</description></item>
-        /// <item><description>infographic: Infographic.</description></item>
+        /// <item><description>default: default</description></item>
+        /// <item><description>journal: journal</description></item>
+        /// <item><description>legacy: legacy</description></item>
+        /// <item><description>neobrutalism: neobrutalism</description></item>
+        /// <item><description>infographic: infographic</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
