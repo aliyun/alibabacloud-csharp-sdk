@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ListIndexFileDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.</para>
+        /// <para>Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TranslationPlatformO&amp;MDocument.</para>
+        /// <para>Translation platform O&amp;M document</para>
         /// </summary>
         [NameInMap("DocumentName")]
         [Validation(Required=false)]
@@ -22,14 +22,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         /// <summary>
         /// <para>Filters the returned file list by file import status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>INSERT_ERROR: Import to index failed.</description></item>
+        /// <item><description>INSERT_ERROR: Index import failed.</description></item>
         /// <item><description>RUNNING: Index building in progress.</description></item>
         /// <item><description>DELETED: Deleted.</description></item>
-        /// <item><description>FINISH: Index building succeeded.</description></item>
+        /// <item><description>FINISH: Index built successfully.</description></item>
         /// <item><description>PARSE_FAILED: Parsing failed.</description></item>
         /// <item><description>DOC_PARSING: Parsing in progress.</description></item>
         /// </list>
-        /// <para>Default value: empty, which means no filtering by file import status.</para>
+        /// <para>Default value: empty. This indicates that the results are not filtered by file import status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FINISH</para>
@@ -39,10 +39,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string DocumentStatus { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable fuzzy matching for file names. This parameter is used together with the <c>DocumentName</c> parameter. Valid values:</para>
+        /// <para>Specifies whether to enable fuzzy match for file names. This parameter is used together with the <c>DocumentName</c> parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Performs fuzzy matching on the returned file list based on the file name.</description></item>
-        /// <item><description>false: Performs exact matching on the returned file list based on the file name.</description></item>
+        /// <item><description>true: Enables fuzzy match for the returned file list based on file names.</description></item>
+        /// <item><description>false: Disables fuzzy match and uses exact match based on file names.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -54,7 +54,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string EnableNameLike { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ID, which is the <c>Data.Id</c> returned by the <b>CreateIndex</b> operation.</para>
+        /// <para>The list of file IDs to query. You can specify up to 100 file IDs in a single query.</para>
+        /// </summary>
+        [NameInMap("FileIds")]
+        [Validation(Required=false)]
+        public List<string> FileIds { get; set; }
+
+        /// <summary>
+        /// <para>The knowledge base ID, which is the <c>Data.Id</c> value returned by the <b>CreateIndex</b> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>79c0alxxxx</para>
@@ -64,7 +71,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string IndexId { get; set; }
 
         /// <summary>
-        /// <para>The page number to query. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number to query. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +81,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of files to display per page in a paging query. Maximum value: 10.</para>
+        /// <para>Specifies the number of files to return per page for a paged query. Maximum value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

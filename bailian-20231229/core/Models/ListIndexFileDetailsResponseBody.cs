@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ListIndexFileDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error status code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data field of the operation.</para>
+        /// <para>The business data field.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListIndexFileDetailsResponseBodyData Data { get; set; }
         public class ListIndexFileDetailsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).</para>
+            /// <para>The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.</para>
             /// </summary>
             [NameInMap("Documents")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string ChunkMode { get; set; }
 
                 /// <summary>
-                /// <para>The chunk length, which is the number of characters in a text chunk.</para>
+                /// <para>The chunk size, which is the number of characters in a text chunk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>600</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string ChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>The file import error status code.</para>
+                /// <para>The error code for the file import.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>110002</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.</para>
+                /// <para>The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pdf</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string DocumentType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether Excel file headers support concatenation.</para>
+                /// <para>Specifies whether header assembly is supported for Excel files.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string EnableHeaders { get; set; }
 
                 /// <summary>
-                /// <para>The time when the file was imported to the knowledge base, in UNIX timestamp format.</para>
+                /// <para>The time when the file was imported to the knowledge base. The value is a UNIX timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1744856423000</para>
@@ -130,14 +130,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The file name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>TranslationPlatformO&amp;MDocument.</para>
+                /// <para>Translation platform O&amp;M document</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The chunk overlap length.</para>
+                /// <para>The chunk overlap size.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -169,10 +169,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <summary>
                 /// <para>The file import status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>INSERT_ERROR: File import failed.</description></item>
-                /// <item><description>RUNNING: File import in progress.</description></item>
-                /// <item><description>DELETED: File deleted.</description></item>
-                /// <item><description>FINISH: File import succeeded.</description></item>
+                /// <item><description>INSERT_ERROR: The file import failed.</description></item>
+                /// <item><description>RUNNING: The file is being imported.</description></item>
+                /// <item><description>DELETED: The file is deleted.</description></item>
+                /// <item><description>FINISH: The file is imported.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public string IndexId { get; set; }
 
             /// <summary>
-            /// <para>The returned page number.</para>
+            /// <para>The page number returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The returned number of items per page.</para>
+            /// <para>The number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned results.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2437</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status code returned by the operation.</para>
+        /// <para>The status code returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -267,10 +267,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: The call was successful.</description></item>
+        /// <item><description>false: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

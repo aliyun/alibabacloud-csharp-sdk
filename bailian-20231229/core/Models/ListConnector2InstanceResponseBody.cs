@@ -23,14 +23,28 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         /// <para>The returned data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>{
+        ///   &quot;instanceList&quot;: [
+        ///     {
+        ///       &quot;instanceId&quot;: &quot;inst_7127ac2ea3b3xxxxxxxxadfdd9_13673xxx&quot;,
+        ///       &quot;instanceName&quot;: &quot;test-instance-1772219375&quot;,
+        ///       &quot;description&quot;: &quot;123&quot;,
+        ///       &quot;toolkitName&quot;: &quot;yuque&quot;,
+        ///       &quot;toolkitCode&quot;: &quot;YUQUE&quot;,
+        ///       &quot;toolkitDescription&quot;: &quot;123&quot;
+        ///     }
+        ///   ],
+        ///   &quot;hasNext&quot;: true,
+        ///   &quot;maxResults&quot;: 20,
+        ///   &quot;nextToken&quot;: &quot;4a05405025964b51bf6686230332dc30&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListConnector2InstanceResponseBodyData Data { get; set; }
         public class ListConnector2InstanceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether there is a next page.</para>
+            /// <para>Indicates whether a next page is available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>True</para>
@@ -47,7 +61,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public List<ListConnector2InstanceResponseBodyDataInstanceList> InstanceList { get; set; }
             public class ListConnector2InstanceResponseBodyDataInstanceList : TeaModel {
                 /// <summary>
-                /// <para>The description of the connector instance.</para>
+                /// <para>The description of the connector connection instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -67,7 +81,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the connector instance.</para>
+                /// <para>The name of the connection instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test-instance-1772219375</para>
@@ -109,7 +123,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of returned entries.</para>
+            /// <para>The maximum number of entries to return.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -119,7 +133,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token. To retrieve the next page, pass this token in the subsequent request.</para>
+            /// <para>The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4a05405025964b51bf6686230332dc30</para>
@@ -131,7 +145,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         }
 
         /// <summary>
-        /// <para>The message about the request processing result.</para>
+        /// <para>The message about the request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Requests throttling triggered.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
 {
     public class ListIndicesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error status code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Index.InvalidParameter</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public List<ListIndicesResponseBodyDataIndices> Indices { get; set; }
             public class ListIndicesResponseBodyDataIndices : TeaModel {
                 /// <summary>
-                /// <para>The estimated chunk size. Valid value range: [1-2048].</para>
+                /// <para>The estimated chunk length. Valid values: 1 to 2048.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public int? ChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>The configuration mode used by this knowledge base. Valid values:</para>
+                /// <para>The configuration mode used by the knowledge base. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>recommend: recommended configuration.</description></item>
-                /// <item><description>user-defined: custom configuration.</description></item>
+                /// <item><description>recommend: recommended configuration</description></item>
+                /// <item><description>user-defined: custom configuration</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The description of the knowledge base.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Products in this catalog are mainly for overseas customers</para>
+                /// <para>The products in the list are mainly targeted at overseas customers</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The list of file IDs.</para>
+                /// <para>The list of document IDs.</para>
                 /// </summary>
                 [NameInMap("DocumentIds")]
                 [Validation(Required=false)]
@@ -78,13 +78,13 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The name of the embedding model. Valid values:</para>
                 /// <para>&lt;props=&quot;china&quot;&gt;</para>
                 /// <list type="bullet">
-                /// <item><description>text-embedding-v4: text-embedding-v4 model.</description></item>
-                /// <item><description>text-embedding-v3: text-embedding-v3 model.</description></item>
-                /// <item><description>text-embedding-v2: text-embedding-v2 model.</description></item>
+                /// <item><description>text-embedding-v4: text-embedding-v4 model</description></item>
+                /// <item><description>text-embedding-v3: text-embedding-v3 model</description></item>
+                /// <item><description>text-embedding-v2: text-embedding-v2 model</description></item>
                 /// </list>
                 /// <para>&lt;props=&quot;intl&quot;&gt;</para>
                 /// <list type="bullet">
-                /// <item><description>text-embedding-v2: text-embedding-v2 model.</description></item>
+                /// <item><description>text-embedding-v2: text-embedding-v2 model</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string EmbeddingModelName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a> is enabled for this knowledge base. Valid values:</para>
+                /// <para>Specifies whether &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a> is enabled for the knowledge base. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Enabled.</description></item>
-                /// <item><description>false: Disabled.</description></item>
+                /// <item><description>true: enabled</description></item>
+                /// <item><description>false: disabled</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public bool? EnableRewrite { get; set; }
 
                 /// <summary>
-                /// <para>The knowledge base ID, which is the <c>Data.Id</c> returned by the <b>CreateIndex</b> operation.</para>
+                /// <para>The ID of the knowledge base, which is the <c>Data.Id</c> value returned by the <b>CreateIndex</b> operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>lecxr5xxxx</para>
@@ -122,14 +122,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The name of the knowledge base.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Product Catalog</para>
+                /// <para>XXXX product list</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The chunk overlap size. Valid value range: [0-1024].</para>
+                /// <para>The chunk overlap length. Valid values: 0 to 1024.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public int? OverlapSize { get; set; }
 
                 /// <summary>
-                /// <para>The compute unit (CU) specification of the commercial knowledge base. This parameter is valid only for Enterprise Edition.</para>
+                /// <para>The commercial knowledge base CU specification, which is valid only for the Enterprise Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public int? PipelineCommercialCu { get; set; }
 
                 /// <summary>
-                /// <para>The commercial knowledge base edition.</para>
+                /// <para>The commercial knowledge base type specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standard</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string PipelineCommercialType { get; set; }
 
                 /// <summary>
-                /// <para>The storage usage of the knowledge base. Unit: GB.</para>
+                /// <para>The storage usage of the knowledge base, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.03</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public double? PipelineStorageUsage { get; set; }
 
                 /// <summary>
-                /// <para>The similarity threshold. Valid value range: [0.01-1.00].</para>
+                /// <para>The similarity threshold. Valid values: 0.01 to 1.00.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.01</para>
@@ -182,15 +182,15 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <para>The name of the rerank model. Valid values:</para>
                 /// <para>&lt;props=&quot;china&quot;&gt;</para>
                 /// <list type="bullet">
-                /// <item><description>qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.</description></item>
-                /// <item><description>qwen3-rerank: qwen3-rerank reranking.</description></item>
-                /// <item><description>gte-rerank-hybrid: gte-rerank (hybrid) reranking.</description></item>
-                /// <item><description>gte-rerank: gte-rerank reranking.</description></item>
+                /// <item><description>qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking</description></item>
+                /// <item><description>qwen3-rerank: qwen3-rerank ranking</description></item>
+                /// <item><description>gte-rerank-hybrid: gte-rerank (hybrid) ranking</description></item>
+                /// <item><description>gte-rerank: gte-rerank ranking</description></item>
                 /// </list>
                 /// <para>&lt;props=&quot;intl&quot;&gt;</para>
                 /// <list type="bullet">
-                /// <item><description>gte-rerank-hybrid: official reranking.</description></item>
-                /// <item><description>gte-rerank: gte-rerank reranking.</description></item>
+                /// <item><description>gte-rerank-hybrid: official ranking</description></item>
+                /// <item><description>gte-rerank: gte-rerank ranking</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -201,9 +201,9 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string RerankModelName { get; set; }
 
                 /// <summary>
-                /// <para>The sentence separator. If multiple separators are used, they are separated by |. Valid values:</para>
+                /// <h2>The sentence separators. If multiple separators are used, separate them with a vertical bar (|). Valid values:</h2>
+                /// <para>: line break</para>
                 /// <list type="bullet">
-                /// <item><description><br>: line break</description></item>
                 /// <item><description>，: Chinese comma</description></item>
                 /// <item><description>,: English comma</description></item>
                 /// <item><description>。: Chinese period</description></item>
@@ -246,9 +246,9 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 /// <summary>
                 /// <para>The vector storage type of the knowledge base. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ES: built-in vector database.</description></item>
-                /// <item><description>BUILT_IN: built-in vector database.</description></item>
-                /// <item><description>ADB: AnalyticDB for PostgreSQL database.</description></item>
+                /// <item><description>ES: built-in vector database</description></item>
+                /// <item><description>BUILT_IN: built-in vector database</description></item>
+                /// <item><description>ADB: AnalyticDB for PostgreSQL database</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -259,15 +259,15 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string SinkType { get; set; }
 
                 /// <summary>
-                /// <para>The data type in Alibaba Cloud Model Studio &lt;props=&quot;china&quot;&gt;<a href="https://bailian.console.aliyun.com/?tab=app#/data-center">Application Data</a>&lt;props=&quot;intl&quot;&gt;<a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">Application Data</a>.</para>
+                /// <para>The data type of &lt;props=&quot;china&quot;&gt;<a href="https://bailian.console.aliyun.com/?tab=app#/data-center">application data</a>&lt;props=&quot;intl&quot;&gt;<a href="https://modelstudio.console.alibabacloud.com/?tab=app#/data-center">application data</a> in Alibaba Cloud Model Studio.</para>
                 /// <para>For document search&lt;props=&quot;china&quot;&gt;/audio and video search knowledge bases, valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>DATA_CENTER_CATEGORY: category type.</description></item>
-                /// <item><description>DATA_CENTER_FILE: file type.</description></item>
+                /// <item><description>DATA_CENTER_CATEGORY: category</description></item>
+                /// <item><description>DATA_CENTER_FILE: file</description></item>
                 /// </list>
                 /// <para>For data query/image Q&amp;A knowledge bases, valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>DATA_CENTER_STRUCTURED_TABLE: data table type.</description></item>
+                /// <item><description>DATA_CENTER_STRUCTURED_TABLE: data table</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -291,14 +291,14 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                 public string StructureType { get; set; }
 
                 /// <summary>
-                /// <para>The index configuration for data query or image Q&amp;A knowledge bases.</para>
+                /// <para>The index configuration information in a data query or image Q&amp;A knowledge base.</para>
                 /// </summary>
                 [NameInMap("StructuredIndexConfig")]
                 [Validation(Required=false)]
                 public List<ListIndicesResponseBodyDataIndicesStructuredIndexConfig> StructuredIndexConfig { get; set; }
                 public class ListIndicesResponseBodyDataIndicesStructuredIndexConfig : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether this field participates in model responses. A value of <b>true</b> indicates that the retrieval results of this column are used as input for the large language model to generate answers.</para>
+                    /// <para>Specifies whether the field participates in model responses. A value of <b>true</b> indicates that the retrieval results of this column are used as input information when the large language model generates responses.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
                     public bool? IsRecall { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether this field participates in knowledge base retrieval. A value of <b>true</b> indicates that the knowledge base can search within the data of this column.</para>
+                    /// <para>Specifies whether the field participates in knowledge base retrieval. A value of <b>true</b> indicates that the knowledge base is allowed to search in the data of this column.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             }
 
             /// <summary>
-            /// <para>The page number returned.</para>
+            /// <para>The returned page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page returned.</para>
+            /// <para>The returned number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>48</para>
@@ -404,10 +404,10 @@ namespace AlibabaCloud.SDK.Bailian20231229.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Specifies whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true: successful</description></item>
+        /// <item><description>false: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
