@@ -10,16 +10,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class CreateInstanceAclRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the authorized operation.</para>
-        /// <para>Valid operations vary by resource type:</para>
+        /// <para>The authorized operation types.</para>
+        /// <para>The following operation types are supported for different resource types:</para>
         /// <list type="bullet">
-        /// <item><description>Topic: Pub, Sub, and Pub|Sub</description></item>
-        /// <item><description>Consumer group: Sub</description></item>
+        /// <item><description>Topic: Pub, Sub, and Pub|Sub.</description></item>
+        /// <item><description>Consumer group: Sub.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Pub</para>
         /// </summary>
         [NameInMap("actions")]
         [Validation(Required=false)]
@@ -55,7 +52,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string ResourceName { get; set; }
 
         /// <summary>
-        /// <para>The type of the authorized resource.</para>
+        /// <para>The authorized resource type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

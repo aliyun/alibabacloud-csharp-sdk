@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>NO_AUTH: no authentication</description></item>
-            /// <item><description>ACL_AUTH: ACL authentication</description></item>
+            /// <item><description>NO_AUTH: No authentication.</description></item>
+            /// <item><description>ACL_AUTH: ACL authentication.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string AuthType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the consumer group, which is used to pull messages from the source instance.
+            /// <para>The ID of the consumer group used to pull messages from the source instance.
             /// <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice></para>
             /// 
             /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <para>The endpoint URL. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080</para>
             /// </summary>
             [NameInMap("endpointUrl")]
             [Validation(Required=false)]
@@ -77,8 +77,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The role of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ACTIVE: primary</description></item>
-            /// <item><description>PASSIVE: secondary</description></item>
+            /// <item><description>ACTIVE: Primary.</description></item>
+            /// <item><description>PASSIVE: Secondary.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -91,8 +91,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance</description></item>
-            /// <item><description>EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster</description></item>
+            /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
+            /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -134,8 +134,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>TCP_INTERNET: TCP over the Internet</description></item>
-            /// <item><description>TCP_VPC: TCP over a VPC</description></item>
+            /// <item><description>TCP_INTERNET: TCP over the Internet.</description></item>
+            /// <item><description>TCP_VPC: TCP over a VPC.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <para>The password for authentication. This parameter is required if authType is set to ACL_AUTH. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>Demo@123456</para>
             /// </summary>
             [NameInMap("password")]
             [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <para>The username for authentication. This parameter is required if authType is set to ACL_AUTH.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>demouser</para>
             /// </summary>
             [NameInMap("username")]
             [Validation(Required=false)]
@@ -208,30 +208,31 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         }
 
         /// <summary>
-        /// <para>The description of the plan.</para>
+        /// <para>The description of the backup plan.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Disaster recovery plan for demonstration purposes</para>
         /// </summary>
         [NameInMap("planDesc")]
         [Validation(Required=false)]
         public string PlanDesc { get; set; }
 
         /// <summary>
-        /// <para>The name of the plan. This parameter is required.</para>
+        /// <para>The name of the backup plan. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Sample disaster recovery plan</para>
         /// </summary>
         [NameInMap("planName")]
         [Validation(Required=false)]
         public string PlanName { get; set; }
 
         /// <summary>
-        /// <para>The type of the backup plan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2843187.html">Global Replicator</a>. Valid values:</para>
+        /// <para>The type of the backup plan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2843187.html">Global Replicator</a>.
+        /// Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ACTIVE_PASSIVE: one-way backup</description></item>
-        /// <item><description>ACTIVE_ACTIVE: two-way backup</description></item>
+        /// <item><description>ACTIVE_PASSIVE: One-way backup.</description></item>
+        /// <item><description>ACTIVE_ACTIVE: Two-way backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

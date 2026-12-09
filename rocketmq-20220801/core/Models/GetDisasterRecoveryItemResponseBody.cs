@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class GetDisasterRecoveryItemResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.</para>
+        /// <para>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>{&quot;AuthAction&quot;:&quot;rocketmq:GetDisasterRecoveryItem&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</para>
         /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public GetDisasterRecoveryItemResponseBodyData Data { get; set; }
         public class GetDisasterRecoveryItemResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-24 02:57:31</para>
@@ -64,13 +64,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? ItemId { get; set; }
 
             /// <summary>
-            /// <para>The status of the backup mapping. Valid values:</para>
+            /// <para>The backup mapping status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CREATING: Being created.</description></item>
-            /// <item><description>CHANGING: Being modified.</description></item>
-            /// <item><description>RUNNING: Running.</description></item>
-            /// <item><description>MANUAL_STOPPED: Manually stopped.</description></item>
-            /// <item><description>OVERDUE_STOPPED: Stopped due to overdue payment.</description></item>
+            /// <item><description>CREATING: The mapping is being created.</description></item>
+            /// <item><description>CHANGING: The mapping is being changed.</description></item>
+            /// <item><description>RUNNING: The mapping is running.</description></item>
+            /// <item><description>MANUAL_STOPPED: The mapping is manually stopped.</description></item>
+            /// <item><description>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,8 +111,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string ConsumerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The ordering of message delivery to the target instance.</para>
-                /// <para>The parameter has the following valid values:</para>
+                /// <para>The order in which messages are delivered to the target instance. Valid values for this parameter:</para>
                 /// <list type="bullet">
                 /// <item><description>Concurrently: Concurrent delivery.</description></item>
                 /// <item><description>Orderly: Ordered delivery.</description></item>
@@ -168,7 +167,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             }
 
             /// <summary>
-            /// <para>The update time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-09-26 02:13:10</para>
@@ -213,7 +212,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Sample error: Access denied</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]
@@ -230,7 +229,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

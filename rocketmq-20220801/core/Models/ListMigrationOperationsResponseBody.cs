@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public List<ListMigrationOperationsResponseBodyDataList> List { get; set; }
             public class ListMigrationOperationsResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The operation business status.</para>
+                /// <para>The business status of the operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DOUBLE_READ</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string BusinessStatus { get; set; }
 
                 /// <summary>
-                /// <para>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 00:00:00</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The primary key of the operation object.</para>
                 /// <remarks>
                 /// <list type="bullet">
-                /// <item><description>During the message migration stage, the operation object is the topic name.</description></item>
+                /// <item><description>In the message migration stage, the operation object is the topic name.</description></item>
                 /// </list>
                 /// </remarks>
                 /// 
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string OperationKey { get; set; }
 
                 /// <summary>
-                /// <para>The operation parameter.</para>
+                /// <para>The operation parameters.</para>
                 /// </summary>
                 [NameInMap("operationParam")]
                 [Validation(Required=false)]
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string StageType { get; set; }
 
                 /// <summary>
-                /// <para>The update time, in the format of YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The details about the access denial. This parameter is returned only if the access is denied because the Resource Access Management (RAM) user does not have the required permissions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>{&quot;AuthAction&quot;:&quot;rocketmq:UpdateInstanceAcl&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</para>
         /// </summary>
         [NameInMap("accessDeniedDetail")]
         [Validation(Required=false)]

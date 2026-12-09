@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string ClientId { get; set; }
 
                 /// <summary>
-                /// <para>The public IP address of the host.</para>
+                /// <para>The IP address of the host or the Internet egress IP address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xx.xx.xx.xx</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string EgressIp { get; set; }
 
                 /// <summary>
-                /// <para>The host name.</para>
+                /// <para>The hostname.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>nginx</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string Hostname { get; set; }
 
                 /// <summary>
-                /// <para>The language used by the client.</para>
+                /// <para>The client language.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zh</para>
@@ -76,8 +76,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The consumption mode of the consumer group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>BROADCASTING: broadcasting consumption</description></item>
-                /// <item><description>CLUSTERING: clustering consumption</description></item>
+                /// <item><description>BROADCASTING: Broadcasting consumption.</description></item>
+                /// <item><description>CLUSTERING: Clustering consumption.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             }
 
             /// <summary>
-            /// <para>The subscription details.</para>
+            /// <para>The subscription information.</para>
             /// </summary>
             [NameInMap("subscriptionDTO")]
             [Validation(Required=false)]
@@ -120,19 +120,17 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The filter expression.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>TagA</para>
                 /// </summary>
                 [NameInMap("filterExpression")]
                 [Validation(Required=false)]
                 public string FilterExpression { get; set; }
 
                 /// <summary>
-                /// <para>The type of the filter expression. Valid values:</para>
+                /// <para>The filter expression type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>SQL: filters messages by using SQL expressions.</description></item>
-                /// <item><description>TAG: filters messages by using tags.</description></item>
+                /// <item><description>SQL: SQL filtering.</description></item>
+                /// <item><description>TAG: Tag filtering.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -145,8 +143,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The consumption mode of the consumer group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>BROADCASTING: broadcasting consumption</description></item>
-                /// <item><description>CLUSTERING: clustering consumption</description></item>
+                /// <item><description>BROADCASTING: Broadcasting consumption.</description></item>
+                /// <item><description>CLUSTERING: Clustering consumption.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -159,8 +157,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The subscription status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.</description></item>
-                /// <item><description>OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.</description></item>
+                /// <item><description>ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.</description></item>
+                /// <item><description>OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -171,7 +169,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string SubscriptionStatus { get; set; }
 
                 /// <summary>
-                /// <para>The topic to which the consumer group subscribes.</para>
+                /// <para>The subscribed topic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Topic_normal_inspector</para>
@@ -205,7 +203,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -10,30 +10,30 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ExecuteMigrationOperationRequest : TeaModel {
         /// <summary>
-        /// <para>The operation parameter.</para>
+        /// <para>The operation parameters.</para>
         /// </summary>
         [NameInMap("operationParam")]
         [Validation(Required=false)]
         public ExecuteMigrationOperationRequestOperationParam OperationParam { get; set; }
         public class ExecuteMigrationOperationRequestOperationParam : TeaModel {
             /// <summary>
-            /// <para>The parameter information. The parameter type is a JSON string. See the examples below.</para>
-            /// <para>The valid values for the action field are as follows:</para>
+            /// <para>The parameter information. The parameter type is a JSON string. Refer to the examples.</para>
+            /// <para>Valid values for the action field:</para>
             /// <list type="bullet">
-            /// <item><description>MIGRATE_FORWARD (migrate forward)</description></item>
-            /// <item><description>MIGRATE_BACKWARD (migrate backward)</description></item>
+            /// <item><description>MIGRATE_FORWARD: Migrate forward.</description></item>
+            /// <item><description>MIGRATE_BACKWARD: Migrate backward.</description></item>
             /// </list>
-            /// <para>The valid values for the targetStage field are as follows:</para>
+            /// <para>Valid values for the targetStage field:</para>
             /// <list type="bullet">
-            /// <item><description>MIGRATE_WAIT (read from and write to the source cluster)</description></item>
-            /// <item><description>DOUBLE_READ (write to the source cluster with redundant reads)</description></item>
-            /// <item><description>SWITCH_WRITE (write to the destination cluster with redundant reads)</description></item>
-            /// <item><description>MIGRATE_FINISH (read from and write to the destination cluster)</description></item>
+            /// <item><description>MIGRATE_WAIT: Read and write the source cluster.</description></item>
+            /// <item><description>DOUBLE_READ: Write to the source cluster with redundant reads.</description></item>
+            /// <item><description>SWITCH_WRITE: Write to the destination cluster with redundant reads.</description></item>
+            /// <item><description>MIGRATE_FINISH: Read and write the destination cluster.</description></item>
             /// </list>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>For migration forward, you can only advance one stage at a time in order.</description></item>
-            /// <item><description>For migration rollback, you can roll back to any previous stage.</description></item>
+            /// <item><description>For forward migration, you can only advance to the next stage sequentially.</description></item>
+            /// <item><description>For rollback, you can roll back to any previous stage.</description></item>
             /// </list>
             /// </remarks>
             /// 

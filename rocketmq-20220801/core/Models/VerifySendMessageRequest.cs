@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The business key.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>demo-key</para>
         /// </summary>
         [NameInMap("messageKey")]
         [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The message tag.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>demo-tag</para>
         /// </summary>
         [NameInMap("messageTag")]
         [Validation(Required=false)]

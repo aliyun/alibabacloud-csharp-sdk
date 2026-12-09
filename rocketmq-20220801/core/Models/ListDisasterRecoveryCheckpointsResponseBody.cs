@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public List<ListDisasterRecoveryCheckpointsResponseBodyDataList> List { get; set; }
             public class ListDisasterRecoveryCheckpointsResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The consumer offset checkpoint ID.</para>
+                /// <para>The ID of the consumer offset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000000xx</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public long? ItemId { get; set; }
 
                 /// <summary>
-                /// <para>The most recent synchronization time. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The last synchronization time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1740724080343</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress SourceProgress { get; set; }
                 public class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress : TeaModel {
                     /// <summary>
-                    /// <para>The consumer group ID.</para>
+                    /// <para>The ID of the consumer group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>GID_TEST</para>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance type. Valid values:</para>
+                    /// <para>The instance type.</para>
                     /// <list type="bullet">
                     /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
-                    /// <item><description>EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.</description></item>
+                    /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceType { get; set; }
 
                     /// <summary>
-                    /// <para>The most recent fetch time. The value is a UNIX timestamp in milliseconds.</para>
+                    /// <para>The last fetch time. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1740724080343</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The topic name.</para>
+                    /// <para>The name of the topic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TOPIC_TEST</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress TargetProgress { get; set; }
                 public class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress : TeaModel {
                     /// <summary>
-                    /// <para>The consumer group ID.</para>
+                    /// <para>The ID of the consumer group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>GID_TEST</para>
@@ -193,10 +193,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance type. Valid values:</para>
+                    /// <para>The instance type.</para>
                     /// <list type="bullet">
                     /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
-                    /// <item><description>EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.</description></item>
+                    /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The topic name.</para>
+                    /// <para>The name of the topic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TOPIC_TEST</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AF9A8B10-C426-530F-A0DD-96320B39****</para>

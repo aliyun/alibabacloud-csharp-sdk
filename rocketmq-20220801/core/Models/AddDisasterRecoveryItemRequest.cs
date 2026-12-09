@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.</para>
+            /// <para>The ID of the consumer group. Required for active-active bidirectional backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GID_xxx</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string ConsumerGroupId { get; set; }
 
             /// <summary>
-            /// <para>The delivery order of messages to the target instance. Valid values for the parameter:</para>
+            /// <para>The order in which messages are delivered to the target instance. Valid values for the parameter:</para>
             /// <list type="bullet">
-            /// <item><description>Concurrently: concurrent delivery</description></item>
-            /// <item><description>Orderly: ordered delivery</description></item>
+            /// <item><description>Concurrently: Concurrent delivery.</description></item>
+            /// <item><description>Orderly: Ordered delivery.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -56,8 +56,8 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <summary>
             /// <para>The instance type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance</description></item>
-            /// <item><description>EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster</description></item>
+            /// <item><description>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</description></item>
+            /// <item><description>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

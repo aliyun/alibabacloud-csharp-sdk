@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ExecuteMigrationOperationResponseBodyData Data { get; set; }
         public class ExecuteMigrationOperationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The operation business status.</para>
+            /// <para>The business status of the operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MIGRATE_WAIT</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string BusinessStatus { get; set; }
 
             /// <summary>
-            /// <para>The creation time, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string OperationKey { get; set; }
 
             /// <summary>
-            /// <para>The operation parameter.</para>
+            /// <para>The operation parameters.</para>
             /// </summary>
             [NameInMap("operationParam")]
             [Validation(Required=false)]
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string StageType { get; set; }
 
             /// <summary>
-            /// <para>The modification time, in YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-01 20:05:50</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public ListMigrationsResponseBodyData Data { get; set; }
         public class ListMigrationsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The paged data.</para>
+            /// <para>The paginated data.</para>
             /// </summary>
             [NameInMap("list")]
             [Validation(Required=false)]
             public List<ListMigrationsResponseBodyDataList> List { get; set; }
             public class ListMigrationsResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The creation time, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 00:00:00</para>
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <summary>
                     /// <para>The stage status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>INIT: Not started.</description></item>
-                    /// <item><description>DOING: In progress.</description></item>
-                    /// <item><description>DONE: Completed.</description></item>
+                    /// <item><description>INIT: not started</description></item>
+                    /// <item><description>DOING: in progress</description></item>
+                    /// <item><description>DONE: completed</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -78,10 +78,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <summary>
                     /// <para>The stage type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>CONNECT_NETWORK: Network connection.</description></item>
-                    /// <item><description>MIGRATE_METADATA: Metadata migration.</description></item>
-                    /// <item><description>REPLACE_ENDPOINT: Endpoint replacement.</description></item>
-                    /// <item><description>MIGRATE_MESSAGE: Message migration.</description></item>
+                    /// <item><description>CONNECT_NETWORK: network connection</description></item>
+                    /// <item><description>MIGRATE_METADATA: metadata migration</description></item>
+                    /// <item><description>REPLACE_ENDPOINT: endpoint replacement</description></item>
+                    /// <item><description>MIGRATE_MESSAGE: message migration</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The migration name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxx</para>
+                /// <para>demo-migration</para>
                 /// </summary>
                 [NameInMap("migrationName")]
                 [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public ListMigrationsResponseBodyDataListMigrationSource MigrationSource { get; set; }
                 public class ListMigrationsResponseBodyDataListMigrationSource : TeaModel {
                     /// <summary>
-                    /// <para>The migration source data.</para>
+                    /// <para>The source data.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -137,10 +137,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public object SourceData { get; set; }
 
                     /// <summary>
-                    /// <para>The migration source type. Valid values:</para>
+                    /// <para>The source type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>EXTERNAL_INSTANCE: External instance.</description></item>
-                    /// <item><description>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</description></item>
+                    /// <item><description>EXTERNAL_INSTANCE: external instance</description></item>
+                    /// <item><description>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <summary>
                 /// <para>The migration status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CREATED: Created.</description></item>
-                /// <item><description>MIGRATING: Migrating.</description></item>
-                /// <item><description>COMPLETED: Completed.</description></item>
-                /// <item><description>CANCELLED: Cancelled.</description></item>
+                /// <item><description>CREATED: created</description></item>
+                /// <item><description>MIGRATING: migrating</description></item>
+                /// <item><description>COMPLETED: completed</description></item>
+                /// <item><description>CANCELLED: canceled</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public ListMigrationsResponseBodyDataListMigrationTarget MigrationTarget { get; set; }
                 public class ListMigrationsResponseBodyDataListMigrationTarget : TeaModel {
                     /// <summary>
-                    /// <para>The migration target data.</para>
+                    /// <para>The target data.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -190,9 +190,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public object TargetData { get; set; }
 
                     /// <summary>
-                    /// <para>The migration target type. Valid values:</para>
+                    /// <para>The target type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</description></item>
+                    /// <item><description>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string MigrationType { get; set; }
 
                 /// <summary>
-                /// <para>The modification time, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-08-01 20:05:50</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

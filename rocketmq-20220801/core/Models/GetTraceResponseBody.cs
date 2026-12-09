@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetTraceResponseBodyData Data { get; set; }
         public class GetTraceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The broker message trace information.</para>
+            /// <para>The broker trace information.</para>
             /// </summary>
             [NameInMap("brokerInfo")]
             [Validation(Required=false)]
             public GetTraceResponseBodyDataBrokerInfo BrokerInfo { get; set; }
             public class GetTraceResponseBodyDataBrokerInfo : TeaModel {
                 /// <summary>
-                /// <para>The scheduled message status.</para>
+                /// <para>The scheduled status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SUCCESS</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public List<GetTraceResponseBodyDataBrokerInfoOperations> Operations { get; set; }
                 public class GetTraceResponseBodyDataBrokerInfoOperations : TeaModel {
                     /// <summary>
-                    /// <para>The operation time, in YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The operation time. Format: YYYY-MM-DD HH:mm:ss.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2023-03-22 12:17:08</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 }
 
                 /// <summary>
-                /// <para>The preset delivery time, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-03-22 12:17:08</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string PresetDelayTime { get; set; }
 
                 /// <summary>
-                /// <para>The recall result. This field is non-empty when a recall record exists.</para>
+                /// <para>The recall result. This field is not empty when a recall record exists.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RECALL_OK | RECALL_FAIL</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             }
 
             /// <summary>
-            /// <para>The consumer message trace information.</para>
+            /// <para>The consumer trace information.</para>
             /// </summary>
             [NameInMap("consumerInfos")]
             [Validation(Required=false)]
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string ConsumerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The dead-letter message information.</para>
+                /// <para>The dead-letter information.</para>
                 /// </summary>
                 [NameInMap("deadLetterInfo")]
                 [Validation(Required=false)]
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string MessageId { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2023-03-22 12:17:08</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                         public bool? DeadMessage { get; set; }
 
                         /// <summary>
-                        /// <para>The invisible time, in milliseconds.</para>
+                        /// <para>The invisibility duration in milliseconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>100</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                         public long? InvisibleTime { get; set; }
 
                         /// <summary>
-                        /// <para>The operation time, in YYYY-MM-DD HH:mm:ss format.</para>
+                        /// <para>The operation time. Format: YYYY-MM-DD HH:mm:ss.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2023-03-22 12:17:08</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string Body { get; set; }
 
                 /// <summary>
-                /// <para>The origin of the message.</para>
+                /// <para>The host that generated the message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>x.x.x.x</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string BornHost { get; set; }
 
                 /// <summary>
-                /// <para>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-03-22 12:17:08</para>
@@ -348,10 +348,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string LiteTopicName { get; set; }
 
                 /// <summary>
-                /// <para>The previous sharding key. This field is exclusive to ordered messages.</para>
+                /// <para>The message group. This field was previously known as the sharding key and is specific to ordered messages.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>demo-group</para>
                 /// </summary>
                 [NameInMap("messageGroup")]
                 [Validation(Required=false)]
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The list of tags.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>demo-tag</para>
                 /// </summary>
                 [NameInMap("messageTag")]
                 [Validation(Required=false)]
@@ -405,7 +405,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The log broker address where the message is stored.</para>
+                /// <para>The log broker where the message is stored.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>x.x.x.x</para>
@@ -415,7 +415,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string StoreHost { get; set; }
 
                 /// <summary>
-                /// <para>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-03-22 12:17:08</para>
@@ -438,7 +438,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 /// <para>The transaction ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>c1a5b3n9i2o9a***</para>
                 /// </summary>
                 [NameInMap("transactionId")]
                 [Validation(Required=false)]
@@ -454,21 +454,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             }
 
             /// <summary>
-            /// <para>The producer message trace information.</para>
+            /// <para>The producer trace information.</para>
             /// </summary>
             [NameInMap("producerInfo")]
             [Validation(Required=false)]
             public GetTraceResponseBodyDataProducerInfo ProducerInfo { get; set; }
             public class GetTraceResponseBodyDataProducerInfo : TeaModel {
                 /// <summary>
-                /// <para>The list of producer records.</para>
+                /// <para>The list of production records.</para>
                 /// </summary>
                 [NameInMap("records")]
                 [Validation(Required=false)]
                 public List<GetTraceResponseBodyDataProducerInfoRecords> Records { get; set; }
                 public class GetTraceResponseBodyDataProducerInfoRecords : TeaModel {
                     /// <summary>
-                    /// <para>The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The arrival time. Format: YYYY-MM-DD HH:mm:ss.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2023-03-22 12:17:08</para>
@@ -488,7 +488,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string ClientHost { get; set; }
 
                     /// <summary>
-                    /// <para>The dead-letter queue message ID.</para>
+                    /// <para>The message ID in the dead-letter queue.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0A79275A00207A4F0F2916C92F9A0B94</para>
@@ -518,7 +518,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string MessageSource { get; set; }
 
                     /// <summary>
-                    /// <para>The time taken to send the message.</para>
+                    /// <para>The send duration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -538,7 +538,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string ProduceStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2023-03-22 12:17:08</para>
@@ -548,7 +548,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     public string ProduceTime { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the recall request was initiated. This field is non-empty when messageSource is &quot;recall&quot;.</para>
+                    /// <para>The time when the recall request was initiated. This field is not empty when the messageSource is recall.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2023-03-22 12:17:08</para>
@@ -561,7 +561,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                     /// <para>The producer name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xxx</para>
+                    /// <para>demo-producer</para>
                     /// </summary>
                     [NameInMap("userName")]
                     [Validation(Required=false)]
@@ -634,7 +634,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Each request has a unique ID that you can use to troubleshoot issues.</para>
+        /// <para>The request ID. Each request ID is unique and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49</para>
@@ -644,7 +644,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListMigrationOperationsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The operation business status.</para>
+        /// <para>The business status of the operation.</para>
         /// </summary>
         [NameInMap("businessStatus")]
         [Validation(Required=false)]
         public string BusinessStatusShrink { get; set; }
 
         /// <summary>
-        /// <para>The filter condition for the query.</para>
+        /// <para>The filter conditions for the query.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Supports filtering by operationKey, which is the topic name.</description></item>
+        /// <item><description>Supports filtering based on the operationKey, which is the topic name.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string OperationType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the results to return.</para>
+        /// <para>The page number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size, which specifies the maximum number of results to return per page.</para>
+        /// <para>The number of entries per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

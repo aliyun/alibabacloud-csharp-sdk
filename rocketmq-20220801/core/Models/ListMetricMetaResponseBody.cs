@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class ListMetricMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>Error code</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Topic.NotFound</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Return result</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListMetricMetaResponseBodyData Data { get; set; }
         public class ListMetricMetaResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Paged data</para>
+            /// <para>The paged data.</para>
             /// </summary>
             [NameInMap("list")]
             [Validation(Required=false)]
             public List<ListMetricMetaResponseBodyDataList> List { get; set; }
             public class ListMetricMetaResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>Monitoring item tag</para>
+                /// <para>The tag of the monitoring metric.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Bug</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string Category { get; set; }
 
                 /// <summary>
-                /// <para>Monitoring item description</para>
+                /// <para>The description of the monitoring metric.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Using Serverless Devs to deploy the infrastructure of project:get-userinfo-v1-infrastructure-as-template-project</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Monitoring item name</para>
+                /// <para>The name of the monitoring metric.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SendMessageCountPerInstance</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             }
 
             /// <summary>
-            /// <para>Current page number</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>Page size</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>Total record count</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         }
 
         /// <summary>
-        /// <para>Dynamic error code</para>
+        /// <para>The dynamic error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>InstanceId</para>
         /// </summary>
         [NameInMap("dynamicCode")]
         [Validation(Required=false)]
@@ -111,14 +111,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The dynamic error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>instanceId</para>
         /// </summary>
         [NameInMap("dynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>HTTP status code</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Error message</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The topic already exists.</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8B459455-4A35-5796-BA9D-98EF1AB9A931</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Whether the operation was successful</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

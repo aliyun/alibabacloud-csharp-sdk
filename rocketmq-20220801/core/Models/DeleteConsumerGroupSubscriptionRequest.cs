@@ -14,19 +14,17 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>TagA</para>
         /// </summary>
         [NameInMap("filterExpression")]
         [Validation(Required=false)]
         public string FilterExpression { get; set; }
 
         /// <summary>
-        /// <para>The type of the filter expression. Valid values:</para>
+        /// <para>The filter expression type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SQL: SQL filtering</description></item>
-        /// <item><description>TAG: tag filtering</description></item>
+        /// <item><description>SQL: SQL filtering.</description></item>
+        /// <item><description>TAG: Tag filtering.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

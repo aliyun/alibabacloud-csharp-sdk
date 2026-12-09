@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
 {
     public class GetTraceRequest : TeaModel {
         /// <summary>
-        /// <para>The end time, in YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The end time. Format: YYYY-MM-DD HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-09 09:00:00</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time, in YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The start time. Format: YYYY-MM-DD HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-05-10 10:42:11</para>

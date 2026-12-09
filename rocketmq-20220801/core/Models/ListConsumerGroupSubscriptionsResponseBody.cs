@@ -56,9 +56,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             /// <para>The filter expression.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>a &gt; 10 AND b = &quot;abc&quot;</para>
             /// </summary>
             [NameInMap("filterExpression")]
             [Validation(Required=false)]

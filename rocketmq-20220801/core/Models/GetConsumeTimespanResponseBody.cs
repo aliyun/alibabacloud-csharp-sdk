@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetConsumeTimespanResponseBodyData Data { get; set; }
         public class GetConsumeTimespanResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The last time the consumer group consumed a message from this topic.</para>
+            /// <para>The latest time when the current group consumed messages from the topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026400</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string ConsumerGroupId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rmq-cn-7e22ody****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The production time of the latest message in the topic.</para>
+            /// <para>The production time of the latest message currently stored in the topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026833</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? MaxTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The production time of the earliest message in the topic.</para>
+            /// <para>The production time of the earliest message currently stored in the topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026222</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
             public long? MinTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The topic to which the consumer group subscribes.</para>
+            /// <para>The topic to which the specified consumer group subscribes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>topic_test</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The dynamic error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>InstanceId</para>
         /// </summary>
         [NameInMap("dynamicCode")]
         [Validation(Required=false)]
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>The dynamic error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Sample error: The request parameters are invalid</para>
         /// </summary>
         [NameInMap("dynamicMessage")]
         [Validation(Required=false)]
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request. Use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. Each request ID is unique and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C115601B-8736-5BBF-AC99-7FEAE1245A80</para>

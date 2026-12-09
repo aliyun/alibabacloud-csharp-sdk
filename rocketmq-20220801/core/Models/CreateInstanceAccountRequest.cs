@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Demo@123456</para>
         /// </summary>
         [NameInMap("password")]
         [Validation(Required=false)]
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demouser</para>
         /// </summary>
         [NameInMap("username")]
         [Validation(Required=false)]

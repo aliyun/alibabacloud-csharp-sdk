@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "RocketMQ";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -327,152 +330,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateAgentConversationResponse
-        /// </returns>
-        public CreateAgentConversationResponse CreateAgentConversationWithOptions(CreateAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InitialMessage))
-            {
-                body["initialMessage"] = request.InitialMessage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
-            {
-                body["title"] = request.Title;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "CreateAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<CreateAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateAgentConversationResponse
-        /// </returns>
-        public async Task<CreateAgentConversationResponse> CreateAgentConversationWithOptionsAsync(CreateAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InitialMessage))
-            {
-                body["initialMessage"] = request.InitialMessage;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
-            {
-                body["title"] = request.Title;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "CreateAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<CreateAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateAgentConversationResponse
-        /// </returns>
-        public CreateAgentConversationResponse CreateAgentConversation(CreateAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return CreateAgentConversationWithOptions(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateAgentConversationResponse
-        /// </returns>
-        public async Task<CreateAgentConversationResponse> CreateAgentConversationAsync(CreateAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await CreateAgentConversationWithOptionsAsync(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Creates a consumer group (ConsumerGroup) for ApsaraMQ for RocketMQ. A consumer group is a load balancing group in ApsaraMQ for RocketMQ that contains multiple consumers with consistent consumption behavior. Consumers must subscribe to related topics by specifying a consumer group to implement message subscription.</para>
         /// </summary>
         /// 
@@ -682,6 +539,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Creates a backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</para>
+        /// <h2>Preparations before invoking</h2>
+        /// <list type="bullet">
+        /// <item><description>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</description></item>
+        /// <item><description>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</description></item>
+        /// <item><description>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+        /// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateDisasterRecoveryPlanRequest
         /// </param>
@@ -747,6 +616,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Creates a backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</para>
+        /// <h2>Preparations before invoking</h2>
+        /// <list type="bullet">
+        /// <item><description>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</description></item>
+        /// <item><description>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</description></item>
+        /// <item><description>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+        /// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDisasterRecoveryPlanRequest
@@ -814,6 +695,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Creates a backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</para>
+        /// <h2>Preparations before invoking</h2>
+        /// <list type="bullet">
+        /// <item><description>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</description></item>
+        /// <item><description>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</description></item>
+        /// <item><description>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+        /// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateDisasterRecoveryPlanRequest
         /// </param>
@@ -832,6 +725,18 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Creates a backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</para>
+        /// <h2>Preparations before invoking</h2>
+        /// <list type="bullet">
+        /// <item><description>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</description></item>
+        /// <item><description>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</description></item>
+        /// <item><description>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+        /// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDisasterRecoveryPlanRequest
@@ -855,7 +760,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -974,7 +879,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1093,7 +998,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1119,7 +1024,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1447,172 +1352,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateInstanceInspectionResponse
-        /// </returns>
-        public CreateInstanceInspectionResponse CreateInstanceInspectionWithOptions(string instanceId, CreateInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
-            {
-                body["items"] = request.Items;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceScope))
-            {
-                body["resourceScope"] = request.ResourceScope;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schedule))
-            {
-                body["schedule"] = request.Schedule;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "CreateInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<CreateInstanceInspectionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateInstanceInspectionResponse
-        /// </returns>
-        public async Task<CreateInstanceInspectionResponse> CreateInstanceInspectionWithOptionsAsync(string instanceId, CreateInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
-            {
-                body["items"] = request.Items;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceScope))
-            {
-                body["resourceScope"] = request.ResourceScope;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schedule))
-            {
-                body["schedule"] = request.Schedule;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "CreateInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<CreateInstanceInspectionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateInstanceInspectionResponse
-        /// </returns>
-        public CreateInstanceInspectionResponse CreateInstanceInspection(string instanceId, CreateInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return CreateInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>创建实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// CreateInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// CreateInstanceInspectionResponse
-        /// </returns>
-        public async Task<CreateInstanceInspectionResponse> CreateInstanceInspectionAsync(string instanceId, CreateInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await CreateInstanceInspectionWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Creates an IP address whitelist for access control.</para>
         /// </summary>
         /// 
@@ -1897,124 +1636,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>删除 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteAgentConversationResponse
-        /// </returns>
-        public DeleteAgentConversationResponse DeleteAgentConversationWithOptions(string conversationId, DeleteAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "DeleteAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "DELETE",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<DeleteAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>删除 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteAgentConversationResponse
-        /// </returns>
-        public async Task<DeleteAgentConversationResponse> DeleteAgentConversationWithOptionsAsync(string conversationId, DeleteAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "DeleteAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "DELETE",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<DeleteAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>删除 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteAgentConversationResponse
-        /// </returns>
-        public DeleteAgentConversationResponse DeleteAgentConversation(string conversationId, DeleteAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DeleteAgentConversationWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>删除 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteAgentConversationResponse
-        /// </returns>
-        public async Task<DeleteAgentConversationResponse> DeleteAgentConversationAsync(string conversationId, DeleteAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DeleteAgentConversationWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Deletes a specified consumer group.</para>
         /// </summary>
         /// 
@@ -2149,7 +1770,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the subscription of a consumer group.</para>
+        /// <para>Deletes a consumer group subscription.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2203,7 +1824,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the subscription of a consumer group.</para>
+        /// <para>Deletes a consumer group subscription.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2257,7 +1878,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the subscription of a consumer group.</para>
+        /// <para>Deletes a consumer group subscription.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2276,7 +1897,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the subscription of a consumer group.</para>
+        /// <para>Deletes a consumer group subscription.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2505,11 +2126,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
-        /// <item><description>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</description></item>
+        /// <item><description>An instance cannot be recovered after it is deleted. Proceed with caution.</description></item>
+        /// <item><description>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2552,11 +2173,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
-        /// <item><description>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</description></item>
+        /// <item><description>An instance cannot be recovered after it is deleted. Proceed with caution.</description></item>
+        /// <item><description>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2599,11 +2220,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
-        /// <item><description>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</description></item>
+        /// <item><description>An instance cannot be recovered after it is deleted. Proceed with caution.</description></item>
+        /// <item><description>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2625,11 +2246,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
-        /// <item><description>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</description></item>
+        /// <item><description>An instance cannot be recovered after it is deleted. Proceed with caution.</description></item>
+        /// <item><description>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2747,7 +2368,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the permissions of a specified account for a specified resource in a specified instance.</para>
+        /// <para>Revokes the permissions of a specified account for specified resources under a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2797,7 +2418,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the permissions of a specified account for a specified resource in a specified instance.</para>
+        /// <para>Revokes the permissions of a specified account for specified resources under a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2847,7 +2468,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the permissions of a specified account for a specified resource in a specified instance.</para>
+        /// <para>Revokes the permissions of a specified account for specified resources under a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2866,7 +2487,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the permissions of a specified account for a specified resource in a specified instance.</para>
+        /// <para>Revokes the permissions of a specified account for specified resources under a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2885,137 +2506,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>关闭实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteInstanceInspectionResponse
-        /// </returns>
-        public DeleteInstanceInspectionResponse DeleteInstanceInspectionWithOptions(string instanceId, DeleteInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "DeleteInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "DELETE",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<DeleteInstanceInspectionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>关闭实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteInstanceInspectionResponse
-        /// </returns>
-        public async Task<DeleteInstanceInspectionResponse> DeleteInstanceInspectionWithOptionsAsync(string instanceId, DeleteInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "DeleteInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "DELETE",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<DeleteInstanceInspectionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>关闭实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteInstanceInspectionResponse
-        /// </returns>
-        public DeleteInstanceInspectionResponse DeleteInstanceInspection(string instanceId, DeleteInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return DeleteInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>关闭实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// DeleteInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// DeleteInstanceInspectionResponse
-        /// </returns>
-        public async Task<DeleteInstanceInspectionResponse> DeleteInstanceInspectionAsync(string instanceId, DeleteInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await DeleteInstanceInspectionWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Deletes a specified global IP whitelist under a specified instance.</para>
+        /// <para>Deletes a specified global IP whitelist for a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3071,7 +2562,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified global IP whitelist under a specified instance.</para>
+        /// <para>Deletes a specified global IP whitelist for a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3127,7 +2618,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified global IP whitelist under a specified instance.</para>
+        /// <para>Deletes a specified global IP whitelist for a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3146,7 +2637,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified global IP whitelist under a specified instance.</para>
+        /// <para>Deletes a specified global IP whitelist for a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3287,8 +2778,22 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a specified operation on a specified migration task.</para>
+        /// <para>Executes a specified operation on a specified migration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Executes a specified migration operation on a specified migration task.</para>
+        /// <h2>Preparations</h2>
+        /// <list type="bullet">
+        /// <item><description>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</description></item>
+        /// <item><description>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</description></item>
+        /// <item><description>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</description></item>
+        /// <item><description>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</description></item>
+        /// <item><description>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</description></item>
+        /// <item><description>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteMigrationOperationRequest
@@ -3339,8 +2844,22 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a specified operation on a specified migration task.</para>
+        /// <para>Executes a specified operation on a specified migration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Executes a specified migration operation on a specified migration task.</para>
+        /// <h2>Preparations</h2>
+        /// <list type="bullet">
+        /// <item><description>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</description></item>
+        /// <item><description>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</description></item>
+        /// <item><description>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</description></item>
+        /// <item><description>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</description></item>
+        /// <item><description>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</description></item>
+        /// <item><description>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteMigrationOperationRequest
@@ -3391,8 +2910,22 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a specified operation on a specified migration task.</para>
+        /// <para>Executes a specified operation on a specified migration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Executes a specified migration operation on a specified migration task.</para>
+        /// <h2>Preparations</h2>
+        /// <list type="bullet">
+        /// <item><description>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</description></item>
+        /// <item><description>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</description></item>
+        /// <item><description>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</description></item>
+        /// <item><description>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</description></item>
+        /// <item><description>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</description></item>
+        /// <item><description>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteMigrationOperationRequest
@@ -3410,8 +2943,22 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a specified operation on a specified migration task.</para>
+        /// <para>Executes a specified operation on a specified migration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Executes a specified migration operation on a specified migration task.</para>
+        /// <h2>Preparations</h2>
+        /// <list type="bullet">
+        /// <item><description>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</description></item>
+        /// <item><description>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</description></item>
+        /// <item><description>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</description></item>
+        /// <item><description>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</description></item>
+        /// <item><description>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</description></item>
+        /// <item><description>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ExecuteMigrationOperationRequest
@@ -3559,393 +3106,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询 Agent 诊断会话详情</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationResponse
-        /// </returns>
-        public GetAgentConversationResponse GetAgentConversationWithOptions(string conversationId, GetAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话详情</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationResponse
-        /// </returns>
-        public async Task<GetAgentConversationResponse> GetAgentConversationWithOptionsAsync(string conversationId, GetAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话详情</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationResponse
-        /// </returns>
-        public GetAgentConversationResponse GetAgentConversation(string conversationId, GetAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetAgentConversationWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话详情</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationResponse
-        /// </returns>
-        public async Task<GetAgentConversationResponse> GetAgentConversationAsync(string conversationId, GetAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetAgentConversationWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>订阅 Agent 诊断会话事件</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationEventsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationEventsResponse
-        /// </returns>
-        public GetAgentConversationEventsResponse GetAgentConversationEventsWithOptions(string conversationId, GetAgentConversationEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.After))
-            {
-                query["after"] = request.After;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversationEvents",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/events",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "string",
-            };
-            return TeaModel.ToObject<GetAgentConversationEventsResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>订阅 Agent 诊断会话事件</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationEventsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationEventsResponse
-        /// </returns>
-        public async Task<GetAgentConversationEventsResponse> GetAgentConversationEventsWithOptionsAsync(string conversationId, GetAgentConversationEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.After))
-            {
-                query["after"] = request.After;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversationEvents",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/events",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "string",
-            };
-            return TeaModel.ToObject<GetAgentConversationEventsResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>订阅 Agent 诊断会话事件</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationEventsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationEventsResponse
-        /// </returns>
-        public GetAgentConversationEventsResponse GetAgentConversationEvents(string conversationId, GetAgentConversationEventsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetAgentConversationEventsWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>订阅 Agent 诊断会话事件</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationEventsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationEventsResponse
-        /// </returns>
-        public async Task<GetAgentConversationEventsResponse> GetAgentConversationEventsAsync(string conversationId, GetAgentConversationEventsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetAgentConversationEventsWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话时间线</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationTimelineRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationTimelineResponse
-        /// </returns>
-        public GetAgentConversationTimelineResponse GetAgentConversationTimelineWithOptions(string conversationId, GetAgentConversationTimelineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.After))
-            {
-                query["after"] = request.After;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeImageData))
-            {
-                query["includeImageData"] = request.IncludeImageData;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversationTimeline",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/timeline",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetAgentConversationTimelineResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话时间线</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationTimelineRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationTimelineResponse
-        /// </returns>
-        public async Task<GetAgentConversationTimelineResponse> GetAgentConversationTimelineWithOptionsAsync(string conversationId, GetAgentConversationTimelineRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.After))
-            {
-                query["after"] = request.After;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeImageData))
-            {
-                query["includeImageData"] = request.IncludeImageData;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetAgentConversationTimeline",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/timeline",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetAgentConversationTimelineResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话时间线</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationTimelineRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationTimelineResponse
-        /// </returns>
-        public GetAgentConversationTimelineResponse GetAgentConversationTimeline(string conversationId, GetAgentConversationTimelineRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetAgentConversationTimelineWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话时间线</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetAgentConversationTimelineRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetAgentConversationTimelineResponse
-        /// </returns>
-        public async Task<GetAgentConversationTimelineResponse> GetAgentConversationTimelineAsync(string conversationId, GetAgentConversationTimelineRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetAgentConversationTimelineWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Queries the time range in which a consumer offset can be reset for a topic.</para>
+        /// <para>Queries the resettable time range for a topic.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3981,7 +3142,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range in which a consumer offset can be reset for a topic.</para>
+        /// <para>Queries the resettable time range for a topic.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4017,7 +3178,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range in which a consumer offset can be reset for a topic.</para>
+        /// <para>Queries the resettable time range for a topic.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4032,7 +3193,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range in which a consumer offset can be reset for a topic.</para>
+        /// <para>Queries the resettable time range for a topic.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4315,7 +3476,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subscriptions of a consumer group.</para>
+        /// <para>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4351,7 +3512,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subscriptions of a consumer group.</para>
+        /// <para>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4387,7 +3548,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subscriptions of a consumer group.</para>
+        /// <para>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4402,7 +3563,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subscriptions of a consumer group.</para>
+        /// <para>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4654,7 +3815,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</para>
+        /// <para>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -4695,7 +3856,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</para>
+        /// <para>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -4736,7 +3897,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</para>
+        /// <para>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</para>
         /// </description>
         /// 
         /// <returns>
@@ -4756,7 +3917,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</para>
+        /// <para>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</para>
         /// </description>
         /// 
         /// <returns>
@@ -4777,7 +3938,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4820,7 +3981,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4863,7 +4024,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4885,7 +4046,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></para>
+        /// <para>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5165,384 +4326,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetInstanceAclWithOptionsAsync(instanceId, username, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionResponse
-        /// </returns>
-        public GetInstanceInspectionResponse GetInstanceInspectionWithOptions(string instanceId, GetInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionResponse> GetInstanceInspectionWithOptionsAsync(string instanceId, GetInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionResponse
-        /// </returns>
-        public GetInstanceInspectionResponse GetInstanceInspection(string instanceId, GetInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionResponse> GetInstanceInspectionAsync(string instanceId, GetInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetInstanceInspectionWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例风险诊断报告</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionReportRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionReportResponse
-        /// </returns>
-        public GetInstanceInspectionReportResponse GetInstanceInspectionReportWithOptions(string reportId, GetInstanceInspectionReportRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspectionReport",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/reports/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(reportId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionReportResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例风险诊断报告</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionReportRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionReportResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionReportResponse> GetInstanceInspectionReportWithOptionsAsync(string reportId, GetInstanceInspectionReportRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspectionReport",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/reports/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(reportId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionReportResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例风险诊断报告</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionReportRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionReportResponse
-        /// </returns>
-        public GetInstanceInspectionReportResponse GetInstanceInspectionReport(string reportId, GetInstanceInspectionReportRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetInstanceInspectionReportWithOptions(reportId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例风险诊断报告</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionReportRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionReportResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionReportResponse> GetInstanceInspectionReportAsync(string reportId, GetInstanceInspectionReportRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetInstanceInspectionReportWithOptionsAsync(reportId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检结果</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRunRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionRunResponse
-        /// </returns>
-        public GetInstanceInspectionRunResponse GetInstanceInspectionRunWithOptions(string instanceId, string runId, GetInstanceInspectionRunRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspectionRun",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(runId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionRunResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检结果</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRunRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionRunResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionRunResponse> GetInstanceInspectionRunWithOptionsAsync(string instanceId, string runId, GetInstanceInspectionRunRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "GetInstanceInspectionRun",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(runId),
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<GetInstanceInspectionRunResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检结果</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRunRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionRunResponse
-        /// </returns>
-        public GetInstanceInspectionRunResponse GetInstanceInspectionRun(string instanceId, string runId, GetInstanceInspectionRunRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetInstanceInspectionRunWithOptions(instanceId, runId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检结果</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// GetInstanceInspectionRunRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// GetInstanceInspectionRunResponse
-        /// </returns>
-        public async Task<GetInstanceInspectionRunResponse> GetInstanceInspectionRunAsync(string instanceId, string runId, GetInstanceInspectionRunRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetInstanceInspectionRunWithOptionsAsync(instanceId, runId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5893,7 +4676,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the message trace for a specified message in a specified topic.</para>
+        /// <para>Retrieves the message trace of a specified message in a specified topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5943,7 +4726,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the message trace for a specified message in a specified topic.</para>
+        /// <para>Retrieves the message trace of a specified message in a specified topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5993,7 +4776,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the message trace for a specified message in a specified topic.</para>
+        /// <para>Retrieves the message trace of a specified message in a specified topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6012,7 +4795,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the message trace for a specified message in a specified topic.</para>
+        /// <para>Retrieves the message trace of a specified message in a specified topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6027,160 +4810,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetTraceWithOptionsAsync(instanceId, topicName, messageId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListAgentConversationsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListAgentConversationsResponse
-        /// </returns>
-        public ListAgentConversationsResponse ListAgentConversationsWithOptions(ListAgentConversationsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Purpose))
-            {
-                query["purpose"] = request.Purpose;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Q))
-            {
-                query["q"] = request.Q;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListAgentConversations",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListAgentConversationsResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListAgentConversationsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListAgentConversationsResponse
-        /// </returns>
-        public async Task<ListAgentConversationsResponse> ListAgentConversationsWithOptionsAsync(ListAgentConversationsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Purpose))
-            {
-                query["purpose"] = request.Purpose;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Q))
-            {
-                query["q"] = request.Q;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListAgentConversations",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListAgentConversationsResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListAgentConversationsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListAgentConversationsResponse
-        /// </returns>
-        public ListAgentConversationsResponse ListAgentConversations(ListAgentConversationsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListAgentConversationsWithOptions(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询 Agent 诊断会话列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListAgentConversationsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListAgentConversationsResponse
-        /// </returns>
-        public async Task<ListAgentConversationsResponse> ListAgentConversationsAsync(ListAgentConversationsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListAgentConversationsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6729,12 +5358,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer offset synchronization checkpoints.</para>
+        /// <para>Queries the consumer offset synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</para>
+        /// <para>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+        /// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6792,12 +5422,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer offset synchronization checkpoints.</para>
+        /// <para>Queries the consumer offset synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</para>
+        /// <para>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+        /// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6855,12 +5486,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer offset synchronization checkpoints.</para>
+        /// <para>Queries the consumer offset synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</para>
+        /// <para>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+        /// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6879,12 +5511,13 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of consumer offset synchronization checkpoints.</para>
+        /// <para>Queries the consumer offset synchronization list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</para>
+        /// <para>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+        /// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7211,152 +5844,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询巡检模板列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInspectionTemplatesRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInspectionTemplatesResponse
-        /// </returns>
-        public ListInspectionTemplatesResponse ListInspectionTemplatesWithOptions(ListInspectionTemplatesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInspectionTemplates",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/templates",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInspectionTemplatesResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检模板列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInspectionTemplatesRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInspectionTemplatesResponse
-        /// </returns>
-        public async Task<ListInspectionTemplatesResponse> ListInspectionTemplatesWithOptionsAsync(ListInspectionTemplatesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInspectionTemplates",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/templates",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInspectionTemplatesResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检模板列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInspectionTemplatesRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInspectionTemplatesResponse
-        /// </returns>
-        public ListInspectionTemplatesResponse ListInspectionTemplates(ListInspectionTemplatesRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListInspectionTemplatesWithOptions(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检模板列表</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInspectionTemplatesRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInspectionTemplatesResponse
-        /// </returns>
-        public async Task<ListInspectionTemplatesResponse> ListInspectionTemplatesAsync(ListInspectionTemplatesRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListInspectionTemplatesWithOptionsAsync(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Retrieves the access accounts for a specified instance.</para>
         /// </summary>
         /// 
@@ -7661,516 +6148,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListInstanceAclWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检项关联资源</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionResourcesRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionResourcesResponse
-        /// </returns>
-        public ListInstanceInspectionResourcesResponse ListInstanceInspectionResourcesWithOptions(string instanceId, ListInstanceInspectionResourcesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RunId))
-            {
-                query["runId"] = request.RunId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
-            {
-                query["templateCode"] = request.TemplateCode;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspectionResources",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/resources",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionResourcesResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检项关联资源</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionResourcesRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionResourcesResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionResourcesResponse> ListInstanceInspectionResourcesWithOptionsAsync(string instanceId, ListInstanceInspectionResourcesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RunId))
-            {
-                query["runId"] = request.RunId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
-            {
-                query["templateCode"] = request.TemplateCode;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspectionResources",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/resources",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionResourcesResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检项关联资源</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionResourcesRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionResourcesResponse
-        /// </returns>
-        public ListInstanceInspectionResourcesResponse ListInstanceInspectionResources(string instanceId, ListInstanceInspectionResourcesRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListInstanceInspectionResourcesWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询巡检项关联资源</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionResourcesRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionResourcesResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionResourcesResponse> ListInstanceInspectionResourcesAsync(string instanceId, ListInstanceInspectionResourcesRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListInstanceInspectionResourcesWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检历史</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionRunsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionRunsResponse
-        /// </returns>
-        public ListInstanceInspectionRunsResponse ListInstanceInspectionRunsWithOptions(string instanceId, ListInstanceInspectionRunsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
-            {
-                query["endTime"] = request.EndTime;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportStatus))
-            {
-                query["reportStatus"] = request.ReportStatus;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Result))
-            {
-                query["result"] = request.Result;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
-            {
-                query["sortBy"] = request.SortBy;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
-            {
-                query["startTime"] = request.StartTime;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
-            {
-                query["status"] = request.Status;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
-            {
-                query["templateCode"] = request.TemplateCode;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspectionRuns",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionRunsResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检历史</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionRunsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionRunsResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionRunsResponse> ListInstanceInspectionRunsWithOptionsAsync(string instanceId, ListInstanceInspectionRunsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
-            {
-                query["endTime"] = request.EndTime;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportStatus))
-            {
-                query["reportStatus"] = request.ReportStatus;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Result))
-            {
-                query["result"] = request.Result;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
-            {
-                query["sortBy"] = request.SortBy;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
-            {
-                query["startTime"] = request.StartTime;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
-            {
-                query["status"] = request.Status;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
-            {
-                query["templateCode"] = request.TemplateCode;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspectionRuns",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionRunsResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检历史</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionRunsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionRunsResponse
-        /// </returns>
-        public ListInstanceInspectionRunsResponse ListInstanceInspectionRuns(string instanceId, ListInstanceInspectionRunsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListInstanceInspectionRunsWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>查询实例巡检历史</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionRunsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionRunsResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionRunsResponse> ListInstanceInspectionRunsAsync(string instanceId, ListInstanceInspectionRunsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListInstanceInspectionRunsWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>分页查询已配置的实例诊断；仅返回配置摘要</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionsResponse
-        /// </returns>
-        public ListInstanceInspectionsResponse ListInstanceInspectionsWithOptions(ListInstanceInspectionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspections",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionsResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>分页查询已配置的实例诊断；仅返回配置摘要</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionsRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionsResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionsResponse> ListInstanceInspectionsWithOptionsAsync(ListInstanceInspectionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
-            {
-                query["maxResults"] = request.MaxResults;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
-            {
-                query["nextToken"] = request.NextToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListInstanceInspections",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListInstanceInspectionsResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>分页查询已配置的实例诊断；仅返回配置摘要</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionsResponse
-        /// </returns>
-        public ListInstanceInspectionsResponse ListInstanceInspections(ListInstanceInspectionsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListInstanceInspectionsWithOptions(request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>分页查询已配置的实例诊断；仅返回配置摘要</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// ListInstanceInspectionsRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListInstanceInspectionsResponse
-        /// </returns>
-        public async Task<ListInstanceInspectionsResponse> ListInstanceInspectionsAsync(ListInstanceInspectionsRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListInstanceInspectionsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8725,7 +6702,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Monitoring Items List</para>
+        /// <para>Queries monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8775,7 +6752,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Monitoring Items List</para>
+        /// <para>Queries monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8825,7 +6802,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Monitoring Items List</para>
+        /// <para>Queries monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8844,7 +6821,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Monitoring Items List</para>
+        /// <para>Queries monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9061,7 +7038,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Queries migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9123,7 +7100,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Queries migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9185,7 +7162,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Queries migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9204,7 +7181,7 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Queries migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10087,474 +8064,22 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>响应 Agent 诊断交互</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RespondAgentConversationActionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// RespondAgentConversationActionResponse
-        /// </returns>
-        public RespondAgentConversationActionResponse RespondAgentConversationActionWithOptions(string conversationId, string actionId, RespondAgentConversationActionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Answers))
-            {
-                body["answers"] = request.Answers;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Decision))
-            {
-                body["decision"] = request.Decision;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Note))
-            {
-                body["note"] = request.Note;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "RespondAgentConversationAction",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(actionId) + "/respond",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<RespondAgentConversationActionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>响应 Agent 诊断交互</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RespondAgentConversationActionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// RespondAgentConversationActionResponse
-        /// </returns>
-        public async Task<RespondAgentConversationActionResponse> RespondAgentConversationActionWithOptionsAsync(string conversationId, string actionId, RespondAgentConversationActionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Answers))
-            {
-                body["answers"] = request.Answers;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Decision))
-            {
-                body["decision"] = request.Decision;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Note))
-            {
-                body["note"] = request.Note;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "RespondAgentConversationAction",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(actionId) + "/respond",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<RespondAgentConversationActionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>响应 Agent 诊断交互</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RespondAgentConversationActionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// RespondAgentConversationActionResponse
-        /// </returns>
-        public RespondAgentConversationActionResponse RespondAgentConversationAction(string conversationId, string actionId, RespondAgentConversationActionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return RespondAgentConversationActionWithOptions(conversationId, actionId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>响应 Agent 诊断交互</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RespondAgentConversationActionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// RespondAgentConversationActionResponse
-        /// </returns>
-        public async Task<RespondAgentConversationActionResponse> RespondAgentConversationActionAsync(string conversationId, string actionId, RespondAgentConversationActionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await RespondAgentConversationActionWithOptionsAsync(conversationId, actionId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>立即执行实例巡检</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RunInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// RunInstanceInspectionResponse
-        /// </returns>
-        public RunInstanceInspectionResponse RunInstanceInspectionWithOptions(string instanceId, RunInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemOverrides))
-            {
-                body["itemOverrides"] = request.ItemOverrides;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "RunInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<RunInstanceInspectionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>立即执行实例巡检</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RunInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// RunInstanceInspectionResponse
-        /// </returns>
-        public async Task<RunInstanceInspectionResponse> RunInstanceInspectionWithOptionsAsync(string instanceId, RunInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemOverrides))
-            {
-                body["itemOverrides"] = request.ItemOverrides;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "RunInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/runs",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<RunInstanceInspectionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>立即执行实例巡检</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RunInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// RunInstanceInspectionResponse
-        /// </returns>
-        public RunInstanceInspectionResponse RunInstanceInspection(string instanceId, RunInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return RunInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>立即执行实例巡检</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// RunInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// RunInstanceInspectionResponse
-        /// </returns>
-        public async Task<RunInstanceInspectionResponse> RunInstanceInspectionAsync(string instanceId, RunInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await RunInstanceInspectionWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>发送 Agent 诊断消息</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SendAgentConversationMessageRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SendAgentConversationMessageResponse
-        /// </returns>
-        public SendAgentConversationMessageResponse SendAgentConversationMessageWithOptions(string conversationId, SendAgentConversationMessageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attachments))
-            {
-                body["attachments"] = request.Attachments;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientContext))
-            {
-                body["clientContext"] = request.ClientContext;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Images))
-            {
-                body["images"] = request.Images;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
-            {
-                body["message"] = request.Message;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageType))
-            {
-                body["messageType"] = request.MessageType;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TicketRequestId))
-            {
-                body["ticketRequestId"] = request.TicketRequestId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SendAgentConversationMessage",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/messages",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "string",
-            };
-            return TeaModel.ToObject<SendAgentConversationMessageResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>发送 Agent 诊断消息</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SendAgentConversationMessageRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SendAgentConversationMessageResponse
-        /// </returns>
-        public async Task<SendAgentConversationMessageResponse> SendAgentConversationMessageWithOptionsAsync(string conversationId, SendAgentConversationMessageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Attachments))
-            {
-                body["attachments"] = request.Attachments;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientContext))
-            {
-                body["clientContext"] = request.ClientContext;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Images))
-            {
-                body["images"] = request.Images;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
-            {
-                body["message"] = request.Message;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageType))
-            {
-                body["messageType"] = request.MessageType;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TicketRequestId))
-            {
-                body["ticketRequestId"] = request.TicketRequestId;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SendAgentConversationMessage",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/messages",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "string",
-            };
-            return TeaModel.ToObject<SendAgentConversationMessageResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>发送 Agent 诊断消息</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SendAgentConversationMessageRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SendAgentConversationMessageResponse
-        /// </returns>
-        public SendAgentConversationMessageResponse SendAgentConversationMessage(string conversationId, SendAgentConversationMessageRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return SendAgentConversationMessageWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>发送 Agent 诊断消息</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SendAgentConversationMessageRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SendAgentConversationMessageResponse
-        /// </returns>
-        public async Task<SendAgentConversationMessageResponse> SendAgentConversationMessageAsync(string conversationId, SendAgentConversationMessageRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await SendAgentConversationMessageWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Starts a topic mapping of a Global Replicator task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下步骤，并保证资源状态可用：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</description></item>
+        /// <item><description>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+        /// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -10592,6 +8117,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Starts a topic mapping of a Global Replicator task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下步骤，并保证资源状态可用：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</description></item>
+        /// <item><description>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+        /// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -10628,6 +8167,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Starts a topic mapping of a Global Replicator task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下步骤，并保证资源状态可用：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</description></item>
+        /// <item><description>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+        /// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <returns>
         /// StartDisasterRecoveryItemResponse
         /// </returns>
@@ -10643,6 +8196,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Starts a topic mapping of a Global Replicator task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下步骤，并保证资源状态可用：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</description></item>
+        /// <item><description>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+        /// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <returns>
         /// StartDisasterRecoveryItemResponse
         /// </returns>
@@ -10651,262 +8218,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await StartDisasterRecoveryItemWithOptionsAsync(planId, itemId, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>引导 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SteerAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SteerAgentConversationResponse
-        /// </returns>
-        public SteerAgentConversationResponse SteerAgentConversationWithOptions(string conversationId, SteerAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommandId))
-            {
-                body["commandId"] = request.CommandId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
-            {
-                body["message"] = request.Message;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SteerAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/steer",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<SteerAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>引导 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SteerAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// SteerAgentConversationResponse
-        /// </returns>
-        public async Task<SteerAgentConversationResponse> SteerAgentConversationWithOptionsAsync(string conversationId, SteerAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommandId))
-            {
-                body["commandId"] = request.CommandId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
-            {
-                body["message"] = request.Message;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "SteerAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/steer",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<SteerAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>引导 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SteerAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SteerAgentConversationResponse
-        /// </returns>
-        public SteerAgentConversationResponse SteerAgentConversation(string conversationId, SteerAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return SteerAgentConversationWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>引导 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// SteerAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// SteerAgentConversationResponse
-        /// </returns>
-        public async Task<SteerAgentConversationResponse> SteerAgentConversationAsync(string conversationId, SteerAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await SteerAgentConversationWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>停止 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// StopAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// StopAgentConversationResponse
-        /// </returns>
-        public StopAgentConversationResponse StopAgentConversationWithOptions(string conversationId, StopAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "StopAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/stop",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<StopAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>停止 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// StopAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// StopAgentConversationResponse
-        /// </returns>
-        public async Task<StopAgentConversationResponse> StopAgentConversationWithOptionsAsync(string conversationId, StopAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "StopAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/actions/stop",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<StopAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>停止 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// StopAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// StopAgentConversationResponse
-        /// </returns>
-        public StopAgentConversationResponse StopAgentConversation(string conversationId, StopAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return StopAgentConversationWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>停止 Agent 诊断会话执行</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// StopAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// StopAgentConversationResponse
-        /// </returns>
-        public async Task<StopAgentConversationResponse> StopAgentConversationAsync(string conversationId, StopAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await StopAgentConversationWithOptionsAsync(conversationId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -11016,6 +8327,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Synchronize Disaster Recovery Plan Consumption Progress</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>将指定消费进度检查点同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下链路，并保证相关资源未被删除：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</description></item>
+        /// <item><description>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+        /// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -11051,6 +8376,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Synchronize Disaster Recovery Plan Consumption Progress</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>将指定消费进度检查点同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下链路，并保证相关资源未被删除：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</description></item>
+        /// <item><description>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+        /// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -11088,6 +8427,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Synchronize Disaster Recovery Plan Consumption Progress</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>将指定消费进度检查点同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下链路，并保证相关资源未被删除：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</description></item>
+        /// <item><description>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+        /// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <returns>
         /// SyncDisasterRecoveryCheckpointResponse
         /// </returns>
@@ -11102,6 +8455,20 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Synchronize Disaster Recovery Plan Consumption Progress</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>将指定消费进度检查点同步到目标实例。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>调用前需完成以下链路，并保证相关资源未被删除：</para>
+        /// <ol>
+        /// <item><description>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</description></item>
+        /// <item><description>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</description></item>
+        /// <item><description>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</description></item>
+        /// <item><description>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+        /// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <returns>
         /// SyncDisasterRecoveryCheckpointResponse
@@ -11431,274 +8798,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>重命名 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationResponse
-        /// </returns>
-        public UpdateAgentConversationResponse UpdateAgentConversationWithOptions(string conversationId, UpdateAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
-            {
-                body["title"] = request.Title;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "PATCH",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateAgentConversationResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>重命名 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationResponse
-        /// </returns>
-        public async Task<UpdateAgentConversationResponse> UpdateAgentConversationWithOptionsAsync(string conversationId, UpdateAgentConversationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
-            {
-                body["title"] = request.Title;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateAgentConversation",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId),
-                Method = "PATCH",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateAgentConversationResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>重命名 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationResponse
-        /// </returns>
-        public UpdateAgentConversationResponse UpdateAgentConversation(string conversationId, UpdateAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UpdateAgentConversationWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>重命名 Agent 诊断会话</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationResponse
-        /// </returns>
-        public async Task<UpdateAgentConversationResponse> UpdateAgentConversationAsync(string conversationId, UpdateAgentConversationRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UpdateAgentConversationWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>更新 Agent 诊断会话分享范围</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationShareScopeRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationShareScopeResponse
-        /// </returns>
-        public UpdateAgentConversationShareScopeResponse UpdateAgentConversationShareScopeWithOptions(string conversationId, UpdateAgentConversationShareScopeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShareScope))
-            {
-                body["shareScope"] = request.ShareScope;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateAgentConversationShareScope",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/share-scope",
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateAgentConversationShareScopeResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>更新 Agent 诊断会话分享范围</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationShareScopeRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationShareScopeResponse
-        /// </returns>
-        public async Task<UpdateAgentConversationShareScopeResponse> UpdateAgentConversationShareScopeWithOptionsAsync(string conversationId, UpdateAgentConversationShareScopeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShareScope))
-            {
-                body["shareScope"] = request.ShareScope;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateAgentConversationShareScope",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/share-scope",
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateAgentConversationShareScopeResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>更新 Agent 诊断会话分享范围</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationShareScopeRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationShareScopeResponse
-        /// </returns>
-        public UpdateAgentConversationShareScopeResponse UpdateAgentConversationShareScope(string conversationId, UpdateAgentConversationShareScopeRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UpdateAgentConversationShareScopeWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>更新 Agent 诊断会话分享范围</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateAgentConversationShareScopeRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateAgentConversationShareScopeResponse
-        /// </returns>
-        public async Task<UpdateAgentConversationShareScopeResponse> UpdateAgentConversationShareScopeAsync(string conversationId, UpdateAgentConversationShareScopeRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UpdateAgentConversationShareScopeWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Updates the basic information and consumption retry policy of a consumer group.</para>
         /// </summary>
         /// 
@@ -11884,6 +8983,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Updates a topic mapping in a global message backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新备份计划中的备份映射任务（例如主题映射列表）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateDisasterRecoveryItemRequest
         /// </param>
@@ -11929,6 +9033,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Updates a topic mapping in a global message backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新备份计划中的备份映射任务（例如主题映射列表）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateDisasterRecoveryItemRequest
@@ -11976,6 +9085,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Updates a topic mapping in a global message backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新备份计划中的备份映射任务（例如主题映射列表）。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateDisasterRecoveryItemRequest
         /// </param>
@@ -11994,6 +9108,11 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Updates a topic mapping in a global message backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>更新备份计划中的备份映射任务（例如主题映射列表）。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateDisasterRecoveryItemRequest
@@ -12679,180 +9798,6 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateInstanceInspectionResponse
-        /// </returns>
-        public UpdateInstanceInspectionResponse UpdateInstanceInspectionWithOptions(string instanceId, UpdateInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
-            {
-                body["items"] = request.Items;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceScope))
-            {
-                body["resourceScope"] = request.ResourceScope;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Revision))
-            {
-                body["revision"] = request.Revision;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schedule))
-            {
-                body["schedule"] = request.Schedule;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateInstanceInspectionResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>修改实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateInstanceInspectionRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateInstanceInspectionResponse
-        /// </returns>
-        public async Task<UpdateInstanceInspectionResponse> UpdateInstanceInspectionWithOptionsAsync(string instanceId, UpdateInstanceInspectionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
-            {
-                query["regionId"] = request.RegionId;
-            }
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
-            {
-                body["clientToken"] = request.ClientToken;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Items))
-            {
-                body["items"] = request.Items;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceScope))
-            {
-                body["resourceScope"] = request.ResourceScope;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Revision))
-            {
-                body["revision"] = request.Revision;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schedule))
-            {
-                body["schedule"] = request.Schedule;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateInstanceInspection",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/monitoring/instance-inspections/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId),
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateInstanceInspectionResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>修改实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateInstanceInspectionResponse
-        /// </returns>
-        public UpdateInstanceInspectionResponse UpdateInstanceInspection(string instanceId, UpdateInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UpdateInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>修改实例巡检配置</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UpdateInstanceInspectionRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateInstanceInspectionResponse
-        /// </returns>
-        public async Task<UpdateInstanceInspectionResponse> UpdateInstanceInspectionAsync(string instanceId, UpdateInstanceInspectionRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UpdateInstanceInspectionWithOptionsAsync(instanceId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Updates the remarks for a topic.</para>
         /// </summary>
         /// 
@@ -12999,162 +9944,21 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传 Agent 会话客户端日志</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UploadAgentConversationLogRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UploadAgentConversationLogResponse
-        /// </returns>
-        public UploadAgentConversationLogResponse UploadAgentConversationLogWithOptions(string conversationId, UploadAgentConversationLogRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentGzipB64))
-            {
-                body["contentGzipB64"] = request.ContentGzipB64;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
-            {
-                body["fileName"] = request.FileName;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeRangeEnd))
-            {
-                body["timeRangeEnd"] = request.TimeRangeEnd;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeRangeStart))
-            {
-                body["timeRangeStart"] = request.TimeRangeStart;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UploadAgentConversationLog",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/logs",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UploadAgentConversationLogResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>上传 Agent 会话客户端日志</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UploadAgentConversationLogRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UploadAgentConversationLogResponse
-        /// </returns>
-        public async Task<UploadAgentConversationLogResponse> UploadAgentConversationLogWithOptionsAsync(string conversationId, UploadAgentConversationLogRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> body = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentGzipB64))
-            {
-                body["contentGzipB64"] = request.ContentGzipB64;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
-            {
-                body["fileName"] = request.FileName;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeRangeEnd))
-            {
-                body["timeRangeEnd"] = request.TimeRangeEnd;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeRangeStart))
-            {
-                body["timeRangeStart"] = request.TimeRangeStart;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UploadAgentConversationLog",
-                Version = "2022-08-01",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/logs",
-                Method = "POST",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UploadAgentConversationLogResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>上传 Agent 会话客户端日志</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UploadAgentConversationLogRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UploadAgentConversationLogResponse
-        /// </returns>
-        public UploadAgentConversationLogResponse UploadAgentConversationLog(string conversationId, UploadAgentConversationLogRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UploadAgentConversationLogWithOptions(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>上传 Agent 会话客户端日志</para>
-        /// </summary>
-        /// 
-        /// <param name="request">
-        /// UploadAgentConversationLogRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UploadAgentConversationLogResponse
-        /// </returns>
-        public async Task<UploadAgentConversationLogResponse> UploadAgentConversationLogAsync(string conversationId, UploadAgentConversationLogRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UploadAgentConversationLogWithOptionsAsync(conversationId, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
         /// <para>Verifies the consumption status of a message in a specific topic on a specific instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</para>
+        /// <list type="bullet">
+        /// <item><description>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</description></item>
+        /// <item><description>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</description></item>
+        /// <item><description>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+        /// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// VerifyConsumeMessageRequest
@@ -13206,6 +10010,19 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Verifies the consumption status of a message in a specific topic on a specific instance.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</para>
+        /// <list type="bullet">
+        /// <item><description>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</description></item>
+        /// <item><description>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</description></item>
+        /// <item><description>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+        /// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// VerifyConsumeMessageRequest
         /// </param>
@@ -13256,6 +10073,19 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <para>Verifies the consumption status of a message in a specific topic on a specific instance.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</para>
+        /// <list type="bullet">
+        /// <item><description>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</description></item>
+        /// <item><description>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</description></item>
+        /// <item><description>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+        /// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// VerifyConsumeMessageRequest
         /// </param>
@@ -13274,6 +10104,19 @@ namespace AlibabaCloud.SDK.RocketMQ20220801
         /// <summary>
         /// <para>Verifies the consumption status of a message in a specific topic on a specific instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</para>
+        /// <h2>调用前准备</h2>
+        /// <para>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</para>
+        /// <list type="bullet">
+        /// <item><description>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</description></item>
+        /// <item><description>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</description></item>
+        /// <item><description>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+        /// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// VerifyConsumeMessageRequest
