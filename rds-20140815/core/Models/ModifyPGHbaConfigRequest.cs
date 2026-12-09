@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class ModifyPGHbaConfigRequest : TeaModel {
         /// <summary>
-        /// <para>A reserved parameter. You do not need to configure this parameter.</para>
+        /// <para>The reserved parameter. No configuration is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. You can call DescribeDBInstances to query the instance ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of AD domain service information entries.</para>
+        /// <para>The list of AD domain service information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("HbaItem")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<ModifyPGHbaConfigRequestHbaItem> HbaItem { get; set; }
         public class ModifyPGHbaConfigRequestHbaItem : TeaModel {
             /// <summary>
-            /// <para>The IP address or CIDR block from which users are allowed to connect to the database. A value of 0.0.0.0/0 allows users to connect from any IP address.</para>
+            /// <para>The IP address or CIDR block from which users are allowed to access the database. A value of 0.0.0.0/0 indicates that users are allowed to access the database from all IP addresses.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Address { get; set; }
 
             /// <summary>
-            /// <para>The name of the database. Specifies the databases that users are allowed to access. A value of all allows users to access all databases.</para>
-            /// <para>To specify multiple databases, separate them with commas (,).</para>
+            /// <para>The name of the database that users are allowed to access. A value of all indicates that users are allowed to access all databases.</para>
+            /// <para>If you specify multiple databases, separate them with commas (,).</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Database { get; set; }
 
             /// <summary>
-            /// <para>The subnet mask. If <b>Address</b> is an IP address, you can use this parameter to specify the subnet mask for that IP address.</para>
+            /// <para>The subnet mask. If <b>Address</b> is an IP address, you can use this parameter to specify the subnet mask of the IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Method { get; set; }
 
             /// <summary>
-            /// <para>The optional parameters for the authentication method. This parameter is required when LDAP authentication is used. For more information about this parameter, see <a href="https://www.postgresql.org/docs/11/auth-methods.html">Authentication Methods</a>.</para>
+            /// <para>The optional parameters for the authentication method. In this example, LDAP authentication is used and this parameter must be configured. For more information about the parameters, see <a href="https://www.postgresql.org/docs/11/auth-methods.html">Authentication Methods</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ldapserver=192.168.XX.XX ldapbasedn=&quot;CN=Users,DC=pgsqldomain,DC=net&quot; ldapbinddn=&quot;CN=pgadminuser,CN=Users,DC=pgsqldomain,DC=net&quot; ldapbindpasswd=&quot;Test123!&quot; ldapsearchattribute=&quot;sAMAccountName&quot;</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 
             /// <summary>
             /// <para>The priority of the record. Valid values: 0 to 10000. A value of 0 indicates the highest priority.</para>
-            /// <para>This parameter identifies each record. When adding a record, the PriorityId value must not duplicate that of any existing record. When modifying or deleting a record, the PriorityId value must match that of an existing record to locate the target record.</para>
+            /// <para>This parameter is used to identify each record. When you add a record, the priority cannot be the same as that of an existing record. When you modify or delete a record, the priority must be the same as the PriorityId of the existing record to match the record.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -120,9 +120,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <summary>
             /// <para>The connection type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>host</b>: The record matches TCP/IP connections, including both SSL and non-SSL connections.</description></item>
-            /// <item><description><b>hostssl</b>: The record matches only TCP/IP connections established over SSL.</description></item>
-            /// <item><description><b>hostnossl</b>: The record matches only TCP/IP connections established without SSL.<remarks>
+            /// <item><description><b>host</b>: The record authenticates TCP/IP connections, including SSL and non-SSL connections.</description></item>
+            /// <item><description><b>hostssl</b>: The record authenticates only TCP/IP connections established over SSL.</description></item>
+            /// <item><description><b>hostnossl</b>: The record authenticates only TCP/IP connections established without SSL.<remarks>
             /// <para>If you use the hostssl connection type, you must enable SSL encryption. For more information, see <a href="https://help.aliyun.com/document_detail/229518.html">SSL encryption</a>.</para>
             /// </remarks>
             /// </description></item>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The users that are allowed to access the database. Enter the usernames of the instance. To specify multiple users, separate them with commas (,).</para>
+            /// <para>The users who are allowed to access the database. Enter the usernames of the instance. If you specify multiple users, separate them with commas (,).</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -150,12 +150,12 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The operation type. The following methods are supported for modifying AD domain service information:</para>
+        /// <para>The configuration type. You can use one of the following methods to modify the Active Directory (AD) domain service information.</para>
         /// <list type="bullet">
-        /// <item><description><b>add</b>: Adds one or more records. The PriorityId value of the new records cannot duplicate that of existing records.</description></item>
-        /// <item><description><b>delete</b>: Deletes one or more records. Records whose <b>PriorityId</b> values match those specified are deleted from the current configuration.</description></item>
-        /// <item><description><b>modify</b>: Modifies one or more records. Records whose <b>PriorityId</b> values match those specified are modified in the current configuration.</description></item>
-        /// <item><description><b>update</b>: Performs a full update. The current configuration is overwritten with the configuration you specify.</description></item>
+        /// <item><description><b>add</b>: Adds one or more records. The PriorityId parameter of the new records cannot be the same as that of existing records.</description></item>
+        /// <item><description><b>delete</b>: Deletes one or more records. The records whose <b>PriorityId</b> parameter values match the specified values are deleted from the current configuration.</description></item>
+        /// <item><description><b>modify</b>: Modifies one or more records. The records whose <b>PriorityId</b> parameter values match the specified values are modified in the current configuration.</description></item>
+        /// <item><description><b>update</b>: Fully updates the configuration. The current configuration is overwritten by the passed configuration.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<ModifyBackupPolicyRequestAdvancedDataPolicies> AdvancedDataPolicies { get; set; }
         public class ModifyBackupPolicyRequestAdvancedDataPolicies : TeaModel {
             /// <summary>
-            /// <para>The operation on the sub-policy. Valid values:</para>
+            /// <para>The operation on this sub-policy. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>CREATE: creates a sub-policy.</description></item>
             /// <item><description>UPDATE: updates a sub-policy.</description></item>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <para>The backup type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>F: full backup.</description></item>
-            /// <item><description>L: log backup. This value takes effect only when Engine is set to SQL Server.</description></item>
+            /// <item><description>L: log backup. This value takes effect only for ApsaraDB RDS for SQL Server.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <list type="bullet">
             /// <item><description>level1: level-1 storage.</description></item>
             /// <item><description>level2Cross: cross-region backup.</description></item>
-            /// <item><description>level2: intra-region backup.</description></item>
+            /// <item><description>level2: same-region backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string FilterType { get; set; }
 
             /// <summary>
-            /// <para>The filter value for data backup. If the filter option is crontab, enter a cron expression.</para>
+            /// <para>The filter condition value for data backup. If the filter option is crontab, enter a cron expression.</para>
             /// <list type="bullet">
-            /// <item><description>When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.</description></item>
-            /// <item><description>When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.</description></item>
+            /// <item><description>If FilterKey is set to backupInterval, this value specifies the backup interval in minutes.</description></item>
+            /// <item><description>If FilterKey is set to dayOfWeek, this value specifies the day of the week for backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<ModifyBackupPolicyRequestAdvancedLogPolicies> AdvancedLogPolicies { get; set; }
         public class ModifyBackupPolicyRequestAdvancedLogPolicies : TeaModel {
             /// <summary>
-            /// <para>The operation on the sub-policy. Valid values:</para>
+            /// <para>The operation on this sub-policy. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>CREATE: creates a sub-policy.</description></item>
             /// <item><description>UPDATE: updates a sub-policy.</description></item>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             /// <list type="bullet">
             /// <item><description>level1: level-1 storage.</description></item>
             /// <item><description>level2Cross: cross-region backup.</description></item>
-            /// <item><description>level2: intra-region backup.</description></item>
+            /// <item><description>level2: same-region backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -250,10 +250,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string FilterKey { get; set; }
 
             /// <summary>
-            /// <para>The filter value for log backup. If the filter option is crontab, enter a cron expression.</para>
+            /// <para>The filter condition value for log backup. If the filter option is crontab, enter a cron expression.</para>
             /// <list type="bullet">
-            /// <item><description>When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.</description></item>
-            /// <item><description>When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.</description></item>
+            /// <item><description>If FilterKey is set to backupInterval, this value specifies the backup interval in minutes.</description></item>
+            /// <item><description>If FilterKey is set to dayOfWeek, this value specifies the day of the week for backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -320,14 +320,14 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The number of archived backups to retain. Default value: <b>1</b>. Valid values:</para>
+        /// <para>The number of archive backups to retain. Default value: <b>1</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>When <b>ArchiveBackupKeepPolicy</b> is set to <b>ByMonth</b>, valid values are <b>1</b> to <b>31</b>.</description></item>
-        /// <item><description>When <b>ArchiveBackupKeepPolicy</b> is set to <b>ByWeek</b>, valid values are <b>1</b> to <b>7</b>.</description></item>
+        /// <item><description>If <b>ArchiveBackupKeepPolicy</b> is set to <b>ByMonth</b>, valid values are <b>1</b> to <b>31</b>.</description></item>
+        /// <item><description>If <b>ArchiveBackupKeepPolicy</b> is set to <b>ByWeek</b>, valid values are <b>1</b> to <b>7</b>.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>ArchiveBackupKeepPolicy</b> is set to <b>KeepAll</b>, you do not need to specify this parameter.</description></item>
+        /// <item><description>If <b>ArchiveBackupKeepPolicy</b> is set to <b>KeepAll</b>, you do not need to specify this parameter.</description></item>
         /// <item><description>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</description></item>
         /// </list>
         /// </remarks>
@@ -340,11 +340,11 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? ArchiveBackupKeepCount { get; set; }
 
         /// <summary>
-        /// <para>The retention period of archived backups. The number of backups that can be retained within this period is determined by <b>ArchiveBackupKeepCount</b>. Default value: <b>0</b>. Valid values:</para>
+        /// <para>The retention period of archive backups. The number of backups that can be retained within this period is determined by <b>ArchiveBackupKeepCount</b>. Default value: <b>0</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ByMonth</b>: by month.</description></item>
-        /// <item><description><b>ByWeek</b>: by week.</description></item>
-        /// <item><description><b>KeepAll</b>: all backups are retained.</description></item>
+        /// <item><description><b>ByMonth</b>: month</description></item>
+        /// <item><description><b>ByWeek</b>: week</description></item>
+        /// <item><description><b>KeepAll</b>: all</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</para>
@@ -358,7 +358,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ArchiveBackupKeepPolicy { get; set; }
 
         /// <summary>
-        /// <para>The number of days for which archived backups are retained. Default value: <b>0</b>, which indicates that archive backup is disabled. Valid values: <b>30</b> to <b>1095</b>.</para>
+        /// <para>The number of days for which archive backups are retained. Default value: <b>0</b>, which indicates that archive backup is disabled. Valid values: <b>30</b> to <b>1095</b>.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</para>
         /// </remarks>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter and the <b>PreferredBackupPeriod</b> parameter determine the backup policy together.</description></item>
-        /// <item><description>The ApsaraDB RDS for MySQL instance must run MySQL 5.7 or 8.0 and use cloud disks. The instance must be a high availability series or Cluster Edition instance.</description></item>
+        /// <item><description>The ApsaraDB RDS for MySQL instance must be a cloud disk instance of the High-availability Edition or Cluster Edition running MySQL 5.7 or 8.0.</description></item>
         /// <item><description>The ApsaraDB RDS for PostgreSQL instance must be a cloud disk instance.</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/211143.html">Snapshot backup</a> must be <b>enabled</b> for the ApsaraDB RDS for SQL Server instance.</description></item>
         /// <item><description>This parameter does not take effect when <b>Category</b> is set to <b>Flash</b>.</description></item>
@@ -409,9 +409,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </list>
         /// <para><b>For ApsaraDB RDS for SQL Server instances</b>, log backup is enabled by default and cannot be disabled. However, you can modify the log backup frequency as follows:</para>
         /// <list type="bullet">
-        /// <item><description><b>Every 5 minutes</b>: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see <a href="https://help.aliyun.com/document_detail/2861729.html">5-minute log backup</a>. <b>This configuration is not supported when the secondary instance is preferred for backup (BackupPriority is set to 1). Otherwise, an error is reported.</b></description></item>
+        /// <item><description><b>Every 5 minutes</b>: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see <a href="https://help.aliyun.com/document_detail/2861729.html">5-minute log backup</a>. <b>This configuration is not supported when the secondary instance is prioritized for backup (BackupPriority is set to 1). Otherwise, an error is reported.</b></description></item>
         /// <item><description><b>Every 30 minutes</b>: Leave BackupLog empty and set LogBackupFrequency to LogInterval.</description></item>
-        /// <item><description><b>Same as data backup</b>: Leave both BackupLog and LogBackupFrequency empty.</description></item>
+        /// <item><description><b>Consistent with data backup</b>: Leave both BackupLog and LogBackupFrequency empty.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>. It is used to enable or disable log backup.</para>
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string BackupLog { get; set; }
 
         /// <summary>
-        /// <para>The backup method for <b>ApsaraDB RDS for SQL Server instances with cloud disks</b>. Valid values:</para>
+        /// <para>The backup method for <b>ApsaraDB RDS for SQL Server instances that use cloud disks</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Physical</b> (default): physical backup.</description></item>
         /// <item><description><b>Snapshot</b>: snapshot backup.</description></item>
@@ -444,8 +444,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DataBackupPolicy</b>: data backup.</description></item>
-        /// <item><description><b>LogBackupPolicy</b>: log backup.</description></item>
+        /// <item><description><b>DataBackupPolicy</b>: data backup</description></item>
+        /// <item><description><b>LogBackupPolicy</b>: log backup</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -458,13 +458,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The setting for <a href="https://help.aliyun.com/document_detail/95717.html">secondary instance backup</a> of <b>ApsaraDB RDS for SQL Server Cluster Edition</b> instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: prefers the secondary instance.</description></item>
+        /// <item><description><b>1</b>: prioritizes the secondary instance.</description></item>
         /// <item><description><b>2</b>: forces the primary instance.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter takes effect only when <b>BackupMethod</b> is set to <b>Physical</b>. If <b>BackupMethod</b> is set to <b>Snapshot</b>, ApsaraDB RDS for SQL Server Cluster Edition instances forcibly perform backups on the primary instance.</description></item>
-        /// <item><description>After you set <b>BackupPriority</b> to <b>1</b> (prefers the secondary instance), the <b>5-minute log backup</b> policy (BackupLog is set to Enable and LogBackupFrequency is empty) is not supported. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or the same as the data backup frequency.</description></item>
+        /// <item><description>After you set <b>BackupPriority</b> to <b>1</b> to prioritize the secondary instance, the <b>5-minute log backup</b> policy (BackupLog is set to Enable and LogBackupFrequency is left empty) is not supported. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or consistent with data backup.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -514,7 +514,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description><b>0</b>: no compression.</description></item>
         /// <item><description><b>1</b>: zlib compression. The format is tar.gz.</description></item>
         /// <item><description><b>2</b>: parallel zlib compression.</description></item>
-        /// <item><description><b>4</b>: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 5.6 and 5.7 and ApsaraDB RDS for PostgreSQL. You can use this compression method to <a href="https://help.aliyun.com/document_detail/103175.html">restore individual databases and tables</a>.</description></item>
+        /// <item><description><b>4</b>: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 5.6 and 5.7, and ApsaraDB RDS for PostgreSQL. You can use this compression method for <a href="https://help.aliyun.com/document_detail/103175.html">restoration of individual databases and tables</a>.</description></item>
         /// <item><description><b>8</b>: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 8.0. Restoration of individual databases and tables is not supported.</description></item>
         /// </list>
         /// <remarks>
@@ -540,6 +540,20 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to disable the public download URL for backups. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>True: yes.</description></item>
+        /// <item><description>False: no.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>False</para>
+        /// </summary>
+        [NameInMap("DisablePublicAccess")]
+        [Validation(Required=false)]
+        public bool? DisablePublicAccess { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to enable the advanced backup policy. If you set this parameter to 1, both the advanced data backup policy and the advanced log backup policy are configured.</para>
         /// 
         /// <b>Example:</b>
@@ -553,11 +567,11 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>Specifies whether to enable instance log backup for <b>ApsaraDB RDS for MySQL</b>, <b>ApsaraDB RDS for PostgreSQL</b>, and <b>ApsaraDB RDS for MariaDB</b> instances. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>True</b> or <b>1</b>: enables instance log backup.</description></item>
-        /// <item><description><b>False</b> or <b>0</b>: disables instance log backup.</description></item>
+        /// <item><description><b>False</b> or <b>0</b>: shutdown.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Log backup is enabled by default and cannot be disabled for <b>ApsaraDB RDS for SQL Server</b> instances. Therefore, you do not need to configure this parameter for ApsaraDB RDS for SQL Server instances.</description></item>
+        /// <item><description>Instance log backup is enabled by default and cannot be shut down for <b>ApsaraDB RDS for SQL Server</b> instances. Therefore, you do not need to configure this parameter for ApsaraDB RDS for SQL Server instances.</description></item>
         /// <item><description>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>LogBackupPolicy</b>. It is used to enable or disable instance log backup.</description></item>
         /// </list>
         /// </remarks>
@@ -573,8 +587,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <list type="bullet">
         /// <item><description><b>Specifies whether to enable the immutable backup feature</b><list type="bullet">
         /// <item><description><b>Valid values</b>: Only <c>true</c> is supported. If you pass other values, an error is reported. <b>If you do not pass this parameter, the feature remains disabled</b>.</description></item>
-        /// <item><description><b>Limits</b>: This feature is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when <c>EnableAdvancedBackupPolicy</c> is set to 1.</description></item>
-        /// <item><description><b>⚠️ Important</b>: After this feature is enabled, <b>it cannot be disabled</b>. Evaluate the impact on your business before you enable this feature.</description></item>
+        /// <item><description><b>Limits</b>: This parameter is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when <c>EnableAdvancedBackupPolicy</c> is set to 1.</description></item>
+        /// <item><description><b>⚠️ Important</b>: After this feature is enabled, it <b>cannot be disabled</b>. Carefully evaluate the impact on your business before you proceed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -590,7 +604,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? EnableImmutableBackup { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable incremental backup for <b>ApsaraDB RDS for SQL Server instances with cloud disks</b> and <b>ApsaraDB RDS for MySQL instances with local SSDs</b>. Valid values:</para>
+        /// <para>Specifies whether to enable incremental backup for <b>ApsaraDB RDS for SQL Server instances that use cloud disks</b> and <b>ApsaraDB RDS for MySQL instances that use local SSDs</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>False</b> (default): disables incremental backup.</description></item>
         /// <item><description><b>True</b>: enables incremental backup.</description></item>
@@ -624,7 +638,17 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? EnablePitrProtection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to unconditionally delete binary log files when the storage usage of the <b>ApsaraDB RDS for MySQL</b> instance exceeds 80% or the remaining storage space is less than 5 GB. Valid values: <b>Enable</b> and <b>Disable</b>. By default, this parameter is not modified.</para>
+        /// <para>The retention period of high-frequency backups. This parameter takes effect only when the sparse retention policy is enabled for ApsaraDB RDS for MySQL instances that use cloud disks.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>7</para>
+        /// </summary>
+        [NameInMap("HighFrequencyBackupRetentionPeriod")]
+        [Validation(Required=false)]
+        public int? HighFrequencyBackupRetentionPeriod { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to unconditionally delete binary log files when the storage usage of an <b>ApsaraDB RDS for MySQL</b> instance exceeds 80% or the remaining storage is less than 5 GB. Valid values: <b>Enable</b> and <b>Disable</b>. By default, this parameter is not modified.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>LogBackupPolicy</b>. In this case, this parameter is required.</para>
         /// </remarks>
@@ -637,7 +661,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string HighSpaceUsageProtection { get; set; }
 
         /// <summary>
-        /// <para>The high-frequency incremental backup frequency for <b>ApsaraDB RDS for MySQL instances with local SSDs</b>. Valid values:</para>
+        /// <para>The high-frequency incremental backup frequency for <b>ApsaraDB RDS for MySQL instances that use local SSDs</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>60</b>: 60 minutes.</description></item>
         /// <item><description><b>120</b>: 120 minutes.</description></item>
@@ -657,7 +681,17 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? IncBackupInterval { get; set; }
 
         /// <summary>
-        /// <para>The number of hours for which instance log backups are retained locally on the <b>ApsaraDB RDS for MySQL</b> instance. Valid values: <b>0</b> to <b>7 × 24</b>. A value of 0 indicates that instance log backups are not retained.</para>
+        /// <para>The retention period of incremental backups. This parameter takes effect only when the sparse retention policy is enabled for ApsaraDB RDS for MySQL instances that use local SSDs.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>7</para>
+        /// </summary>
+        [NameInMap("IncrementBackupRetentionPeriod")]
+        [Validation(Required=false)]
+        public int? IncrementBackupRetentionPeriod { get; set; }
+
+        /// <summary>
+        /// <para>The number of hours for which instance log backups are retained for <b>ApsaraDB RDS for MySQL</b> instances. Valid values: <b>0</b> to <b>168</b> (7 × 24). A value of 0 indicates that instance log backups are not retained.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>LogBackupPolicy</b>. In this case, this parameter is required.</para>
         /// </remarks>
@@ -670,7 +704,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LocalLogRetentionHours { get; set; }
 
         /// <summary>
-        /// <para>The maximum usage of the local log storage space on the <b>ApsaraDB RDS for MySQL</b> instance. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: <b>0</b> to <b>50</b>. By default, this parameter is not modified.</para>
+        /// <para>The maximum usage of the local log circular space for <b>ApsaraDB RDS for MySQL</b> instances. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: <b>0</b> to <b>50</b>. By default, this parameter is not modified.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>LogBackupPolicy</b>. In this case, this parameter is required.</para>
         /// </remarks>
@@ -686,7 +720,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The log backup frequency for <b>ApsaraDB RDS for SQL Server</b> instances. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>LogInterval</b>: every 30 minutes.</description></item>
-        /// <item><description><b>Empty</b> (no value required): every 5 minutes or the same as the data backup frequency.</description></item>
+        /// <item><description><b>Empty</b> (no value required): every 5 minutes or consistent with data backup.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</para>
@@ -704,7 +738,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>LogBackupPolicy</b>.</description></item>
-        /// <item><description>If the instance runs ApsaraDB RDS for MySQL, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.</description></item>
+        /// <item><description>If the instance is an ApsaraDB RDS for MySQL instance, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -716,7 +750,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? LogBackupLocalRetentionNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of days for which log backups are retained. Valid values: <b>7</b> to <b>730</b>. The value cannot be greater than the data backup retention period.</para>
+        /// <para>The number of days for which log backups are retained. Valid values: <b>7</b> to <b>730</b>. The value cannot be greater than the number of days for which data backups are retained.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>When log backup is enabled, you can specify the number of days for which log backup files are retained. This parameter is supported only for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances.</description></item>
@@ -742,17 +776,17 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The backup cycle. You must specify at least two days. Separate multiple values with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Monday</b>: Monday.</description></item>
-        /// <item><description><b>Tuesday</b>: Tuesday.</description></item>
-        /// <item><description><b>Wednesday</b>: Wednesday.</description></item>
-        /// <item><description><b>Thursday</b>: Thursday.</description></item>
-        /// <item><description><b>Friday</b>: Friday.</description></item>
-        /// <item><description><b>Saturday</b>: Saturday.</description></item>
-        /// <item><description><b>Sunday</b>: Sunday.</description></item>
+        /// <item><description><b>Monday</b>: Monday</description></item>
+        /// <item><description><b>Tuesday</b>: Tuesday</description></item>
+        /// <item><description><b>Wednesday</b>: Wednesday</description></item>
+        /// <item><description><b>Thursday</b>: Thursday</description></item>
+        /// <item><description><b>Friday</b>: Friday</description></item>
+        /// <item><description><b>Saturday</b>: Saturday</description></item>
+        /// <item><description><b>Sunday</b>: Sunday</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter and the <b>BackupInterval</b> parameter determine the backup policy together. For example, if this parameter is set to Saturday and Sunday, and the <b>BackupInterval</b> parameter is set to 30 minutes, a backup is performed every 30 minutes on Saturdays and Sundays.</description></item>
+        /// <item><description>This parameter and the <b>BackupInterval</b> parameter determine the backup policy together. For example, if this parameter is set to Saturday and Sunday, and the <b>BackupInterval</b> parameter is set to 30 minutes, a backup is executed every 30 minutes on Saturdays and Sundays.</description></item>
         /// <item><description>This parameter is required when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</description></item>
         /// <item><description>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</description></item>
         /// </list>
@@ -766,7 +800,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string PreferredBackupPeriod { get; set; }
 
         /// <summary>
-        /// <para>The time period during which the backup task is performed. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC time).</para>
+        /// <para>The time when the backup task is executed. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC time).</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is required when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</description></item>
@@ -782,7 +816,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string PreferredBackupTime { get; set; }
 
         /// <summary>
-        /// <para>The data retention policy for archived backups of deleted <b>ApsaraDB RDS for MySQL</b> instances. Valid values:</para>
+        /// <para>The archive backup data retention policy for deleted <b>ApsaraDB RDS for MySQL</b> instances. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>None</b>: does not retain backups.</description></item>
         /// <item><description><b>Lastest</b>: retains the last backup.</description></item>
@@ -791,7 +825,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter takes effect only when <b>BackupPolicyMode</b> is set to <b>DataBackupPolicy</b>.</description></item>
-        /// <item><description>For ApsaraDB RDS for MySQL cloud disk instances purchased on or after February 1, 2024, the default value of ReleasedKeepPolicy is <b>Lastest</b>. For an instance with Premium Local SSDs, the default value is <b>None</b>. For feature details, see <a href="https://help.aliyun.com/document_detail/2836955.html">Backups of deleted instances</a>.</description></item>
+        /// <item><description>For an RDS MySQL cloud disk instance purchased on or after February 1, 2024, the default value of ReleasedKeepPolicy is <b>Lastest</b>. For an instance with Premium Local SSDs, the default value is <b>None</b>. For feature details, see <a href="https://help.aliyun.com/document_detail/2836955.html">Backups of deleted instances</a>.</description></item>
         /// </list>
         /// </remarks>
         /// 

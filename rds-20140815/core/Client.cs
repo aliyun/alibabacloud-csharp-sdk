@@ -16564,7 +16564,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -16647,7 +16647,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -16730,7 +16730,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -16769,7 +16769,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</para>
+        /// <para>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></description></item>
@@ -24571,7 +24571,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -24652,7 +24652,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -24733,7 +24733,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -24762,7 +24762,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -42283,7 +42283,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
@@ -42355,7 +42355,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
@@ -42427,7 +42427,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
@@ -42451,7 +42451,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Applicable engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
@@ -60980,7 +60980,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
@@ -61060,6 +61060,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             {
                 query["DBInstanceId"] = request.DBInstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisablePublicAccess))
+            {
+                query["DisablePublicAccess"] = request.DisablePublicAccess;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAdvancedBackupPolicy))
             {
                 query["EnableAdvancedBackupPolicy"] = request.EnableAdvancedBackupPolicy;
@@ -61080,6 +61084,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             {
                 query["EnablePitrProtection"] = request.EnablePitrProtection;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HighFrequencyBackupRetentionPeriod))
+            {
+                query["HighFrequencyBackupRetentionPeriod"] = request.HighFrequencyBackupRetentionPeriod;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HighSpaceUsageProtection))
             {
                 query["HighSpaceUsageProtection"] = request.HighSpaceUsageProtection;
@@ -61087,6 +61095,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncBackupInterval))
             {
                 query["IncBackupInterval"] = request.IncBackupInterval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncrementBackupRetentionPeriod))
+            {
+                query["IncrementBackupRetentionPeriod"] = request.IncrementBackupRetentionPeriod;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalLogRetentionHours))
             {
@@ -61171,7 +61183,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
@@ -61251,6 +61263,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             {
                 query["DBInstanceId"] = request.DBInstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisablePublicAccess))
+            {
+                query["DisablePublicAccess"] = request.DisablePublicAccess;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAdvancedBackupPolicy))
             {
                 query["EnableAdvancedBackupPolicy"] = request.EnableAdvancedBackupPolicy;
@@ -61271,6 +61287,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             {
                 query["EnablePitrProtection"] = request.EnablePitrProtection;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HighFrequencyBackupRetentionPeriod))
+            {
+                query["HighFrequencyBackupRetentionPeriod"] = request.HighFrequencyBackupRetentionPeriod;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HighSpaceUsageProtection))
             {
                 query["HighSpaceUsageProtection"] = request.HighSpaceUsageProtection;
@@ -61278,6 +61298,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncBackupInterval))
             {
                 query["IncBackupInterval"] = request.IncBackupInterval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncrementBackupRetentionPeriod))
+            {
+                query["IncrementBackupRetentionPeriod"] = request.IncrementBackupRetentionPeriod;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalLogRetentionHours))
             {
@@ -61362,7 +61386,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
@@ -61401,7 +61425,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></description></item>
@@ -72447,15 +72471,15 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></description></item>
-        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain</a></description></item>
+        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">Introduction to PostgreSQL pg_hba.conf</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -72531,15 +72555,15 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></description></item>
-        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain</a></description></item>
+        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">Introduction to PostgreSQL pg_hba.conf</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -72615,15 +72639,15 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></description></item>
-        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain</a></description></item>
+        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">Introduction to PostgreSQL pg_hba.conf</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -72647,15 +72671,15 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
+        /// <h3>Supported engines</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
+        /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></description></item>
-        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/349288.html">Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain</a></description></item>
+        /// <item><description><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">Introduction to PostgreSQL pg_hba.conf</a></description></item>
         /// </list>
         /// </description>
         /// 

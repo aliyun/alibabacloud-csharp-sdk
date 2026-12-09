@@ -12,11 +12,11 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The backup compression method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no compression.</description></item>
+        /// <item><description><b>0</b>: No compression.</description></item>
         /// <item><description><b>1</b>: zlib compression.</description></item>
-        /// <item><description><b>2</b>: parallel zlib compression.</description></item>
-        /// <item><description><b>4</b>: QuickLZ compression. Database and table restoration is enabled.</description></item>
-        /// <item><description><b>8</b>: QuickLZ compression for ApsaraDB RDS for MySQL 8.0. Database and table restoration is not supported.</description></item>
+        /// <item><description><b>2</b>: Parallel zlib compression.</description></item>
+        /// <item><description><b>4</b>: quicklz compression, with database and table restoration enabled.</description></item>
+        /// <item><description><b>8</b>: quicklz compression for MySQL 8.0, but database and table restoration is not supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,13 +37,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceID { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether instance log backup is enabled. Valid values:</para>
+        /// <para>Specifies whether log backup is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: enabled.</description></item>
-        /// <item><description><b>0</b>: disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Instance log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.</para>
+        /// <para>By default, instance log backup is enabled for ApsaraDB RDS for SQL Server instances and cannot be shutdown.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -54,21 +54,21 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EnableBackupLog { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether incremental backup is enabled.</para>
+        /// <para>Specifies whether incremental backup is enabled.</para>
         /// </summary>
         [NameInMap("EnableIncrementDataBackup")]
         [Validation(Required=false)]
         public bool? EnableIncrementDataBackup { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether point-in-time recovery (PITR) is enabled for the ApsaraDB RDS for MySQL instance.</para>
+        /// <para>Specifies whether point-in-time recovery is enabled for the MySQL instance.</para>
         /// </summary>
         [NameInMap("EnablePitrProtection")]
         [Validation(Required=false)]
         public bool? EnablePitrProtection { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether binary log files are unconditionally deleted when the storage usage of the <b>ApsaraDB RDS for MySQL</b> instance exceeds 80% or the remaining storage space is less than 5 GB.</para>
+        /// <para>Specifies whether to unconditionally clear binary logs when the storage usage of a <b>MySQL</b> instance exceeds 80% or the remaining storage space is less than 5 GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Disable</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string HighSpaceUsageProtection { get; set; }
 
         /// <summary>
-        /// <para>The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.</para>
+        /// <para>The interval for high-frequency incremental backups, in minutes. Valid values: 60, 120, 240, 360, and 720.</para>
         /// 
         /// <b>Example:</b>
         /// <para>120</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? IncBackupInterval { get; set; }
 
         /// <summary>
-        /// <para>The number of hours for which instance log backups are retained locally on the <b>ApsaraDB RDS for MySQL</b> instance.</para>
+        /// <para>The local retention period of instance log backups for a <b>MySQL</b> instance, in hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>18</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? LocalLogRetentionHours { get; set; }
 
         /// <summary>
-        /// <para>The maximum loop space usage of the binary log on the <b>ApsaraDB RDS for MySQL</b> instance.</para>
+        /// <para>The maximum loop space usage of binary logs for a <b>MySQL</b> instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LocalLogRetentionSpace { get; set; }
 
         /// <summary>
-        /// <para>The number of local binary log files retained on the <b>ApsaraDB RDS for MySQL</b> instance.</para>
+        /// <para>The number of local binary logs retained for a <b>MySQL</b> instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? LogBackupLocalRetentionNumber { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DA147739-AEAD-4417-9089-65E9B1D8240D</para>

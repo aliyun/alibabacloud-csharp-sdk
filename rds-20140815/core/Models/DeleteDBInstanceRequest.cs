@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DeleteDBInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,12 +31,12 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The data retention policy for archived backups after the instance is released. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>None</b>: Not retained.</description></item>
-        /// <item><description><b>Lastest</b>: Retain the last one.</description></item>
-        /// <item><description><b>All</b>: Retain all.</description></item>
+        /// <item><description><b>None</b>: Does not retain archived backups.</description></item>
+        /// <item><description><b>Lastest</b>: Retains only the last archived backup.</description></item>
+        /// <item><description><b>All</b>: Retains all archived backups.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.</para>
+        /// <para>This parameter is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
