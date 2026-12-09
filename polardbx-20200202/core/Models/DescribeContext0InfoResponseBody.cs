@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class DescribeContext0InfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denial details.</para>
+        /// <para>The details of the access denied error.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of the access denial.</para>
+            /// <para>The no-permission type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>The type of the policy.</para>
+            /// <para>The policy type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PRIORITY</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>The data details.</para>
+        /// <para>The parameter details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string ClassCode { get; set; }
 
                 /// <summary>
-                /// <para>The list of endpoints.</para>
+                /// <para>The endpoints.</para>
                 /// </summary>
                 [NameInMap("ConnAddrs")]
                 [Validation(Required=false)]
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public string ConnectionString { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the target node: service or dashboard.</para>
+                    /// <para>The target node type. Valid values: service, dashboard.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>service</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public string NodeType { get; set; }
 
                     /// <summary>
-                    /// <para>The port number.</para>
+                    /// <para>The port.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3306</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public int? Port { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the endpoint.</para>
+                    /// <para>The endpoint type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>VPC</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC-connected instance ID.</para>
+                    /// <para>The VPC instance ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>pxc-spsil01pww4hfzjayd-cn-20251013180429</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.</para>
+                /// <para>The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>polardb-2.6.0_release_contextdb-20261023</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                         public string ConnectionString { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the target node: service or dashboard.</para>
+                        /// <para>The target node type. Valid values: service, dashboard.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>service</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                         public string NodeType { get; set; }
 
                         /// <summary>
-                        /// <para>The port number.</para>
+                        /// <para>The port.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>3306</para>
@@ -318,8 +318,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                         /// <summary>
                         /// <para>The instance type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>ReadWrite</b>: primary instance.</description></item>
-                        /// <item><description><b>ReadOnly</b>: read-only instance.</description></item>
+                        /// <item><description><b>ReadWrite</b>: Primary instance.</description></item>
+                        /// <item><description><b>ReadOnly</b>: Read-only instance.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                         public string VSwitchId { get; set; }
 
                         /// <summary>
-                        /// <para>The VPC-connected instance ID.</para>
+                        /// <para>The VPC instance ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>vpc-8vbdw66evguopfcfvieoi</para>
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public int? NodeCount { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the target node: service or dashboard.</para>
+                    /// <para>The target node type. Valid values: service, dashboard.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>service</para>
@@ -404,13 +404,13 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     /// <summary>
                     /// <para>The node status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>0</b>: running.</description></item>
-                    /// <item><description><b>1</b>: creating.</description></item>
-                    /// <item><description><b>2</b>: abnormal.</description></item>
-                    /// <item><description><b>3</b>: expired.</description></item>
-                    /// <item><description><b>4</b>: releasing.</description></item>
-                    /// <item><description><b>5</b>: released.</description></item>
-                    /// <item><description><b>6</b>: locked.</description></item>
+                    /// <item><description><b>0</b>: Running.</description></item>
+                    /// <item><description><b>1</b>: Creating.</description></item>
+                    /// <item><description><b>2</b>: Abnormal.</description></item>
+                    /// <item><description><b>3</b>: Expired.</description></item>
+                    /// <item><description><b>4</b>: Releasing.</description></item>
+                    /// <item><description><b>5</b>: Released.</description></item>
+                    /// <item><description><b>6</b>: Locked.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -441,6 +441,13 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     public string ZoneId { get; set; }
 
                 }
+
+                /// <summary>
+                /// <para>The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.</para>
+                /// </summary>
+                [NameInMap("SSLEnabled")]
+                [Validation(Required=false)]
+                public bool? SSLEnabled { get; set; }
 
                 /// <summary>
                 /// <para>The instance status.</para>
