@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<CreateAgentFileUploadResponseBodyDataFiles> Files { get; set; }
             public class CreateAgentFileUploadResponseBodyDataFiles : TeaModel {
                 /// <summary>
-                /// <para>The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.</para>
+                /// <para>The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>f1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ClientFileId { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the session or temporary URL, in RFC 3339 format.</para>
+                /// <para>The expiration time of the session or temporary address, in RFC 3339 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-11-30T02:30:00Z</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The temporary direct upload information for the current file, including the URL, request method, request headers, and commit credentials.</para>
+                /// <para>The temporary direct upload information for the current file, including the address, request method, request headers, and commit credentials.</para>
                 /// </summary>
                 [NameInMap("staging")]
                 [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Channel { get; set; }
 
                     /// <summary>
-                    /// <para>The expiration time of the session or temporary URL, in RFC 3339 format.</para>
+                    /// <para>The expiration time of the session or temporary address, in RFC 3339 format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-11-30T02:30:00Z</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ExpiresAt { get; set; }
 
                     /// <summary>
-                    /// <para>The request header key-value pairs that must be included as-is during direct upload.</para>
+                    /// <para>The request header key-value pairs that must be carried as-is during direct upload.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;Content-Type&quot;:&quot;application/octet-stream&quot;}</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public long? MaxSize { get; set; }
 
                     /// <summary>
-                    /// <para>The staging receipt for the current upload session. Pass it back as-is when committing and publishing after the file is directly uploaded.</para>
+                    /// <para>The staging credential for the current upload session. Pass it back as-is when submitting for publication after the file is directly uploaded.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ref-u1</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Receipt { get; set; }
 
                     /// <summary>
-                    /// <para>The HTTP method used for direct upload. Use the value returned in this session.</para>
+                    /// <para>The HTTP method used for direct upload, subject to the return value of this session.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PUT</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string UploadMethod { get; set; }
 
                     /// <summary>
-                    /// <para>The short-term upload URL for the current file. Use it before it expires.</para>
+                    /// <para>The short-term upload URL for the current file, which must be used before expiration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://upload.example.invalid/staging/f1">https://upload.example.invalid/staging/f1</a></para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The status of the current file upload session.</para>
+                /// <para>The state of the current file upload session.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>STAGING</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string State { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.</para>
+                /// <para>The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tu1</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The upload session ID of a single file, used to commit and publish or stop the upload.</para>
+                /// <para>The upload session ID of a single file, which is used to submit, publish, or stop the upload.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>u1</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

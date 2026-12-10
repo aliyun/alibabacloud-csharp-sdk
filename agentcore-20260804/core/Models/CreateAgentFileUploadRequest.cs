@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateAgentFileUploadRequest : TeaModel {
         /// <summary>
-        /// <para>The request parameters for initiating an agent file upload.</para>
+        /// <para>The request parameters for the agent file upload request.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateAgentFileUploadRequestBody Body { get; set; }
         public class CreateAgentFileUploadRequestBody : TeaModel {
             /// <summary>
-            /// <para>The path of the parent directory in the selected file space. The root directory is /, and subdirectories must end with /.</para>
+            /// <para>The parent directory path in the selected file space. The root directory is /, and subdirectories end with /.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Directory { get; set; }
 
             /// <summary>
-            /// <para>The list of files to upload. Specify one item for a single file or multiple items for batch upload.</para>
+            /// <para>The list of files to upload. Pass one item for a single file and multiple items for batch upload.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("files")]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<CreateAgentFileUploadRequestBodyFiles> Files { get; set; }
             public class CreateAgentFileUploadRequestBodyFiles : TeaModel {
                 /// <summary>
-                /// <para>The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.</para>
+                /// <para>The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The size of the file in bytes. A single file can be 0 to 5,000,000,000 bytes.</para>
+                /// <para>The size of the file in bytes. The allowed size for a single file is 0 to 5,000,000,000 bytes.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.</para>
+        /// <para>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>se-example</para>

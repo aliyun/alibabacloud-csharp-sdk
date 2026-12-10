@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</para>
+            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.</para>
+        /// <para>The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-1</para>

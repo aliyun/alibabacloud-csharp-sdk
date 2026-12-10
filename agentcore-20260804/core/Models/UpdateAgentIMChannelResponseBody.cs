@@ -37,6 +37,19 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
+            /// <para>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>OPENAI_CHAT_COMPLETIONS</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("appliedProtocolType")]
+            [Validation(Required=false)]
+            public string AppliedProtocolType { get; set; }
+
+            /// <summary>
             /// <para>The channel behavior configuration.</para>
             /// </summary>
             [NameInMap("channelConfig")]
@@ -60,12 +73,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The IM channel type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>DINGTALK: DingTalk</description></item>
-            /// <item><description>FEISHU: Lark</description></item>
-            /// <item><description>WECOM: WeCom</description></item>
-            /// </list>
+            /// <para>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).</para>
             /// 
             /// <b>Example:</b>
             /// <para>DINGTALK</para>
@@ -92,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateAgentIMChannelResponseBodyDataCredentialSummary CredentialSummary { get; set; }
             public class UpdateAgentIMChannelResponseBodyDataCredentialSummary : TeaModel {
                 /// <summary>
-                /// <para>The list of configured secret field names. Secret values are not included.</para>
+                /// <para>The list of configured secret field names, excluding secret values.</para>
                 /// </summary>
                 [NameInMap("configuredSecretFields")]
                 [Validation(Required=false)]
@@ -115,7 +123,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The public network access URL of the attached ServiceEndpoint.</para>
+            /// <para>The public network access address of the attached ServiceEndpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://agent.example.com">https://agent.example.com</a></para>
@@ -135,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImChannelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</para>
+            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -145,15 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The IM channel status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>CREATING: Creating</description></item>
-            /// <item><description>READY: Ready</description></item>
-            /// <item><description>UPDATING: Updating</description></item>
-            /// <item><description>FAILED: Failed</description></item>
-            /// <item><description>DELETING: Deleting</description></item>
-            /// <item><description>DELETE_FAILED: Deletion failed</description></item>
-            /// </list>
+            /// <para>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message about the request processing result.</para>
+        /// <para>The message indicating the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

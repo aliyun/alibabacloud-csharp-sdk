@@ -37,11 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListAgentFileEntriesResponseBodyItems> Items { get; set; }
         public class ListAgentFileEntriesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The item type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>FILE: File.</description></item>
-            /// <item><description>DIRECTORY: Directory.</description></item>
-            /// </list>
+            /// <para>The item type. FILE indicates a file, and DIRECTORY indicates a directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FILE</para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Previewable { get; set; }
 
             /// <summary>
-            /// <para>The size of the file, in bytes.</para>
+            /// <para>The file size in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>256</para>
@@ -123,7 +119,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. This parameter is empty for the last page.</para>
+        /// <para>The token for the next page. Empty for the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>page-token-02</para>

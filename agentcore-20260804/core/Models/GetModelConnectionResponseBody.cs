@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetModelConnectionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
+        /// <para>The business status code. A value of SUCCESS indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ConnectionId { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was created. The time is in RFC 3339 UTC format.</para>
+            /// <para>The time when the resource was created. The time follows the RFC 3339 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-09T00:00:00Z</para>
@@ -91,6 +91,161 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Endpoint { get; set; }
 
             /// <summary>
+            /// <para>The current governance configuration saved for the model connection, including rate limiting, request timeout, basic retry, and fallback model policies.</para>
+            /// </summary>
+            [NameInMap("governance")]
+            [Validation(Required=false)]
+            public GetModelConnectionResponseBodyDataGovernance Governance { get; set; }
+            public class GetModelConnectionResponseBodyDataGovernance : TeaModel {
+                /// <summary>
+                /// <para>The fallback model configuration.</para>
+                /// </summary>
+                [NameInMap("fallback")]
+                [Validation(Required=false)]
+                public GetModelConnectionResponseBodyDataGovernanceFallback Fallback { get; set; }
+                public class GetModelConnectionResponseBodyDataGovernanceFallback : TeaModel {
+                    /// <summary>
+                    /// <para>The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
+                    /// 
+                    /// <b>if can be null:</b>
+                    /// <c>false</c>
+                    /// </summary>
+                    [NameInMap("config")]
+                    [Validation(Required=false)]
+                    public GetModelConnectionResponseBodyDataGovernanceFallbackConfig Config { get; set; }
+                    public class GetModelConnectionResponseBodyDataGovernanceFallbackConfig : TeaModel {
+                        /// <summary>
+                        /// <para>The fallback target. A value of null clears the target but retains the switch.</para>
+                        /// 
+                        /// <b>if can be null:</b>
+                        /// <c>true</c>
+                        /// </summary>
+                        [NameInMap("target")]
+                        [Validation(Required=false)]
+                        public GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget Target { get; set; }
+                        public class GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget : TeaModel {
+                            /// <summary>
+                            /// <para>The ID of the fallback connection in the same workspace.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>mc-2</para>
+                            /// </summary>
+                            [NameInMap("connectionId")]
+                            [Validation(Required=false)]
+                            public string ConnectionId { get; set; }
+
+                            /// <summary>
+                            /// <para>The model ID in the fallback connection.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>model-1</para>
+                            /// </summary>
+                            [NameInMap("modelId")]
+                            [Validation(Required=false)]
+                            public string ModelId { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>The trigger scope. Valid values: UPSTREAM_ONLY for upstream errors only, and GATEWAY_AND_UPSTREAM for both gateway and upstream errors.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>UPSTREAM_ONLY</para>
+                        /// </summary>
+                        [NameInMap("triggerScope")]
+                        [Validation(Required=false)]
+                        public string TriggerScope { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The switch. Parameters are retained when the feature is disabled. Fallback is not executed when the feature is enabled and the target is empty.</para>
+                    /// </summary>
+                    [NameInMap("enabled")]
+                    [Validation(Required=false)]
+                    public bool? Enabled { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The basic retry configuration.</para>
+                /// </summary>
+                [NameInMap("retry")]
+                [Validation(Required=false)]
+                public GetModelConnectionResponseBodyDataGovernanceRetry Retry { get; set; }
+                public class GetModelConnectionResponseBodyDataGovernanceRetry : TeaModel {
+                    /// <summary>
+                    /// <para>The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
+                    /// 
+                    /// <b>if can be null:</b>
+                    /// <c>false</c>
+                    /// </summary>
+                    [NameInMap("config")]
+                    [Validation(Required=false)]
+                    public GetModelConnectionResponseBodyDataGovernanceRetryConfig Config { get; set; }
+                    public class GetModelConnectionResponseBodyDataGovernanceRetryConfig : TeaModel {
+                        /// <summary>
+                        /// <para>The number of retries. Valid values: 1 to 10, excluding the initial call.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>2</para>
+                        /// </summary>
+                        [NameInMap("maxRetries")]
+                        [Validation(Required=false)]
+                        public int? MaxRetries { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The switch. The original value is retained if this parameter is missing.</para>
+                    /// </summary>
+                    [NameInMap("enabled")]
+                    [Validation(Required=false)]
+                    public bool? Enabled { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The request timeout configuration.</para>
+                /// </summary>
+                [NameInMap("timeout")]
+                [Validation(Required=false)]
+                public GetModelConnectionResponseBodyDataGovernanceTimeout Timeout { get; set; }
+                public class GetModelConnectionResponseBodyDataGovernanceTimeout : TeaModel {
+                    /// <summary>
+                    /// <para>The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
+                    /// 
+                    /// <b>if can be null:</b>
+                    /// <c>false</c>
+                    /// </summary>
+                    [NameInMap("config")]
+                    [Validation(Required=false)]
+                    public GetModelConnectionResponseBodyDataGovernanceTimeoutConfig Config { get; set; }
+                    public class GetModelConnectionResponseBodyDataGovernanceTimeoutConfig : TeaModel {
+                        /// <summary>
+                        /// <para>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>60</para>
+                        /// </summary>
+                        [NameInMap("seconds")]
+                        [Validation(Required=false)]
+                        public int? Seconds { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The switch. The original value is retained if this parameter is missing.</para>
+                    /// </summary>
+                    [NameInMap("enabled")]
+                    [Validation(Required=false)]
+                    public bool? Enabled { get; set; }
+
+                }
+
+            }
+
+            /// <summary>
             /// <para>The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.</para>
             /// 
             /// <b>Example:</b>
@@ -101,7 +256,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when the model connection is created, this default value is used.</para>
+            /// <para>The protocol to invoke the model. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation for the connection, this default value is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -111,7 +266,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The type of the model provider.</para>
+            /// <para>The model provider type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen</para>
@@ -131,7 +286,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The status of the resource.</para>
+            /// <para>The resource status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -141,7 +296,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. Empty for other statuses.</para>
+            /// <para>The failure summary returned when the model connection fails to be published or when deletion fails but the connection remains in the Deleting state. This field is empty for other states.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GatewayOperationException</para>
@@ -151,7 +306,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StatusReason { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was last updated. The time is in RFC 3339 UTC format.</para>
+            /// <para>The time when the resource was last updated. The time follows the RFC 3339 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-09T00:00:00Z</para>
@@ -203,7 +358,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request succeeded.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

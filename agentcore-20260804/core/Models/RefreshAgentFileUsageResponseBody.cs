@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of refreshing the agent file space usage.</para>
+        /// <para>The business result of refreshing the file space usage of the agent.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public RefreshAgentFileUsageResponseBodyData Data { get; set; }
         public class RefreshAgentFileUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.</para>
+            /// <para>The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>r1</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The result message of the call.</para>
+        /// <para>The description of the call result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to locate the call record.</para>
+        /// <para>The unique identifier of the request, which can be used to locate the call record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-example</para>

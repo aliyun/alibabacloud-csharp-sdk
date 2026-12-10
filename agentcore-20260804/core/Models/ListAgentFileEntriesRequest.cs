@@ -30,12 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The item type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>FILE: File.</description></item>
-        /// <item><description>DIRECTORY: Directory.
-        /// If omitted, both files and directories are listed.</description></item>
-        /// </list>
+        /// <para>The item type. FILE indicates a file, and DIRECTORY indicates a directory. If omitted, both files and directories are listed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FILE</para>

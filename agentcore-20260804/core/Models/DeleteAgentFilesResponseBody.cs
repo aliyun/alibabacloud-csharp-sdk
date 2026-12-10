@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public DeleteAgentFilesResponseBodyData Data { get; set; }
         public class DeleteAgentFilesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.</para>
+            /// <para>The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DONE</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The list of deletion results returned for the selected items.</para>
+            /// <para>The list of deletion results returned for each selected item.</para>
             /// </summary>
             [NameInMap("results")]
             [Validation(Required=false)]
             public List<DeleteAgentFilesResponseBodyDataResults> Results { get; set; }
             public class DeleteAgentFilesResponseBodyDataResults : TeaModel {
                 /// <summary>
-                /// <para>The business error code when the item fails to be deleted.</para>
+                /// <para>The business error code returned when the item fails to be deleted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACCESS_DENIED</para>

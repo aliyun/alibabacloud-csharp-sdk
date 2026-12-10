@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of stopping the agent file upload.</para>
+        /// <para>The business result of stopping the file upload for the agent.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.</para>
+            /// <para>The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tu1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the upload session for a single file, used to submit and publish or stop the upload.</para>
+            /// <para>The upload session ID of a single file, which is used to submit and publish or stop the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para>u1</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the call result.</para>
+        /// <para>The result description of the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

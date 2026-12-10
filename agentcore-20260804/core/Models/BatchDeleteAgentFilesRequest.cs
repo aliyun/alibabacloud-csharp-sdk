@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public BatchDeleteAgentFilesRequestBody Body { get; set; }
         public class BatchDeleteAgentFilesRequestBody : TeaModel {
             /// <summary>
-            /// <para>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</para>
+            /// <para>The selected items for this operation. At least one item is required. When a directory is selected, all its descendants are included.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("items")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<BatchDeleteAgentFilesRequestBodyItems> Items { get; set; }
             public class BatchDeleteAgentFilesRequestBodyItems : TeaModel {
                 /// <summary>
-                /// <para>The type of the item. Valid values: FILE (file) and DIRECTORY (directory).</para>
+                /// <para>The type of the item. FILE indicates a file, and DIRECTORY indicates a directory.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Kind { get; set; }
 
                 /// <summary>
-                /// <para>The path of the item in the selected file space. A directory path must end with a forward slash (/).</para>
+                /// <para>The path of the item in the selected file space. Directory paths end with a forward slash (/).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of the agent file space usage query.</para>
+        /// <para>The business result of querying the file space usage of the agent.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetAgentFileUsageResponseBodyData Data { get; set; }
         public class GetAgentFileUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of operations allowed based on the current capacity and availability state.</para>
+            /// <para>The list of operations allowed under the current capacity and availability state.</para>
             /// </summary>
             [NameInMap("allowedActions")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string LastCheckedAt { get; set; }
 
             /// <summary>
-            /// <para>The shared byte limit of the current agent.</para>
+            /// <para>The byte limit shared by the current agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000000000</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ManageUrl { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.</para>
+            /// <para>The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>r1</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? ReservedBytes { get; set; }
 
             /// <summary>
-            /// <para>The number of used bytes in the currently selected space. This value is empty if unknown.</para>
+            /// <para>The number of bytes used in the currently selected space. This field is empty if the value is unknown.</para>
             /// 
             /// <b>Example:</b>
             /// <para>256</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StorageMode { get; set; }
 
             /// <summary>
-            /// <para>The total number of used bytes across all file spaces of the current agent.</para>
+            /// <para>The total number of bytes used across all file spaces of the current agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8000000000</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the call result.</para>
+        /// <para>The result description of the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, used to locate the call record.</para>
+        /// <para>The unique identifier of the request, which can be used to locate the call record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-example</para>

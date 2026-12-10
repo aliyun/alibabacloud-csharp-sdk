@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateAgentFileDownloadShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The request parameters for the agent file download request.</para>
+        /// <para>The request parameters for requesting the download of agent files.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

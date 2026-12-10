@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateAgentFileDownloadRequest : TeaModel {
         /// <summary>
-        /// <para>The request parameters for the agent file download request.</para>
+        /// <para>The request parameters for requesting the download of agent files.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Kind { get; set; }
 
                 /// <summary>
-                /// <para>The path of the item in the selected file space. A directory path must end with a forward slash (/).</para>
+                /// <para>The path of the item in the selected file space. Directory paths must end with a forward slash (/).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

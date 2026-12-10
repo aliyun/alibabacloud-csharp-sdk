@@ -819,6 +819,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [Validation(Required=false)]
             public bool? UseImageCache { get; set; }
 
+            /// <summary>
+            /// <para>省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("workspaceStorageMountEnabled")]
+            [Validation(Required=false)]
+            public bool? WorkspaceStorageMountEnabled { get; set; }
+
         }
 
         /// <summary>

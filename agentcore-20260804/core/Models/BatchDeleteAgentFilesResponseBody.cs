@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class BatchDeleteAgentFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The service result code.</para>
+        /// <para>The business result code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public BatchDeleteAgentFilesResponseBodyData Data { get; set; }
         public class BatchDeleteAgentFilesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).</para>
+            /// <para>The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DONE</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The list of deletion results returned for each selected item.</para>
+            /// <para>The list of deletion results returned for the selected items.</para>
             /// </summary>
             [NameInMap("results")]
             [Validation(Required=false)]
             public List<BatchDeleteAgentFilesResponseBodyDataResults> Results { get; set; }
             public class BatchDeleteAgentFilesResponseBodyDataResults : TeaModel {
                 /// <summary>
-                /// <para>The service error code returned when the deletion of the item fails.</para>
+                /// <para>The business error code returned when the deletion of the item fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACCESS_DENIED</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> FailedPaths { get; set; }
 
                 /// <summary>
-                /// <para>The path of the item in the selected file space. A directory path must end with a forward slash (/).</para>
+                /// <para>The path of the item in the selected file space. Directory paths end with a forward slash (/).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/data/notes.txt</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.</para>
+            /// <para>The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>td1</para>

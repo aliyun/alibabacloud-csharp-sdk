@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateAgentDirectoryResponseBodyData Data { get; set; }
         public class CreateAgentDirectoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The entry type. FILE indicates a file, and DIRECTORY indicates a directory.</para>
+            /// <para>The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DIRECTORY</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned by the operation.</para>
+        /// <para>The HTTP status code returned for the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

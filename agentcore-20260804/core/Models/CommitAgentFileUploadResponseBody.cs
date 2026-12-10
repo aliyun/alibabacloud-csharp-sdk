@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of submitting the agent file upload.</para>
+        /// <para>The business result of submitting the Agent file upload.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.</para>
+            /// <para>The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tu1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The upload session ID of a single file, used to submit the publish request or stop the upload.</para>
+            /// <para>The upload session ID for a single file, used to submit the publication or stop the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para>u1</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The result description of the call.</para>
+        /// <para>The result message of the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

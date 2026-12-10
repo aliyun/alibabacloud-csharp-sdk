@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetAgentFilePreviewRequest : TeaModel {
         /// <summary>
-        /// <para>The path of the entry in the selected file space. A directory path ends with a forward slash (/).</para>
+        /// <para>The path of the entry in the selected file space. Directory paths end with a forward slash (/).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of querying the agent file task.</para>
+        /// <para>The business result of the agent file task query.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The recommended file name for downloading.</para>
+                /// <para>The recommended file name to use when downloading.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>notes.txt</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The number of bytes published to the destination space. This parameter is empty when the progress is unknown.</para>
+            /// <para>The number of bytes published to the destination space. This value is empty when the progress is unknown.</para>
             /// 
             /// <b>Example:</b>
             /// <para>128</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<GetAgentFileTaskResponseBodyDataResults> Results { get; set; }
             public class GetAgentFileTaskResponseBodyDataResults : TeaModel {
                 /// <summary>
-                /// <para>The business error code returned when the deletion of the item fails.</para>
+                /// <para>The business error code returned when the item fails to be deleted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACCESS_DENIED</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The execution status of the current task.</para>
+            /// <para>The execution state of the current task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PUBLISHING</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The total number of bytes of the files in the upload task.</para>
+            /// <para>The total number of bytes for the file in the current upload task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>256</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? TotalBytes { get; set; }
 
             /// <summary>
-            /// <para>The upload session ID of a single file, which is used to commit and publish or stop the upload.</para>
+            /// <para>The upload session ID of a single file, which is used to commit or stop the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para>u1</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to locate the call record.</para>
+        /// <para>The unique identifier of the request, which is used to locate call records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-example</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.</para>
+        /// <para>The idempotency key for this operation. When retrying a timed-out request, reuse the original key and parameters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

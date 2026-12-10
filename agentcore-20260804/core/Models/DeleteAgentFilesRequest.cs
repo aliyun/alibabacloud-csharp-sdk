@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public DeleteAgentFilesRequestBody Body { get; set; }
         public class DeleteAgentFilesRequestBody : TeaModel {
             /// <summary>
-            /// <para>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</para>
+            /// <para>The selected items for this operation. At least one item is required. If a directory is selected, all its descendants are included.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("items")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<DeleteAgentFilesRequestBodyItems> Items { get; set; }
             public class DeleteAgentFilesRequestBodyItems : TeaModel {
                 /// <summary>
-                /// <para>The item type. FILE indicates a file, and DIRECTORY indicates a directory.</para>
+                /// <para>The type of the item. Valid values: FILE: indicates a file. DIRECTORY: indicates a directory.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

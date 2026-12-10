@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result of previewing the agent text file.</para>
+        /// <para>The business result of previewing the text file of the agent.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The path of the entry in the selected file space. A directory path ends with a forward slash (/).</para>
+            /// <para>The path of the entry in the selected file space. Directory paths end with a forward slash (/).</para>
             /// 
             /// <b>Example:</b>
             /// <para>/data/notes.txt</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned for the operation.</para>
+        /// <para>The HTTP status code returned by the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

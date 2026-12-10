@@ -37,21 +37,34 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
-            /// <para>The channel behavior configuration.</para>
+            /// <para>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>OPENAI_CHAT_COMPLETIONS</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("appliedProtocolType")]
+            [Validation(Required=false)]
+            public string AppliedProtocolType { get; set; }
+
+            /// <summary>
+            /// <para>The behavior configuration of the channel.</para>
             /// </summary>
             [NameInMap("channelConfig")]
             [Validation(Required=false)]
             public GetAgentIMChannelResponseBodyDataChannelConfig ChannelConfig { get; set; }
             public class GetAgentIMChannelResponseBodyDataChannelConfig : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether to display the thinking process in IM messages. Default value: false.</para>
+                /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showThinking")]
                 [Validation(Required=false)]
                 public bool? ShowThinking { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether to display the tool calling process in IM messages. Default value: false.</para>
+                /// <para>Specifies whether to display the tool calling process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showToolCalls")]
                 [Validation(Required=false)]
@@ -60,7 +73,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).</para>
+            /// <para>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).</para>
             /// 
             /// <b>Example:</b>
             /// <para>DINGTALK</para>
@@ -80,14 +93,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</para>
+            /// <para>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</para>
             /// </summary>
             [NameInMap("credentialSummary")]
             [Validation(Required=false)]
             public GetAgentIMChannelResponseBodyDataCredentialSummary CredentialSummary { get; set; }
             public class GetAgentIMChannelResponseBodyDataCredentialSummary : TeaModel {
                 /// <summary>
-                /// <para>The list of configured secret field names. Secret values are not included.</para>
+                /// <para>The list of configured secret field names, excluding secret values.</para>
                 /// </summary>
                 [NameInMap("configuredSecretFields")]
                 [Validation(Required=false)]
@@ -103,7 +116,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the IM channel is enabled. Default value: true.</para>
+            /// <para>Specifies whether the IM channel is enabled. Default value: true.</para>
             /// </summary>
             [NameInMap("enabled")]
             [Validation(Required=false)]
@@ -130,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImChannelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be ready, and have a public network address.</para>
+            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -140,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), DELETE_FAILED (delete failed).</para>
+            /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -192,7 +205,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request processing result message.</para>
+        /// <para>The message about the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

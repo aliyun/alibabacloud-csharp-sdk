@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// <para>Synchronously returns item-by-item results for up to eight files. Returns a 202 status code and a task ID when directories or more than eight items are included. A directory includes all its descendants.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// <para>Synchronously returns item-by-item results for up to eight files. Returns a 202 status code and a task ID when directories or more than eight items are included. A directory includes all its descendants.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// <para>Synchronously returns item-by-item results for up to eight files. Returns a 202 status code and a task ID when directories or more than eight items are included. A directory includes all its descendants.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -393,7 +393,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// <para>Synchronously returns item-by-item results for up to eight files. Returns a 202 status code and a task ID when directories or more than eight items are included. A directory includes all its descendants.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1088,12 +1088,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an agent file upload.</para>
+        /// <para>Stops the file upload for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// <para>Stops a specified upload session. Returns 200 if the session is stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1139,12 +1139,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an agent file upload.</para>
+        /// <para>Stops the file upload for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// <para>Stops a specified upload session. Returns 200 if the session is stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1190,12 +1190,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an agent file upload.</para>
+        /// <para>Stops the file upload for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// <para>Stops a specified upload session. Returns 200 if the session is stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1214,12 +1214,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops an agent file upload.</para>
+        /// <para>Stops the file upload for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// <para>Stops a specified upload session. Returns 200 if the session is stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1238,12 +1238,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an agent file upload.</para>
+        /// <para>Submits an Agent file upload.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// <para>Verifies the staged files in the current session and processes the publication, returning a 202 status code and the original task ID.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1301,12 +1301,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an agent file upload.</para>
+        /// <para>Submits an Agent file upload.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// <para>Verifies the staged files in the current session and processes the publication, returning a 202 status code and the original task ID.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1364,12 +1364,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an agent file upload.</para>
+        /// <para>Submits an Agent file upload.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// <para>Verifies the staged files in the current session and processes the publication, returning a 202 status code and the original task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1388,12 +1388,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an agent file upload.</para>
+        /// <para>Submits an Agent file upload.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// <para>Verifies the staged files in the current session and processes the publication, returning a 202 status code and the original task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1903,7 +1903,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// <para>Returns the download URL directly for a single file, or returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1975,7 +1975,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// <para>Returns the download URL directly for a single file, or returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2047,7 +2047,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// <para>Returns the download URL directly for a single file, or returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2071,7 +2071,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// <para>Returns the download URL directly for a single file, or returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2090,12 +2090,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an agent file upload.</para>
+        /// <para>Initiates a file upload request for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// <para>Returns an independent upload session, task, and temporary upload credentials for each file after the entire batch is validated and pre-allocated.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2162,12 +2162,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an agent file upload.</para>
+        /// <para>Initiates a file upload request for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// <para>Returns an independent upload session, task, and temporary upload credentials for each file after the entire batch is validated and pre-allocated.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2234,12 +2234,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an agent file upload.</para>
+        /// <para>Initiates a file upload request for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// <para>Returns an independent upload session, task, and temporary upload credentials for each file after the entire batch is validated and pre-allocated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2258,12 +2258,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an agent file upload.</para>
+        /// <para>Initiates a file upload request for an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// <para>Returns an independent upload session, task, and temporary upload credentials for each file after the entire batch is validated and pre-allocated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2282,12 +2282,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. Binds a publicly accessible service endpoint (<c>ServiceEndpoint</c>) during creation. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2345,12 +2346,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. Binds a publicly accessible service endpoint (<c>ServiceEndpoint</c>) during creation. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2408,12 +2410,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. Binds a publicly accessible service endpoint (<c>ServiceEndpoint</c>) during creation. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2432,12 +2435,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. Binds a publicly accessible service endpoint (<c>ServiceEndpoint</c>) during creation. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5828,14 +5832,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
+        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -5845,15 +5849,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>qwenpaw</c></td>
-        /// <td>If <c>harness</c> is omitted during creation, this type is used by default. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>qwenpaw</td>
+        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>qodercli</c></td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. <c>model.modelName</c> can be omitted.</td>
+        /// <td>qodercli</td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -5862,11 +5866,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
-        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
-        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of a sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
+        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
+        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
+        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -5876,63 +5880,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>enabled</c></td>
-        /// <td><c>false</c></td>
+        /// <td>enabled</td>
+        /// <td>false</td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>minSandboxCount</c></td>
-        /// <td><c>1</c></td>
+        /// <td>minSandboxCount</td>
+        /// <td>1</td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxSandboxCount</c></td>
-        /// <td><c>10</c></td>
+        /// <td>maxSandboxCount</td>
+        /// <td>10</td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
-        /// <td><c>20</c></td>
+        /// <td>maxConcurrentSessionsPerSandbox</td>
+        /// <td>20</td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sessionTtlSeconds</c></td>
-        /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td>sessionTtlSeconds</td>
+        /// <td>600</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5990,14 +5994,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
+        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6007,15 +6011,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>qwenpaw</c></td>
-        /// <td>If <c>harness</c> is omitted during creation, this type is used by default. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>qwenpaw</td>
+        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>qodercli</c></td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. <c>model.modelName</c> can be omitted.</td>
+        /// <td>qodercli</td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6024,11 +6028,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
-        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
-        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of a sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
+        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
+        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
+        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6038,63 +6042,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>enabled</c></td>
-        /// <td><c>false</c></td>
+        /// <td>enabled</td>
+        /// <td>false</td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>minSandboxCount</c></td>
-        /// <td><c>1</c></td>
+        /// <td>minSandboxCount</td>
+        /// <td>1</td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxSandboxCount</c></td>
-        /// <td><c>10</c></td>
+        /// <td>maxSandboxCount</td>
+        /// <td>10</td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
-        /// <td><c>20</c></td>
+        /// <td>maxConcurrentSessionsPerSandbox</td>
+        /// <td>20</td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sessionTtlSeconds</c></td>
-        /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td>sessionTtlSeconds</td>
+        /// <td>600</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6152,14 +6156,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
+        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6169,15 +6173,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>qwenpaw</c></td>
-        /// <td>If <c>harness</c> is omitted during creation, this type is used by default. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>qwenpaw</td>
+        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>qodercli</c></td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. <c>model.modelName</c> can be omitted.</td>
+        /// <td>qodercli</td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6186,11 +6190,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
-        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
-        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of a sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
+        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
+        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
+        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6200,63 +6204,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>enabled</c></td>
-        /// <td><c>false</c></td>
+        /// <td>enabled</td>
+        /// <td>false</td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>minSandboxCount</c></td>
-        /// <td><c>1</c></td>
+        /// <td>minSandboxCount</td>
+        /// <td>1</td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxSandboxCount</c></td>
-        /// <td><c>10</c></td>
+        /// <td>maxSandboxCount</td>
+        /// <td>10</td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
-        /// <td><c>20</c></td>
+        /// <td>maxConcurrentSessionsPerSandbox</td>
+        /// <td>20</td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sessionTtlSeconds</c></td>
-        /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td>sessionTtlSeconds</td>
+        /// <td>600</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6275,14 +6279,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
+        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6292,15 +6296,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>qwenpaw</c></td>
-        /// <td>If <c>harness</c> is omitted during creation, this type is used by default. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>qwenpaw</td>
+        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>qodercli</c></td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. <c>model.modelName</c> can be omitted.</td>
+        /// <td>qodercli</td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6309,11 +6313,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
-        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
-        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of a sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
+        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
+        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
+        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6323,63 +6327,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td><c>enabled</c></td>
-        /// <td><c>false</c></td>
+        /// <td>enabled</td>
+        /// <td>false</td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>minSandboxCount</c></td>
-        /// <td><c>1</c></td>
+        /// <td>minSandboxCount</td>
+        /// <td>1</td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxSandboxCount</c></td>
-        /// <td><c>10</c></td>
+        /// <td>maxSandboxCount</td>
+        /// <td>10</td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
-        /// <td><c>20</c></td>
+        /// <td>maxConcurrentSessionsPerSandbox</td>
+        /// <td>20</td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>sessionTtlSeconds</c></td>
-        /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td>sessionTtlSeconds</td>
+        /// <td>600</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7098,12 +7102,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7161,12 +7165,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7224,12 +7228,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7248,12 +7252,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
+        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8775,7 +8779,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// <para>Directory deletion includes all descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8847,7 +8851,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// <para>Directory deletion includes all descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8919,7 +8923,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// <para>Directory deletion includes all descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8943,7 +8947,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// <para>Directory deletion includes all descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11864,12 +11868,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11915,12 +11919,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11966,12 +11970,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11990,12 +11994,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</para>
+        /// <para>Deletes a model from a specified workspace. Models in use cannot be deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15002,7 +15006,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the text file of an agent.</para>
+        /// <para>Previews a text file of an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15057,7 +15061,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the text file of an agent.</para>
+        /// <para>Previews a text file of an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15112,7 +15116,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the text file of an agent.</para>
+        /// <para>Previews a text file of an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15136,7 +15140,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the text file of an agent.</para>
+        /// <para>Previews a text file of an agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15160,12 +15164,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an agent file task.</para>
+        /// <para>Queries agent file tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// <para>Returns the upload progress, archive download URL, or itemized deletion results based on the task type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15211,12 +15215,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an agent file task.</para>
+        /// <para>Queries agent file tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// <para>Returns the upload progress, archive download URL, or itemized deletion results based on the task type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15262,12 +15266,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an agent file task.</para>
+        /// <para>Queries agent file tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// <para>Returns the upload progress, archive download URL, or itemized deletion results based on the task type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15286,12 +15290,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an agent file task.</para>
+        /// <para>Queries agent file tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// <para>Returns the upload progress, archive download URL, or itemized deletion results based on the task type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16889,9 +16893,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
+        /// <para>After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -16900,37 +16904,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>latestSpecVersion</td>
+        /// <td><c>latestSpecVersion</c></td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>effectiveSpecVersion</td>
+        /// <td><c>effectiveSpecVersion</c></td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestVersionStatus</td>
+        /// <td><c>latestVersionStatus</c></td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestExecutionError</td>
-        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
+        /// <td><c>latestExecutionError</c></td>
+        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
         /// </tr>
         /// <tr>
-        /// <td>status</td>
+        /// <td><c>status</c></td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td>sandboxPhaseCounts</td>
+        /// <td><c>sandboxPhaseCounts</c></td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package address, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. The two may be different. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the current custom image. <c>imageCachePreparation.statusAtAcceptance</c> only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -16976,9 +16980,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
+        /// <para>After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -16987,37 +16991,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>latestSpecVersion</td>
+        /// <td><c>latestSpecVersion</c></td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>effectiveSpecVersion</td>
+        /// <td><c>effectiveSpecVersion</c></td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestVersionStatus</td>
+        /// <td><c>latestVersionStatus</c></td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestExecutionError</td>
-        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
+        /// <td><c>latestExecutionError</c></td>
+        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
         /// </tr>
         /// <tr>
-        /// <td>status</td>
+        /// <td><c>status</c></td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td>sandboxPhaseCounts</td>
+        /// <td><c>sandboxPhaseCounts</c></td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package address, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. The two may be different. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the current custom image. <c>imageCachePreparation.statusAtAcceptance</c> only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -17063,9 +17067,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
+        /// <para>After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -17074,37 +17078,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>latestSpecVersion</td>
+        /// <td><c>latestSpecVersion</c></td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>effectiveSpecVersion</td>
+        /// <td><c>effectiveSpecVersion</c></td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestVersionStatus</td>
+        /// <td><c>latestVersionStatus</c></td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestExecutionError</td>
-        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
+        /// <td><c>latestExecutionError</c></td>
+        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
         /// </tr>
         /// <tr>
-        /// <td>status</td>
+        /// <td><c>status</c></td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td>sandboxPhaseCounts</td>
+        /// <td><c>sandboxPhaseCounts</c></td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package address, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. The two may be different. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the current custom image. <c>imageCachePreparation.statusAtAcceptance</c> only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -17129,9 +17133,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.</para>
+        /// <para>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.</para>
         /// <h3>Query configuration processing results</h3>
-        /// <para>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.</para>
+        /// <para>After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -17140,37 +17144,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>latestSpecVersion</td>
+        /// <td><c>latestSpecVersion</c></td>
         /// <td>The latest expected configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>effectiveSpecVersion</td>
+        /// <td><c>effectiveSpecVersion</c></td>
         /// <td>The currently effective configuration version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestVersionStatus</td>
+        /// <td><c>latestVersionStatus</c></td>
         /// <td>The processing status of the latest expected version.</td>
         /// </tr>
         /// <tr>
-        /// <td>latestExecutionError</td>
-        /// <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
+        /// <td><c>latestExecutionError</c></td>
+        /// <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
         /// </tr>
         /// <tr>
-        /// <td>status</td>
+        /// <td><c>status</c></td>
         /// <td>The overall status of the agent.</td>
         /// </tr>
         /// <tr>
-        /// <td>sandboxPhaseCounts</td>
+        /// <td><c>sandboxPhaseCounts</c></td>
         /// <td>The snapshot of the number of running instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration has been processed successfully. If the status is <c>failed</c>, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.</td>
+        /// <td><c>pending</c>, <c>processing</c>, and <c>waiting_retry</c> indicate that processing is continuing. <c>succeeded</c> indicates that the configuration is processed successfully. If the value is <c>failed</c>, troubleshoot the issue based on <c>latestExecutionError</c>. The instance status and configuration processing status are queried separately.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code packages and images</h3>
-        /// <para>In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-        /// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
+        /// <para>In code package mode, <c>artifact.code.sourceUri</c> is the saved fixed package address, and <c>codePackageInfo</c> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+        /// In image mode, <c>customImage</c> is the most recently saved custom source, and <c>currentImage</c> is the image source of the effective version. The two may be different. You can use <c>imagePreparation.preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the current custom image. <c>imageCachePreparation.statusAtAcceptance</c> only indicates the cache status at the time of acceptance.
         /// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -19822,13 +19826,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The current snapshot of the number of instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a> respectively.</td>
+        /// <td>Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness and skill versions</h3>
-        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. For qodercli, <c>connectorServiceAccountKey</c> returns the ID of the bound account key record, not the original key.
-        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> contains the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
+        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. The <c>connectorServiceAccountKey</c> of qodercli returns the ID of the bound account key record, not the original key.
+        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> includes the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
         /// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -19901,13 +19905,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The current snapshot of the number of instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a> respectively.</td>
+        /// <td>Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness and skill versions</h3>
-        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. For qodercli, <c>connectorServiceAccountKey</c> returns the ID of the bound account key record, not the original key.
-        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> contains the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
+        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. The <c>connectorServiceAccountKey</c> of qodercli returns the ID of the bound account key record, not the original key.
+        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> includes the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
         /// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -19980,13 +19984,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The current snapshot of the number of instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a> respectively.</td>
+        /// <td>Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness and skill versions</h3>
-        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. For qodercli, <c>connectorServiceAccountKey</c> returns the ID of the bound account key record, not the original key.
-        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> contains the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
+        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. The <c>connectorServiceAccountKey</c> of qodercli returns the ID of the bound account key record, not the original key.
+        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> includes the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
         /// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -20038,13 +20042,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The current snapshot of the number of instances in each phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a> respectively.</td>
+        /// <td>Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness and skill versions</h3>
-        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. For qodercli, <c>connectorServiceAccountKey</c> returns the ID of the bound account key record, not the original key.
-        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> contains the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
+        /// <para><c>harness.type</c> indicates the runtime framework determined at creation. The <c>connectorServiceAccountKey</c> of qodercli returns the ID of the bound account key record, not the original key.
+        /// <c>configuredSkills</c> are explicitly configured skills. <c>skills</c> includes the aggregated results of templates and explicit configurations. <c>resolvedVersion</c> is the current target version, and <c>appliedVersion</c> is the version that has taken effect at runtime. These two may differ during an update. <c>fromTemplate=true</c> indicates that the skill comes from a template.
         /// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</para>
         /// </description>
         /// 
@@ -21514,7 +21518,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21560,7 +21564,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21606,7 +21610,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21631,7 +21635,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24044,12 +24048,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24107,12 +24111,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24170,12 +24174,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24194,12 +24198,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the IM channels of a specified agent.</para>
+        /// <para>Queries the IM channels for a specified agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34998,12 +35002,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel.
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel.
         /// At least one updatable field must be provided.</para>
         /// </description>
         /// 
@@ -35062,12 +35066,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel.
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel.
         /// At least one updatable field must be provided.</para>
         /// </description>
         /// 
@@ -35126,12 +35130,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel.
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel.
         /// At least one updatable field must be provided.</para>
         /// </description>
         /// 
@@ -35151,12 +35155,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel. At least one updatable field must be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the ServiceEndpoint, enabling status, or channel behavior configuration bound to an IM channel.
+        /// <para>Updates the ServiceEndpoint, enablement status, or channel behavior configuration bound to an IM channel.
         /// At least one updatable field must be provided.</para>
         /// </description>
         /// 
@@ -38500,14 +38504,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.</para>
+        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.</para>
         /// <h3>Update rules</h3>
-        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set description=null to clear the description.</para>
+        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38529,7 +38533,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>tools, skills, promptVariables, subAgents</td>
-        /// <td>The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit list.</td>
+        /// <td>The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists.</td>
         /// </tr>
         /// <tr>
         /// <td>environment</td>
@@ -38541,7 +38545,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>ossMounts, agenticFsMounts</td>
-        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding list. agenticFsMounts does not accept null.</td>
+        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness, templates, and skills</h3>
@@ -38554,39 +38558,39 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>qwenpaw</td>
-        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of a model created under this connection.</td>
+        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td>The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>skills uses the skill names in the workspace AI Registry. For sourceType=REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. For sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
+        /// <td>skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
+        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Elasticity and instances</h3>
-        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa together.</para>
+        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Field</th>
         /// <th>Default value</th>
-        /// <th>Value and description</th>
+        /// <th>Value and meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td>enabled</td>
         /// <td>false</td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether elastic scaling is enabled.</td>
         /// </tr>
         /// <tr>
         /// <td>minSandboxCount</td>
@@ -38609,17 +38613,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If you only modify instructions, models, or skills, you can omit the entire runtime object, and the original runtime configuration remains unchanged. The minimum and maximum number of instances are configuration borders. You can query the actual number through sandboxPhaseCounts.</td>
+        /// <td>When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Environment and mounts</h3>
-        /// <para>Omitting the entire environment object retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+        /// <para>Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
         /// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.</para>
         /// <h3>Query update results</h3>
-        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken does not currently provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -38677,14 +38681,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.</para>
+        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.</para>
         /// <h3>Update rules</h3>
-        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set description=null to clear the description.</para>
+        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38706,7 +38710,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>tools, skills, promptVariables, subAgents</td>
-        /// <td>The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit list.</td>
+        /// <td>The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists.</td>
         /// </tr>
         /// <tr>
         /// <td>environment</td>
@@ -38718,7 +38722,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>ossMounts, agenticFsMounts</td>
-        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding list. agenticFsMounts does not accept null.</td>
+        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness, templates, and skills</h3>
@@ -38731,39 +38735,39 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>qwenpaw</td>
-        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of a model created under this connection.</td>
+        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td>The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>skills uses the skill names in the workspace AI Registry. For sourceType=REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. For sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
+        /// <td>skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
+        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Elasticity and instances</h3>
-        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa together.</para>
+        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Field</th>
         /// <th>Default value</th>
-        /// <th>Value and description</th>
+        /// <th>Value and meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td>enabled</td>
         /// <td>false</td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether elastic scaling is enabled.</td>
         /// </tr>
         /// <tr>
         /// <td>minSandboxCount</td>
@@ -38786,17 +38790,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If you only modify instructions, models, or skills, you can omit the entire runtime object, and the original runtime configuration remains unchanged. The minimum and maximum number of instances are configuration borders. You can query the actual number through sandboxPhaseCounts.</td>
+        /// <td>When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Environment and mounts</h3>
-        /// <para>Omitting the entire environment object retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+        /// <para>Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
         /// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.</para>
         /// <h3>Query update results</h3>
-        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken does not currently provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -38854,14 +38858,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.</para>
+        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.</para>
         /// <h3>Update rules</h3>
-        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set description=null to clear the description.</para>
+        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38883,7 +38887,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>tools, skills, promptVariables, subAgents</td>
-        /// <td>The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit list.</td>
+        /// <td>The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists.</td>
         /// </tr>
         /// <tr>
         /// <td>environment</td>
@@ -38895,7 +38899,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>ossMounts, agenticFsMounts</td>
-        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding list. agenticFsMounts does not accept null.</td>
+        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness, templates, and skills</h3>
@@ -38908,39 +38912,39 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>qwenpaw</td>
-        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of a model created under this connection.</td>
+        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td>The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>skills uses the skill names in the workspace AI Registry. For sourceType=REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. For sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
+        /// <td>skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
+        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Elasticity and instances</h3>
-        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa together.</para>
+        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Field</th>
         /// <th>Default value</th>
-        /// <th>Value and description</th>
+        /// <th>Value and meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td>enabled</td>
         /// <td>false</td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether elastic scaling is enabled.</td>
         /// </tr>
         /// <tr>
         /// <td>minSandboxCount</td>
@@ -38963,17 +38967,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If you only modify instructions, models, or skills, you can omit the entire runtime object, and the original runtime configuration remains unchanged. The minimum and maximum number of instances are configuration borders. You can query the actual number through sandboxPhaseCounts.</td>
+        /// <td>When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Environment and mounts</h3>
-        /// <para>Omitting the entire environment object retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+        /// <para>Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
         /// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.</para>
         /// <h3>Query update results</h3>
-        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken does not currently provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38992,14 +38996,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.</para>
+        /// <para>Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.</para>
         /// <h3>Update rules</h3>
-        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set description=null to clear the description.</para>
+        /// <para>At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -39021,7 +39025,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>tools, skills, promptVariables, subAgents</td>
-        /// <td>The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit list.</td>
+        /// <td>The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists.</td>
         /// </tr>
         /// <tr>
         /// <td>environment</td>
@@ -39033,7 +39037,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td>ossMounts, agenticFsMounts</td>
-        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding list. agenticFsMounts does not accept null.</td>
+        /// <td>Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Harness, templates, and skills</h3>
@@ -39046,39 +39050,39 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>qwenpaw</td>
-        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of a model created under this connection.</td>
+        /// <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td>The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>skills uses the skill names in the workspace AI Registry. For sourceType=REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. For sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
+        /// <td>skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
+        /// <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Elasticity and instances</h3>
-        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa together.</para>
+        /// <para>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Field</th>
         /// <th>Default value</th>
-        /// <th>Value and description</th>
+        /// <th>Value and meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td>enabled</td>
         /// <td>false</td>
-        /// <td>Specifies whether to enable elastic scaling.</td>
+        /// <td>Specifies whether elastic scaling is enabled.</td>
         /// </tr>
         /// <tr>
         /// <td>minSandboxCount</td>
@@ -39101,17 +39105,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If you only modify instructions, models, or skills, you can omit the entire runtime object, and the original runtime configuration remains unchanged. The minimum and maximum number of instances are configuration borders. You can query the actual number through sandboxPhaseCounts.</td>
+        /// <td>When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Environment and mounts</h3>
-        /// <para>Omitting the entire environment object retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+        /// <para>Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+        /// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
         /// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.</para>
         /// <h3>Query update results</h3>
-        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken does not currently provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40202,13 +40206,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
-        /// The request body must contain at least one non-null update field. If a field is omitted or set to null, the original value is retained. When apiKeys is submitted, the existing keys are completely replaced by the new list.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+        /// The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -40266,13 +40270,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
-        /// The request body must contain at least one non-null update field. If a field is omitted or set to null, the original value is retained. When apiKeys is submitted, the existing keys are completely replaced by the new list.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+        /// The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -40330,13 +40334,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
-        /// The request body must contain at least one non-null update field. If a field is omitted or set to null, the original value is retained. When apiKeys is submitted, the existing keys are completely replaced by the new list.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+        /// The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40355,13 +40359,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
-        /// The request body must contain at least one non-null update field. If a field is omitted or set to null, the original value is retained. When apiKeys is submitted, the existing keys are completely replaced by the new list.</para>
+        /// <para>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+        /// The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.</para>
         /// </description>
         /// 
         /// <param name="request">
