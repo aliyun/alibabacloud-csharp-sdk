@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryInstanceGaapCostResponseBodyData Data { get; set; }
         public class QueryInstanceGaapCostResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the host.</para>
+            /// <para>The host ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.1.1.1</para>
@@ -36,9 +36,6 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             [Validation(Required=false)]
             public string HostId { get; set; }
 
-            /// <summary>
-            /// <para>A container for cost details.</para>
-            /// </summary>
             [NameInMap("Modules")]
             [Validation(Required=false)]
             public QueryInstanceGaapCostResponseBodyDataModules Modules { get; set; }
@@ -312,7 +309,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -21,8 +21,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public int? Duration { get; set; }
 
         /// <summary>
-        /// <para>The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect immediately by default.</para>
-        /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-02-02T12:00:00Z</para>

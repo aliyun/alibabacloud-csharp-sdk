@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class AddAccountRelationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AddAccountRelationResponseBodyData Data { get; set; }
         public class AddAccountRelationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The IP address of the request</para>
+            /// <para>The source IP address of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HostId</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string HostId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the financial relationship.</para>
+            /// <para>The ID of the account linking relationship.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>RelationId</para>
+            /// <para>123456789</para>
             /// </summary>
             [NameInMap("RelationId")]
             [Validation(Required=false)]
@@ -49,17 +49,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Message returned</para>
+        /// <para>Returned message</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Request ID</para>

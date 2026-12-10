@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public long? RelationId { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID, used to identify the request and facilitate troubleshooting.</para>
+        /// <para>The unique identifier of the request. This identifier is used to track the request and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>79EE7556-0CFD-44EB-9CD6-B3B526E3A85F</para>

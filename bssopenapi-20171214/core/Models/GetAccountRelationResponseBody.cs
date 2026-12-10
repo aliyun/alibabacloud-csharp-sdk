@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class GetAccountRelationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request status code.</para>
+        /// <para>The status code of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <para>The UID of the child account.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Alibaba Cloud account UID of the child account</para>
+            /// <para>1234567890123457</para>
             /// </summary>
             [NameInMap("ChildUserId")]
             [Validation(Required=false)]
             public long? ChildUserId { get; set; }
 
             /// <summary>
-            /// <para>The end time of the account linking, in the YYYY-MM-DD format.</para>
+            /// <para>The end time of the account linking. Format: YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-12-01</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The update time of the account linking.</para>
+            /// <para>The time when the account linking was updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-12-01</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <para>The account linking ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Account linking ID</para>
+            /// <para>123456789</para>
             /// </summary>
             [NameInMap("Id")]
             [Validation(Required=false)]
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <para>The UID of the parent account.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Alibaba Cloud UID of the main account</para>
+            /// <para>1234567890123456</para>
             /// </summary>
             [NameInMap("ParentUserId")]
             [Validation(Required=false)]
             public long? ParentUserId { get; set; }
 
             /// <summary>
-            /// <para>The start time of the account linking, in the YYYY-MM-DD format.</para>
+            /// <para>The start time of the account linking. Format: YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-11-01</para>
@@ -87,26 +87,26 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The account linking status. Valid values:</para>
+            /// <para>The status of the account linking. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RELATED: linked.</description></item>
-            /// <item><description>CONFIRMING: pending confirmation from the other party.</description></item>
-            /// <item><description>REJECTED: rejected by the other party.</description></item>
-            /// <item><description>CONNECTION_CANCELED: application canceled by the child account.</description></item>
-            /// <item><description>CONNECTION_MASTER_CANCEL: invitation canceled by the main account.</description></item>
-            /// <item><description>CHANGE_CONFIRMING: pending confirmation for relationship change.</description></item>
-            /// <item><description>INITIAL: initial status of a newly created linking.</description></item>
+            /// <item><description>RELATED: The account linking is established.</description></item>
+            /// <item><description>CONFIRMING: The account linking is pending confirmation from the other party.</description></item>
+            /// <item><description>REJECTED: The account linking is rejected by the other party.</description></item>
+            /// <item><description>CONNECTION_CANCELED: The application is canceled by the child account.</description></item>
+            /// <item><description>CONNECTION_MASTER_CANCEL: The invitation is canceled by the parent account.</description></item>
+            /// <item><description>CHANGE_CONFIRMING: The relationship change is pending confirmation.</description></item>
+            /// <item><description>INITIAL: The account linking is in the initial state.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>RELATED: linked</para>
+            /// <para>RELATED [Established]</para>
             /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The account linking type.</para>
+            /// <para>The type of the account linking.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enterprise_group</para>

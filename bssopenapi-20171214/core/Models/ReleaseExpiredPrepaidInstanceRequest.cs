@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class ReleaseExpiredPrepaidInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance IDs. Separate multiple IDs with commas. You can specify up to 20 IDs.</para>
+        /// <para>The instance IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

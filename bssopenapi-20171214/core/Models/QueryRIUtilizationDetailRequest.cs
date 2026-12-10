@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string DeductedInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The end time. Specify the time in the YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The end time. Format: YYYY-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The instance type of the reserved instance.</para>
+        /// <para>The instance type corresponding to the reserved instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Instancetyp</para>
@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <summary>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ecsRi: ECS reserved instances. This is the default value.</description></item>
-        /// <item><description>scu_bag: storage capacity units (SCUs).</description></item>
+        /// <item><description>ecsRi (default): ECS reserved instances.</description></item>
+        /// <item><description>scu_bag: storage capacity units.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RICommodityCode { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the reserved instance for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.</para>
+        /// <para>The reserved instance ID for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dsudfgdsjh</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RIInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The start time. Specify the time in the YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The start time. Format: YYYY-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

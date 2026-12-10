@@ -94,14 +94,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public float? OriginalPrice { get; set; }
 
             /// <summary>
-            /// <para>The parameters for fixed-fee installments.</para>
+            /// <para>The fixed-fee installment parameters.</para>
             /// </summary>
             [NameInMap("PaymentScheme")]
             [Validation(Required=false)]
             public GetSubscriptionPriceResponseBodyDataPaymentScheme PaymentScheme { get; set; }
             public class GetSubscriptionPriceResponseBodyDataPaymentScheme : TeaModel {
                 /// <summary>
-                /// <para>The payable amount for the order, in cents.</para>
+                /// <para>The payable amount for this order. Unit: cents.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>35092</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string OrderDownPaymentFee { get; set; }
 
                 /// <summary>
-                /// <para>The payable amount in the settlement currency for the order, in cents.</para>
+                /// <para>The payable amount in the settlement currency for this order. Unit: cents.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>35092</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string OrderDownPaymentSettleFee { get; set; }
 
                 /// <summary>
-                /// <para>The total payable amount for the order, including the prepayment and installment parts, in cents.</para>
+                /// <para>The total payable amount for the order, including the prepayment and installment parts. Unit: cents.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70184</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string OrderTotalFee { get; set; }
 
                 /// <summary>
-                /// <para>The total payable amount in the settlement currency for the order, including the prepayment and installment parts, in cents.</para>
+                /// <para>The total payable amount in the settlement currency for the order, including the prepayment and installment parts. Unit: cents.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70184</para>

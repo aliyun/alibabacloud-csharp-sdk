@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class GetSubscriptionPriceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance for which you want to inquire about the price. This parameter is required in upgrade scenarios to obtain the configurations of the instance before the upgrade.</para>
+        /// <para>The ID of the instance for which you want to query the price. This parameter is required in upgrade scenarios to obtain the configurations of the instance before the upgrade.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-khkjhxxxxxxxxx</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public List<GetSubscriptionPriceRequestModuleList> ModuleList { get; set; }
         public class GetSubscriptionPriceRequestModuleList : TeaModel {
             /// <summary>
-            /// <para>The configuration of the nth pricing module. Valid values of n: 1 to 50. Format: AA:aa,BB:bb. AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.</para>
+            /// <para>The configuration of the nth pricing module. Valid values of n: 1 to 50. Format: AA:aa,BB:bb. AA and BB are the identifiers of the pricing module attributes. aa and bb are the values of the pricing module attributes.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string ModuleCode { get; set; }
 
             /// <summary>
-            /// <para>The change status of the pricing module for this inquiry. This parameter is required only when the order type is Upgrade. Valid values:</para>
+            /// <para>Required only when the order type is Upgrade. Specifies the change status of the pricing module for the current price query. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: add.</description></item>
-            /// <item><description>2: modify. If the configuration of the pricing module changes in an upgrade scenario, you must explicitly specify this value.</description></item>
+            /// <item><description>1: added.</description></item>
+            /// <item><description>2: changed. If the configuration of the pricing module changes in an upgrade scenario, you must explicitly specify this value.</description></item>
             /// </list>
             /// <para>Default value: 1.</para>
             /// 
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public int? ModuleStatus { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the specified resource. This parameter is required only for the upgrade and configuration change of specific products. For example, if you change the configuration of a cloud disk, you can use Tag to identify the ID of the specific cloud disk.</para>
+            /// <para>Required only for the upgrade and specification change of specific products. Represents the identifier of the specified resource. For example, for the specification change of a cloud disk, Tag identifies the ID of the specific cloud disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>213213123</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <summary>
         /// <para>The order type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NewOrder: new purchase.</description></item>
+        /// <item><description>NewOrder: new order.</description></item>
         /// <item><description>Renewal: renewal.</description></item>
         /// <item><description>Upgrade: upgrade.</description></item>
         /// </list>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The product type. Whether this parameter is required depends on the price inquiry documentation of the specific product.</para>
+        /// <para>The product type. Whether this parameter is required depends on the pricing documentation of the specific product.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ServicePeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The subscription type. Valid value: Subscription (subscription).</para>
+        /// <para>The subscription type. Valid value: Subscription.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

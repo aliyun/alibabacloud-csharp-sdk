@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryResellerAvailableQuotaRequest : TeaModel {
         /// <summary>
-        /// <para>This parameter is not required.</para>
+        /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>

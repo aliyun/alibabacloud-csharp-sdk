@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The subscription period in months. If you convert the billing method to subscription, specify the subscription period. Valid values:</para>
+        /// <para>The subscription period in months. If you change the billing method to subscription, you must specify the subscription period. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1 to 9.</description></item>
         /// <item><description><ol start="12">
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <item><description>PayAsYouGo: pay-as-you-go.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>After a successful call, the resource is changed to the opposite billing method.</para>
+        /// <para>After the call succeeds, the billing method of the resource is changed to the opposite type.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

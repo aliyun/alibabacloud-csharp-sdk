@@ -59,9 +59,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <summary>
             /// <para>The currency. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CNY: Chinese yuan</description></item>
-            /// <item><description>USD: US dollar</description></item>
-            /// <item><description>JPY: Japanese yen</description></item>
+            /// <item><description>CNY: Chinese yuan.</description></item>
+            /// <item><description>USD: US dollar.</description></item>
+            /// <item><description>JPY: Japanese yen.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.</para>
+        /// <para>Indicates whether the call was successful. A value of true indicates that the call succeeded. A value of false indicates that an error occurred.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

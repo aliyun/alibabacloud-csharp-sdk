@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public long? RelationId { get; set; }
 
                 /// <summary>
-                /// <para>The relationship policy. A value of FinancialManagement indicates financial management, and a value of FinancialTrusteeship indicates finance trusteeship.</para>
+                /// <para>The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FinancialManagement</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string RelationType { get; set; }
 
                 /// <summary>
-                /// <para>The time when the relationship is established. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
+                /// <para>The time when the relationship is established. The time follows the ISO 8601 standard and is displayed in UTC. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-03-02T15:12Z</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string SetupTime { get; set; }
 
                 /// <summary>
-                /// <para>The effective period of the relationship. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
+                /// <para>The effective period of the relationship. The time is in the UTC format that conforms to the ISO 8601 standard. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-03-02T15:12Z</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The relationship status. Valid values are the enumerated values of RelationshipStatusEnum.</para>
+                /// <para>The relationship status. Valid values are enumerated values of RelationshipStatusEnum.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RELATED</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         }
 
         /// <summary>
-        /// <para>The message.</para>
+        /// <para>The message description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Successful!</para>

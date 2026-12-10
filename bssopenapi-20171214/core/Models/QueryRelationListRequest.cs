@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the current effective statuses are queried by default.</para>
+        /// <para>The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the system queries the currently effective statuses by default.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>RELATED</para>
+        /// <para>[&quot;RELATED&quot;]</para>
         /// </summary>
         [NameInMap("StatusList")]
         [Validation(Required=false)]

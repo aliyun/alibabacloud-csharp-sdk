@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response body.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryPermissionListResponseBodyData Data { get; set; }
         public class QueryPermissionListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the relationship expires. If this parameter is empty, the relationship has not expired.</para>
+            /// <para>The effective period of the relationship. An empty value indicates that the relationship has not expired and therefore has no expiration time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-03-06T15:12Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account.</para>
+            /// <para>The ID of the master account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1990699401005016</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public long? MasterId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the member account.</para>
+            /// <para>The ID of the member accounts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1851253838840762</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public long? MemberId { get; set; }
 
             /// <summary>
-            /// <para>The list of permissions.</para>
+            /// <para>The permission list.</para>
             /// </summary>
             [NameInMap("PermissionList")]
             [Validation(Required=false)]
             public List<QueryPermissionListResponseBodyDataPermissionList> PermissionList { get; set; }
             public class QueryPermissionListResponseBodyDataPermissionList : TeaModel {
                 /// <summary>
-                /// <para>The time when the permission expires. If this parameter is empty, the permission is still valid. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</para>
+                /// <para>The expiration time of the permission. An empty value indicates that the permission is currently active. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-03-05T15:12Z</para>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 /// <para>The permission name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>主帐号允许子帐号共享主帐号信控身份</para>
+                /// <para>The master account allows the member account to share the credit identity of the master account</para>
                 /// </summary>
                 [NameInMap("PermissionName")]
                 [Validation(Required=false)]
                 public string PermissionName { get; set; }
 
                 /// <summary>
-                /// <para>The time when the permission takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</para>
+                /// <para>The effective period of the permission. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-03-02T15:12Z</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             }
 
             /// <summary>
-            /// <para>The type of the relationship. Valid values: FinancialManagement and FinancialTrusteeship.</para>
+            /// <para>The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinancialManagement</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string RelationType { get; set; }
 
             /// <summary>
-            /// <para>The time when the relationship was established. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</para>
+            /// <para>The time when the relationship was established. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-03-02T15:12Z</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string SetupTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the relationship takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</para>
+            /// <para>The effective period of the relationship. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-03-02T15:12Z</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the relationship. The value is an enumeration member of RelationshipStatusEnum.</para>
+            /// <para>The relationship status. The value is an enumeration value of RelationshipStatusEnum.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RELATED</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Successful!</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

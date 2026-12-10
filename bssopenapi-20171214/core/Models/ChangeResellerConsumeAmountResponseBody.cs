@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The consumption quota of the corresponding quota ledger after the update.</para>
+        /// <para>The quota ledger consumption amount after the modification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300.00</para>
@@ -50,7 +50,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. A value of true indicates that the call was successful. A value of false indicates that an error occurred.</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The call was successful.</description></item>
+        /// <item><description>false: An error occurred.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

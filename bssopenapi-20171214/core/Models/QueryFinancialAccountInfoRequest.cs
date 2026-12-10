@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryFinancialAccountInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The Alibaba Cloud account ID.</para>
+        /// <para>The UID of the Alibaba Cloud account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

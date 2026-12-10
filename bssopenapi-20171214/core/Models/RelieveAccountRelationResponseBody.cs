@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public RelieveAccountRelationResponseBodyData Data { get; set; }
         public class RelieveAccountRelationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the host.</para>
+            /// <para>hostid</para>
             /// 
             /// <b>Example:</b>
             /// <para>HostId</para>
@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>返回消息</para>
+        /// <para>The returned message</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request_id</para>

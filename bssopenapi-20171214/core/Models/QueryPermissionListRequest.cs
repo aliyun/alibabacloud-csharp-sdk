@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryPermissionListRequest : TeaModel {
         /// <summary>
-        /// <para>The relationship ID. Obtain this ID from the RelationId parameter in the response of the QueryRelationList operation.</para>
+        /// <para>The relationship ID. You can obtain the value from the relationId field in the response of the QueryRelationList operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryRedeemRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the redemption ticket is effective. Valid values:</para>
+        /// <para>Specifies whether the redemption voucher is effective. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Effective.</description></item>
-        /// <item><description>false: Not effective.</description></item>
+        /// <item><description>false: Ineffective.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The value cannot exceed 300.</para>
+        /// <para>The number of entries per page. The maximum number of entries per page is 300.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

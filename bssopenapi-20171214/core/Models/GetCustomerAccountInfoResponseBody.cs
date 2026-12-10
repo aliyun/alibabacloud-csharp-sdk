@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <summary>
             /// <para>The account type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: enterprise account.</description></item>
-            /// <item><description>0: individual account.</description></item>
+            /// <item><description>1: Enterprise.</description></item>
+            /// <item><description>0: Individual.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,18 +41,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string AccountType { get; set; }
 
             /// <summary>
-            /// <para>The business type of the end user.</para>
-            /// <para>Valid values:</para>
-            /// <ol>
-            /// <item><description><para>Freeze: The user is in a frozen state.</para>
-            /// </description></item>
-            /// <item><description><para>Thaw: The user is in a thawed state.</para>
-            /// </description></item>
-            /// <item><description><para>Trusteeship: The user is in a trusteeship state.</para>
-            /// </description></item>
-            /// <item><description><para>TrusteeshipCancel: The user is in a non-trusteeship state.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The business type of the end user. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Freeze: The user is frozen.</description></item>
+            /// <item><description>Thaw: The user is unfrozen.</description></item>
+            /// <item><description>Trusteeship: The user is hosted.</description></item>
+            /// <item><description>TrusteeshipCancel: The user is not hosted.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Freeze</para>
@@ -62,14 +57,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string CreditLimitStatus { get; set; }
 
             /// <summary>
-            /// <para>The hosting status. This parameter is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is managed, Alibaba Cloud handles resource suspension/resumption due to overdue payments.</para>
-            /// <para>Valid values:</para>
-            /// <ol>
-            /// <item><description><para>FREEZE: The user\&quot;s business is frozen.</para>
-            /// </description></item>
-            /// <item><description><para>TRUSTEESHIP: The user\&quot;s business is under trusteeship.</para>
-            /// </description></item>
-            /// </ol>
+            /// <para>The hosting status. This status is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is hosted, Alibaba Cloud is responsible for stopping the instance due to overdue payment. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>FREEZE: The user&quot;s service is frozen.</description></item>
+            /// <item><description>TRUSTEESHIP: The user&quot;s service is hosted.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>FREEZE</para>
@@ -131,7 +123,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.</para>
+        /// <para>Indicates whether the request was successful. A value of true indicates that the request was successful. A value of false indicates that an error occurred.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

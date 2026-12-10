@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <para>The adjustment direction of the consumption amount. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>increase: Increases the consumption amount.</description></item>
-        /// <item><description>decrease: Decreases the consumption amount for user top-ups.
+        /// <item><description>decrease: Decreases the recharge amount.
         /// This parameter is required.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Currency { get; set; }
 
         /// <summary>
-        /// <para>The extended message fields.</para>
+        /// <para>The message extension fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ExtendMap { get; set; }
 
         /// <summary>
-        /// <para>The external business primary key ID used for idempotence verification.</para>
+        /// <para>The external business primary key ID, used for idempotence verification.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

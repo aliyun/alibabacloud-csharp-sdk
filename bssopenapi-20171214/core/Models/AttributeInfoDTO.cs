@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
         /// <summary>
         /// <para>The attribute source.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>SELF_DEFINE</para>
         /// </summary>
         [NameInMap("AttributeSource")]
         [Validation(Required=false)]
@@ -83,6 +86,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
         /// <summary>
         /// <para>The O&amp;M attribute type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>VPC</para>
         /// </summary>
         [NameInMap("OperationalAttributeType")]
         [Validation(Required=false)]
@@ -107,6 +113,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
         /// <summary>
         /// <para>The value type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>single_string</para>
         /// </summary>
         [NameInMap("ValueType")]
         [Validation(Required=false)]

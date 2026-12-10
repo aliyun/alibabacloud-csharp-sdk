@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
     public class GetPayAsYouGoPriceRequest : TeaModel {
         /// <summary>
         /// <para>The list of pricing modules.</para>
+        /// <remarks>
+        /// <para>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ModuleList")]
@@ -18,9 +21,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public List<GetPayAsYouGoPriceRequestModuleList> ModuleList { get; set; }
         public class GetPayAsYouGoPriceRequestModuleList : TeaModel {
             /// <summary>
-            /// <para>The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.</para>
+            /// <para>The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the attribute codes of the pricing module, and aa and bb are the attribute values of the pricing module.</para>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</para>
+            /// <para>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -32,9 +35,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the Nth pricing module.</para>
+            /// <para>The module code of the Nth pricing module.</para>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</para>
+            /// <para>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -54,7 +57,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <item><description>Year: yearly price.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</para>
+            /// <para>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 

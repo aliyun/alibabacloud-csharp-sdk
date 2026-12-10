@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
     public class AttributeDetailDTO : TeaModel {
         /// <summary>
         /// <para>The property code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>subscription_spec</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
         /// <summary>
         /// <para>The default value.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>lite</para>
         /// </summary>
         [NameInMap("DefaultValue")]
         [Validation(Required=false)]
@@ -25,6 +31,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
         /// <summary>
         /// <para>The property status.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Available</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]
@@ -46,6 +55,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
             /// <summary>
             /// <para>The property value, which corresponds to the identifyKey in the property value definition.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>lite</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]

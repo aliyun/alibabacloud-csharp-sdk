@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class GetResourcePackagePriceRequest : TeaModel {
         /// <summary>
-        /// <para>The validity period of the resource plan. The value must match the available validity period of the specification size.</para>
+        /// <para>The validity period of the resource plan. The value must match the available validity period of the specifications.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public int? Duration { get; set; }
 
         /// <summary>
-        /// <para>The effective period of the resource plan. If you do not specify this parameter, the default is immediate.
-        /// When the order type is <b>BUY</b>, you cannot query the price of a resource plan whose effective period is more than six months later than the current time.
-        /// When the order type is <b>UPGRADE</b>, the effective period must be earlier than or equal to the actual expiration time of the resource plan to be upgraded.
-        /// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. When the order type is <b>BUY</b>, you cannot query the price of a resource plan whose <b>effective period is more than six months later than the current time</b>. When the order type is <b>UPGRADE</b>, the effective period <b>must be earlier than or equal to</b> the actual expiration time of the resource plan to be upgraded. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-02-10T12:00:00Z</para>
@@ -34,7 +31,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string EffectiveDate { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. <b>This parameter is required when the order type is renewal or upgrade.</b></para>
+        /// <para>The user instance ID. <b>This parameter is required when the order type is renewal or upgrade.</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>OSSBAG-cn-0xl0002</para>
@@ -64,7 +61,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The resource plan type. The value must be the same as the Code value of <b>ResourcePackage</b> returned by the operation that describes resource plans.</para>
+        /// <para>The resource plan type. The value must be the same as the Code value of <b>ResourcePackage</b> returned by the <b>describe resource plan</b> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +72,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string PackageType { get; set; }
 
         /// <summary>
-        /// <para>The unit of the validity period for the resource plan. Valid values:</para>
+        /// <para>The unit of the validity period of the resource plan. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Month: months.</description></item>
         /// <item><description>Year: years.</description></item>
@@ -89,7 +86,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string PricingCycle { get; set; }
 
         /// <summary>
-        /// <para>The product code. You can obtain the product code by calling the <b>QueryProductList</b> operation or referring to the <b>Alibaba Cloud product code quick reference guide</b>.</para>
+        /// <para>The product code. You can call the <b>QueryProductList</b> operation to query the product code, or view the <b>Alibaba Cloud Product Code Quick Reference Manual</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -100,7 +97,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The specification size of the resource plan.</para>
+        /// <para>The specifications of the resource plan.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Class { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the call fails. For more information, see Error codes.</para>
+        /// <para>The error code returned when the call fails. For more information, see error codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the operation was successful.</para>
+                /// <para>Indicates whether the operation is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the release operation was successful.</para>
+            /// <para>Indicates whether the release operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful.</para>
+        /// <para>Indicates whether the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

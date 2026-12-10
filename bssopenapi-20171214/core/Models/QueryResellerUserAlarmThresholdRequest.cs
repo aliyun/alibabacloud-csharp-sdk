@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryResellerUserAlarmThresholdRequest : TeaModel {
         /// <summary>
-        /// <para>The alert type. Required. Valid values: quota_low_balance: Quota low-balance alert.</para>
+        /// <para>The alert type. This parameter is required. Valid values: quota_low_balance: low-balance alert for quotas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quota_low_balance</para>

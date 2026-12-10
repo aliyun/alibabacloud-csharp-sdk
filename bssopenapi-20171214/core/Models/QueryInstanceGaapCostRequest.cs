@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class QueryInstanceGaapCostRequest : TeaModel {
         /// <summary>
-        /// <para>The billing cycle, in the YYYY-MM format.</para>
+        /// <para>The billing cycle. Format: YYYY-MM.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,12 +61,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Valid values:</para>
+        /// <para>The subscription type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Subscription</c>: subscription</para>
-        /// </description></item>
-        /// <item><description><para><c>PayAsYouGo</c>: pay-as-you-go</para>
-        /// </description></item>
+        /// <item><description>Subscription: subscription.</description></item>
+        /// <item><description>PayAsYouGo: pay-as-you-go.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class UpgradeResourcePackageRequest : TeaModel {
         /// <summary>
-        /// <para>The time when the resource plan takes effect. If you leave this parameter empty, the resource plan immediately takes effect by default.</para>
-        /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect in the next epoch by default.</para>
+        /// <para>The date format follows the ISO 8601 standard and must be in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-02-02T12:00:00Z</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string EffectiveDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource plan.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The specifications to which you want to upgrade the resource plan.</para>
+        /// <para>The upgraded specification of the resource plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>51200</para>

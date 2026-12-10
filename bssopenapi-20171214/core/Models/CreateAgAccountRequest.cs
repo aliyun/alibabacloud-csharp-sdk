@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class CreateAgAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The attributes of the new account. To view the attributes, click Account Attributes in the top menu bar of the console to go to the <b>Security Settings</b> page.</para>
+        /// <para>The attribute of the new account. To view the attribute, click Account Attribute in the top menu bar of the console to go to the <b>Security Settings</b> page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string AccountAttr { get; set; }
 
         /// <summary>
-        /// <para>The name of the city in English.</para>
+        /// <para>The city name in English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Beijing</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string CityName { get; set; }
 
         /// <summary>
-        /// <para>The name of the enterprise. The name must be the same as the enterprise name associated with the unified social credit code.</para>
+        /// <para>The enterprise name, which corresponds to the unified social credit code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alibaba Cloud Test Co., Ltd</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Postcode { get; set; }
 
         /// <summary>
-        /// <para>The name of the province. This parameter is optional.</para>
+        /// <para>The province name. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Beijing</para>

@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data message body.</para>
+        /// <para>The data payload.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryFinancialAccountInfoResponseBodyData Data { get; set; }
         public class QueryFinancialAccountInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The enterprise financial account type. Valid values:</para>
+            /// <para>The type of the enterprise finance account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>MASTER: primary account.</description></item>
-            /// <item><description>MEMBER: member accounts.</description></item>
+            /// <item><description>MASTER: The main account.</description></item>
+            /// <item><description>MEMBER: The member accounts.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string AccountType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the account is an enterprise financial account. Valid values:</para>
+            /// <para>Indicates whether the account is an enterprise finance account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: The account is an enterprise financial account.</description></item>
-            /// <item><description>false: The account is not an enterprise financial account.</description></item>
+            /// <item><description>true: Yes.</description></item>
+            /// <item><description>false: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             /// <para>The name of the group to which the member accounts belong.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>TestGroup</para>
+            /// <para>Test group</para>
             /// </summary>
             [NameInMap("MemberGroupName")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         }
 
         /// <summary>
-        /// <para>The message description.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Successful!</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

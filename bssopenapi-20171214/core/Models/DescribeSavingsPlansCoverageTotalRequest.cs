@@ -81,6 +81,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public class DescribeSavingsPlansCoverageTotalRequestFilterParamTags : TeaModel {
                 /// <summary>
                 /// <para>The tag code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>my-test</para>
                 /// </summary>
                 [NameInMap("Code")]
                 [Validation(Required=false)]
@@ -88,6 +91,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
                 /// <summary>
                 /// <para>The selection method for tag filtering.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Include</para>
                 /// </summary>
                 [NameInMap("SelectType")]
                 [Validation(Required=false)]

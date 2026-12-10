@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 {
     public class ModifyAccountRelationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The business status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>返回消息</para>
+        /// <para>Returned message</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>48602faf-abbe-4d46-8029-654cc5aead5d</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

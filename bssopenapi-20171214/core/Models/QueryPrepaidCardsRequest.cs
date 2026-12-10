@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         /// <para>Specifies whether the card package is effective. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Effective.</description></item>
-        /// <item><description>false: Ineffective.</description></item>
+        /// <item><description>false: Not effective.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public bool? EffectiveOrNot { get; set; }
 
         /// <summary>
-        /// <para>The end time of card package expiration. Format: yyyy-MM-dd HH:mm:ss.</para>
+        /// <para>The end time of the card package expiration range. Format: yyyy-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-08-01 00:00:00</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string ExpiryTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of card package expiration. Format: yyyy-MM-dd.</para>
+        /// <para>The start time of the card package expiration range. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-08-01 00:00:00</para>

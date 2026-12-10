@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateInstanceResponseBodyData Data { get; set; }
         public class CreateInstanceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The instance ID associated with the order.</para>
+            /// <para>The instance ID that corresponds to the order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OSSBAG-cn-v1hxxxxx23</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the order that was created.</para>
+            /// <para>The ID of the created order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20240xxxx21</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

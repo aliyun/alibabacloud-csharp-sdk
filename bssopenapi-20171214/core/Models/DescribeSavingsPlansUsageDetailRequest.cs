@@ -45,6 +45,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public class DescribeSavingsPlansUsageDetailRequestFilterParamDimensions : TeaModel {
                 /// <summary>
                 /// <para>The dimension code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Type</para>
                 /// </summary>
                 [NameInMap("Code")]
                 [Validation(Required=false)]
@@ -52,6 +55,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
                 /// <summary>
                 /// <para>The selection method for the dimension filter.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Include</para>
                 /// </summary>
                 [NameInMap("SelectType")]
                 [Validation(Required=false)]
@@ -75,6 +81,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
             public class DescribeSavingsPlansUsageDetailRequestFilterParamTags : TeaModel {
                 /// <summary>
                 /// <para>The tag code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>my-test</para>
                 /// </summary>
                 [NameInMap("Code")]
                 [Validation(Required=false)]
@@ -82,6 +91,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
                 /// <summary>
                 /// <para>The selection method for the tag filter.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Include</para>
                 /// </summary>
                 [NameInMap("SelectType")]
                 [Validation(Required=false)]

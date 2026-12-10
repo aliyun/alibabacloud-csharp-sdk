@@ -103,13 +103,15 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial relationship.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-        /// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</para>
+        /// <ol>
+        /// <item><description>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</description></item>
+        /// <item><description>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -175,13 +177,15 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial relationship.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-        /// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</para>
+        /// <ol>
+        /// <item><description>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</description></item>
+        /// <item><description>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -247,13 +251,15 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial relationship.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-        /// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</para>
+        /// <ol>
+        /// <item><description>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</description></item>
+        /// <item><description>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -271,13 +277,15 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial relationship.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-        /// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</para>
+        /// <ol>
+        /// <item><description>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</description></item>
+        /// <item><description>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -971,13 +979,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a financial association invitation initiated by the primary account.</para>
+        /// <para>Confirms an invitation initiated by a primary account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</description></item>
+        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1044,13 +1052,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a financial association invitation initiated by the primary account.</para>
+        /// <para>Confirms an invitation initiated by a primary account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</description></item>
+        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1117,13 +1125,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a financial association invitation initiated by the primary account.</para>
+        /// <para>Confirms an invitation initiated by a primary account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</description></item>
+        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1142,13 +1150,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a financial association invitation initiated by the primary account.</para>
+        /// <para>Confirms an invitation initiated by a primary account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</description></item>
+        /// <item><description>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -1167,7 +1175,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</para>
+        /// <para>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1229,7 +1237,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</para>
+        /// <para>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1291,7 +1299,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</para>
+        /// <para>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1309,7 +1317,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</para>
+        /// <para>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1327,7 +1335,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial association.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1406,7 +1414,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial association.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1485,7 +1493,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial association.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1508,7 +1516,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a financial association.</para>
+        /// <para>Creates an account linking relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1651,8 +1659,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</para>
+        /// <para>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>API description</h3>
+        /// <ol>
+        /// <item><description>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateInstanceRequest
@@ -1733,8 +1750,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</para>
+        /// <para>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>API description</h3>
+        /// <ol>
+        /// <item><description>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateInstanceRequest
@@ -1815,8 +1841,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</para>
+        /// <para>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>API description</h3>
+        /// <ol>
+        /// <item><description>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateInstanceRequest
@@ -1833,8 +1868,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</para>
+        /// <para>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>API description</h3>
+        /// <ol>
+        /// <item><description>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateInstanceRequest
@@ -1851,7 +1895,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user quota ledger and a quota consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1905,7 +1949,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user quota ledger and a quota consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1959,7 +2003,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user quota ledger and a quota consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1977,7 +2021,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user quota ledger and a quota consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4859,7 +4903,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specific resource plan product.</para>
+        /// <para>Queries the information about a resource plan product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4901,7 +4945,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specific resource plan product.</para>
+        /// <para>Queries the information about a resource plan product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4943,7 +4987,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specific resource plan product.</para>
+        /// <para>Queries the information about a resource plan product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4961,7 +5005,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a specific resource plan product.</para>
+        /// <para>Queries the information about a resource plan product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6375,7 +6419,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the account information of an end customer under a partner.</para>
+        /// <para>Queries the account information of end customers under a reseller.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6417,7 +6461,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the account information of an end customer under a partner.</para>
+        /// <para>Queries the account information of end customers under a reseller.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6459,7 +6503,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the account information of an end customer under a partner.</para>
+        /// <para>Queries the account information of end customers under a reseller.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6477,7 +6521,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the account information of an end customer under a partner.</para>
+        /// <para>Queries the account information of end customers under a reseller.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6495,12 +6539,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of end customer UIDs under a partner.</para>
+        /// <para>Queries the UIDs of end customers under the reseller.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</para>
+        /// <para>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -6530,12 +6574,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of end customer UIDs under a partner.</para>
+        /// <para>Queries the UIDs of end customers under the reseller.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</para>
+        /// <para>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -6565,12 +6609,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of end customer UIDs under a partner.</para>
+        /// <para>Queries the UIDs of end customers under the reseller.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</para>
+        /// <para>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</para>
         /// </description>
         /// 
         /// <returns>
@@ -6584,12 +6628,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of end customer UIDs under a partner.</para>
+        /// <para>Queries the UIDs of end customers under the reseller.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</para>
+        /// <para>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</para>
         /// </description>
         /// 
         /// <returns>
@@ -6739,8 +6783,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <h3>API description</h3>
         /// <ol>
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
-        /// <item><description>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
-        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -6811,8 +6855,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <h3>API description</h3>
         /// <ol>
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
-        /// <item><description>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
-        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -6883,8 +6927,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <h3>API description</h3>
         /// <ol>
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
-        /// <item><description>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
-        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -6911,8 +6955,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <h3>API description</h3>
         /// <ol>
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
-        /// <item><description>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
-        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</description></item>
+        /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
+        /// <item><description>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -6931,7 +6975,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of a resource plan.</para>
+        /// <para>Queries the price of a resource plan for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7005,7 +7049,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of a resource plan.</para>
+        /// <para>Queries the price of a resource plan for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7079,7 +7123,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of a resource plan.</para>
+        /// <para>Queries the price of a resource plan for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7097,7 +7141,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of a resource plan.</para>
+        /// <para>Queries the price of a resource plan for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7124,7 +7168,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
         /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
         /// <item><description>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</description></item>
-        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</description></item>
+        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7216,7 +7260,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
         /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
         /// <item><description>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</description></item>
-        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</description></item>
+        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7308,7 +7352,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
         /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
         /// <item><description>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</description></item>
-        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</description></item>
+        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7336,7 +7380,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// <item><description>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</description></item>
         /// <item><description>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</description></item>
         /// <item><description>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</description></item>
-        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</description></item>
+        /// <item><description>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7535,7 +7579,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes permissions for an account linking relationship.</para>
+        /// <para>Adds or deletes account linking permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7609,7 +7653,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes permissions for an account linking relationship.</para>
+        /// <para>Adds or deletes account linking permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7683,7 +7727,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes permissions for an account linking relationship.</para>
+        /// <para>Adds or deletes account linking permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7701,7 +7745,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or deletes permissions for an account linking relationship.</para>
+        /// <para>Adds or deletes account linking permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9535,7 +9579,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user voucher information.</para>
+        /// <para>Queries the cash coupon information for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9585,7 +9629,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user voucher information.</para>
+        /// <para>Queries the cash coupon information for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9635,7 +9679,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user voucher information.</para>
+        /// <para>Queries the cash coupon information for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9653,7 +9697,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries user voucher information.</para>
+        /// <para>Queries the cash coupon information for a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10659,7 +10703,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</para>
+        /// <para>Queries the enterprise finance account information for accounts with master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10701,7 +10745,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</para>
+        /// <para>Queries the enterprise finance account information for accounts with master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10743,7 +10787,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</para>
+        /// <para>Queries the enterprise finance account information for accounts with master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10761,7 +10805,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</para>
+        /// <para>Queries the enterprise finance account information for accounts with master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11179,7 +11223,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is deprecated. Use the following APIs to retrieve the amortized cost: <c>DescribeInstanceAmortizedCostByAmortizationPeriod</c> - retrieves instance costs by amortization period; <c>DescribeProductAmortizedCostByAmortizationPeriod</c> - retrieves product costs by amortization period; <c>DescribeInstanceAmortizedCostByConsumePeriod</c> - retrieves instance costs by consume period; <c>DescribeProductAmortizedCostByConsumePeriod</c> - retrieves product costs by consume period.</para>
+        /// <para>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11241,7 +11285,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is deprecated. Use the following APIs to retrieve the amortized cost: <c>DescribeInstanceAmortizedCostByAmortizationPeriod</c> - retrieves instance costs by amortization period; <c>DescribeProductAmortizedCostByAmortizationPeriod</c> - retrieves product costs by amortization period; <c>DescribeInstanceAmortizedCostByConsumePeriod</c> - retrieves instance costs by consume period; <c>DescribeProductAmortizedCostByConsumePeriod</c> - retrieves product costs by consume period.</para>
+        /// <para>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11303,7 +11347,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is deprecated. Use the following APIs to retrieve the amortized cost: <c>DescribeInstanceAmortizedCostByAmortizationPeriod</c> - retrieves instance costs by amortization period; <c>DescribeProductAmortizedCostByAmortizationPeriod</c> - retrieves product costs by amortization period; <c>DescribeInstanceAmortizedCostByConsumePeriod</c> - retrieves instance costs by consume period; <c>DescribeProductAmortizedCostByConsumePeriod</c> - retrieves product costs by consume period.</para>
+        /// <para>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11321,7 +11365,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This API is deprecated. Use the following APIs to retrieve the amortized cost: <c>DescribeInstanceAmortizedCostByAmortizationPeriod</c> - retrieves instance costs by amortization period; <c>DescribeProductAmortizedCostByAmortizationPeriod</c> - retrieves product costs by amortization period; <c>DescribeInstanceAmortizedCostByConsumePeriod</c> - retrieves instance costs by consume period; <c>DescribeProductAmortizedCostByConsumePeriod</c> - retrieves product costs by consume period.</para>
+        /// <para>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11459,7 +11503,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
+        /// <para>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11537,7 +11581,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
+        /// <para>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11615,7 +11659,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
+        /// <para>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11633,7 +11677,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
+        /// <para>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11651,7 +11695,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions for a master-member relationship based on the relationship ID.</para>
+        /// <para>Queries the permissions of a master-member relationship based on the relationship ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11693,7 +11737,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions for a master-member relationship based on the relationship ID.</para>
+        /// <para>Queries the permissions of a master-member relationship based on the relationship ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11735,7 +11779,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions for a master-member relationship based on the relationship ID.</para>
+        /// <para>Queries the permissions of a master-member relationship based on the relationship ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11753,7 +11797,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the permissions for a master-member relationship based on the relationship ID.</para>
+        /// <para>Queries the permissions of a master-member relationship based on the relationship ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12351,7 +12395,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the redemption ticket information of a user.</para>
+        /// <para>Queries the redemption voucher information of a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12389,7 +12433,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the redemption ticket information of a user.</para>
+        /// <para>Queries the redemption voucher information of a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12427,7 +12471,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the redemption ticket information of a user.</para>
+        /// <para>Queries the redemption voucher information of a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12445,7 +12489,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the redemption ticket information of a user.</para>
+        /// <para>Queries the redemption voucher information of a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12463,7 +12507,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</para>
+        /// <para>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12517,7 +12561,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</para>
+        /// <para>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12571,7 +12615,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</para>
+        /// <para>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12589,7 +12633,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</para>
+        /// <para>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12607,7 +12651,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</para>
+        /// <para>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12653,7 +12697,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</para>
+        /// <para>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12699,7 +12743,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</para>
+        /// <para>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12717,7 +12761,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</para>
+        /// <para>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12883,7 +12927,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</para>
+        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12949,7 +12993,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</para>
+        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13015,7 +13059,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</para>
+        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13033,7 +13077,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</para>
+        /// <para>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14472,7 +14516,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <b>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</b></para>
+        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <b>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</b></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14527,7 +14571,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <b>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</b></para>
+        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <b>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</b></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14582,7 +14626,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <b>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</b></para>
+        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <b>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</b></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14605,7 +14649,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <b>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</b></para>
+        /// <para>Releases <b>expired and stopped</b> <b>upfront</b> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <b>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</b></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14811,7 +14855,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a RAM user from an Alibaba Cloud account.</para>
+        /// <para>Dissociates a linked account from a main account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14869,7 +14913,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a RAM user from an Alibaba Cloud account.</para>
+        /// <para>Dissociates a linked account from a main account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14927,7 +14971,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a RAM user from an Alibaba Cloud account.</para>
+        /// <para>Dissociates a linked account from a main account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14945,7 +14989,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates a RAM user from an Alibaba Cloud account.</para>
+        /// <para>Dissociates a linked account from a main account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15131,7 +15175,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</para>
+        /// <para>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15193,7 +15237,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</para>
+        /// <para>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15255,7 +15299,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</para>
+        /// <para>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15273,7 +15317,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</para>
+        /// <para>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15291,7 +15335,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified resource plan instance.</para>
+        /// <para>Renews a resource plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15349,7 +15393,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified resource plan instance.</para>
+        /// <para>Renews a resource plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15407,7 +15451,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified resource plan instance.</para>
+        /// <para>Renews a resource plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15425,7 +15469,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a specified resource plan instance.</para>
+        /// <para>Renews a resource plan instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15747,12 +15791,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15802,12 +15846,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15857,12 +15901,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15880,12 +15924,12 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures low-balance alert rules for quotas.</para>
+        /// <para>Sets the low-balance alert rule for quotas.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15903,8 +15947,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the quota ledger and consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Sets the quota limit for a user quota ledger.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetResellerUserQuotaRequest
@@ -15957,8 +16006,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the quota ledger and consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Sets the quota limit for a user quota ledger.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetResellerUserQuotaRequest
@@ -16011,8 +16065,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the quota ledger and consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Sets the quota limit for a user quota ledger.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetResellerUserQuotaRequest
@@ -16029,8 +16088,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the quota ledger and consumption ledger.</para>
+        /// <para>Creates user quota ledgers and quota consumption ledgers.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Sets the quota limit for a user quota ledger.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetResellerUserQuotaRequest
@@ -16052,7 +16116,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</para>
+        /// <para>Sets the trusteeship and freeze status based on the specified parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16111,7 +16175,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</para>
+        /// <para>Sets the trusteeship and freeze status based on the specified parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16170,7 +16234,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</para>
+        /// <para>Sets the trusteeship and freeze status based on the specified parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16193,7 +16257,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</para>
+        /// <para>Sets the trusteeship and freeze status based on the specified parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17207,7 +17271,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a resource plan.</para>
+        /// <para>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17261,7 +17325,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a resource plan.</para>
+        /// <para>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17315,7 +17379,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a resource plan.</para>
+        /// <para>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17333,7 +17397,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a resource plan.</para>
+        /// <para>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</para>
         /// </summary>
         /// 
         /// <param name="request">

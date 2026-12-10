@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Default value: ZH. Valid values: \<c>ZH\\</c>: Chinese. \<c>EN\\</c>: English.</para>
+        /// <para>The language of the response. Default value: ZH. Valid values: `ZH`: Chinese. `EN`: English.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ZH</para>

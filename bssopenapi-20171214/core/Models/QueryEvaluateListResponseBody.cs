@@ -124,6 +124,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20171214.Models
 
             /// <summary>
             /// <para>The ID of the host.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>xm</para>
             /// </summary>
             [NameInMap("HostId")]
             [Validation(Required=false)]
