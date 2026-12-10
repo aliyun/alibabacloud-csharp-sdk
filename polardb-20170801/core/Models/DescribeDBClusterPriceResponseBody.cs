@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string OrderType { get; set; }
 
         /// <summary>
-        /// <para>The pricing details.</para>
+        /// <para>The detailed pricing information.</para>
         /// </summary>
         [NameInMap("PriceInfo")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>The discount amount.</para>
+            /// <para>The discount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1978.2</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether discounts are allowed.</para>
+        /// <para>Specifies whether discounts are allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class CreateCronJobPolicyServerlessResponseBody : TeaModel {
         /// <summary>
-        /// <para>The action of the scheduled task. The value is fixed as <c>ModifyDBClusterServerlessConf</c>.</para>
+        /// <para>The system-defined parameter. Valid value: <b>ModifyDBClusterServerlessConf</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ModifyDBClusterServerlessConf</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The Cron expression.</para>
+        /// <para>The cron expression.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0 0 8 * * ?</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format and in UTC.</para>
+        /// <para>The end time of the task. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-04-07T04:00Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>45D24263-7E3A-4140-9472-************</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the task. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format and in UTC.</para>
+        /// <para>The start time of the task. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-05-01T00:00Z</para>
@@ -90,12 +90,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the task. Valid values:</para>
+        /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>working</c>: The scheduled task is running.</para>
-        /// </description></item>
-        /// <item><description><para><c>finish</c>: The scheduled task is complete.</para>
-        /// </description></item>
+        /// <item><description><b>working</b>: The periodic task is in effect.</description></item>
+        /// <item><description><b>finish</b>: The periodic task is completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

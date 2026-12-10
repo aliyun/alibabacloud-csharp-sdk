@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class ModifySearchParametersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID. A successful response indicates that the parameter modification task has been accepted, but does not indicate that the parameters have taken effect.</para>
+        /// <para>The request ID. A success response indicates that the parameter modification task has been accepted, not that the parameters have taken effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e3a24663-eee5-4009-b635-2e9e8d052e74</para>

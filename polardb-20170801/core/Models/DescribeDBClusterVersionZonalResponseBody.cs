@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The latest version of the database kernel engine.</para>
+        /// <para>The latest database engine version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8.0.1.1.16</para>
@@ -30,17 +30,17 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBLatestVersion { get; set; }
 
         /// <summary>
-        /// <para>The minor version number of the database engine.</para>
+        /// <para>The minor version of the database engine.</para>
         /// <list type="bullet">
-        /// <item><description><para>If <c>DBVersion</c> is <b>8.0</b>, valid values are:</para>
+        /// <item><description><para>When <c>DBVersion</c> is <b>8.0</b>, valid values are:</para>
         /// <list type="bullet">
         /// <item><description><b>8.0.2</b></description></item>
         /// <item><description><b>8.0.1</b></description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>If <c>DBVersion</c> is <b>5.7</b>, the value is <b>5.7.28</b>.</para>
+        /// <item><description><para>When <c>DBVersion</c> is <b>5.7</b>, the value is <b>5.7.28</b>.</para>
         /// </description></item>
-        /// <item><description><para>If <c>DBVersion</c> is <b>5.6</b>, the value is <b>5.6.16</b>.</para>
+        /// <item><description><para>When <c>DBVersion</c> is <b>5.6</b>, the value is <b>5.6.16</b>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBMinorVersion { get; set; }
 
         /// <summary>
-        /// <para>The revision version number of the database engine.</para>
+        /// <para>The revision version of the database engine.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8.0.1.1.7</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string RevisionVersionCode { get; set; }
 
             /// <summary>
-            /// <para>The revision version number of the database engine.</para>
+            /// <para>The revision version of the database engine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8.0.1.1.35.1</para>
@@ -117,13 +117,13 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         }
 
         /// <summary>
-        /// <para>The major version number of the database engine. Valid values:</para>
+        /// <para>The major version of the database engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>8.0</para>
+        /// <item><description><para>8.0.</para>
         /// </description></item>
-        /// <item><description><para>5.7</para>
+        /// <item><description><para>5.7.</para>
         /// </description></item>
-        /// <item><description><para>5.6</para>
+        /// <item><description><para>5.6.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -155,11 +155,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBVersionStatus { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current database kernel engine version is the latest version. Valid values:</para>
+        /// <para>Indicates whether the current database engine version is the latest version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
+        /// <item><description><para>true.</para>
         /// </description></item>
-        /// <item><description><para>false</para>
+        /// <item><description><para>false.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -171,11 +171,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string IsLatestVersion { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current database kernel engine version is the latest version. Valid values:</para>
+        /// <para>Indicates whether the current database engine version is the latest version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
+        /// <item><description><para>true.</para>
         /// </description></item>
-        /// <item><description><para>false</para>
+        /// <item><description><para>false.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string IsProxyLatestVersion { get; set; }
 
         /// <summary>
-        /// <para>The latest version of PolarProxy.</para>
+        /// <para>The latest PolarProxy version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.4.17</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ProxyLatestVersion { get; set; }
 
         /// <summary>
-        /// <para>The version of PolarProxy.</para>
+        /// <para>The PolarProxy version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.4.15</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The release type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>LTS</b>: Long-term support version.</description></item>
+            /// <item><description><b>LTS</b>: Long-Term Support (LTS) version.</description></item>
             /// <item><description><b>BETA</b>: Preview version.</description></item>
             /// </list>
             /// 

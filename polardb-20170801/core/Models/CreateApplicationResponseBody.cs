@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the generated order.</para>
+        /// <para>The generated order ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2148126708*****</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? ResourceAvailable { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-********************</para>
@@ -87,6 +87,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("UseModelSpace")]
+        [Validation(Required=false)]
+        public bool? UseModelSpace { get; set; }
 
     }
 

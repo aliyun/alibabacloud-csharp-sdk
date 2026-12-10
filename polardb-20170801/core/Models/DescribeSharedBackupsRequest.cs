@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// </list>
         /// <para>Separate multiple types with commas (,).</para>
         /// <remarks>
-        /// <para>This parameter is required for the API call. Omitting it will result in an InvalidDBType.Malformed (HTTP 400) error.</para>
+        /// <para>This parameter is required for the call. Omitting it returns an InvalidDBType.Malformed (HTTP 400) error.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: positive integers up to the maximum value of the Integer type. Default value: <b>1</b>.</para>
+        /// <para>The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer type. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to query the available regions for the target account, including region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to view the available regions for the target account, including region IDs.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>This parameter is required for the API call. Omitting it may result in an InternalFailure (HTTP 500) error.</para>
+        /// <para>This parameter is required for the call. Omitting it may return an InternalFailure (HTTP 500) error.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

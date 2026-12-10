@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class ModifyTaskInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned when the task modification fails.</para>
+        /// <para>The error code returned when the task update fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task that failed to be modified.</para>
+        /// <para>The ID of the task that failed to be updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32077061</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of successfully modified tasks.</para>
+        /// <para>The number of tasks that were successfully updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

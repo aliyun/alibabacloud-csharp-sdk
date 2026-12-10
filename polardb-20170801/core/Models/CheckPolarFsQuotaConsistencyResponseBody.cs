@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PolarFsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The quota consistency check.</para>
+        /// <para>The quota item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

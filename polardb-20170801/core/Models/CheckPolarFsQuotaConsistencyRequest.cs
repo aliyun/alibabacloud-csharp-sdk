@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? EnableStrictCalculate { get; set; }
 
         /// <summary>
-        /// <para>The directory.</para>
+        /// <para>The directory path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/test</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the device.</para>
+        /// <para>The unique device ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>device-mac-789</para>

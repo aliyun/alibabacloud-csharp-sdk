@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelServiceId { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6A2EE5B4-CC9F-46E1-A747-E43BC9******</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The model service status.</para>
+        /// <para>The status of the model service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enable</para>

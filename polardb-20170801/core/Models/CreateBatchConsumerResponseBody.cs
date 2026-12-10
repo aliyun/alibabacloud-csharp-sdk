@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public bool? Active { get; set; }
 
             /// <summary>
-            /// <para>The complete API key. This value is returned only in this response.</para>
+            /// <para>The complete API key. This value is returned only in the current response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6c4b1f0317cd4fd7a5b446d3503d**</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public long? BudgetLimit { get; set; }
 
             /// <summary>
-            /// <para>The ID of the budget policy. Each key has an independent budget policy.</para>
+            /// <para>The ID of the budget policy. Each key has an independent policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>023aacc1effc4b56bb154bfbec6ba9**</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string BudgetPolicyId { get; set; }
 
             /// <summary>
-            /// <para>The used budget.</para>
+            /// <para>The used quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ConsumerGroupId { get; set; }
 
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c-mqveroemc***</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
             /// <summary>
             /// <para>The expiration time.</para>
-            /// <para>The time is in ISO 8601 format and UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-25T09:37:10Z</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A7E6A8FD-C50B-46B2-BA85-D8B8D3******</para>

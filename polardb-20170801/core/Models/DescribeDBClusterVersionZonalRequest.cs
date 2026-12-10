@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Note: This parameter accepts only the ID of a PolarDB on ENS cluster. Regular PolarDB cluster IDs are not supported. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.</para>
+        /// <para>Note: This parameter only accepts the ID of a PolarDB on ENS cluster. It does not apply to common PolarDB cluster IDs. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the type of version information to return. Valid values:</para>
+        /// <para>Specifies whether to return the latest version information or the list of upgradable versions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>LATEST_VERSION: Queries the latest version information.</para>
+        /// <item><description><para>LATEST_VERSION: queries the latest version information.</para>
         /// </description></item>
-        /// <item><description><para>AVAILABLE_VERSION: Queries the list of upgradable versions.</para>
+        /// <item><description><para>AVAILABLE_VERSION: queries the list of upgradable versions.</para>
         /// </description></item>
         /// </list>
         /// 

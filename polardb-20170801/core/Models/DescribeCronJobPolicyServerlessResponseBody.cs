@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribeCronJobPolicyServerlessResponseBodyItems> Items { get; set; }
         public class DescribeCronJobPolicyServerlessResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>A system parameter. Set the value to <b>ModifyDBClusterServerlessConf</b>.</para>
+            /// <para>The system-defined parameter. The value is <b>ModifyDBClusterServerlessConf</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ModifyDBClusterServerlessConf</para>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Action { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable No-activity Suspension. Valid values:</para>
+            /// <para>Specifies whether to enable the no-activity suspension feature. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: enabled</para>
+            /// <item><description><para><b>true</b>: Enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: disabled (default)</para>
+            /// <item><description><para><b>false</b>: Disabled (default).</para>
             /// </description></item>
             /// </list>
             /// 
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string AllowShutDown { get; set; }
 
             /// <summary>
-            /// <para>The Cron expression for the scheduled task.</para>
+            /// <para>The cron expression of the scheduled task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 8 * * ?</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task. The time is in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.</para>
+            /// <para>The end time of the task. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format and displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-04T02:25:00Z</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of read-only IMCI nodes. Valid values: 1 to 15.</para>
+            /// <para>The maximum number of read-only column store nodes. Valid values: 1 to 15.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleApRoNumMax { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of read-only IMCI nodes. Valid values: 0 to 15.</para>
+            /// <para>The minimum number of read-only column store nodes. Valid values: 0 to 15.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleApRoNumMin { get; set; }
 
             /// <summary>
-            /// <para>The maximum capacity. The value must be from 1 to 32. Unit: PCU.</para>
+            /// <para>The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleMax { get; set; }
 
             /// <summary>
-            /// <para>The minimum capacity. The value must be from 0.25 to 32 and less than or equal to the maximum capacity. Unit: PolarDB Capacity Unit (PCU).</para>
+            /// <para>The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleMin { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of read-only nodes. The value must be greater than or equal to the minimum value. Valid values: 0 to 15.</para>
+            /// <para>The maximum number of read-only nodes for scaling. Valid values: 0 to 15.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleRoNumMax { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of read-only nodes. Valid values: 0 to 15.</para>
+            /// <para>The minimum number of read-only nodes for scaling. Valid values: 0 to 15.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ScaleRoNumMin { get; set; }
 
             /// <summary>
-            /// <para>The detection period for No-activity Suspension. The value must be a multiple of 5. Valid values: 5 to 1440. Unit: minutes.</para>
+            /// <para>The detection period for no-activity suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1200</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string SecondsUntilAutoPause { get; set; }
 
             /// <summary>
-            /// <para>The CPU utilization threshold for scaling up. Valid values: 40 to 100. Unit: %.</para>
+            /// <para>The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>70</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ServerlessRuleCpuEnlargeThreshold { get; set; }
 
             /// <summary>
-            /// <para>The CPU utilization threshold for scaling down. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be 30 or greater.</para>
+            /// <para>The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the maximum value and the minimum value must be greater than or equal to 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>40</para>
@@ -193,12 +193,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ServerlessRuleCpuShrinkThreshold { get; set; }
 
             /// <summary>
-            /// <para>The elasticity sensitivity. Valid values:</para>
+            /// <para>The elastic sensitivity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>normal: standard</para>
-            /// </description></item>
-            /// <item><description><para>flexible: sensitive</para>
-            /// </description></item>
+            /// <item><description>normal: Standard.</description></item>
+            /// <item><description>flexible: Sensitive.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -209,7 +207,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ServerlessRuleMode { get; set; }
 
             /// <summary>
-            /// <para>The start time of the task. The time is in the <c>yyyy-MM-ddTHH:mmZ</c> format and in UTC.</para>
+            /// <para>The start time of the task. The time is in the <c>yyyy-MM-ddTHH:mmZ</c> format and displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-06-09T18:00:00Z</para>
@@ -221,10 +219,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>working</b>: The scheduled task is running.</para>
-            /// </description></item>
-            /// <item><description><para><b>finish</b>: The scheduled task is complete.</para>
-            /// </description></item>
+            /// <item><description><b>working</b>: The periodic task is in effect.</description></item>
+            /// <item><description><b>finish</b>: The periodic task is completed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -247,14 +243,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records on each page. Valid values:</para>
+        /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>30</b></para>
-        /// </description></item>
-        /// <item><description><para><b>50</b></para>
-        /// </description></item>
-        /// <item><description><para><b>100</b></para>
-        /// </description></item>
+        /// <item><description><b>30</b></description></item>
+        /// <item><description><b>50</b></description></item>
+        /// <item><description><b>100</b></description></item>
         /// </list>
         /// <para>Default value: <b>30</b>.</para>
         /// 
@@ -266,7 +259,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>9B7BFB11-C077-4FE3-B051-F69CEB******</para>

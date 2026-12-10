@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class EnableAIDBClusterDatasetServiceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the dataset management service.</para>
+        /// <para>The dataset management service instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pcs-2ze26***</para>

@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 /// <summary>
                 /// <para>The permissions of the account. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ReadWrite</b>: read and write</description></item>
-                /// <item><description><b>ReadOnly</b>: read-only </description></item>
-                /// <item><description><b>DMLOnly</b>: DML only</description></item>
-                /// <item><description><b>DDLOnly</b>: DDL only</description></item>
-                /// <item><description><b>ReadIndex</b>: read and index</description></item>
+                /// <item><description><b>ReadWrite</b>: read and write permissions</description></item>
+                /// <item><description><b>ReadOnly</b>: read-only permissions </description></item>
+                /// <item><description><b>DMLOnly</b>: DML-only permissions</description></item>
+                /// <item><description><b>DDLOnly</b>: DDL-only permissions</description></item>
+                /// <item><description><b>ReadIndex</b>: read-only and index permissions</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -74,8 +74,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 /// <summary>
                 /// <para>The authorization status. Valid values: </para>
                 /// <list type="bullet">
-                /// <item><description><b>Empowering</b>: The account is being authorized.</description></item>
-                /// <item><description><b>Empowered</b>: The account is authorized.</description></item>
+                /// <item><description><b>Empowering</b>: The authorization is in progress.</description></item>
+                /// <item><description><b>Empowered</b>: The authorization is complete.</description></item>
                 /// <item><description><b>Removing</b>: The permissions are being revoked.</description></item>
                 /// </list>
                 /// 
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.</para>
+            /// <para>The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this call.</para>
+        /// <para>The maximum number of entries to return for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

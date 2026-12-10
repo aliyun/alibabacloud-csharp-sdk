@@ -35,14 +35,14 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The list of primary/secondary switchover logs.</para>
+        /// <para>The primary/secondary switchover log list.</para>
         /// </summary>
         [NameInMap("HaLogItems")]
         [Validation(Required=false)]
         public List<DescribeHALogsResponseBodyHaLogItems> HaLogItems { get; set; }
         public class DescribeHALogsResponseBodyHaLogItems : TeaModel {
             /// <summary>
-            /// <para>The switchover cause code.</para>
+            /// <para>The cause code of the switchover.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Platform.Ha.AuroraService.ManualOperations</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string SwitchCauseCode { get; set; }
 
             /// <summary>
-            /// <para>The switchover cause.</para>
+            /// <para>The cause of the switchover.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Platform.Ha.ManuallyTriggered</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
             /// <summary>
             /// <para>The end time of the switchover.</para>
-            /// <para>The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The time is displayed in the ISO 8601 standard in the <c>YYYY-MM-DDTHH:mm:ssZ</c> format. The time is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-20T03:09:56Z</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
             /// <summary>
             /// <para>The start time of the switchover.</para>
-            /// <para>The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The time is displayed in the ISO 8601 standard in the <c>YYYY-MM-DDTHH:mm:ssZ</c> format. The time is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-20T03:09:45Z</para>
@@ -98,8 +98,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>Indicates whether primary/secondary switchover records exist. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: No records exist.</description></item>
-        /// <item><description><b>0</b>: Records exist.</description></item>
+        /// <item><description><b>1</b>: The records do not exist.</description></item>
+        /// <item><description><b>0</b>: The records exist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? ItemsNumbers { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value is a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.</para>
+        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

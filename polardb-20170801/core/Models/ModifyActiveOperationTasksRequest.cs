@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class ModifyActiveOperationTasksRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to immediately start execution scheduling.</para>
+        /// <para>Specifies whether to immediately enter the execution scheduling phase.</para>
         /// <list type="bullet">
         /// <item><description>0: No (default).</description></item>
         /// <item><description>1: Yes.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the value is 0, the SwitchTime parameter is required.</description></item>
-        /// <item><description>If the value is 1, the SwitchTime parameter does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters execution scheduling (not an immediate switchover) and begins pre-switchover preparations. The switchover is performed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the PrepareInterval response parameter.</description></item>
+        /// <item><description>If the value is 0, SwitchTime is required.</description></item>
+        /// <item><description>If the value is 1, SwitchTime does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters the execution scheduling phase (but does not switch over immediately). Preparations for the switchover are performed, and the switchover is executed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SecurityToken { get; set; }
 
         /// <summary>
-        /// <para>The planned switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+        /// <para>The scheduled switchover time to set. The time must be in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The time cannot be later than the deadline.</description></item>
-        /// <item><description>You can call the DescribeActiveOperationTasks operation and obtain the deadline from the Deadline response parameter.</description></item>
+        /// <item><description>You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.</description></item>
         /// </list>
         /// </remarks>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DisableDBClusterCTableRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The ID of the database cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

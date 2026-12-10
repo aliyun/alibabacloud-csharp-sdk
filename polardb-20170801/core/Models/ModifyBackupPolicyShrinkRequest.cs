@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class ModifyBackupPolicyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The advanced backup policies.</para>
+        /// <para>The advanced backup policy.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</description></item>
-        /// <item><description>This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.</description></item>
+        /// <item><description>This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.</description></item>
         /// </list>
         /// </remarks>
         /// </summary>
@@ -25,15 +25,15 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The backup frequency. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Normal</b> (default): Performs standard backup once a day at a specified time.</description></item>
-        /// <item><description><b>2/24H</b>: Performs high-frequency backup once every 2 hours.</description></item>
-        /// <item><description><b>3/24H</b>: Performs high-frequency backup once every 3 hours.</description></item>
-        /// <item><description><b>4/24H</b>: Performs high-frequency backup once every 4 hours.</description></item>
+        /// <item><description><b>Normal</b> (default): Standard backup. Backups are performed once a day at a scheduled time.</description></item>
+        /// <item><description><b>2/24H</b>: High-frequency backup. Backups are performed once every 2 hours.</description></item>
+        /// <item><description><b>3/24H</b>: High-frequency backup. Backups are performed once every 3 hours.</description></item>
+        /// <item><description><b>4/24H</b>: High-frequency backup. Backups are performed once every 4 hours.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.</description></item>
-        /// <item><description>After high-frequency backup is enabled, the backup epoch <b>PreferredBackupPeriod</b> parameter is set to all days of the week (Monday to Sunday) by default.</description></item>
+        /// <item><description>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.</description></item>
+        /// <item><description>After high-frequency backup is enabled, the backup epoch <b>PreferredBackupPeriod</b> parameter is automatically set to all days of the week (Monday to Sunday) by default.</description></item>
         /// <item><description>This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</description></item>
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
         /// </list>
@@ -49,12 +49,12 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The level of the backup policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Normal</b>: Performs standard backup.</description></item>
-        /// <item><description><b>Advanced</b>: Performs advanced backup.<remarks>
+        /// <item><description><b>Normal</b>: Standard backup.</description></item>
+        /// <item><description><b>Advanced</b>: Advanced backup.<remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</description></item>
         /// <item><description>You can check the AdvancedPolicyOption parameter in the response of the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.</description></item>
-        /// <item><description>After advanced backup is enabled, you <b>cannot</b> roll back to standard backup.</description></item>
+        /// <item><description>After advanced backup is enabled, it <b>cannot</b> be rolled back to standard backup.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string BackupRetentionPolicyOnClusterDeletion { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. The token is case-sensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specified region, including the cluster IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specific region, including the cluster IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -115,10 +115,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The backup frequency. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Normal</b> (default): Performs standard backup once a day at a specified time.</description></item>
-        /// <item><description><b>2/24H</b>: Performs high-frequency backup once every 2 hours.</description></item>
-        /// <item><description><b>3/24H</b>: Performs high-frequency backup once every 3 hours.</description></item>
-        /// <item><description><b>4/24H</b>: Performs high-frequency backup once every 4 hours.</description></item>
+        /// <item><description><b>Normal</b> (default): Standard backup. Backups are performed once a day at a scheduled time.</description></item>
+        /// <item><description><b>2/24H</b>: High-frequency backup. Backups are performed once every 2 hours.</description></item>
+        /// <item><description><b>3/24H</b>: High-frequency backup. Backups are performed once every 3 hours.</description></item>
+        /// <item><description><b>4/24H</b>: High-frequency backup. Backups are performed once every 4 hours.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <list type="bullet">
         /// <item><description>You must select at least two days. Separate multiple values with commas (,).</description></item>
         /// <item><description>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</description></item>
-        /// <item><description>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</description></item>
+        /// <item><description>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</description></item>
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
         /// </list>
         /// </remarks>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DataLevel1BackupRetentionPeriod { get; set; }
 
         /// <summary>
-        /// <para>The time period during which automatic backups are performed. The time must be in the <c>hh:mmZ-hh:mmZ</c> format (UTC time). The specified time must be on the hour with a 1-hour interval, such as <c>14:00Z-15:00Z</c>.</para>
+        /// <para>The time period during which automatic backups are performed. The time must be in the <c>hh:mmZ-hh:mmZ</c> format (UTC time) and must be on the hour with a 1-hour interval, such as <c>14:00Z-15:00Z</c>.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</description></item>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DataLevel1BackupTime { get; set; }
 
         /// <summary>
-        /// <para>The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</para>
+        /// <para>The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
@@ -209,18 +209,18 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DataLevel2BackupAnotherRegionRegion { get; set; }
 
         /// <summary>
-        /// <para>The retention epoch for cross-region backup of level-2 backups. Valid values:</para>
+        /// <para>The retention epoch of level-2 cross-region backups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: shutdown the cross-region backup feature for level-2 backups.</para>
+        /// <item><description><para><b>0</b>: Shutdown of the level-2 backup feature.</para>
         /// </description></item>
-        /// <item><description><para><b>30 to 7300</b>: Specifies the retention epoch for cross-region backup of level-2 backups, in days.</para>
+        /// <item><description><para><b>30 to 7300</b>: The retention epoch of level-2 backups. Unit: days.</para>
         /// </description></item>
-        /// <item><description><para><b>-1</b>: Long-term retention (LTR) of cross-region backups of level-2 backups.</para>
+        /// <item><description><para><b>-1</b>: Long-term retention (LTR) of level-2 backups.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When a cluster is created, the default value is <b>0</b>, which indicates that the cross-region backup feature for level-2 backups is shutdown.</description></item>
+        /// <item><description>When a cluster is created, the default value is <b>0</b>, which indicates the shutdown of the level-2 cross-region backup feature.</description></item>
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
         /// </list>
         /// </remarks>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <list type="bullet">
         /// <item><description>You must select at least two days. Separate multiple values with commas (,).</description></item>
         /// <item><description>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</description></item>
-        /// <item><description>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</description></item>
+        /// <item><description>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</description></item>
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
         /// </list>
         /// </remarks>
@@ -262,16 +262,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The retention epoch of level-2 backups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: shutdown the level-2 backup feature.</para>
+        /// <item><description><para><b>0</b>: Shutdown of the level-2 backup feature.</para>
         /// </description></item>
-        /// <item><description><para><b>30 to 7300</b>: Specifies the retention epoch of level-2 backups, in days.</para>
+        /// <item><description><para><b>30 to 7300</b>: The retention epoch of level-2 backups. Unit: days.</para>
         /// </description></item>
         /// <item><description><para><b>-1</b>: Long-term retention (LTR) of level-2 backups.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When a cluster is created, the default value is <b>0</b>, which indicates that the level-2 backup feature is shutdown.</description></item>
+        /// <item><description>When a cluster is created, the default value is <b>0</b>, which indicates the shutdown of the level-2 backup feature.</description></item>
         /// <item><description>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</description></item>
         /// </list>
         /// </remarks>
@@ -284,11 +284,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DataLevel2BackupRetentionPeriod { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</description></item>
-        /// <item><description>false (default): Performs the actual operation.</description></item>
-        /// </list>
+        /// <para>Specifies whether to perform only a dry run. Valid values: true and false (default). If you set this parameter to true, the system checks your identity and permissions, and validates the request parameters, destination cluster, backup retention period, backup cycle, and specific backup commodity limits. If the dry run succeeds, the system returns the DryRunOperation error code and does not perform actual resource changes or tasks. If the dry run fails, the system returns a corresponding error code, such as InvalidBackupRetentionPeriod.Malformed. For example, if DryRun is set to true and the checks succeed, the returned Code is DryRunOperation. If the checks fail, the returned Code is InvalidBackupRetentionPeriod.Malformed. The dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. A successful dry run does not guarantee that the subsequent actual execution will succeed. If you set this parameter to false, the system performs the actual execution.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
@@ -329,7 +325,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PreferredBackupPeriod { get; set; }
 
         /// <summary>
-        /// <para>The time period during which automatic backups are performed. The time must be in the <c>hh:mmZ-hh:mmZ</c> format (UTC time). The specified time must be on the hour with a 1-hour interval, such as <c>14:00Z-15:00Z</c>.</para>
+        /// <para>The time period during which automatic backups are performed. The time must be in the <c>hh:mmZ-hh:mmZ</c> format (UTC time) and must be on the hour with a 1-hour interval, such as <c>14:00Z-15:00Z</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15:00Z-16:00Z</para>

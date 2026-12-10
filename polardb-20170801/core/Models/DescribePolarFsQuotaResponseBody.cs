@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<DescribePolarFsQuotaResponseBodyPolicyItems> PolicyItems { get; set; }
         public class DescribePolarFsQuotaResponseBodyPolicyItems : TeaModel {
             /// <summary>
-            /// <para>The time-to-live (TTL) for the access time. Unit: seconds.</para>
+            /// <para>The time-to-live (TTL) corresponding to the access time. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public long? AccessTTL { get; set; }
 
             /// <summary>
-            /// <para>The time-to-live (TTL) for the change time. Unit: seconds.</para>
+            /// <para>The TTL corresponding to the change time. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>
@@ -111,9 +111,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The matching rule for excluding specific paths.</para>
+            /// <para>The matching rules for excluding specific paths.</para>
             /// <list type="bullet">
-            /// <item><description>Path patterns starting with <c>/</c> (supports glob syntax such as <c>*</c>, <c>?</c>, and <c>**</c>).</description></item>
+            /// <item><description>Path patterns starting with <c>/</c> (supports <c>*</c>, <c>?</c>, and <c>**</c> glob syntax).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The wildcard pattern for matching paths.</para>
             /// <list type="bullet">
-            /// <item><description>Path patterns starting with <c>/</c> (supports glob syntax such as <c>*</c>, <c>?</c>, and <c>**</c>).</description></item>
+            /// <item><description>Path patterns starting with <c>/</c> (supports <c>*</c>, <c>?</c>, and <c>**</c> glob syntax).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The total capacity limit for files in the directory. Unit: GB.</para>
             /// <list type="bullet">
-            /// <item><description>Note: The value must be at least 1 GB.</description></item>
+            /// <item><description>Note: Not less than 1 GB.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public long? Capacity { get; set; }
 
             /// <summary>
-            /// <para>The inode quota of the file system.</para>
+            /// <para>The file system inode quota.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

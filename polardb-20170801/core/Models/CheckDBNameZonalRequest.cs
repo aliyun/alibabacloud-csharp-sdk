@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class CheckDBNameZonalRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Standard PolarDB cluster IDs are not supported.</para>
+        /// <para>The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Regular PolarDB cluster IDs are not supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

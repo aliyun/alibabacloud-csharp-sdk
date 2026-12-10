@@ -21,13 +21,13 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// <para>The privileges of the account. Valid values:</para>
+        /// <para>The permissions of the account. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ReadWrite: read and write</description></item>
-        /// <item><description>ReadOnly: read-only</description></item>
-        /// <item><description>DMLOnly: DML only</description></item>
-        /// <item><description>DDLOnly: DDL only</description></item>
-        /// <item><description>ReadIndex: read-only and index</description></item>
+        /// <item><description>ReadWrite: Read and write.</description></item>
+        /// <item><description>ReadOnly: Read-only.</description></item>
+        /// <item><description>DMLOnly: DML only.</description></item>
+        /// <item><description>DDLOnly: DDL only.</description></item>
+        /// <item><description>ReadIndex: Read and index.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountPrivilege { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token is case-sensitive and up to 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6000170000591aed949d0f5********************</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying EnsRegionId.</para>
+        /// <para>The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying the EnsRegionId parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database to which privileges are granted. You can grant privileges to one or more databases at a time. Separate multiple database names with commas (,).</para>
+        /// <para>The name of the database to which you want to grant permissions. You can grant permissions on one or more databases at a time. Separate multiple database names with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class UpgradeDBClusterVersionZonalRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and is case-sensitive. It can contain up to 64 ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and ensure that the value is unique across different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6000170000591aed949d0f54a343f1a4233c1e7d1c5c******</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using ENS infrastructure. Standard PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.</para>
+        /// <para>The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using Edge Node Service (ENS) infrastructure. Regular PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>Specifies whether to immediately execute or schedule the kernel version upgrade. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): Scheduled execution.</para>
+        /// <item><description><para><b>false</b> (default): The upgrade is scheduled.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: Immediate execution.</para>
+        /// <item><description><para><b>true</b>: The upgrade is immediately executed.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The latest time to start the scheduled task. The time must be in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The latest time to start the scheduled task. Specify the time in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The latest time must be at least 30 minutes later than the start time.</description></item>
@@ -74,13 +74,15 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PlannedEndTime { get; set; }
 
         /// <summary>
-        /// <para>The earliest time to start the scheduled Milvus version upgrade task. The time must be in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The earliest time to start the scheduled kernel version upgrade task. Specify the time in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time must be within the next 24 hours. For example, if the current time is <c>2021-01-14T09:00:00Z</c>, the allowed start time ranges from <c>2021-01-14T09:00:00Z</c> to <c>2021-01-15T09:00:00Z</c>.</description></item>
-        /// <item><description>If you leave this parameter empty, the Milvus version upgrade task is immediately executed by default.</description></item>
         /// </list>
         /// </remarks>
+        /// <list type="bullet">
+        /// <item><description>If you leave this parameter empty, the upgrade task is immediately executed by default.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>2022-04-28T14:00:00Z</para>
@@ -138,7 +140,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <list type="bullet">
         /// <item><description><para><b>HOT</b>: Hot upgrade.</para>
         /// </description></item>
-        /// <item><description><para><b>COLD</b>: Cold upgrade. Only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.</para>
+        /// <item><description><para><b>COLD</b>: Cold upgrade. Currently, only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -152,11 +154,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The upgrade type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>PROXY</b>: Upgrades only PolarProxy.</para>
+        /// <item><description><para><b>PROXY</b>: Only PolarProxy is upgraded.</para>
         /// </description></item>
-        /// <item><description><para><b>DB</b>: Upgrades only the database engine.</para>
+        /// <item><description><para><b>DB</b>: Only the database engine is upgraded.</para>
         /// </description></item>
-        /// <item><description><para><b>ALL</b> (default): Upgrades both PolarProxy and the database engine.</para>
+        /// <item><description><para><b>ALL</b> (default): Both PolarProxy and the database engine are upgraded.</para>
         /// </description></item>
         /// </list>
         /// 

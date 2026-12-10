@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class BindResourceControlRequest : TeaModel {
         /// <summary>
-        /// <para>The PolarDB cluster ID.</para>
+        /// <para>The ID of the PolarDB cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the PolarDB cluster.</para>
+        /// <para>The ID of the region where the PolarDB cluster is deployed.</para>
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to query available regions.</para>
         /// </remarks>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.</para>
+        /// <para>The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ResourceControlName { get; set; }
 
         /// <summary>
-        /// <para>The type of the binding target. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.</para>
+        /// <para>The type of the binding target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>The value of the binding target. The format depends on the value of TargetType. For more information, see the table below.</para>
+        /// <para>The value of the binding target. The specific format is determined by TargetType. For more information, see the following table.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

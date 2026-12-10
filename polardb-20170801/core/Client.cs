@@ -1688,12 +1688,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a prompt policy to an instance.</para>
+        /// <para>Applies prompt policies to an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</para>
+        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1753,12 +1753,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a prompt policy to an instance.</para>
+        /// <para>Applies prompt policies to an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</para>
+        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1818,12 +1818,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a prompt policy to an instance.</para>
+        /// <para>Applies prompt policies to an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</para>
+        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1841,12 +1841,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a prompt policy to an instance.</para>
+        /// <para>Applies prompt policies to an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</para>
+        /// <para>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2472,17 +2472,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</para>
+        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
-        /// <para>Notice: This is a notice.</notice></para>
+        /// <para>Notice: This is the notice content.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -2543,17 +2543,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</para>
+        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
-        /// <para>Notice: This is a notice.</notice></para>
+        /// <para>Notice: This is the notice content.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -2614,17 +2614,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</para>
+        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
-        /// <para>Notice: This is a notice.</notice></para>
+        /// <para>Notice: This is the notice content.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -2645,17 +2645,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</para>
+        /// <para>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
-        /// <para>Notice: This is a notice.</notice></para>
+        /// <para>Notice: This is the notice content.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -3996,7 +3996,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the database name for ApsaraDB PolarDB on ENS.</para>
+        /// <para>Checks an ApsaraDB database name for PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4058,7 +4058,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the database name for ApsaraDB PolarDB on ENS.</para>
+        /// <para>Checks an ApsaraDB database name for PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4120,7 +4120,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the database name for ApsaraDB PolarDB on ENS.</para>
+        /// <para>Checks an ApsaraDB database name for PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4138,7 +4138,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the database name for ApsaraDB PolarDB on ENS.</para>
+        /// <para>Checks an ApsaraDB database name for PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4538,7 +4538,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
+        /// <para>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4598,7 +4598,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
+        /// <para>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4658,7 +4658,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
+        /// <para>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4682,7 +4682,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
+        /// <para>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5599,7 +5599,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Creates an AI cluster.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateAIDBClusterRequest
         /// </param>
         /// <param name="runtime">
@@ -5609,9 +5609,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// CreateAIDBClusterResponse
         /// </returns>
-        public CreateAIDBClusterResponse CreateAIDBClusterWithOptions(CreateAIDBClusterRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreateAIDBClusterResponse CreateAIDBClusterWithOptions(CreateAIDBClusterRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAIDBClusterShrinkRequest request = new CreateAIDBClusterShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ContainerEnv))
+            {
+                request.ContainerEnvShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ContainerEnv, "ContainerEnv", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AckAdmin))
             {
@@ -5633,6 +5639,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContainerEnvShrink))
+            {
+                query["ContainerEnv"] = request.ContainerEnvShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreatePublicEndpoint))
             {
                 query["CreatePublicEndpoint"] = request.CreatePublicEndpoint;
@@ -5648,6 +5658,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeClass))
             {
                 query["DBNodeClass"] = request.DBNodeClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeployForm))
+            {
+                query["DeployForm"] = request.DeployForm;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectCommand))
+            {
+                query["DirectCommand"] = request.DirectCommand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayModelName))
+            {
+                query["DisplayModelName"] = request.DisplayModelName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Extension))
             {
@@ -5781,7 +5803,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <para>Creates an AI cluster.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreateAIDBClusterRequest
         /// </param>
         /// <param name="runtime">
@@ -5791,9 +5813,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// CreateAIDBClusterResponse
         /// </returns>
-        public async Task<CreateAIDBClusterResponse> CreateAIDBClusterWithOptionsAsync(CreateAIDBClusterRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreateAIDBClusterResponse> CreateAIDBClusterWithOptionsAsync(CreateAIDBClusterRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAIDBClusterShrinkRequest request = new CreateAIDBClusterShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ContainerEnv))
+            {
+                request.ContainerEnvShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ContainerEnv, "ContainerEnv", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AckAdmin))
             {
@@ -5815,6 +5843,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContainerEnvShrink))
+            {
+                query["ContainerEnv"] = request.ContainerEnvShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreatePublicEndpoint))
             {
                 query["CreatePublicEndpoint"] = request.CreatePublicEndpoint;
@@ -5830,6 +5862,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeClass))
             {
                 query["DBNodeClass"] = request.DBNodeClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeployForm))
+            {
+                query["DeployForm"] = request.DeployForm;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectCommand))
+            {
+                query["DirectCommand"] = request.DirectCommand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayModelName))
+            {
+                query["DisplayModelName"] = request.DisplayModelName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Extension))
             {
@@ -8315,6 +8359,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["SecurityIPType"] = request.SecurityIPType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShouldUseModelSpace))
+            {
+                query["ShouldUseModelSpace"] = request.ShouldUseModelSpace;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillTemplateId))
             {
                 query["SkillTemplateId"] = request.SkillTemplateId;
@@ -8566,6 +8614,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityIPType))
             {
                 query["SecurityIPType"] = request.SecurityIPType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShouldUseModelSpace))
+            {
+                query["ShouldUseModelSpace"] = request.ShouldUseModelSpace;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkillTemplateId))
             {
@@ -9445,7 +9497,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</para>
+        /// <para>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9516,7 +9568,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</para>
+        /// <para>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9587,7 +9639,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</para>
+        /// <para>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9610,7 +9662,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</para>
+        /// <para>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13343,8 +13395,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
-        /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The lock mode of the cluster is Normal.</description></item>
+        /// <item><description>The cluster is in the running state.</description></item>
+        /// <item><description>The lock mode of the cluster is normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13446,8 +13498,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
-        /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The lock mode of the cluster is Normal.</description></item>
+        /// <item><description>The cluster is in the running state.</description></item>
+        /// <item><description>The lock mode of the cluster is normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13549,8 +13601,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
-        /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The lock mode of the cluster is Normal.</description></item>
+        /// <item><description>The cluster is in the running state.</description></item>
+        /// <item><description>The lock mode of the cluster is normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13576,8 +13628,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <para>The cluster must meet the following conditions. Otherwise, the creation fails:</para>
         /// <list type="bullet">
-        /// <item><description>The cluster is in the Running state.</description></item>
-        /// <item><description>The lock mode of the cluster is Normal.</description></item>
+        /// <item><description>The cluster is in the running state.</description></item>
+        /// <item><description>The lock mode of the cluster is normal.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13596,14 +13648,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ApsaraDB PolarDB edge database.</para>
+        /// <para>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</para>
+        /// <para>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
+        /// <para>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13693,14 +13745,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ApsaraDB PolarDB edge database.</para>
+        /// <para>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</para>
+        /// <para>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
+        /// <para>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13790,14 +13842,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ApsaraDB PolarDB edge database.</para>
+        /// <para>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</para>
+        /// <para>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
+        /// <para>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13815,14 +13867,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ApsaraDB PolarDB edge database.</para>
+        /// <para>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</para>
+        /// <para>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
+        /// <para>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20621,7 +20673,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</para>
+        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20688,7 +20740,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</para>
+        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20755,7 +20807,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</para>
+        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20778,7 +20830,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</para>
+        /// <para>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21904,12 +21956,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the prompt policy for an application.</para>
+        /// <para>Deletes an application prompt policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</para>
+        /// <para>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21955,12 +22007,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the prompt policy for an application.</para>
+        /// <para>Deletes an application prompt policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</para>
+        /// <para>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22006,12 +22058,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the prompt policy for an application.</para>
+        /// <para>Deletes an application prompt policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</para>
+        /// <para>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22029,12 +22081,12 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the prompt policy for an application.</para>
+        /// <para>Deletes an application prompt policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</para>
+        /// <para>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24056,7 +24108,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a PolarDB cluster.</para>
+        /// <para>Deletes a database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24064,7 +24116,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
-        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
+        /// <item><description>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24136,7 +24188,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a PolarDB cluster.</para>
+        /// <para>Deletes a database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24144,7 +24196,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
-        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
+        /// <item><description>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24216,7 +24268,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a PolarDB cluster.</para>
+        /// <para>Deletes a database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24224,7 +24276,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
-        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
+        /// <item><description>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -24244,7 +24296,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a database from a PolarDB cluster.</para>
+        /// <para>Deletes a database in a PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24252,7 +24304,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</description></item>
-        /// <item><description>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</description></item>
+        /// <item><description>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -27863,9 +27915,9 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>PolarFsInstanceId</c> is a required parameter that specifies the PolarFS instance to operate.</description></item>
+        /// <item><description>The <c>PolarFsInstanceId</c> parameter is required and specifies the PolarFS instance to operate on.</description></item>
         /// <item><description>The <c>DBClusterId</c> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</description></item>
-        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to delete.</description></item>
+        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to be deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27929,9 +27981,9 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>PolarFsInstanceId</c> is a required parameter that specifies the PolarFS instance to operate.</description></item>
+        /// <item><description>The <c>PolarFsInstanceId</c> parameter is required and specifies the PolarFS instance to operate on.</description></item>
         /// <item><description>The <c>DBClusterId</c> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</description></item>
-        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to delete.</description></item>
+        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to be deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27995,9 +28047,9 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>PolarFsInstanceId</c> is a required parameter that specifies the PolarFS instance to operate.</description></item>
+        /// <item><description>The <c>PolarFsInstanceId</c> parameter is required and specifies the PolarFS instance to operate on.</description></item>
         /// <item><description>The <c>DBClusterId</c> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</description></item>
-        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to delete.</description></item>
+        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to be deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28023,9 +28075,9 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>PolarFsInstanceId</c> is a required parameter that specifies the PolarFS instance to operate.</description></item>
+        /// <item><description>The <c>PolarFsInstanceId</c> parameter is required and specifies the PolarFS instance to operate on.</description></item>
         /// <item><description>The <c>DBClusterId</c> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</description></item>
-        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to delete.</description></item>
+        /// <item><description>The <c>Objects</c> parameter is a required array of character strings that lists all object paths to be deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29237,6 +29289,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DBClusterId"] = request.DBClusterId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelSpaceName))
+            {
+                query["ModelSpaceName"] = request.ModelSpaceName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -29244,6 +29300,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
             {
@@ -29295,6 +29359,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DBClusterId"] = request.DBClusterId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelSpaceName))
+            {
+                query["ModelSpaceName"] = request.ModelSpaceName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -29302,6 +29370,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
             {
@@ -37484,7 +37560,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of models in an AI cluster.</para>
+        /// <para>Retrieves the list of models in an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37501,17 +37577,33 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeployForm))
+            {
+                query["DeployForm"] = request.DeployForm;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KubeType))
             {
                 query["KubeType"] = request.KubeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
+            {
+                query["ModelName"] = request.ModelName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelType))
             {
                 query["ModelType"] = request.ModelType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PricingOnly))
+            {
+                query["PricingOnly"] = request.PricingOnly;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TuneArch))
+            {
+                query["TuneArch"] = request.TuneArch;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -37534,7 +37626,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of models in an AI cluster.</para>
+        /// <para>Retrieves the list of models in an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37551,17 +37643,33 @@ namespace AlibabaCloud.SDK.Polardb20170801
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeployForm))
+            {
+                query["DeployForm"] = request.DeployForm;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KubeType))
             {
                 query["KubeType"] = request.KubeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
+            {
+                query["ModelName"] = request.ModelName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelType))
             {
                 query["ModelType"] = request.ModelType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PricingOnly))
+            {
+                query["PricingOnly"] = request.PricingOnly;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TuneArch))
+            {
+                query["TuneArch"] = request.TuneArch;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -37584,7 +37692,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of models in an AI cluster.</para>
+        /// <para>Retrieves the list of models in an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37602,7 +37710,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of models in an AI cluster.</para>
+        /// <para>Retrieves the list of models in an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40372,7 +40480,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policies for automatically triggered tasks.</para>
+        /// <para>Queries periodic task policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40446,7 +40554,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policies for automatically triggered tasks.</para>
+        /// <para>Queries periodic task policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40520,7 +40628,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policies for automatically triggered tasks.</para>
+        /// <para>Queries periodic task policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40538,7 +40646,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the policies for automatically triggered tasks.</para>
+        /// <para>Queries periodic task policies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41812,16 +41920,16 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the key usage details for a specified PolarDB cluster.</para>
+        /// <para>Queries the key usage details of a specified PolarDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</description></item>
-        /// <item><description>The <c>DBClusterId</c>Parameter is required. It specifies the ID of the PolarDB cluster to query.</description></item>
-        /// <item><description>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</description></item>
+        /// <item><description>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</description></item>
+        /// <item><description>The <c>DBClusterId</c> parameter is required and specifies the PolarDB instance ID to query.</description></item>
+        /// <item><description>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -41868,16 +41976,16 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the key usage details for a specified PolarDB cluster.</para>
+        /// <para>Queries the key usage details of a specified PolarDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</description></item>
-        /// <item><description>The <c>DBClusterId</c>Parameter is required. It specifies the ID of the PolarDB cluster to query.</description></item>
-        /// <item><description>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</description></item>
+        /// <item><description>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</description></item>
+        /// <item><description>The <c>DBClusterId</c> parameter is required and specifies the PolarDB instance ID to query.</description></item>
+        /// <item><description>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -41924,16 +42032,16 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the key usage details for a specified PolarDB cluster.</para>
+        /// <para>Queries the key usage details of a specified PolarDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</description></item>
-        /// <item><description>The <c>DBClusterId</c>Parameter is required. It specifies the ID of the PolarDB cluster to query.</description></item>
-        /// <item><description>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</description></item>
+        /// <item><description>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</description></item>
+        /// <item><description>The <c>DBClusterId</c> parameter is required and specifies the PolarDB instance ID to query.</description></item>
+        /// <item><description>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -41952,16 +42060,16 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the key usage details for a specified PolarDB cluster.</para>
+        /// <para>Queries the key usage details of a specified PolarDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</description></item>
-        /// <item><description>The <c>DBClusterId</c>Parameter is required. It specifies the ID of the PolarDB cluster to query.</description></item>
-        /// <item><description>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</description></item>
+        /// <item><description>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</description></item>
+        /// <item><description>The <c>DBClusterId</c> parameter is required and specifies the PolarDB instance ID to query.</description></item>
+        /// <item><description>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -44468,7 +44576,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version of a PolarDB on ENS cluster.</para>
+        /// <para>Queries the version of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44530,7 +44638,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version of a PolarDB on ENS cluster.</para>
+        /// <para>Queries the version of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44592,7 +44700,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version of a PolarDB on ENS cluster.</para>
+        /// <para>Queries the version of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44610,7 +44718,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the version of a PolarDB on ENS cluster.</para>
+        /// <para>Queries the version of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50651,7 +50759,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only PolarDB for MySQL supports this operation.</description></item>
+        /// <item><description>This operation is supported only by PolarDB for MySQL.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -50726,7 +50834,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only PolarDB for MySQL supports this operation.</description></item>
+        /// <item><description>This operation is supported only by PolarDB for MySQL.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -50801,7 +50909,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only PolarDB for MySQL supports this operation.</description></item>
+        /// <item><description>This operation is supported only by PolarDB for MySQL.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -50828,7 +50936,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only PolarDB for MySQL supports this operation.</description></item>
+        /// <item><description>This operation is supported only by PolarDB for MySQL.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -55656,6 +55764,158 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeModelClassListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeModelClassListResponse
+        /// </returns>
+        public DescribeModelClassListResponse DescribeModelClassListWithOptions(DescribeModelClassListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClassCode))
+            {
+                query["ClassCode"] = request.ClassCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
+            {
+                query["ModelName"] = request.ModelName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelType))
+            {
+                query["ModelType"] = request.ModelType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RelatedDBType))
+            {
+                query["RelatedDBType"] = request.RelatedDBType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeModelClassList",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeModelClassListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeModelClassListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeModelClassListResponse
+        /// </returns>
+        public async Task<DescribeModelClassListResponse> DescribeModelClassListWithOptionsAsync(DescribeModelClassListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClassCode))
+            {
+                query["ClassCode"] = request.ClassCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
+            {
+                query["ModelName"] = request.ModelName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelType))
+            {
+                query["ModelType"] = request.ModelType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RelatedDBType))
+            {
+                query["RelatedDBType"] = request.RelatedDBType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeModelClassList",
+                Version = "2017-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeModelClassListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeModelClassListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeModelClassListResponse
+        /// </returns>
+        public DescribeModelClassListResponse DescribeModelClassList(DescribeModelClassListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeModelClassListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeModelClassListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeModelClassListResponse
+        /// </returns>
+        public async Task<DescribeModelClassListResponse> DescribeModelClassListAsync(DescribeModelClassListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeModelClassListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the list of model services.</para>
         /// </summary>
         /// 
@@ -60052,7 +60312,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the PolarFS path mapping list.</para>
+        /// <para>Queries the list of PolarFS path mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60106,7 +60366,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the PolarFS path mapping list.</para>
+        /// <para>Queries the list of PolarFS path mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60160,7 +60420,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the PolarFS path mapping list.</para>
+        /// <para>Queries the list of PolarFS path mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60178,7 +60438,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the PolarFS path mapping list.</para>
+        /// <para>Queries the list of PolarFS path mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60564,8 +60824,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <c>QuotaNameMatch</c> and <c>PatternMatch</c> parameters.</description></item>
-        /// <item><description>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
-        /// <item><description><c>PolarFsInstanceId</c> is required and is used to specify the Polarlakebase instance to query.</description></item>
+        /// <item><description>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
+        /// <item><description><c>PolarFsInstanceId</c> is a required parameter used to specify the Polarlakebase instance to query.</description></item>
         /// <item><description>Optional parameters such as <c>QuotaNameMatch</c> and <c>PatternMatch</c> can be used to further filter the matching quota rules.</description></item>
         /// <item><description>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</description></item>
         /// </list>
@@ -60634,8 +60894,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <c>QuotaNameMatch</c> and <c>PatternMatch</c> parameters.</description></item>
-        /// <item><description>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
-        /// <item><description><c>PolarFsInstanceId</c> is required and is used to specify the Polarlakebase instance to query.</description></item>
+        /// <item><description>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
+        /// <item><description><c>PolarFsInstanceId</c> is a required parameter used to specify the Polarlakebase instance to query.</description></item>
         /// <item><description>Optional parameters such as <c>QuotaNameMatch</c> and <c>PatternMatch</c> can be used to further filter the matching quota rules.</description></item>
         /// <item><description>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</description></item>
         /// </list>
@@ -60704,8 +60964,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <c>QuotaNameMatch</c> and <c>PatternMatch</c> parameters.</description></item>
-        /// <item><description>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
-        /// <item><description><c>PolarFsInstanceId</c> is required and is used to specify the Polarlakebase instance to query.</description></item>
+        /// <item><description>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
+        /// <item><description><c>PolarFsInstanceId</c> is a required parameter used to specify the Polarlakebase instance to query.</description></item>
         /// <item><description>Optional parameters such as <c>QuotaNameMatch</c> and <c>PatternMatch</c> can be used to further filter the matching quota rules.</description></item>
         /// <item><description>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</description></item>
         /// </list>
@@ -60734,8 +60994,8 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <c>QuotaNameMatch</c> and <c>PatternMatch</c> parameters.</description></item>
-        /// <item><description>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
-        /// <item><description><c>PolarFsInstanceId</c> is required and is used to specify the Polarlakebase instance to query.</description></item>
+        /// <item><description>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</description></item>
+        /// <item><description><c>PolarFsInstanceId</c> is a required parameter used to specify the Polarlakebase instance to query.</description></item>
         /// <item><description>Optional parameters such as <c>QuotaNameMatch</c> and <c>PatternMatch</c> can be used to further filter the matching quota rules.</description></item>
         /// <item><description>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</description></item>
         /// </list>
@@ -65768,15 +66028,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables Orca for a cluster.</para>
+        /// <para>Disables the Orca feature for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</para>
+        /// <para>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</para>
+        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65838,15 +66098,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables Orca for a cluster.</para>
+        /// <para>Disables the Orca feature for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</para>
+        /// <para>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</para>
+        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65908,15 +66168,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables Orca for a cluster.</para>
+        /// <para>Disables the Orca feature for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</para>
+        /// <para>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</para>
+        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65934,15 +66194,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables Orca for a cluster.</para>
+        /// <para>Disables the Orca feature for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</para>
+        /// <para>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</para>
+        /// <para>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66721,7 +66981,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</para>
+        /// <para>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66792,7 +67052,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</para>
+        /// <para>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66863,7 +67123,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</para>
+        /// <para>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66886,7 +67146,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</para>
+        /// <para>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66904,7 +67164,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the column store table feature for the specified PolarDB cluster.</para>
+        /// <para>Enables the column store table feature for a specified PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -66946,7 +67206,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the column store table feature for the specified PolarDB cluster.</para>
+        /// <para>Enables the column store table feature for a specified PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -66988,7 +67248,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the column store table feature for the specified PolarDB cluster.</para>
+        /// <para>Enables the column store table feature for a specified PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -67006,7 +67266,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the column store table feature for the specified PolarDB cluster.</para>
+        /// <para>Enables the column store table feature for a specified PolarDB cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -68408,17 +68668,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// <para>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</para>
         /// <list type="bullet">
         /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
         /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
-        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
         /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
         /// </list>
         /// </description>
@@ -68482,17 +68742,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// <para>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</para>
         /// <list type="bullet">
         /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
         /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
-        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
         /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
         /// </list>
         /// </description>
@@ -68556,17 +68816,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// <para>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</para>
         /// <list type="bullet">
         /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
         /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
-        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
         /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
         /// </list>
         /// </description>
@@ -68586,17 +68846,17 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
+        /// <para>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</para>
+        /// <para>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+        /// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</para>
         /// <list type="bullet">
         /// <item><description>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</description></item>
         /// <item><description>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</description></item>
-        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+        /// <item><description>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
         /// A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</description></item>
         /// </list>
         /// </description>
@@ -69144,14 +69404,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a primary/secondary switchover.</para>
+        /// <para>Switches the primary node of an edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
+        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</para>
+        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -69225,14 +69485,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a primary/secondary switchover.</para>
+        /// <para>Switches the primary node of an edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
+        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</para>
+        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -69306,14 +69566,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a primary/secondary switchover.</para>
+        /// <para>Switches the primary node of an edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
+        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</para>
+        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -69331,14 +69591,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a primary/secondary switchover.</para>
+        /// <para>Switches the primary node of an edge cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
+        /// <para>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</para>
         /// <h2>Before you begin</h2>
-        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</para>
+        /// <para>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70172,10 +70432,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>An account can be associated with one or more databases.</description></item>
-        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
-        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>If the target account already has access permissions for the specified database, the request succeeds directly.</description></item>
+        /// <item><description>The cluster must be in the Running state. Otherwise, the operation failed.</description></item>
         /// <item><description>Only PolarDB for MySQL is supported.</description></item>
-        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
+        /// <item><description>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -70263,10 +70523,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>An account can be associated with one or more databases.</description></item>
-        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
-        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>If the target account already has access permissions for the specified database, the request succeeds directly.</description></item>
+        /// <item><description>The cluster must be in the Running state. Otherwise, the operation failed.</description></item>
         /// <item><description>Only PolarDB for MySQL is supported.</description></item>
-        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
+        /// <item><description>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -70354,10 +70614,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>An account can be associated with one or more databases.</description></item>
-        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
-        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>If the target account already has access permissions for the specified database, the request succeeds directly.</description></item>
+        /// <item><description>The cluster must be in the Running state. Otherwise, the operation failed.</description></item>
         /// <item><description>Only PolarDB for MySQL is supported.</description></item>
-        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
+        /// <item><description>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -70385,10 +70645,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>An account can be associated with one or more databases.</description></item>
-        /// <item><description>If the target account already has access permissions to the specified database, the operation directly returns a success response.</description></item>
-        /// <item><description>The cluster must be in the running state. Otherwise, the operation fails.</description></item>
+        /// <item><description>If the target account already has access permissions for the specified database, the request succeeds directly.</description></item>
+        /// <item><description>The cluster must be in the Running state. Otherwise, the operation failed.</description></item>
         /// <item><description>Only PolarDB for MySQL is supported.</description></item>
-        /// <item><description>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</description></item>
+        /// <item><description>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -70408,7 +70668,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the privileges of an account in a PolarDB on ENS cluster.</para>
+        /// <para>Modifies the account permissions of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -70482,7 +70742,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the privileges of an account in a PolarDB on ENS cluster.</para>
+        /// <para>Modifies the account permissions of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -70556,7 +70816,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the privileges of an account in a PolarDB on ENS cluster.</para>
+        /// <para>Modifies the account permissions of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -70574,7 +70834,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the privileges of an account in a PolarDB on ENS cluster.</para>
+        /// <para>Modifies the account permissions of PolarDB on ENS.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -72332,10 +72592,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the AI cluster model or the customer-facing invocation name.</para>
+        /// <para>Modifies the model or display name of an AI cluster.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ModifyAIDBClusterModelRequest
         /// </param>
         /// <param name="runtime">
@@ -72345,13 +72605,35 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// ModifyAIDBClusterModelResponse
         /// </returns>
-        public ModifyAIDBClusterModelResponse ModifyAIDBClusterModelWithOptions(ModifyAIDBClusterModelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ModifyAIDBClusterModelResponse ModifyAIDBClusterModelWithOptions(ModifyAIDBClusterModelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ModifyAIDBClusterModelShrinkRequest request = new ModifyAIDBClusterModelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.EnvironmentVariables))
+            {
+                request.EnvironmentVariablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.EnvironmentVariables, "EnvironmentVariables", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RemoveEnvironmentVariables))
+            {
+                request.RemoveEnvironmentVariablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RemoveEnvironmentVariables, "RemoveEnvironmentVariables", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomOssBucketName))
+            {
+                query["CustomOssBucketName"] = request.CustomOssBucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomOssBucketPath))
+            {
+                query["CustomOssBucketPath"] = request.CustomOssBucketPath;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectCommand))
+            {
+                query["DirectCommand"] = request.DirectCommand;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayModelName))
             {
@@ -72361,6 +72643,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvironmentVariablesShrink))
+            {
+                query["EnvironmentVariables"] = request.EnvironmentVariablesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRegistrationVersion))
+            {
+                query["ExpectedRegistrationVersion"] = request.ExpectedRegistrationVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
             {
                 query["ModelName"] = request.ModelName;
@@ -72369,9 +72659,33 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryPassword))
+            {
+                query["RegistryPassword"] = request.RegistryPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryUsername))
+            {
+                query["RegistryUsername"] = request.RegistryUsername;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoveEnvironmentVariablesShrink))
+            {
+                query["RemoveEnvironmentVariables"] = request.RemoveEnvironmentVariablesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResetInstanceOverride))
+            {
+                query["ResetInstanceOverride"] = request.ResetInstanceOverride;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestartMode))
             {
                 query["RestartMode"] = request.RestartMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserImage))
+            {
+                query["UserImage"] = request.UserImage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkerBatchSize))
             {
@@ -72398,10 +72712,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the AI cluster model or the customer-facing invocation name.</para>
+        /// <para>Modifies the model or display name of an AI cluster.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ModifyAIDBClusterModelRequest
         /// </param>
         /// <param name="runtime">
@@ -72411,13 +72725,35 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// <returns>
         /// ModifyAIDBClusterModelResponse
         /// </returns>
-        public async Task<ModifyAIDBClusterModelResponse> ModifyAIDBClusterModelWithOptionsAsync(ModifyAIDBClusterModelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ModifyAIDBClusterModelResponse> ModifyAIDBClusterModelWithOptionsAsync(ModifyAIDBClusterModelRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ModifyAIDBClusterModelShrinkRequest request = new ModifyAIDBClusterModelShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.EnvironmentVariables))
+            {
+                request.EnvironmentVariablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.EnvironmentVariables, "EnvironmentVariables", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RemoveEnvironmentVariables))
+            {
+                request.RemoveEnvironmentVariablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RemoveEnvironmentVariables, "RemoveEnvironmentVariables", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomOssBucketName))
+            {
+                query["CustomOssBucketName"] = request.CustomOssBucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomOssBucketPath))
+            {
+                query["CustomOssBucketPath"] = request.CustomOssBucketPath;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectCommand))
+            {
+                query["DirectCommand"] = request.DirectCommand;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayModelName))
             {
@@ -72427,6 +72763,14 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvironmentVariablesShrink))
+            {
+                query["EnvironmentVariables"] = request.EnvironmentVariablesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRegistrationVersion))
+            {
+                query["ExpectedRegistrationVersion"] = request.ExpectedRegistrationVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelName))
             {
                 query["ModelName"] = request.ModelName;
@@ -72435,9 +72779,33 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryPassword))
+            {
+                query["RegistryPassword"] = request.RegistryPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryUsername))
+            {
+                query["RegistryUsername"] = request.RegistryUsername;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoveEnvironmentVariablesShrink))
+            {
+                query["RemoveEnvironmentVariables"] = request.RemoveEnvironmentVariablesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResetInstanceOverride))
+            {
+                query["ResetInstanceOverride"] = request.ResetInstanceOverride;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestartMode))
             {
                 query["RestartMode"] = request.RestartMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                query["Scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserImage))
+            {
+                query["UserImage"] = request.UserImage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkerBatchSize))
             {
@@ -72464,7 +72832,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the AI cluster model or the customer-facing invocation name.</para>
+        /// <para>Modifies the model or display name of an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -72482,7 +72850,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the AI cluster model or the customer-facing invocation name.</para>
+        /// <para>Modifies the model or display name of an AI cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76616,7 +76984,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scheduled task policy.</para>
+        /// <para>Modifies the policy for a scheduled task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76738,7 +77106,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scheduled task policy.</para>
+        /// <para>Modifies the policy for a scheduled task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76860,7 +77228,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scheduled task policy.</para>
+        /// <para>Modifies the policy for a scheduled task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76878,7 +77246,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a scheduled task policy.</para>
+        /// <para>Modifies the policy for a scheduled task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77144,7 +77512,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77242,7 +77610,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77340,7 +77708,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77358,7 +77726,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</para>
+        /// <para>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78857,7 +79225,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</para>
+        /// <para>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78960,7 +79328,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</para>
+        /// <para>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -79063,7 +79431,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</para>
+        /// <para>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -79086,7 +79454,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</para>
+        /// <para>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -79292,7 +79660,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</para>
+        /// <para>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79383,7 +79751,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</para>
+        /// <para>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79474,7 +79842,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</para>
+        /// <para>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79505,7 +79873,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</para>
+        /// <para>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -86988,7 +87356,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the bucket credentials for the PolarFS path mapping.</para>
+        /// <para>Modifies the bucket credentials for a PolarFS path mapping.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87050,7 +87418,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the bucket credentials for the PolarFS path mapping.</para>
+        /// <para>Modifies the bucket credentials for a PolarFS path mapping.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87112,7 +87480,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the bucket credentials for the PolarFS path mapping.</para>
+        /// <para>Modifies the bucket credentials for a PolarFS path mapping.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -87130,7 +87498,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the bucket credentials for the PolarFS path mapping.</para>
+        /// <para>Modifies the bucket credentials for a PolarFS path mapping.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88508,7 +88876,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies task information in Task Center.</para>
+        /// <para>Updates task information in the task center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88578,7 +88946,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies task information in Task Center.</para>
+        /// <para>Updates task information in the task center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88648,7 +89016,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies task information in Task Center.</para>
+        /// <para>Updates task information in the task center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88666,7 +89034,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies task information in Task Center.</para>
+        /// <para>Updates task information in the task center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -89807,6 +90175,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
                 request.ModelParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModelParams, "ModelParams", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BaseModel))
+            {
+                query["BaseModel"] = request.BaseModel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContainerEnvShrink))
             {
                 query["ContainerEnv"] = request.ContainerEnvShrink;
@@ -89847,6 +90219,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ModelParams"] = request.ModelParamsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PfsInstanceId))
+            {
+                query["PfsInstanceId"] = request.PfsInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PfsPath))
+            {
+                query["PfsPath"] = request.PfsPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PublicWeightId))
+            {
+                query["PublicWeightId"] = request.PublicWeightId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -89858,6 +90242,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryUsername))
             {
                 query["RegistryUsername"] = request.RegistryUsername;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -89907,6 +90295,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
                 request.ModelParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ModelParams, "ModelParams", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BaseModel))
+            {
+                query["BaseModel"] = request.BaseModel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContainerEnvShrink))
             {
                 query["ContainerEnv"] = request.ContainerEnvShrink;
@@ -89947,6 +90339,18 @@ namespace AlibabaCloud.SDK.Polardb20170801
             {
                 query["ModelParams"] = request.ModelParamsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PfsInstanceId))
+            {
+                query["PfsInstanceId"] = request.PfsInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PfsPath))
+            {
+                query["PfsPath"] = request.PfsPath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PublicWeightId))
+            {
+                query["PublicWeightId"] = request.PublicWeightId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -89958,6 +90362,10 @@ namespace AlibabaCloud.SDK.Polardb20170801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryUsername))
             {
                 query["RegistryUsername"] = request.RegistryUsername;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -90673,7 +91081,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</para>
+        /// <para>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -90724,7 +91132,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</para>
+        /// <para>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -90775,7 +91183,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</para>
+        /// <para>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -90798,7 +91206,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</para>
+        /// <para>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -91328,7 +91736,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets an account in a PolarDB for Xscale cluster.</para>
+        /// <para>Resets the account of a PolarDB edge cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -91398,7 +91806,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets an account in a PolarDB for Xscale cluster.</para>
+        /// <para>Resets the account of a PolarDB edge cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -91468,7 +91876,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets an account in a PolarDB for Xscale cluster.</para>
+        /// <para>Resets the account of a PolarDB edge cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -91486,7 +91894,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets an account in a PolarDB for Xscale cluster.</para>
+        /// <para>Resets the account of a PolarDB edge cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92932,15 +93340,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a node of an edge cluster for PolarDB on ENS.</para>
+        /// <para>Restarts a node in a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>前提条件</h2>
-        /// <para>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</para>
-        /// <h2>地域说明</h2>
-        /// <para>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</para>
+        /// <h2>Before you begin</h2>
+        /// <para>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</para>
+        /// <h2>Region information</h2>
+        /// <para>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -93006,15 +93414,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a node of an edge cluster for PolarDB on ENS.</para>
+        /// <para>Restarts a node in a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>前提条件</h2>
-        /// <para>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</para>
-        /// <h2>地域说明</h2>
-        /// <para>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</para>
+        /// <h2>Before you begin</h2>
+        /// <para>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</para>
+        /// <h2>Region information</h2>
+        /// <para>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -93080,15 +93488,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a node of an edge cluster for PolarDB on ENS.</para>
+        /// <para>Restarts a node in a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>前提条件</h2>
-        /// <para>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</para>
-        /// <h2>地域说明</h2>
-        /// <para>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</para>
+        /// <h2>Before you begin</h2>
+        /// <para>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</para>
+        /// <h2>Region information</h2>
+        /// <para>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -93106,15 +93514,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a node of an edge cluster for PolarDB on ENS.</para>
+        /// <para>Restarts a node in a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>前提条件</h2>
-        /// <para>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</para>
-        /// <h2>地域说明</h2>
-        /// <para>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</para>
+        /// <h2>Before you begin</h2>
+        /// <para>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</para>
+        /// <h2>Region information</h2>
+        /// <para>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -94052,7 +94460,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes account permissions.</para>
+        /// <para>Revokes account privileges.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94122,7 +94530,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes account permissions.</para>
+        /// <para>Revokes account privileges.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94192,7 +94600,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes account permissions.</para>
+        /// <para>Revokes account privileges.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94210,7 +94618,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes account permissions.</para>
+        /// <para>Revokes account privileges.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96088,15 +96496,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</para>
+        /// <para>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
+        /// <item><description>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
         /// <para>Notice: This is a notice.</notice></para>
         /// </remarks>
@@ -96159,15 +96567,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</para>
+        /// <para>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
+        /// <item><description>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
         /// <para>Notice: This is a notice.</notice></para>
         /// </remarks>
@@ -96230,15 +96638,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</para>
+        /// <para>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
+        /// <item><description>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
         /// <para>Notice: This is a notice.</notice></para>
         /// </remarks>
@@ -96261,15 +96669,15 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</para>
+        /// <para>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</para>
-        /// <h3>Before you begin</h3>
+        /// <para>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
+        /// <item><description>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</description></item>
         /// <item><description>The cluster kernel parameter loose_enable_resource_control must be set to ON.<remarks>
         /// <para>Notice: This is a notice.</notice></para>
         /// </remarks>
@@ -99300,7 +99708,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor engine version of a PolarDB on ENS cluster.</para>
+        /// <para>Upgrades the minor version of a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99394,7 +99802,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor engine version of a PolarDB on ENS cluster.</para>
+        /// <para>Upgrades the minor version of a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99488,7 +99896,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor engine version of a PolarDB on ENS cluster.</para>
+        /// <para>Upgrades the minor version of a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99506,7 +99914,7 @@ namespace AlibabaCloud.SDK.Polardb20170801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor engine version of a PolarDB on ENS cluster.</para>
+        /// <para>Upgrades the minor version of a PolarDB on ENS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">

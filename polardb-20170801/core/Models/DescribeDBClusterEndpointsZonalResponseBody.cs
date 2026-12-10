@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeDBClusterEndpointsZonalResponseBody : TeaModel {
         /// <summary>
-        /// <para>The cluster endpoint details.</para>
+        /// <para>The details of the cluster endpoints.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -178,8 +178,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <list type="bullet">
             /// <item><description><para><b>DistributedTransaction</b>: The transaction splitting status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: Transaction splitting is enabled.</description></item>
-            /// <item><description><b>off</b>: Transaction splitting is disabled.</description></item>
+            /// <item><description><b>on</b>: Enabled.</description></item>
+            /// <item><description><b>off</b>: Disabled.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para><b>ConsistLevel</b>: The session consistency level. Valid values:</para>
@@ -189,11 +189,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <item><description><b>2</b>: Global consistency.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>LoadBalanceStrategy</b>: The load balancing policy. Automatic scheduling based on load. The value is fixed as <b>load</b>.</para>
+            /// <item><description><para><b>LoadBalanceStrategy</b>: The load balancing policy. The value is fixed to <b>load</b>, which indicates automatic scheduling based on loads.</para>
             /// </description></item>
-            /// <item><description><para><b>MasterAcceptReads</b>: Specifies whether the primary database accepts reads. Valid values:</para>
+            /// <item><description><para><b>MasterAcceptReads</b>: Specifies whether the primary database accepts read requests. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>on</b>: The primary database accepts reads.</description></item>
+            /// <item><description><b>on</b>: The primary database accepts read requests.</description></item>
             /// <item><description><b>off</b>: Offload reads from primary node.</description></item>
             /// </list>
             /// </description></item>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string EndpointType { get; set; }
 
             /// <summary>
-            /// <para>The role names of the nodes under the target endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.</para>
+            /// <para>The role names of the nodes under the specified endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Reader1</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <list type="bullet">
             /// <item><description><para>0: Sends the request to the primary node.</para>
             /// </description></item>
-            /// <item><description><para>2: Downgrades upon timeout. If a global consistency read times out, the query is automatically downgraded to regular requests, and the client does not receive an error message.</para>
+            /// <item><description><para>2: Timeout degradation. When a global consistency read times out, the current query is automatically degraded to regular requests, and the client does not receive an error message.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -271,9 +271,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string PolarSccWaitTimeout { get; set; }
 
             /// <summary>
-            /// <para>The read/write mode. Valid values:</para>
+            /// <para>The read/write pattern. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>ReadWrite: Read and write (automatic read/write splitting).</para>
+            /// <item><description><para>ReadWrite: Readable and writable (automatic read/write splitting).</para>
             /// </description></item>
             /// <item><description><para>ReadOnly: Read-only.</para>
             /// </description></item>

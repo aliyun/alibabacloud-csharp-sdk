@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the new instance or cluster. Valid values:</para>
+        /// <para>Instance ID of the new instance or cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Before the switchover, enter the PolarDB cluster ID to perform the switchover.</description></item>
-        /// <item><description>After the switchover, enter the ApsaraDB RDS instance ID to perform a rollback.</description></item>
+        /// <item><description>Before the switchover, enter instance ID of the PolarDB cluster to perform the switchover.</description></item>
+        /// <item><description>After the switchover, enter instance ID of the ApsaraDB RDS instance to perform a rollback.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SourceRDSDBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to switch the endpoints. Valid values:</para>
+        /// <para>Specifies whether to switch endpoints. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Switches the endpoints. You do not need to modify the connection configurations of your application.</description></item>
-        /// <item><description><b>false</b>: Does not switch the endpoints. You must modify the connection configurations of your application to use the new PolarDB endpoints.</description></item>
+        /// <item><description><b>true</b>: switches endpoints. You do not need to change the connection configurations of your application.</description></item>
+        /// <item><description><b>false</b>: does not switch endpoints. You must change the connection configurations of your application to the new PolarDB configurations.</description></item>
         /// </list>
         /// <para>Default value: <b>false</b>.</para>
         /// 

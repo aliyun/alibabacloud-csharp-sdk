@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribePolarFsMappingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The default AccessKey ID for the instance.</para>
+        /// <para>The default AccessKey ID at the instance level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LTAI5tExample1234</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Bucket { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey ID for the storage bucket.</para>
+            /// <para>The AccessKey ID of the storage bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LTAI5tExample1234</para>

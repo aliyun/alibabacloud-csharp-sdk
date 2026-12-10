@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The cluster name. The cluster name must meet the following requirements:</para>
+        /// <para>The cluster name. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>It cannot start with <c>http://</c> or <c>https://</c>.</description></item>
         /// <item><description>It must be 2 to 256 characters in length.</description></item>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Note: This API operation applies only to edge clusters. Edge clusters must be created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx) and can be queried by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.</para>
+        /// <para>Note: This API operation applies only to edge clusters. You must create an edge cluster by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx), and you can query it by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

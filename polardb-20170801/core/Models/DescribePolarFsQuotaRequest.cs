@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PolarFsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the quota to query.</para>
+        /// <para>The type of quota to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quotaPolicy</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to view all available regions under the current account, including the region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to view all available regions under the current account, including region IDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

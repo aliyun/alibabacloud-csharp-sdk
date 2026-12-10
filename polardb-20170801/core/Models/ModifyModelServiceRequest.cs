@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <para>The API key of the model service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>6c4b1f0317cd4fd7a5b446d3503d**</para>
         /// </summary>
         [NameInMap("ApiKey")]
         [Validation(Required=false)]
         public string ApiKey { get; set; }
 
         /// <summary>
-        /// <para>The upstream service URL.</para>
+        /// <para>The address of the upstream service.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string BaseUrl { get; set; }
 
         /// <summary>
-        /// <para>The gateway cluster ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.</para>
+        /// <para>The gateway instance ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelCategory { get; set; }
 
         /// <summary>
-        /// <para>The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation.</para>
+        /// <para>The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation. This parameter, along with GwClusterId and Name, is used to locate the model service to be modified.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelServiceId { get; set; }
 
         /// <summary>
-        /// <para>The model service name.</para>
+        /// <para>The model service name. This parameter and GwClusterId are used together to locate the model service to be modified. You must specify the current service name of the target service instead of a new service name. This operation does not support renaming the service by using this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

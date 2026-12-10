@@ -21,18 +21,18 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Bucket { get; set; }
 
         /// <summary>
-        /// <para>The AccessKey ID of the storage bucket.</para>
+        /// <para>The AccessKey ID of the bucket.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>LTAI5tExampleAccessKeyId</para>
+        /// <para>LTAI5tExam****ccessKeyId</para>
         /// </summary>
         [NameInMap("BucketAccessKeyId")]
         [Validation(Required=false)]
         public string BucketAccessKeyId { get; set; }
 
         /// <summary>
-        /// <para>The AccessKey secret of the storage bucket.</para>
+        /// <para>The AccessKey secret of the bucket.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string BucketAccessKeySecret { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.</para>
+        /// <para>The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pc-******************</para>

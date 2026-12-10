@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The list of instance names of the nodes to be drilled.</para>
+        /// <para>The list of drill node instance names.</para>
         /// <remarks>
-        /// <para>A node-level drill supports only a single node. For a zone-level drill, you can leave this parameter empty or pass all nodes.</para>
+        /// <para>Node dimension drills support only a single node. For zone dimension drills, you can omit this parameter or pass all nodes.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -59,8 +59,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cross-zone data replication mode of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AsyncSync</b>: Asynchronous replication.</description></item>
-        /// <item><description><b>SemiSync</b>: Semi-synchronous replication.</description></item>
+        /// <item><description><b>AsyncSync</b>: asynchronous replication.</description></item>
+        /// <item><description><b>SemiSync</b>: semi-synchronous replication.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The fault injection method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: instance fault injection based on <c>Crash SQL</c>.</description></item>
+        /// <item><description>0: instance fault injection based on Crash SQL.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,11 +86,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The fault drill dimension of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>0</c> or <c>FaultInjection</c>: fault drill at the primary zone level.</description></item>
-        /// <item><description><c>1</c>: fault drill at the node level.<remarks>
+        /// <item><description>0 or FaultInjection: primary zone dimension fault drill.</description></item>
+        /// <item><description>1: node dimension fault drill.<remarks>
         /// <list type="bullet">
-        /// <item><description>In the <b>fault drill at the primary zone level</b> scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.</description></item>
-        /// <item><description>In the <b>fault drill at the node level</b> scenario, only a single compute node can be drilled. You can pass the desired compute node name through <c>DBNodeCrashList</c>.</description></item>
+        /// <item><description>In the <b>primary zone dimension fault drill</b> scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.</description></item>
+        /// <item><description>In the <b>node dimension fault drill</b> scenario, only a single compute node can be drilled. Pass the desired compute node name through DBNodeCrashList.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -106,8 +106,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The automatic IMCI-based query acceleration feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>ON</c>: Enables the feature.</description></item>
-        /// <item><description><c>OFF</c>: Disables the feature.</description></item>
+        /// <item><description><c>ON</c>: enables the feature.</description></item>
+        /// <item><description><c>OFF</c>: disables the feature.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -152,8 +152,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cross-zone automatic switchover mode of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ON</b>: Enables cross-zone automatic switchover.</description></item>
-        /// <item><description><b>OFF</b>: Disables cross-zone automatic switchover.</description></item>
+        /// <item><description><b>ON</b>: enables cross-zone automatic switchover.</description></item>
+        /// <item><description><b>OFF</b>: disables cross-zone automatic switchover.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,10 +164,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string StandbyHAMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic storage scaling for a Standard Edition cluster. Valid values:</para>
+        /// <para>Specifies whether to enable automatic storage scaling for Standard Edition clusters. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Enable: Enables automatic storage scaling.</description></item>
-        /// <item><description>Disable: Disables automatic storage scaling.</description></item>
+        /// <item><description>Enable: enables automatic storage scaling.</description></item>
+        /// <item><description>Disable: disables automatic storage scaling.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -178,9 +178,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string StorageAutoScale { get; set; }
 
         /// <summary>
-        /// <para>The upper limit for automatic storage scaling of a Standard Edition cluster. Unit: GB.</para>
+        /// <para>The upper limit for automatic storage scaling of Standard Edition clusters. Unit: GB.</para>
         /// <remarks>
-        /// <para>The maximum value is 32,000.</para>
+        /// <para>The maximum value is 32000.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -192,9 +192,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
         /// <summary>
         /// <para>The JSON string of the target database and table information to be restored. The values of the database and table information are all of the string type.
-        /// Example: <c>[    {        &quot;tables&quot;:[            {                &quot;name&quot;:&quot;testtb&quot;,                &quot;type&quot;:&quot;table&quot;,                &quot;newname&quot;:&quot;testtb_restore&quot;            }        ],        &quot;name&quot;:&quot;testdb&quot;,        &quot;type&quot;:&quot;db&quot;,        &quot;newname&quot;:&quot;testdb_restore&quot;    } ]</c>.</para>
+        /// For example, <c>[    {        &quot;tables&quot;:[            {                &quot;name&quot;:&quot;testtb&quot;,                &quot;type&quot;:&quot;table&quot;,                &quot;newname&quot;:&quot;testtb_restore&quot;            }        ],        &quot;name&quot;:&quot;testdb&quot;,        &quot;type&quot;:&quot;db&quot;,        &quot;newname&quot;:&quot;testdb_restore&quot;    } ]</c>.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/194770.html">DescribeMetaList</a> operation to query the details of the database and table names that support restoration, and fill the supported database and table information into the corresponding positions in the preceding example.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/194770.html">DescribeMetaList</a> operation to query the details of the databases and tables that support restoration, and fill in the supported database and table information in the corresponding positions in the preceding example.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeDBClusterPriceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node Edition), ArchiveNormal (Archive Database Cluster Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).</para>
+        /// <para>The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node), ArchiveNormal (Archive Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBNodeClass { get; set; }
 
         /// <summary>
-        /// <para>The list of node IDs to delete. Used when ModifyType is set to DELETE.</para>
+        /// <para>The list of node IDs to be deleted. Used when ModifyType is set to DELETE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;pi-***************&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public List<string> DBNodeIds { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes. Valid for the BUY scenario. This number includes read/write nodes. Minimum value: 1. Default value: 1.</para>
+        /// <para>The number of nodes. Valid for the BUY scenario. This includes read/write nodes. Minimum value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the hot standby cluster. Valid values: ON and OFF. Valid for the BUY and specification change scenarios.</para>
+        /// <para>Specifies whether to enable the hot standby cluster. Valid values: ON (enable) and OFF (disable). Valid for the BUY and specification change scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ON</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string HotStandbyCluster { get; set; }
 
         /// <summary>
-        /// <para>The modification type. Valid values: ADD (add nodes), DELETE (remove nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).</para>
+        /// <para>The specification change direction. Valid values: ADD (add nodes), DELETE (delete nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).</para>
         /// 
         /// <b>Example:</b>
         /// <para>UPGRADE</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModifyType { get; set; }
 
         /// <summary>
-        /// <para>The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or remove nodes).</para>
+        /// <para>The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or delete nodes).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The subscription period. Valid values: Month and Year.</para>
+        /// <para>The purchase cycle. Valid values: Month and Year.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The Serverless type. Valid value: AgileServerless.</para>
+        /// <para>The Serverless type. Valid values: AgileServerless.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AgileServerless</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string StorageChargeType { get; set; }
 
         /// <summary>
-        /// <para>The storage space. Unit: GB. Used for prepaid storage or storage specification change scenarios.</para>
+        /// <para>The storage space, in GB. Used for prepaid storage or storage specification change scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string StorageSpace { get; set; }
 
         /// <summary>
-        /// <para>The storage type. Valid values: PSL5 (premium performance), PSL4 (standard performance), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.</para>
+        /// <para>The storage type. Valid values: PSL5 (high-performance), PSL4 (standard), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PSL5</para>

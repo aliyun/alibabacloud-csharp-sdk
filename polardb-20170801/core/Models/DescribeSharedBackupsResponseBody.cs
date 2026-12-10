@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The backup mode. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description><b>Automated</b>: automatic backup</description></item>
-            /// <item><description><b>Manual</b>: manual backup</description></item>
+            /// <item><description><b>Automated</b>: automatic backup.</description></item>
+            /// <item><description><b>Manual</b>: manual backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -107,8 +107,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The backup set level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Level-1</b>: level-1 backup</description></item>
-            /// <item><description><b>Level-2</b>: level-2 backup</description></item>
+            /// <item><description><b>Level-1</b>: level-1 backup.</description></item>
+            /// <item><description><b>Level-2</b>: level-2 backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -161,8 +161,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Postpaid</b>: pay-as-you-go</description></item>
-            /// <item><description><b>Prepaid</b>: subscription</description></item>
+            /// <item><description><b>Postpaid</b>: pay-as-you-go.</description></item>
+            /// <item><description><b>Prepaid</b>: subscription.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The Serverless type. A value of <b>AgileServerless</b> indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.</para>
+            /// <para>The serverless type. A value of <b>AgileServerless</b> indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AgileServerless</para>

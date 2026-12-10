@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? Created { get; set; }
 
         /// <summary>
-        /// <para>The display name and the initial client invocation name.</para>
+        /// <para>The display name and the initial name for client invocation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-qwen3</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DisplayModelName { get; set; }
 
         /// <summary>
-        /// <para>The import status of the image. The initial value is Importing after the image is registered.</para>
+        /// <para>The image import status. The initial value is Importing after registration with an image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Importing</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ImageImportStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the model registration.</para>
+        /// <para>The model registration ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? ModelId { get; set; }
 
         /// <summary>
-        /// <para>The registration key of the custom model.</para>
+        /// <para>The custom model registration key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Qwen3-32B</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelName { get; set; }
 
         /// <summary>
-        /// <para>The type of the model.</para>
+        /// <para>The model type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -80,7 +80,37 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string OssPath { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the AI cache instance for the PFS source.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pfs-example</para>
+        /// </summary>
+        [NameInMap("PfsInstanceId")]
+        [Validation(Required=false)]
+        public string PfsInstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The absolute weight directory for the PFS source.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>/weights/my-qwen</para>
+        /// </summary>
+        [NameInMap("PfsPath")]
+        [Validation(Required=false)]
+        public string PfsPath { get; set; }
+
+        /// <summary>
+        /// <para>The model name in the public weight directory.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwen3.6-plus</para>
+        /// </summary>
+        [NameInMap("PublicWeightId")]
+        [Validation(Required=false)]
+        public string PublicWeightId { get; set; }
+
+        /// <summary>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3AA6E0E4-1234-5678-90AB-1234567890AB</para>
@@ -88,6 +118,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The effective weight source.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>pfs</para>
+        /// </summary>
+        [NameInMap("Source")]
+        [Validation(Required=false)]
+        public string Source { get; set; }
 
     }
 

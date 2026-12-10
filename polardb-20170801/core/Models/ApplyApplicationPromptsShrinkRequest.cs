@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>The list of prompt IDs to disable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</para>
+        /// <para>The list of prompt IDs to disable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;papt-************&quot;]</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DisabledPromptIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of prompt IDs to enable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</para>
+        /// <para>The list of prompt IDs to enable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;papt-************&quot;]</para>

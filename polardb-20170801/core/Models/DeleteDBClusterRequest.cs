@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DeleteDBClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The data retention policy for backups when the cluster is deleted. Valid values:</para>
+        /// <para>The data retention policy for backup sets when the cluster is deleted. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALL</b>: Retains all backups for long-term retention (LTR).</description></item>
-        /// <item><description><b>LATEST</b>: Retains the latest backup for long-term retention (LTR). An automatic backup is created before you delete the cluster.</description></item>
-        /// <item><description><b>NONE</b>: Does not retain any backups when the cluster is deleted.</description></item>
+        /// <item><description><b>ALL</b>: retains all backups for long-term retention (LTR).</description></item>
+        /// <item><description><b>LATEST</b>: retains the latest backup for long-term retention (LTR). An automatic backup is created before you delete the cluster.</description></item>
+        /// <item><description><b>NONE</b>: does not retain any backup sets when the cluster is deleted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,12 +56,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</description></item>
-        /// <item><description>false: Performs normal execution.
-        /// Default value: false.</description></item>
-        /// </list>
+        /// <para>Specifies whether to perform only a dry run. Valid values: true and false. Default value: false. If you set this parameter to true, the system checks your identity and permissions, and validates the request parameters, target cluster, deletion lock, billing method, and limits on associated features. If the dry run succeeds, the system returns the DryRunOperation error code and does not perform actual resource changes or tasks. If the dry run fails, the system returns a corresponding error code, such as OperationDenied.DBClusterDeletionLock. For example, if DryRun is set to true and the checks succeed, the system returns Code=DryRunOperation. If the checks fail, the system returns Code=OperationDenied.DBClusterDeletionLock. A dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. A successful dry run does not guarantee that the subsequent actual execution will succeed. If you set this parameter to false, the system performs the actual operation.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]

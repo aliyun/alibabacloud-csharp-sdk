@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class ModifyDBClusterAndNodesParametersRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to clear binary logs. This parameter takes effect only when binary logs are disabled.</para>
+        /// <para>Specifies whether to clear binlogs. This parameter takes effect only when binlogs are disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public bool? ClearBinlog { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. The token can be up to 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to verify the status.</para>
+        /// <para>The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to check the current status. Prerequisite: The DBClusterStatus of the cluster must be Running. You can call the DescribeDBClusters operation to verify the status.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,22 +54,18 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBNodeIds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>true</b>: performs a dry run only. The system checks the request without making actual changes. If the dry run succeeds, the DryRunOperation error code is returned. If the dry run fails, an error code is returned.</description></item>
-        /// <item><description><b>false</b>: performs actual operations. This is the default value.</description></item>
-        /// </list>
+        /// <para>Specifies whether to perform only a dry run. Valid values: true and false (default). If you set this parameter to true, a dry run is performed to check your permissions and whether the request parameters, target cluster, and specified nodes belong to the cluster. If the dry run succeeds, the DryRunOperation error code is returned, and no actual resource changes or tasks are performed. If the dry run fails, a corresponding error code such as InvalidParameters.Format is returned. For example, if DryRun is set to true and the checks succeed, Code=DryRunOperation is returned. If the checks fail, Code=InvalidParameters.Format is returned. A dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. Passing the dry run does not guarantee the success of the subsequent actual execution. If you set this parameter to false, the request is executed normally.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to execute the parameter modification and cluster restart immediately or at a scheduled time. Valid values:</para>
+        /// <para>Specifies whether to execute the parameter modification and cluster restart immediately or on a schedule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b>: executes the task at a scheduled time. This is the default value.</para>
+        /// <item><description><para><b>false</b> (default): Executes the task on a schedule.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: executes the task immediately.</para>
+        /// <item><description><para><b>true</b>: Executes the task immediately.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -109,11 +105,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string Parameters { get; set; }
 
         /// <summary>
-        /// <para>The latest time to start the scheduled task. The time follows the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The latest time to start executing the target scheduled task. The format is <c>YYYY-MM-DDThh:mm:ssZ</c> (UTC).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The latest time must be at least 30 minutes later than the earliest start time.</description></item>
-        /// <item><description>If PlannedStartTime is specified but this parameter is left empty, the latest start time defaults to 30 minutes after the earliest start time. For example, if PlannedStartTime is set to <c>2021-01-14T09:00:00Z</c> and this parameter is left empty, the task starts no later than <c>2021-01-14T09:30:00Z</c>.</description></item>
+        /// <item><description>The latest time must be at least 30 minutes later than the start time.</description></item>
+        /// <item><description>If <c>PlannedStartTime</c> is set but this parameter is not specified, the latest execution time defaults to 30 minutes after the start time. For example, if <c>PlannedStartTime</c> is set to <c>2021-01-14T09:00:00Z</c> and this parameter is left empty, the task will start no later than <c>2021-01-14T09:30:00Z</c>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -125,7 +121,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string PlannedEndTime { get; set; }
 
         /// <summary>
-        /// <para>The earliest time to start the scheduled task. The time follows the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The earliest time to start executing the scheduled task within the target time period. The format is <c>YYYY-MM-DDThh:mm:ssZ</c> (UTC).</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time must be within the next 24 hours. For example, if the current time is <c>2021-01-14T09:00:00Z</c>, the allowed start time ranges from <c>2021-01-14T09:00:00Z</c> to <c>2021-01-15T09:00:00Z</c>.</description></item>

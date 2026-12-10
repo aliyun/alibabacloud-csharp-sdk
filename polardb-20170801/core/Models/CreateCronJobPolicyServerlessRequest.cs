@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class CreateCronJobPolicyServerlessRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable no-activity suspension. Valid values:</para>
+        /// <para>Specifies whether to enable No-activity Suspension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enables the feature.</para>
+        /// <item><description><para><b>true</b>: Enabled.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): Disables the feature.</para>
+        /// <item><description><para><b>false</b> (default): Disabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AllowShutDown { get; set; }
 
         /// <summary>
-        /// <para>The Cron expression.</para>
+        /// <para>The cron expression.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task. Use the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The end time of the task. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ScaleApRoNumMin { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of PCUs. The value must be from 1 to 32.</para>
+        /// <para>The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ScaleMax { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of PolarDB Capacity Units (PCUs). The value must be from 0.25 to 32 and must be less than or equal to the value of ScaleMax.</para>
+        /// <para>The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ScaleMin { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of read-only nodes. Valid values: 0 to 15. The value must be greater than or equal to the value of ScaleRoNumMin.</para>
+        /// <para>The maximum number of read-only nodes for scaling. The value must be greater than or equal to the minimum number of read-only nodes. Valid values: 0 to 15.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ScaleRoNumMax { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of read-only nodes. Valid values: 0 to 15.</para>
+        /// <para>The minimum number of read-only nodes for scaling. Valid values: 0 to 15.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ScaleRoNumMin { get; set; }
 
         /// <summary>
-        /// <para>The period of inactivity in minutes before the cluster is automatically paused. The value must be a multiple of 5 and range from 5 to 1440.</para>
+        /// <para>The detection duration for No-activity Suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string SecondsUntilAutoPause { get; set; }
 
         /// <summary>
-        /// <para>The CPU utilization percentage that triggers a scale-up. Valid values: 40 to 100.</para>
+        /// <para>The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ServerlessRuleCpuEnlargeThreshold { get; set; }
 
         /// <summary>
-        /// <para>The CPU utilization percentage that triggers a scale-down. Valid values: 10 to 100. The value of ServerlessRuleCpuEnlargeThreshold minus the value of this parameter must be 30 or greater.</para>
+        /// <para>The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be greater than or equal to 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -178,10 +178,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The scaling sensitivity. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>normal: standard</para>
-        /// </description></item>
-        /// <item><description><para>flexible: flexible</para>
-        /// </description></item>
+        /// <item><description>normal: Standard.</description></item>
+        /// <item><description>flexible: Sensitive.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -192,7 +190,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ServerlessRuleMode { get; set; }
 
         /// <summary>
-        /// <para>The start time of the task. Use the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in Coordinated Universal Time (UTC).</para>
+        /// <para>The start time of the task. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-14T00:00Z</para>

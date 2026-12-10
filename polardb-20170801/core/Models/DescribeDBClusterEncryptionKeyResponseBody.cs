@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeDBClusterEncryptionKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of keys.</para>
+        /// <para>The list of encryption keys.</para>
         /// </summary>
         [NameInMap("EncryptionKeyList")]
         [Validation(Required=false)]
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).</para>
+            /// <para>The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// <list type="bullet">
-            /// <item><description>This field is empty if the key is not scheduled for deletion.</description></item>
+            /// <item><description>If you have not scheduled the key for deletion, this field is empty.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,10 +72,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The status of the key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Enabled: The key is enabled.</para>
-            /// </description></item>
-            /// <item><description><para>Disabled: The key is not enabled.</para>
-            /// </description></item>
+            /// <item><description>Enabled: The key is enabled.</description></item>
+            /// <item><description>Disabled: The key is disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -88,10 +86,8 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The type of the key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>CMK: customer master key</para>
-            /// </description></item>
-            /// <item><description><para>ServiceKey: service key</para>
-            /// </description></item>
+            /// <item><description>CMK: Customer master key.</description></item>
+            /// <item><description>ServiceKey: Service key.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -102,7 +98,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string KeyType { get; set; }
 
             /// <summary>
-            /// <para>The purpose of the key.</para>
+            /// <para>The usage of the key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ENCRYPT/DECRYPT</para>
@@ -112,7 +108,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string KeyUsage { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).</para>
+            /// <para>The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-10-18T08:14:16Z</para>
@@ -122,7 +118,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string MaterialExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The source of the key.</para>
+            /// <para>The origin of the key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Aliyun_KMS</para>
@@ -132,12 +128,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string Origin { get; set; }
 
             /// <summary>
-            /// <para>The service that uses the key. Valid values:</para>
+            /// <para>The usage scenario of the key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>TDE: transparent data encryption (TDE).</para>
-            /// </description></item>
-            /// <item><description><para>DiskEncryption: disk encryption.</para>
-            /// </description></item>
+            /// <item><description>TDE: Transparent data encryption.</description></item>
+            /// <item><description>DiskEncryption: Cloud disk encryption.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

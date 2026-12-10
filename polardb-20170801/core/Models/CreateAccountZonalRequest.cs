@@ -26,11 +26,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the account. The name must meet the following requirements:</para>
+        /// <para>The account name. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description><para>It must start with a lowercase letter and end with a letter or a digit.</para>
         /// </description></item>
-        /// <item><description><para>It can contain lowercase letters, digits, and underscores (_).</para>
+        /// <item><description><para>It can contain only lowercase letters, digits, and underscores (_).</para>
         /// </description></item>
         /// <item><description><para>It must be 2 to 16 characters in length.</para>
         /// </description></item>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountName { get; set; }
 
         /// <summary>
-        /// <para>The password of the account. The password must meet the following requirements:</para>
+        /// <para>The account password. The password must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description><para>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</para>
         /// </description></item>
@@ -68,15 +68,15 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The permissions of the account. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ReadWrite: read and write permissions</para>
+        /// <item><description><para>ReadWrite: Read and write permissions.</para>
         /// </description></item>
-        /// <item><description><para>ReadOnly: read-only permissions</para>
+        /// <item><description><para>ReadOnly: Read-only permissions.</para>
         /// </description></item>
-        /// <item><description><para>DMLOnly: DML-only permissions</para>
+        /// <item><description><para>DMLOnly: DML-only permissions.</para>
         /// </description></item>
-        /// <item><description><para>DDLOnly: DDL-only permissions</para>
+        /// <item><description><para>DDLOnly: DDL-only permissions.</para>
         /// </description></item>
-        /// <item><description><para>ReadIndex: read and index permissions</para>
+        /// <item><description><para>ReadIndex: Read and index permissions.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -88,11 +88,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string AccountPrivilege { get; set; }
 
         /// <summary>
-        /// <para>The type of the account. Valid values:</para>
+        /// <para>The account type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Normal: standard account</para>
+        /// <item><description><para>Normal: Standard account.</para>
         /// </description></item>
-        /// <item><description><para>Super: privileged account</para>
+        /// <item><description><para>Super: Privileged account.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this API operation.</para>
+        /// <para>Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this operation.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -156,11 +156,11 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to grant the account permissions on all existing databases and all databases to be created in the cluster. Valid values:</para>
+        /// <para>Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0 or empty: no</para>
+        /// <item><description><para>0 or empty: Does not grant permissions.</para>
         /// </description></item>
-        /// <item><description><para>1: yes</para>
+        /// <item><description><para>1: Grants permissions.</para>
         /// </description></item>
         /// </list>
         /// 
