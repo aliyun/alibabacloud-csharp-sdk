@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string AddressIpVersion { get; set; }
 
         /// <summary>
-        /// <para>Endpoint connection status of the endpoint. Valid values:</para>
+        /// <para>The endpoint connection status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Pending</b>: Endpoint connection is being modified.</para>
+        /// <item><description><para><b>Pending</b>: The connection is being modified.</para>
         /// </description></item>
         /// <item><description><para><b>Connecting</b>: The endpoint is being connected.</para>
         /// </description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// </description></item>
         /// <item><description><para><b>Disconnected</b>: The endpoint is disconnected.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: Endpoint connection is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: The connection is being deleted.</para>
         /// </description></item>
         /// <item><description><para><b>ServiceDeleted</b>: The endpoint service corresponding to the endpoint is deleted.</para>
         /// </description></item>
@@ -120,8 +120,8 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>For the first query or when no subsequent query is required, leave this parameter empty.</description></item>
-        /// <item><description>For a subsequent query, set the value to the <b>NextToken</b> value returned from the previous API call.</description></item>
+        /// <item><description>If this is the first query or no next query is required, leave this parameter empty.</description></item>
+        /// <item><description>If a next query is required, set this parameter to the value of <b>NextToken</b> returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -132,8 +132,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoints to query.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
+        /// <para>The region ID of the endpoints to be queried. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -142,6 +141,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the resource configuration associated with the endpoint to query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rcfg-ec1gw8vn30u2kkpr6i3r****</para>
+        /// </summary>
+        [NameInMap("ResourceConfigurationId")]
+        [Validation(Required=false)]
+        public string ResourceConfigurationId { get; set; }
 
         /// <summary>
         /// <para>The ID of the resource group.</para>

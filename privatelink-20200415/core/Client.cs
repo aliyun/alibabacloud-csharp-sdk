@@ -1119,10 +1119,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
         /// <list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1168,6 +1168,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["EndpointType"] = request.EndpointType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LinkType))
+            {
+                query["LinkType"] = request.LinkType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PolicyDocument))
             {
                 query["PolicyDocument"] = request.PolicyDocument;
@@ -1183,6 +1187,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceConfigurationId))
+            {
+                query["ResourceConfigurationId"] = request.ResourceConfigurationId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
@@ -1250,10 +1258,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
         /// <list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1299,6 +1307,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["EndpointType"] = request.EndpointType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LinkType))
+            {
+                query["LinkType"] = request.LinkType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PolicyDocument))
             {
                 query["PolicyDocument"] = request.PolicyDocument;
@@ -1314,6 +1326,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceConfigurationId))
+            {
+                query["ResourceConfigurationId"] = request.ResourceConfigurationId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
@@ -1381,10 +1397,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
         /// <list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1408,10 +1424,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
+        /// <para>The <b>CreateVpcEndpoint</b> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</para>
         /// <list type="bullet">
-        /// <item><description>If the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
-        /// <item><description>If the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Creating</b> state, the endpoint is being created.</description></item>
+        /// <item><description>When the endpoint is in the <b>Active</b> state, the endpoint is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5499,6 +5515,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceConfigurationId))
+            {
+                query["ResourceConfigurationId"] = request.ResourceConfigurationId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
                 query["ResourceGroupId"] = request.ResourceGroupId;
@@ -5596,6 +5616,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceConfigurationId))
+            {
+                query["ResourceConfigurationId"] = request.ResourceConfigurationId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
@@ -6610,12 +6634,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the attributes of an endpoint.</para>
+        /// <para>Updates the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6660,6 +6684,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["EndpointName"] = request.EndpointName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LinkType))
+            {
+                query["LinkType"] = request.LinkType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PolicyDocument))
             {
                 query["PolicyDocument"] = request.PolicyDocument;
@@ -6701,12 +6729,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the attributes of an endpoint.</para>
+        /// <para>Updates the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6751,6 +6779,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415
             {
                 query["EndpointName"] = request.EndpointName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LinkType))
+            {
+                query["LinkType"] = request.LinkType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PolicyDocument))
             {
                 query["PolicyDocument"] = request.PolicyDocument;
@@ -6792,12 +6824,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the attributes of an endpoint.</para>
+        /// <para>Updates the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6815,12 +6847,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the attributes of an endpoint.</para>
+        /// <para>Updates the attributes of an endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</para>
+        /// <para>The <b>UpdateVpcEndpointAttribute</b> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</para>
         /// </description>
         /// 
         /// <param name="request">

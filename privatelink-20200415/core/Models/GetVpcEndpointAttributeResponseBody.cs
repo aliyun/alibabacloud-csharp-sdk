@@ -38,17 +38,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The endpoint connection status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Pending</b>: The endpoint is being modified.</para>
+        /// <item><description><para><b>Pending</b>: Updating.</para>
         /// </description></item>
-        /// <item><description><para><b>Connecting</b>: The endpoint is being connected.</para>
+        /// <item><description><para><b>Connecting</b>: Connecting.</para>
         /// </description></item>
-        /// <item><description><para><b>Connected</b>: The endpoint is connected.</para>
+        /// <item><description><para><b>Connected</b>: Connected.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnecting</b>: The endpoint is being disconnected.</para>
+        /// <item><description><para><b>Disconnecting</b>: Disconnecting.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnected</b>: The endpoint is disconnected.</para>
+        /// <item><description><para><b>Disconnected</b>: Disconnected.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: The endpoint is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: Deleting.</para>
         /// </description></item>
         /// <item><description><para><b>ServiceDeleted</b>: The associated endpoint service is deleted.</para>
         /// </description></item>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <list type="bullet">
         /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payments.</para>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to an overdue payment.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointDescription { get; set; }
 
         /// <summary>
-        /// <para>The domain name of the endpoint.</para>
+        /// <para>The endpoint domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointDomain { get; set; }
 
         /// <summary>
-        /// <para>The ID of the endpoint.</para>
+        /// <para>The endpoint ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ep-hp33b2e43fays7s8****</para>
@@ -140,13 +140,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The status of the endpoint. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Creating</b>: The endpoint is being created.</para>
+        /// <item><description><para><b>Creating</b>: Creating.</para>
         /// </description></item>
-        /// <item><description><para><b>Active</b>: The endpoint is active.</para>
+        /// <item><description><para><b>Active</b>: Active.</para>
         /// </description></item>
-        /// <item><description><para><b>Pending</b>: The endpoint is being modified.</para>
+        /// <item><description><para><b>Pending</b>: Updating.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: The endpoint is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: Deleting.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// </description></item>
         /// <item><description><para><b>Reverse</b>: Reverse endpoint.</para>
         /// </description></item>
-        /// <item><description><para><b>GatewayLoadBalancer</b>: Gateway Load Balancer (GWLB) endpoint.</para>
+        /// <item><description><para><b>GatewayLoadBalancer</b>: Gateway Load Balancer endpoint.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -174,6 +174,22 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         [NameInMap("EndpointType")]
         [Validation(Required=false)]
         public string EndpointType { get; set; }
+
+        /// <summary>
+        /// <para>The link type of the cross-region bandwidth for the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>Platinum</b>: Platinum.</para>
+        /// </description></item>
+        /// <item><description><para><b>Gold</b>: Gold.</para>
+        /// </description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Gold</para>
+        /// </summary>
+        [NameInMap("LinkType")]
+        [Validation(Required=false)]
+        public string LinkType { get; set; }
 
         /// <summary>
         /// <para>The payer. Valid values:</para>
@@ -192,7 +208,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string Payer { get; set; }
 
         /// <summary>
-        /// <para>The RAM access policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</para>
+        /// <para>The Resource Access Management (RAM) access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -222,7 +238,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string PolicyDocument { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether managed protection is enabled for STS calls. Valid values:</para>
+        /// <para>Indicates whether managed protection is enabled. This takes effect only for Security Token Service (STS) calls. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</para>
         /// </description></item>
@@ -236,7 +252,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ProtectedEnabled { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint.</para>
+        /// <para>The ID of the region to which the endpoint belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-huhehaote</para>
@@ -256,7 +272,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The ID of the resource configuration associated with the endpoint.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rcfg-ec1gw8vn30u2kkpr6i3r****</para>
+        /// </summary>
+        [NameInMap("ResourceConfigurationId")]
+        [Validation(Required=false)]
+        public string ResourceConfigurationId { get; set; }
+
+        /// <summary>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmz7nocpei***</para>
@@ -302,7 +328,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint service associated with the endpoint.</para>
+        /// <para>The ID of the region to which the endpoint service associated with the endpoint belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -322,7 +348,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:</para>
+        /// <para>Indicates whether nearest resolution is supported for the endpoint domain name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: Yes.</para>
         /// </description></item>
@@ -338,7 +364,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ZoneAffinityEnabled { get; set; }
 
         /// <summary>
-        /// <para>The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: <b>1</b>.</para>
+        /// <para>The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

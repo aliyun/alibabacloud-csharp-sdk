@@ -36,17 +36,17 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The endpoint connection status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Pending</b>: Updating.</para>
+        /// <item><description><para><b>Pending</b>: being modified.</para>
         /// </description></item>
-        /// <item><description><para><b>Connecting</b>: Connecting.</para>
+        /// <item><description><para><b>Connecting</b>: being connected.</para>
         /// </description></item>
-        /// <item><description><para><b>Connected</b>: Connected.</para>
+        /// <item><description><para><b>Connected</b>: connected.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnecting</b>: Disconnecting.</para>
+        /// <item><description><para><b>Disconnecting</b>: being disconnected.</para>
         /// </description></item>
-        /// <item><description><para><b>Disconnected</b>: Disconnected.</para>
+        /// <item><description><para><b>Disconnected</b>: disconnected.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: Deleting.</para>
+        /// <item><description><para><b>Deleting</b>: being deleted.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ConnectionStatus { get; set; }
 
         /// <summary>
-        /// <para>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
+        /// <para>The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-02T19:11:12Z</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <list type="bullet">
         /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payment.</para>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payments.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -136,13 +136,13 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The status of the endpoint. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Creating</b>: Creating.</para>
+        /// <item><description><para><b>Creating</b>: being created.</para>
         /// </description></item>
-        /// <item><description><para><b>Active</b>: Active.</para>
+        /// <item><description><para><b>Active</b>: available.</para>
         /// </description></item>
-        /// <item><description><para><b>Pending</b>: Updating.</para>
+        /// <item><description><para><b>Pending</b>: being modified.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: Deleting.</para>
+        /// <item><description><para><b>Deleting</b>: being deleted.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceRegionId { get; set; }
 
         /// <summary>
-        /// <para>The VPC to which the endpoint belongs.</para>
+        /// <para>The ID of the VPC to which the endpoint belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-hp356stwkxg3fn2xe****</para>
@@ -204,11 +204,11 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:</para>
+        /// <para>Indicates whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Yes.</para>
+        /// <item><description><para><b>true</b>: yes.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: No.</para>
+        /// <item><description><para><b>false</b>: no.</para>
         /// </description></item>
         /// </list>
         /// 

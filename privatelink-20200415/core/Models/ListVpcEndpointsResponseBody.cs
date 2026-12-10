@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 {
     public class ListVpcEndpointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The endpoint information.</para>
+        /// <para>The endpoints.</para>
         /// </summary>
         [NameInMap("Endpoints")]
         [Validation(Required=false)]
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public long? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para>Endpoint connection status of the endpoint. Valid values:</para>
+            /// <para>The endpoint connection status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Pending</b>: Endpoint connection is being modified.</para>
+            /// <item><description><para><b>Pending</b>: The connection is being modified.</para>
             /// </description></item>
             /// <item><description><para><b>Connecting</b>: The endpoint is being connected.</para>
             /// </description></item>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             /// </description></item>
             /// <item><description><para><b>Disconnected</b>: The endpoint is disconnected.</para>
             /// </description></item>
-            /// <item><description><para><b>Deleting</b>: Endpoint connection is being deleted.</para>
+            /// <item><description><para><b>Deleting</b>: The connection is being deleted.</para>
             /// </description></item>
             /// <item><description><para><b>ServiceDeleted</b>: The endpoint service corresponding to the endpoint is deleted.</para>
             /// </description></item>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             /// <list type="bullet">
             /// <item><description><para><b>Normal</b>: normal.</para>
             /// </description></item>
-            /// <item><description><para><b>FinancialLocked</b>: financial lock due to overdue payment.</para>
+            /// <item><description><para><b>FinancialLocked</b>: financial lock.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -181,6 +181,20 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string EndpointType { get; set; }
 
             /// <summary>
+            /// <para>The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Platinum: Platinum.</description></item>
+            /// <item><description>Gold: Gold.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Gold</para>
+            /// </summary>
+            [NameInMap("LinkType")]
+            [Validation(Required=false)]
+            public string LinkType { get; set; }
+
+            /// <summary>
             /// <para>The RAM access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -191,7 +205,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string PolicyDocument { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:</para>
+            /// <para>Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>true</b>: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</para>
             /// </description></item>
@@ -212,6 +226,16 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             [NameInMap("RegionId")]
             [Validation(Required=false)]
             public string RegionId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the resource configuration associated with the endpoint.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>rcfg-ec1gw8vn30u2kkpr6i3r****</para>
+            /// </summary>
+            [NameInMap("ResourceConfigurationId")]
+            [Validation(Required=false)]
+            public string ResourceConfigurationId { get; set; }
 
             /// <summary>
             /// <para>The resource instance ID.</para>
@@ -309,7 +333,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</para>
+            /// <para>Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>true</b>: yes.</para>
             /// </description></item>
@@ -339,7 +363,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is required.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is required.</description></item>
         /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
@@ -351,7 +375,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0ED8D006-F706-4D23-88ED-E11ED28DCAC0</para>

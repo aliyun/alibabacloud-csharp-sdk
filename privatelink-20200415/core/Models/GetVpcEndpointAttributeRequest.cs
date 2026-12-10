@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string EndpointId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint whose attributes you want to retrieve.</para>
+        /// <para>The ID of the region to which the endpoint belongs.</para>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 

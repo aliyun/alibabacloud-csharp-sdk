@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <list type="bullet">
         /// <item><description><b>IPv4</b>: IPv4 (default).</description></item>
         /// <item><description><b>DualStack</b>: dual-stack.<remarks>
-        /// <para>For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.</para>
+        /// <para>To use a dual-stack endpoint, both the connected endpoint service and the VPC where the endpoint resides must support dual-stack.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate the parameter value from your client to ensure that the value is unique across different requests. The <b>ClientToken</b> parameter supports only ASCII characters.</para>
+        /// <para>You can generate the value from your client. Make sure that the value is unique across different requests. The <b>ClientToken</b> parameter supports only ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe637760</para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Default value</b>: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.</description></item>
+        /// <item><description><b>Default value</b>: 1000 for cross-region connections within the Chinese mainland, and 100 for other regions.</description></item>
         /// <item><description><b>Minimum value</b>: 100.</description></item>
-        /// <item><description><b>Maximum value</b>: Subject to the quota of the current account. For more information, see the <a href="https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits">Quotas and limits</a> section.<remarks>
+        /// <item><description><b>Maximum value</b>: limited by the quota of the current account. For more information, see <a href="https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits">Quotas and limits</a>.<remarks>
         /// <para>To specify this parameter, make sure that you are creating a cross-region endpoint.</para>
         /// </remarks>
         /// </description></item>
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public int? CrossRegionBandwidth { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.</description></item>
+        /// <item><description><b>true</b>: performs a dry run for the request without creating the endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The description of the endpoint.</para>
-        /// <para>The description must be 2 to 256 characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is my Endpoint.</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The name of the endpoint.</para>
-        /// <para>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).</para>
+        /// <para>The name must be 2 to 128 characters in length and start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// <summary>
         /// <para>The endpoint type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Interface</b>: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.</para>
+        /// <item><description><para><b>Interface</b>: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) types.</para>
         /// </description></item>
         /// <item><description><para><b>Reverse</b>: reverse endpoint. You can add a VPC NAT gateway as a service resource.</para>
         /// </description></item>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.</para>
+        /// <para>Services that support reverse endpoints are provided only by Alibaba Cloud and ecosystem partners. By default, you cannot create them yourself. To create one, contact your account manager.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -112,8 +112,12 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         [Validation(Required=false)]
         public string EndpointType { get; set; }
 
+        [NameInMap("LinkType")]
+        [Validation(Required=false)]
+        public string LinkType { get; set; }
+
         /// <summary>
-        /// <para>The Resource Access Management (RAM) access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Basic elements of an access policy</a>.</para>
+        /// <para>The RAM access policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -143,10 +147,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string PolicyDocument { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:</para>
+        /// <para>Specifies whether to enable managed protection. This parameter takes effect only when you use STS to call the operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</description></item>
-        /// <item><description><b>false</b> (default): Disabled.</description></item>
+        /// <item><description><b>true</b>: enables managed protection. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</description></item>
+        /// <item><description><b>false</b> (default): disables managed protection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -158,7 +162,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
 
         /// <summary>
         /// <para>The region ID of the endpoint.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -167,6 +171,14 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>rcfg-xxx</para>
+        /// </summary>
+        [NameInMap("ResourceConfigurationId")]
+        [Validation(Required=false)]
+        public string ResourceConfigurationId { get; set; }
 
         /// <summary>
         /// <para>The resource group ID.</para>
@@ -179,7 +191,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of security groups associated with the endpoint elastic network interface (ENI).</para>
+        /// <para>The list of security groups that are associated with the endpoint elastic network interface (ENI).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;sg-bp1****o5nq&quot;]</para>
@@ -189,7 +201,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public List<string> SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>The endpoint service that is associated with the endpoint.</para>
+        /// <para>The ID of the endpoint service that is associated with the endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>epsrv-hp3xdsq46ael67lo****</para>
@@ -209,7 +221,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.</para>
+        /// <para>The region ID of the endpoint service. The default value is the current region, which is the region where you create the endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-huhehaote</para>
@@ -248,7 +260,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         }
 
         /// <summary>
-        /// <para>The VPC to which the endpoint belongs.</para>
+        /// <para>The ID of the VPC to which the endpoint belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -266,7 +278,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public List<CreateVpcEndpointRequestZone> Zone { get; set; }
         public class CreateVpcEndpointRequestZone : TeaModel {
             /// <summary>
-            /// <para>The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.</para>
+            /// <para>The IPv6 address of the elastic network interface (ENI) in the specified endpoint zone.</para>
             /// <remarks>
             /// <para>You can specify this parameter only when the AddressIpVersion property is set to DualStack.</para>
             /// </remarks>
@@ -279,8 +291,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string Ipv6Address { get; set; }
 
             /// <summary>
-            /// <para>The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
-            /// You can configure settings for up to 10 vSwitches.</para>
+            /// <para>The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI). You can specify up to 10 vSwitches.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-hp3uf6045ljdhd5zr****</para>
@@ -301,7 +312,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
             public string ZoneId { get; set; }
 
             /// <summary>
-            /// <para>The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.</para>
+            /// <para>The IPv4 address of the elastic network interface (ENI) in the specified endpoint zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -313,10 +324,10 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:</para>
+        /// <para>Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b> (default): No.</description></item>
+        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b> (default): no.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -327,7 +338,7 @@ namespace AlibabaCloud.SDK.Privatelink20200415.Models
         public bool? ZoneAffinityEnabled { get; set; }
 
         /// <summary>
-        /// <para>The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: <b>1</b>.</para>
+        /// <para>The number of private IP addresses for the endpoint elastic network interface (ENI) in each zone. Valid value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

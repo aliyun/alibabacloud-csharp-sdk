@@ -1,3 +1,14 @@
+2026-12-10 Version: 4.0.11
+- Update API CreateVpcEndpoint: add request parameters LinkType.
+- Update API CreateVpcEndpoint: add request parameters ResourceConfigurationId.
+- Update API GetVpcEndpointAttribute: add response parameters Body.LinkType.
+- Update API GetVpcEndpointAttribute: add response parameters Body.ResourceConfigurationId.
+- Update API ListVpcEndpoints: add request parameters ResourceConfigurationId.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.LinkType.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.ResourceConfigurationId.
+- Update API UpdateVpcEndpointAttribute: add request parameters LinkType.
+
+
 2026-12-03 Version: 4.0.10
 - Update API AddUserToVpcEndpointService: add response parameters Body.userARN.
 - Update API AddUserToVpcEndpointService: add response parameters Body.userId.
