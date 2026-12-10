@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ClientIp { get; set; }
 
         /// <summary>
-        /// <para>The client type.</para>
+        /// <para>The type of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mysql</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string IpType { get; set; }
 
         /// <summary>
-        /// <para>The language type of the request and response messages. Default value: zh_cn. Valid values:</para>
+        /// <para>The language of the request and response. Default value: zh_cn. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh_cn: Chinese.</description></item>
         /// <item><description>en_us: English.</description></item>
@@ -140,8 +140,15 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public bool? LoadWhiteList { get; set; }
 
         /// <summary>
+        /// <para>The search conditions.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>{&quot;test&quot;:&quot;test&quot;}</para>
+        /// <para>[
+        ///     {
+        ///         &quot;queryKey&quot;: &quot;ruleName&quot;,
+        ///         &quot;isContain&quot;: true
+        ///     }
+        /// ]</para>
         /// </summary>
         [NameInMap("LogQueryOpJson")]
         [Validation(Required=false)]
@@ -188,7 +195,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the product to which the data asset belongs. Valid values include <b>RDS</b>, <b>PolarDB</b>, and <b>PolarDB-X 2.0</b>.</para>
+        /// <para>The name of the service to which the data asset belongs, such as <b>RDS</b>, <b>PolarDB</b>, or <b>PolarDB-X 2.0</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -198,7 +205,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the product to which the data object belongs. Valid values:</para>
+        /// <para>The ID of the service to which the data object belongs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>3: ADB-MYSQL</description></item>
         /// <item><description>5: RDS</description></item>
@@ -217,7 +224,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? ProductId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform an aggregate query.</para>
+        /// <para>Specifies whether it is an aggregate query for aggregation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

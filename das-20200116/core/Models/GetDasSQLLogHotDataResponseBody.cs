@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetDasSQLLogHotDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code.</para>
+        /// <para>The returned HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string DBName { get; set; }
 
                 /// <summary>
-                /// <para>The execution time in UTC. Format: <c>yyyy-MM-ddTHH:mm:ssZ</c>.</para>
+                /// <para>The execution time. The time is in the UTC format: <c>yyyy-MM-ddTHH:mm:ssZ</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-05-23 T12:11:20Z</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string HostAddress { get; set; }
 
                 /// <summary>
-                /// <para>The execution duration, in microseconds.</para>
+                /// <para>The execution duration. Unit: microseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Latancy { get; set; }
 
                 /// <summary>
-                /// <para>The lock wait time, in microseconds.</para>
+                /// <para>The lock wait time. Unit: microseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string NodeId { get; set; }
 
                 /// <summary>
-                /// <para>The execution time in UTC. Format: <c>yyyy-MM-ddTHH:mm:ss.SSSZ</c>.</para>
+                /// <para>The execution time. The time is in the UTC format: <c>yyyy-MM-ddTHH:mm:ss.SSSZ</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-05-23 T12:11:20.999Z</para>
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The returned message.</para>
         /// <remarks>
-        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message, such as an error code, is returned.</para>
+        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A74B755-98B7-59DB-8724-1321B394****</para>

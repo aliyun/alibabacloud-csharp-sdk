@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeCloudbenchTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information, including the total number of entries and error codes.</para>
+        /// <para>The list of detailed information, including the total number of entries and error codes.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeCloudbenchTaskResponseBodyData Data { get; set; }
         public class DescribeCloudbenchTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The archiving task ID.</para>
+            /// <para>The ID of the archiving task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;202105211430070112231480820340758****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string ArchiveJobId { get; set; }
 
             /// <summary>
-            /// <para>The name of the archived OSS table.</para>
+            /// <para>The name of the archived Object Storage Service (OSS) table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custins15546355_161604665****</para>
@@ -49,11 +49,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The SQL archiving state. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: not started.</description></item>
-            /// <item><description><b>1</b>: completed.</description></item>
-            /// <item><description><b>2</b>: error.</description></item>
-            /// <item><description><b>3</b>: running.</description></item>
-            /// <item><description><b>4</b>: no download required.</description></item>
+            /// <item><description><b>0</b>: Not started.</description></item>
+            /// <item><description><b>1</b>: Completed.</description></item>
+            /// <item><description><b>2</b>: Error.</description></item>
+            /// <item><description><b>3</b>: Running.</description></item>
+            /// <item><description><b>4</b>: No download required.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? ArchiveState { get; set; }
 
             /// <summary>
-            /// <para>The backup set ID. You can call the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation to obtain the backup set ID.</para>
+            /// <para>The ID of the backup set. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>229132</para>
@@ -76,8 +76,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The backup type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>TIMESTAMP</b>: by backup time.</description></item>
-            /// <item><description><b>BACKUPID</b>: by backup set ID.</description></item>
+            /// <item><description><b>TIMESTAMP</b>: By backup time.</description></item>
+            /// <item><description><b>BACKUPID</b>: By backup set ID.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,18 +90,18 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The substep of the stress testing task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NEW</b>: task initialization.</description></item>
-            /// <item><description><b>WAIT_BUY_ECS</b>: purchasing an ECS instance.</description></item>
-            /// <item><description><b>WAIT_START_ECS</b>: starting the ECS instance.</description></item>
-            /// <item><description><b>WAIT_INSTALL_JDK</b>: installing JDK.</description></item>
-            /// <item><description><b>WAIT_INSTALL_DBGATEWAY</b>: installing DBGateway.</description></item>
-            /// <item><description><b>ADD_SECURITY_IPS_STEP</b>: configuring the security group whitelist.</description></item>
-            /// <item><description><b>ARCHIVE</b>: archiving full SQL.</description></item>
-            /// <item><description><b>DOWNLOAD</b>: downloading the full SQL file.</description></item>
-            /// <item><description><b>PROCEED</b>: preprocessing the full SQL file.</description></item>
-            /// <item><description><b>PRE_LOAD</b>: preloading the full SQL file.</description></item>
-            /// <item><description><b>VALIDATE</b>: functional verification.</description></item>
-            /// <item><description><b>PRESSURE</b>: performance stress testing.</description></item>
+            /// <item><description><b>NEW</b>: Task initialization.</description></item>
+            /// <item><description><b>WAIT_BUY_ECS</b>: Purchase an ECS instance.</description></item>
+            /// <item><description><b>WAIT_START_ECS</b>: Start the ECS instance.</description></item>
+            /// <item><description><b>WAIT_INSTALL_JDK</b>: Install JDK.</description></item>
+            /// <item><description><b>WAIT_INSTALL_DBGATEWAY</b>: Install DBGateway.</description></item>
+            /// <item><description><b>ADD_SECURITY_IPS_STEP</b>: Configure the security group whitelist.</description></item>
+            /// <item><description><b>ARCHIVE</b>: Archive full SQL statements.</description></item>
+            /// <item><description><b>DOWNLOAD</b>: Download the full SQL file.</description></item>
+            /// <item><description><b>PROCEED</b>: Preprocess the full SQL file.</description></item>
+            /// <item><description><b>PRE_LOAD</b>: Preload the full SQL file.</description></item>
+            /// <item><description><b>VALIDATE</b>: Feature verification.</description></item>
+            /// <item><description><b>PRESSURE</b>: Performance stress testing.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -112,14 +112,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string BenchStep { get; set; }
 
             /// <summary>
-            /// <para>The status of the stress testing substep. Valid values:</para>
+            /// <para>The state of the stress testing substep. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NEW</b>: task initialization.</description></item>
-            /// <item><description><b>RUNNING</b>: running.</description></item>
-            /// <item><description><b>FAILED</b>: failed.</description></item>
-            /// <item><description><b>FINISHED</b>: completed.</description></item>
-            /// <item><description><b>Terminated</b>: terminated.</description></item>
-            /// <item><description><b>Deleted</b>: deleted.</description></item>
+            /// <item><description><b>NEW</b>: Task initialization.</description></item>
+            /// <item><description><b>RUNNING</b>: Running.</description></item>
+            /// <item><description><b>FAILED</b>: Failed.</description></item>
+            /// <item><description><b>FINISHED</b>: Completed.</description></item>
+            /// <item><description><b>Terminated</b>: Terminated.</description></item>
+            /// <item><description><b>Deleted</b>: Deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string BenchStepStatus { get; set; }
 
             /// <summary>
-            /// <para>The database gateway ID of the stress testing machine.</para>
+            /// <para>The ID of the database gateway for the stress testing machine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>58598b2af48a0193dfc16fc6964ef****</para>
@@ -142,8 +142,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The type of the stress testing machine. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS</b>: You need to prepare the <a href="https://help.aliyun.com/document_detail/64905.html">Database Gateway</a> on your own.</description></item>
-            /// <item><description><b>DAS_ECS</b>: an ECS instance automatically purchased and deployed by DAS.</description></item>
+            /// <item><description><b>ECS</b>: You must prepare your own <a href="https://help.aliyun.com/document_detail/64905.html">database gateway</a>.</description></item>
+            /// <item><description><b>DAS_ECS</b>: The ECS instance automatically purchased and deployed by DAS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string DstInstanceUuid { get; set; }
 
             /// <summary>
-            /// <para>The reserved parameter.</para>
+            /// <para>A reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -194,10 +194,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? DstPort { get; set; }
 
             /// <summary>
-            /// <para>The type of the target instance. Valid values:</para>
+            /// <para>The type of the destination instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Instance</b> (default): instance ID.</description></item>
-            /// <item><description><b>ConnectionString</b>: endpoint of the instance.</description></item>
+            /// <item><description><b>Instance</b> (default): Target instance ID.</description></item>
+            /// <item><description><b>ConnectionString</b>: The endpoint of target instance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string DstType { get; set; }
 
             /// <summary>
-            /// <para>The DTS task specification.</para>
+            /// <para>The specifications of the DTS task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>medium</para>
@@ -238,50 +238,38 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string DtsJobName { get; set; }
 
             /// <summary>
-            /// <para>The DTS task state. Valid values:</para>
+            /// <para>The state of the DTS task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NOT_STARTED</b>: not started.</description></item>
-            /// <item><description><b>PRE_CHECKING</b>: precheck in progress.</description></item>
-            /// <item><description><b>PRE_CHECK_FAILED</b>: precheck failed.</description></item>
-            /// <item><description><b>CHECKING</b>: checking.</description></item>
-            /// <item><description><b>MIGRATING</b>: migrating.</description></item>
-            /// <item><description><b>CATCHED</b>: caught up.</description></item>
-            /// <item><description><b>SUSPENDING</b>: suspending.</description></item>
-            /// <item><description><b>MIGRATION_FAILED</b>: migration failed.</description></item>
-            /// <item><description><b>FINISHED</b>: completed.</description></item>
-            /// <item><description><b>INITIALIZING</b>: synchronization initializing.</description></item>
-            /// <item><description><b>INITIALIZE_FAILED</b>: synchronization initialization failed.</description></item>
-            /// <item><description><b>SYNCHRONIZING</b>: synchronizing.</description></item>
-            /// <item><description><b>MODIFYING</b>: modifying synchronization objects.</description></item>
-            /// <item><description><b>SWITCHING</b>: switching.</description></item>
-            /// <item><description><b>FAILED</b>: failed.</description></item>
+            /// <item><description><b>0</b>: No DTS migration task.</description></item>
+            /// <item><description><b>1</b>: In progress.</description></item>
+            /// <item><description><b>2</b>: Completed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>CHECKING</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("DtsJobState")]
             [Validation(Required=false)]
             public int? DtsJobState { get; set; }
 
             /// <summary>
-            /// <para>The DTS task state. Valid values:</para>
+            /// <para>The state of the DTS task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NOT_STARTED</b>: not started.</description></item>
-            /// <item><description><b>PRE_CHECKING</b>: precheck in progress.</description></item>
-            /// <item><description><b>PRE_CHECK_FAILED</b>: precheck failed.</description></item>
-            /// <item><description><b>CHECKING</b>: checking.</description></item>
-            /// <item><description><b>MIGRATING</b>: migrating.</description></item>
-            /// <item><description><b>CATCHED</b>: caught up.</description></item>
-            /// <item><description><b>SUSPENDING</b>: suspending.</description></item>
-            /// <item><description><b>MIGRATION_FAILED</b>: migration failed.</description></item>
-            /// <item><description><b>FINISHED</b>: completed.</description></item>
-            /// <item><description><b>INITIALIZING</b>: synchronization initializing.</description></item>
-            /// <item><description><b>INITIALIZE_FAILED</b>: synchronization initialization failed.</description></item>
-            /// <item><description><b>SYNCHRONIZING</b>: synchronizing.</description></item>
-            /// <item><description><b>MODIFYING</b>: modifying synchronization objects.</description></item>
-            /// <item><description><b>SWITCHING</b>: switching.</description></item>
-            /// <item><description><b>FAILED</b>: failed.</description></item>
+            /// <item><description><b>NOT_STARTED</b>: Not started.</description></item>
+            /// <item><description><b>PRE_CHECKING</b>: Prechecking.</description></item>
+            /// <item><description><b>PRE_CHECK_FAILED</b>: Precheck failed.</description></item>
+            /// <item><description><b>CHECKING</b>: Checking.</description></item>
+            /// <item><description><b>MIGRATING</b>: Migrating.</description></item>
+            /// <item><description><b>CATCHED</b>: Caught up.</description></item>
+            /// <item><description><b>SUSPENDING</b>: Suspending.</description></item>
+            /// <item><description><b>MIGRATION_FAILED</b>: Migration failed.</description></item>
+            /// <item><description><b>FINISHED</b>: Completed.</description></item>
+            /// <item><description><b>INITIALIZING</b>: Initializing synchronization.</description></item>
+            /// <item><description><b>INITIALIZE_FAILED</b>: Synchronization initialization failed.</description></item>
+            /// <item><description><b>SYNCHRONIZING</b>: Synchronizing.</description></item>
+            /// <item><description><b>MODIFYING</b>: Modifying synchronization objects.</description></item>
+            /// <item><description><b>SWITCHING</b>: Switching.</description></item>
+            /// <item><description><b>FAILED</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -302,15 +290,15 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string EcsInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The state after the stress testing task ends. Valid values:</para>
+            /// <para>The state of the stress testing task after it ends. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>WAIT_TARGET</b>: preparing the target instance for stress testing.</description></item>
-            /// <item><description><b>WAIT_DBGATEWAY</b>: preparing the stress testing deployment.</description></item>
-            /// <item><description><b>WAIT_SQL</b>: preparing full SQL.</description></item>
-            /// <item><description><b>WAIT_LOGIC</b>: preparing to start traffic replay.</description></item>
+            /// <item><description><b>WAIT_TARGET</b>: Prepare the target instance for stress testing.</description></item>
+            /// <item><description><b>WAIT_DBGATEWAY</b>: Prepare the stress testing deployment.</description></item>
+            /// <item><description><b>WAIT_SQL</b>: Prepare full SQL statements.</description></item>
+            /// <item><description><b>WAIT_LOGIC</b>: Prepare to start traffic replay.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>After the stress testing task executes the state specified by EndState, the task directly reaches the completed state.</para>
+            /// <para>After the stress testing task reaches the state specified in EndState, the task directly reaches the completed state.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -351,7 +339,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string External { get; set; }
 
             /// <summary>
-            /// <para>The stress testing rate multiplier. The replay rate must be a positive integer. Valid values: <b>0</b> to <b>30</b>. Default value: <b>1</b>.</para>
+            /// <para>The stress testing multiplier. The replay multiplier must be a positive integer. Valid values: <b>0</b> to <b>30</b>. Default value: <b>1</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -371,7 +359,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? RequestDuration { get; set; }
 
             /// <summary>
-            /// <para>The generated stress testing duration. Unit: milliseconds.</para>
+            /// <para>The time taken to generate the stress test, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>86400000</para>
@@ -381,10 +369,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? SmartPressureTime { get; set; }
 
             /// <summary>
-            /// <para>The task source. Valid values:</para>
+            /// <para>The source of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>DAS</b>.</description></item>
-            /// <item><description><b>OPEN_API</b>.</description></item>
+            /// <item><description><b>DAS</b></description></item>
+            /// <item><description><b>OPEN_API</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -395,7 +383,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The reuse information of the full SQL.</para>
+            /// <para>The reuse information of full SQL statements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;sqlUuid&quot;:&quot;task_a37d2f07-45cb-<b><b>-a2a6-c66c62</b></b>&quot;,&quot;metaUuid&quot;:&quot;task_211e2561-5c0c-486b-864c-56b511****&quot;,&quot;sqlFile&quot;:&quot;cl-1620057600000-1800626.sc&quot;,&quot;metaFile&quot;:&quot;cl-1620057600000-180****.meta&quot;}</para>
@@ -425,7 +413,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string SrcInstanceUuid { get; set; }
 
             /// <summary>
-            /// <para>The reserved parameter.</para>
+            /// <para>A reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -437,10 +425,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The current state of the stress testing task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>WAIT_TARGET</b>: preparing the target instance for stress testing.</description></item>
-            /// <item><description><b>WAIT_DBGATEWAY</b>: preparing the stress testing deployment.</description></item>
-            /// <item><description><b>WAIT_SQL</b>: preparing full SQL.</description></item>
-            /// <item><description><b>WAIT_LOGIC</b>: preparing to start traffic replay.</description></item>
+            /// <item><description><b>WAIT_TARGET</b>: Prepare the target instance for stress testing.</description></item>
+            /// <item><description><b>WAIT_DBGATEWAY</b>: Prepare the stress testing deployment.</description></item>
+            /// <item><description><b>WAIT_SQL</b>: Prepare full SQL statements.</description></item>
+            /// <item><description><b>WAIT_LOGIC</b>: Prepare to start traffic replay.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -451,12 +439,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The running status of the stress testing task. Valid values:</para>
+            /// <para>The running state of the stress testing task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>SUCCESS</b>: successful.</description></item>
-            /// <item><description><b>IGNORED</b>: ignored.</description></item>
-            /// <item><description><b>RUNNING</b>: running.</description></item>
-            /// <item><description><b>EXCEPTION</b>: abnormal.</description></item>
+            /// <item><description><b>SUCCESS</b>: Successful.</description></item>
+            /// <item><description><b>IGNORED</b>: Ignored.</description></item>
+            /// <item><description><b>RUNNING</b>: Running.</description></item>
+            /// <item><description><b>EXCEPTION</b>: Exception.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -467,7 +455,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The table names involved in the stress testing task.</para>
+            /// <para>The names of the tables involved in the stress test.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;TABLE_NAME&quot;:&quot;customer1&quot;,&quot;TABLE_SCHEMA&quot;:&quot;tpcc&quot;}]</para>
@@ -489,8 +477,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The type of the stress testing task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>pressure test</b> (default): intelligent stress testing. The traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</description></item>
-            /// <item><description><b>smart pressure test</b>: generated stress testing. By analyzing and learning the traffic captured from the target instance within a short period of time, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</description></item>
+            /// <item><description><b>pressure test</b> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</description></item>
+            /// <item><description><b>smart pressure test</b>: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that has basically the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -501,7 +489,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The Kafka consumption topic.</para>
+            /// <para>The consumption topic of Kafka.</para>
             /// 
             /// <b>Example:</b>
             /// <para>das</para>
@@ -535,7 +523,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Version { get; set; }
 
             /// <summary>
-            /// <para>The temporary directory generated by the stress testing task.</para>
+            /// <para>The temporary directory generated for stress testing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/tmp/bench/</para>
@@ -547,9 +535,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned for the request.</para>
         /// <remarks>
-        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message is returned, such as an error code.</para>
+        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -570,10 +558,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetPfsSqlSampleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code.</para>
+        /// <para>The status code returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Db { get; set; }
 
             /// <summary>
-            /// <para>The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.</para>
+            /// <para>The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The logical database ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxx</para>
+            /// <para>58275984</para>
             /// </summary>
             [NameInMap("LogicId")]
             [Validation(Required=false)]
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The number of joins that perform table scans without using indexes.</para>
             /// <remarks>
-            /// <para>Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.</para>
+            /// <para>Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The number of joins without keys that check for key usage after each row.</para>
             /// <remarks>
-            /// <para>Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.</para>
+            /// <para>Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? SortMergePasses { get; set; }
 
             /// <summary>
-            /// <para>The number of sorts that use a range.</para>
+            /// <para>The number of sorts performed using a range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Sql { get; set; }
 
             /// <summary>
-            /// <para>The SQL ID.</para>
+            /// <para>The SQL statement ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>651b56fe9418d48edb8fdf0980ec****</para>

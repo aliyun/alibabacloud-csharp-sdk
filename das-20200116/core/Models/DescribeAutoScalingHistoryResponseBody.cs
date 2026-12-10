@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The elastic scaling history records.</para>
+        /// <para>The elastic scaling history.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeAutoScalingHistoryResponseBodyData Data { get; set; }
         public class DescribeAutoScalingHistoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The Redis bandwidth elastic scaling history records. This parameter is not supported.</para>
+            /// <para>The Redis bandwidth elastic scaling history. This feature is not supported.</para>
             /// </summary>
             [NameInMap("Bandwidth")]
             [Validation(Required=false)]
@@ -44,21 +44,21 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The Redis resource scaling history records. This parameter is not supported.</para>
+            /// <para>The Redis resource scaling history. This feature is not supported.</para>
             /// </summary>
             [NameInMap("Resource")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Resource { get; set; }
 
             /// <summary>
-            /// <para>The Redis automatic shard scaling history records. This parameter is not supported.</para>
+            /// <para>The Redis automatic shard scaling history. This feature is not supported.</para>
             /// </summary>
             [NameInMap("Shard")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Shard { get; set; }
 
             /// <summary>
-            /// <para>The automatic performance extension history records.</para>
+            /// <para>The history of automatic scaling for performance optimization.</para>
             /// </summary>
             [NameInMap("SpecHistory")]
             [Validation(Required=false)]
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The error code returned by the internal scaling task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Insufficient_Balance</b>: The account balance is insufficient or there are unpaid orders.</description></item>
-                /// <item><description><b>REACH_SPEC_UPPERBOUND</b>: The upper limit of the instance specification has been reached.</description></item>
-                /// <item><description><b>Control_Error_Timeout_Msg</b>: The control task timed out.</description></item>
-                /// <item><description><b>Invoke_Rds_Api_Error_Msg</b>: Failed to call the RDS API.</description></item>
+                /// <item><description><b>Insufficient_Balance</b>: The account balance is insufficient or unpaid orders exist.</description></item>
+                /// <item><description><b>REACH_SPEC_UPPERBOUND</b>: The upper limit of the instance specifications is reached.</description></item>
+                /// <item><description><b>Control_Error_Timeout_Msg</b>: The management and control task timed out.</description></item>
+                /// <item><description><b>Invoke_Rds_Api_Error_Msg</b>: Failed to call the ApsaraDB RDS API.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? OriginCore { get; set; }
 
                 /// <summary>
-                /// <para>The original instance type.</para>
+                /// <para>The original instance type code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mysql.n2.large.2c</para>
@@ -111,10 +111,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? OriginMemory { get; set; }
 
                 /// <summary>
-                /// <para>The type of the automatic performance extension task. Valid values:</para>
+                /// <para>The task type for automatic scaling for performance optimization. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>SCALE_UP</b>: Automatic specification extension.</description></item>
-                /// <item><description><b>SCALE_DOWN</b>: Automatic specification scale-down.</description></item>
+                /// <item><description><b>SCALE_UP</b>: Automatic scale-up.</description></item>
+                /// <item><description><b>SCALE_DOWN</b>: Automatic scale-down.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? TargetCore { get; set; }
 
                 /// <summary>
-                /// <para>The target instance type.</para>
+                /// <para>The target instance type code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mysql.n2.xlarge.2c</para>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? TargetMemory { get; set; }
 
                 /// <summary>
-                /// <para>The task execution status. Valid values:</para>
+                /// <para>The execution status of the task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: The task was executed successfully.</description></item>
-                /// <item><description><b>false</b>: The task failed.</description></item>
+                /// <item><description><b>true</b>: The execution was successful.</description></item>
+                /// <item><description><b>false</b>: The execution failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? TaskExcuteStatus { get; set; }
 
                 /// <summary>
-                /// <para>The task execution time. The value is a UNIX timestamp. Unit: milliseconds.</para>
+                /// <para>The task execution time. The time is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1684830763000</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The storage expansion history records. This parameter is not supported.</para>
+            /// <para>The storage expansion history. This feature is not supported.</para>
             /// </summary>
             [NameInMap("Storage")]
             [Validation(Required=false)]
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned by the request.</para>
         /// <remarks>
         /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeCloudBenchTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>The end time of the query task must be later than the start time.</para>
+        /// <para>The end time of the query must be later than the start time.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 1.</para>
+        /// <para>The page number. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string PageNo { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records per page. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 10.</para>
+        /// <para>The maximum number of entries per page. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1596177993000</para>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The type of the stress testing task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>pressure test</b> (default): intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</description></item>
-        /// <item><description><b>smart pressure test</b>: generated stress testing. By analyzing and learning from traffic captured from the target instance within a short period, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</description></item>
+        /// <item><description><b>pressure test</b> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</description></item>
+        /// <item><description><b>smart pressure test</b>: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that is basically consistent with the business model and traffic distribution of the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

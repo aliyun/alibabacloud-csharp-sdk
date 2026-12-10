@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <remarks>
-        /// <para>For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.</para>
+        /// <para>For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The SQL ID.</para>
+        /// <para>The SQL statement ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>651b56fe9418d48edb8fdf0980ec****</para>

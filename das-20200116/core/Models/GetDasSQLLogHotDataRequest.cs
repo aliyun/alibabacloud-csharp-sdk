@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <remarks>
-        /// <para>For PolarDB for MySQL instances, you must specify the node ID.</para>
+        /// <para>For a PolarDB for MySQL instance, you must specify the node ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DBName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
         /// <remarks>
         /// <para>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</para>
         /// </remarks>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? End { get; set; }
 
         /// <summary>
-        /// <para>The error code returned for the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</para>
+        /// <para>The error code of the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1064</para>
@@ -71,6 +71,35 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         [NameInMap("Fail")]
         [Validation(Required=false)]
         public string Fail { get; set; }
+
+        /// <summary>
+        /// <para>The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.</para>
+        /// </summary>
+        [NameInMap("Filters")]
+        [Validation(Required=false)]
+        public List<GetDasSQLLogHotDataRequestFilters> Filters { get; set; }
+        public class GetDasSQLLogHotDataRequestFilters : TeaModel {
+            /// <summary>
+            /// <para>The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sqlType</para>
+            /// </summary>
+            [NameInMap("Key")]
+            [Validation(Required=false)]
+            public string Key { get; set; }
+
+            /// <summary>
+            /// <para>The value of the filter condition. The value must match the corresponding key.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>select</para>
+            /// </summary>
+            [NameInMap("Value")]
+            [Validation(Required=false)]
+            public string Value { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The IP address of the client.</para>
@@ -111,7 +140,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string LogicalOperator { get; set; }
 
         /// <summary>
-        /// <para>The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</para>
+        /// <para>The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -121,7 +150,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? MaxLatancy { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records per page for the paging query. Valid values: 5 to 100.</para>
+        /// <para>The maximum number of records per page for the paged query. Valid values: 5 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -161,7 +190,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? MaxSpillCnt { get; set; }
 
         /// <summary>
-        /// <para>The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</para>
+        /// <para>The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -201,7 +230,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? MinSpillCnt { get; set; }
 
         /// <summary>
-        /// <para>The page number for the paging query. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number for the paged query. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -213,7 +242,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The keyword.</para>
         /// <remarks>
-        /// <para>Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</para>
+        /// <para>Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -280,7 +309,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SqlType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
         /// <remarks>
         /// <para>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.</para>
         /// </remarks>
@@ -294,7 +323,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? Start { get; set; }
 
         /// <summary>
-        /// <para>The execution result. Enter <b>0</b> to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</para>
+        /// <para>The execution result. Enter <b>0</b> to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public bool? Asc { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.</para>
+        /// <para>The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public List<DescribeSlowLogStatisticRequestFilters> Filters { get; set; }
         public class DescribeSlowLogStatisticRequestFilters : TeaModel {
             /// <summary>
-            /// <para>The filter key.</para>
+            /// <para>The filter parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>KeyWords</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the filter key.</para>
+            /// <para>The value of the filter parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>select</para>
@@ -73,8 +73,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <list type="bullet">
-        /// <item><description>For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the slow query logs of the primary node are queried by default.</description></item>
-        /// <item><description>For PolarDB-X 2.0, set this parameter to <b>polarx_cn</b> for compute nodes or <b>polarx_dn</b> for data nodes.</description></item>
+        /// <item><description>For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the log details of the primary node are queried by default.</description></item>
+        /// <item><description>For PolarDB-X 2.0, set this parameter to <b>polarx_cn</b> (compute node) or <b>polarx_dn</b> (data node).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page. Default value: 10.</para>
+        /// <para>The number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.</para>
+        /// <para>The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

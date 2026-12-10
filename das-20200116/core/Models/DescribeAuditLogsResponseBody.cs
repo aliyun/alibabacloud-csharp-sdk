@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string ClientPort { get; set; }
 
             /// <summary>
-            /// <para>The client type.</para>
+            /// <para>The type of the client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
@@ -107,7 +107,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? EffectRow { get; set; }
 
             /// <summary>
-            /// <para>The execution status. Valid values: 0: Failed. 1: Successful.</para>
+            /// <para>The execution status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>0: Failed.</description></item>
+            /// <item><description>1: Succeeded.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -147,7 +151,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? InWhiteList { get; set; }
 
             /// <summary>
-            /// <para>The instance audit status.</para>
+            /// <para>The audit status of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -167,7 +171,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string InstanceDescription { get; set; }
 
             /// <summary>
-            /// <para>The instance alias.</para>
+            /// <para>The alias of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-instance-003</para>
@@ -178,8 +182,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 
             /// <summary>
             /// <para>The network type. Valid values:</para>
-            /// <para><b>default</b>: Non-Alibaba Cloud services. This is the default value.</para>
-            /// <para><b>aliyun</b>: Alibaba Cloud services.</para>
+            /// <list type="bullet">
+            /// <item><description><para><b>default</b>: Non-Alibaba Cloud services. This is the default value.</para>
+            /// </description></item>
+            /// <item><description><para><b>aliyun</b>: Alibaba Cloud services.</para>
+            /// </description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun</para>
@@ -209,7 +217,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? LogTime { get; set; }
 
             /// <summary>
-            /// <para>The raw log content.</para>
+            /// <para>The content of the raw log.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>
@@ -239,7 +247,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string OssObjectKey { get; set; }
 
             /// <summary>
-            /// <para>The MaxCompute package name.</para>
+            /// <para>The name of the MaxCompute package.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test01</para>
@@ -249,7 +257,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string PackageName { get; set; }
 
             /// <summary>
-            /// <para>The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.</para>
+            /// <para>The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RDS</para>
@@ -259,7 +267,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the product to which the data object belongs. Valid values:</para>
+            /// <para>The ID of the service to which the data object belongs. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>3: ADB-MYSQL</description></item>
             /// <item><description>5: RDS</description></item>
@@ -288,7 +296,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string RuleCategory { get; set; }
 
             /// <summary>
-            /// <para>The audit rule ID.</para>
+            /// <para>The ID of the audit rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9953411</para>
@@ -363,7 +371,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string WarnLevel { get; set; }
 
             /// <summary>
-            /// <para>The risk level name. Valid values:</para>
+            /// <para>The name of the risk level. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Low risk.</description></item>
             /// <item><description>Medium risk.</description></item>
@@ -380,7 +388,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page in the paged query.</para>
+        /// <para>The number of entries per page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

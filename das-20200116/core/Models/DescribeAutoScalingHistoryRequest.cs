@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeAutoScalingHistoryRequest : TeaModel {
         /// <summary>
-        /// <para>The type of elastic scaling task to query. Currently, only <b>SPEC</b> is supported, which indicates querying the automatic performance scaling history.</para>
+        /// <para>The elastic scaling business type to query. Only <b>SPEC</b> is supported, which indicates that only the history of automatic scaling for performance optimization is queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string AutoScalingTaskType { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The end time of the query task. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
         /// <para>The end time must be later than the start time.</para>
         /// </remarks>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>Currently, only ApsaraDB RDS for MySQL instances are supported.</para>
+        /// <para>Only ApsaraDB RDS for MySQL instances are supported.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The start time of the query task. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>The start time cannot be earlier than 45 days before the current time.</para>
+        /// <para>The start time cannot be more than 45 days earlier than the current time.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

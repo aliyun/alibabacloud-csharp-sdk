@@ -3555,15 +3555,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data audit alert logs to facilitate alert search and processing.</para>
+        /// <para>Queries a list of data audit alert logs to facilitate alert search and alert processing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, you must meet the following prerequisites:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3706,15 +3706,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data audit alert logs to facilitate alert search and processing.</para>
+        /// <para>Queries a list of data audit alert logs to facilitate alert search and alert processing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, you must meet the following prerequisites:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3857,15 +3857,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data audit alert logs to facilitate alert search and processing.</para>
+        /// <para>Queries a list of data audit alert logs to facilitate alert search and alert processing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, you must meet the following prerequisites:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3884,15 +3884,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data audit alert logs to facilitate alert search and processing.</para>
+        /// <para>Queries a list of data audit alert logs to facilitate alert search and alert processing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, you must meet the following prerequisites:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4067,15 +4067,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the elastic scaling history of an instance.</para>
+        /// <para>Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.</description></item>
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you invoke DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4114,15 +4114,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the elastic scaling history of an instance.</para>
+        /// <para>Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.</description></item>
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you invoke DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4161,15 +4161,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the elastic scaling history of an instance.</para>
+        /// <para>Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.</description></item>
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you invoke DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4188,15 +4188,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the elastic scaling history of an instance.</para>
+        /// <para>Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.</description></item>
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you invoke DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4592,7 +4592,7 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4659,7 +4659,7 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4726,7 +4726,7 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4749,7 +4749,7 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4767,12 +4767,12 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a stress testing task.</para>
+        /// <para>Queries stress testing tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4814,12 +4814,12 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a stress testing task.</para>
+        /// <para>Queries stress testing tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4861,12 +4861,12 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a stress testing task.</para>
+        /// <para>Queries stress testing tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4884,12 +4884,12 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a stress testing task.</para>
+        /// <para>Queries stress testing tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
+        /// <para>Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6915,18 +6915,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.</para>
+        /// <para>Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>InstanceId is the instance ID. This parameter is required.</description></item>
-        /// <item><description>StartTime and EndTime specify the time range for the query. These parameters are required.</description></item>
-        /// <item><description>Settings PageNumber and PageSize to retrieve results by paging.</description></item>
-        /// <item><description>Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.</description></item>
-        /// <item><description>Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-        /// <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice></description></item>
+        /// <item><description><c>InstanceId</c> is the instance ID and is a required parameter.</description></item>
+        /// <item><description><c>StartTime</c> and <c>EndTime</c> specify the time range for the query and are required parameters.</description></item>
+        /// <item><description>You can specify the Settings for <c>PageNumber</c> and <c>PageSize</c> to obtain results through paging.</description></item>
+        /// <item><description>You can use the <c>OrderBy</c> parameter to sort the results. For sortable fields, see References.</description></item>
+        /// <item><description>You can use the <c>Filters</c> parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+        /// <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice></description></item>
         /// </list>
         /// </description>
         /// 
@@ -7003,18 +7003,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.</para>
+        /// <para>Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>InstanceId is the instance ID. This parameter is required.</description></item>
-        /// <item><description>StartTime and EndTime specify the time range for the query. These parameters are required.</description></item>
-        /// <item><description>Settings PageNumber and PageSize to retrieve results by paging.</description></item>
-        /// <item><description>Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.</description></item>
-        /// <item><description>Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-        /// <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice></description></item>
+        /// <item><description><c>InstanceId</c> is the instance ID and is a required parameter.</description></item>
+        /// <item><description><c>StartTime</c> and <c>EndTime</c> specify the time range for the query and are required parameters.</description></item>
+        /// <item><description>You can specify the Settings for <c>PageNumber</c> and <c>PageSize</c> to obtain results through paging.</description></item>
+        /// <item><description>You can use the <c>OrderBy</c> parameter to sort the results. For sortable fields, see References.</description></item>
+        /// <item><description>You can use the <c>Filters</c> parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+        /// <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice></description></item>
         /// </list>
         /// </description>
         /// 
@@ -7091,18 +7091,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.</para>
+        /// <para>Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>InstanceId is the instance ID. This parameter is required.</description></item>
-        /// <item><description>StartTime and EndTime specify the time range for the query. These parameters are required.</description></item>
-        /// <item><description>Settings PageNumber and PageSize to retrieve results by paging.</description></item>
-        /// <item><description>Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.</description></item>
-        /// <item><description>Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-        /// <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice></description></item>
+        /// <item><description><c>InstanceId</c> is the instance ID and is a required parameter.</description></item>
+        /// <item><description><c>StartTime</c> and <c>EndTime</c> specify the time range for the query and are required parameters.</description></item>
+        /// <item><description>You can specify the Settings for <c>PageNumber</c> and <c>PageSize</c> to obtain results through paging.</description></item>
+        /// <item><description>You can use the <c>OrderBy</c> parameter to sort the results. For sortable fields, see References.</description></item>
+        /// <item><description>You can use the <c>Filters</c> parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+        /// <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice></description></item>
         /// </list>
         /// </description>
         /// 
@@ -7121,18 +7121,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.</para>
+        /// <para>Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>InstanceId is the instance ID. This parameter is required.</description></item>
-        /// <item><description>StartTime and EndTime specify the time range for the query. These parameters are required.</description></item>
-        /// <item><description>Settings PageNumber and PageSize to retrieve results by paging.</description></item>
-        /// <item><description>Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.</description></item>
-        /// <item><description>Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-        /// <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice></description></item>
+        /// <item><description><c>InstanceId</c> is the instance ID and is a required parameter.</description></item>
+        /// <item><description><c>StartTime</c> and <c>EndTime</c> specify the time range for the query and are required parameters.</description></item>
+        /// <item><description>You can specify the Settings for <c>PageNumber</c> and <c>PageSize</c> to obtain results through paging.</description></item>
+        /// <item><description>You can use the <c>OrderBy</c> parameter to sort the results. For sortable fields, see References.</description></item>
+        /// <item><description>You can use the <c>Filters</c> parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+        /// <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice></description></item>
         /// </list>
         /// </description>
         /// 
@@ -7151,18 +7151,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves slow query log statistics information.</para>
+        /// <para>Queries slow query log statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// You must meet the following prerequisites before you invoke this operation:</para>
+        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>The requested instance has Alibaba Cloud Managed Services enabled.</description></item>
-        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
+        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7245,18 +7245,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves slow query log statistics information.</para>
+        /// <para>Queries slow query log statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// You must meet the following prerequisites before you invoke this operation:</para>
+        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>The requested instance has Alibaba Cloud Managed Services enabled.</description></item>
-        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
+        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7339,18 +7339,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves slow query log statistics information.</para>
+        /// <para>Queries slow query log statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// You must meet the following prerequisites before you invoke this operation:</para>
+        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>The requested instance has Alibaba Cloud Managed Services enabled.</description></item>
-        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
+        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7369,18 +7369,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves slow query log statistics information.</para>
+        /// <para>Queries slow query log statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-        /// You must meet the following prerequisites before you invoke this operation:</para>
+        /// Before you invoke this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>The requested instance has Alibaba Cloud Managed Services enabled.</description></item>
-        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</description></item>
+        /// <item><description>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+        /// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9079,14 +9079,14 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询明细数据列表</para>
+        /// <para>Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <para>This operation is applicable only to Lindorm instances.</para>
         /// <list type="bullet">
-        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9153,14 +9153,14 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询明细数据列表</para>
+        /// <para>Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <para>This operation is applicable only to Lindorm instances.</para>
         /// <list type="bullet">
-        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9227,14 +9227,14 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询明细数据列表</para>
+        /// <para>Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <para>This operation is applicable only to Lindorm instances.</para>
         /// <list type="bullet">
-        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9253,14 +9253,14 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询明细数据列表</para>
+        /// <para>Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <para>This operation is applicable only to Lindorm instances.</para>
         /// <list type="bullet">
-        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12923,10 +12923,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
-        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
+        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12945,6 +12945,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         public GetDasSQLLogHotDataResponse GetDasSQLLogHotDataWithOptions(GetDasSQLLogHotDataRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filters))
+            {
+                query["Filters"] = request.Filters;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountName))
             {
@@ -13060,6 +13065,7 @@ namespace AlibabaCloud.SDK.DAS20200116
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -13087,10 +13093,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
-        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
+        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13109,6 +13115,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         public async Task<GetDasSQLLogHotDataResponse> GetDasSQLLogHotDataWithOptionsAsync(GetDasSQLLogHotDataRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filters))
+            {
+                query["Filters"] = request.Filters;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountName))
             {
@@ -13224,6 +13235,7 @@ namespace AlibabaCloud.SDK.DAS20200116
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -13251,10 +13263,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
-        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
+        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13283,10 +13295,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
-        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
-        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
+        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13516,10 +13528,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13587,10 +13599,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13658,10 +13670,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13685,10 +13697,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for SQL Server instances.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17183,17 +17195,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the SQL sample data for the Performance Insight (New Version) feature.</para>
+        /// <para>Queries the SQL sample data for the Performance Insight (New Version) feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
-        /// <item><description>The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17252,17 +17264,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the SQL sample data for the Performance Insight (New Version) feature.</para>
+        /// <para>Queries the SQL sample data for the Performance Insight (New Version) feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
-        /// <item><description>The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17321,17 +17333,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the SQL sample data for the Performance Insight (New Version) feature.</para>
+        /// <para>Queries the SQL sample data for the Performance Insight (New Version) feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
-        /// <item><description>The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17350,17 +17362,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the SQL sample data for the Performance Insight (New Version) feature.</para>
+        /// <para>Queries the SQL sample data for the Performance Insight (New Version) feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
-        /// <item><description>The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 

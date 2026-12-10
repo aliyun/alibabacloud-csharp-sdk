@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information list, including the total number of entries and error codes.</para>
+        /// <para>The list of detailed information, including the total number of entries and error codes.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? PageNo { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of records per page.</para>
+            /// <para>The maximum number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -268,10 +268,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

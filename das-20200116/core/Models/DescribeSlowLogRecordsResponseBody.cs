@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeSlowLogRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string DbInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The end time.</para>
+            /// <para>The end time of the query results. The time is in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1672617600000</para>
@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string AccountName { get; set; }
 
                 /// <summary>
-                /// <para>The application name.</para>
+                /// <para>The name of the application.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The CPU query time.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -110,9 +110,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? CPUTime { get; set; }
 
                 /// <summary>
-                /// <para>The CPU query time, in seconds.</para>
+                /// <para>The CPU query time in seconds.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? CPUTimeSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The client IP address connected to the Redis proxy.</para>
+                /// <para>The IP address of the client that connects to the Redis proxy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172.16.15.204</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The slow query statement.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB Tair (Redis® OSS-Compatible) database instances are supported.</para>
+                /// <para>This parameter is supported only by Tair (Redis OSS-compatible) instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Command { get; set; }
 
                 /// <summary>
-                /// <para>The database name.</para>
+                /// <para>The name of the database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string DbInstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The number of documents scanned during the MongoDB operation.</para>
+                /// <para>The number of documents scanned when the MongoDB operation is executed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -196,19 +196,22 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string DocsExamined { get; set; }
 
                 /// <summary>
-                /// <para>The extension field that contains additional information about the SQL execution.</para>
+                /// <para>The extended field, which contains additional information about the SQL execution.</para>
                 /// <remarks>
-                /// <para>Only PolarDB for MySQL instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB for MySQL instances.</para>
                 /// </remarks>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;use_imci&quot;: 0, &quot;imci_flag&quot;: 2, &quot;pq_workers&quot;: 0, &quot;estimated_cost&quot;: 0, &quot;estimated_cost_imci&quot;: -1}</para>
                 /// </summary>
                 [NameInMap("ExtText")]
                 [Validation(Required=false)]
                 public string ExtText { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the SQL execution was successful. 0 indicates success. A non-zero value indicates failure.</para>
+                /// <para>Indicates whether the SQL statement was executed successfully. A value of 0 indicates success, and a non-zero value indicates a failed execution.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for Lindorm instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for Lindorm instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -219,9 +222,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Fail { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows fetched by the compute node (CN) of the PolarDB-X 2.0 database.</para>
+                /// <para>The number of pulled rows on the compute node (CN) of a PolarDB-X 2.0 instance.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB-X 2.0 instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -232,7 +235,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Frows { get; set; }
 
                 /// <summary>
-                /// <para>The source address.</para>
+                /// <para>The source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>192.168.1.1</para>
@@ -244,7 +247,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The number of I/O writes.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -255,7 +258,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? IOWrites { get; set; }
 
                 /// <summary>
-                /// <para>The instance name.</para>
+                /// <para>The name of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -265,7 +268,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string InsName { get; set; }
 
                 /// <summary>
-                /// <para>The number of index rows scanned in MongoDB.</para>
+                /// <para>The number of index entries scanned in MongoDB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>valueA</para>
@@ -277,7 +280,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The number of rows affected by the last statement.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -298,7 +301,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? LockTime { get; set; }
 
                 /// <summary>
-                /// <para>The lock wait time, in seconds.</para>
+                /// <para>The lock wait time in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -310,7 +313,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The number of logical reads.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -323,7 +326,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The namespace.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for MongoDB instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for MongoDB instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -346,7 +349,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The operation type.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for MongoDB instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for MongoDB instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -357,7 +360,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string OpType { get; set; }
 
                 /// <summary>
-                /// <para>The execution time at the Redis proxy.</para>
+                /// <para>The execution time at the Redis proxy layer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-09-18 10:54:55.311</para>
@@ -367,10 +370,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string OriginTime { get; set; }
 
                 /// <summary>
-                /// <para>The parameter values attached to the SQL statement in parameter query scenarios. Multiple parameters are separated by commas (,).</para>
+                /// <para>The parameter values passed to the SQL statement in parameterized query scenarios. Multiple parameters are separated by commas.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for Lindorm database instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for Lindorm instances.</para>
                 /// </remarks>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[ 0x61, 2 , 1000 , 2000 ]</para>
                 /// </summary>
                 [NameInMap("Params")]
                 [Validation(Required=false)]
@@ -379,7 +385,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The number of physical reads.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -402,7 +408,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The query ID.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for MongoDB instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for MongoDB instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -413,7 +419,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string QueryId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).</para>
+                /// <para>The start time of the query. The time is in the yyyy-MM-dd hh:mm:ss format (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-04-01 11:00:00</para>
@@ -433,7 +439,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? QueryTime { get; set; }
 
                 /// <summary>
-                /// <para>The query duration, in seconds.</para>
+                /// <para>The query duration in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -443,13 +449,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? QueryTimeSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The error message when the slow query execution fails.</para>
+                /// <para>The information returned when a slow query execution error occurs.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for Lindorm instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for Lindorm instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>create-by-mse-can-not-delete</para>
+                /// <para>Query execution was interrupted</para>
                 /// </summary>
                 [NameInMap("Reason")]
                 [Validation(Required=false)]
@@ -458,18 +464,18 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The unique identifier of the slow query log record.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for Lindorm instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for Lindorm instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>hotspot-request-001</para>
+                /// <para>d0d033a2-5111-4b8f-bb77-8ba11f0124bd</para>
                 /// </summary>
                 [NameInMap("ReqId")]
                 [Validation(Required=false)]
                 public string ReqId { get; set; }
 
                 /// <summary>
-                /// <para>The request packet size at the Redis proxy layer, in bytes.</para>
+                /// <para>The size of the request packet at the Redis proxy layer in bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>58</para>
@@ -479,7 +485,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RequestSize { get; set; }
 
                 /// <summary>
-                /// <para>The response packet size at the Redis proxy layer, in bytes.</para>
+                /// <para>The size of the response packet at the Redis proxy layer in bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1535916</para>
@@ -499,9 +505,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string ReturnItemNumbers { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows returned.</para>
+                /// <para>The number of returned rows.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB for MongoDB instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB for MongoDB instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -512,9 +518,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string ReturnNum { get; set; }
 
                 /// <summary>
-                /// <para>The total number of rows updated or returned by the compute nodes of the PolarDB-X 2.0 database instance.</para>
+                /// <para>The total number of updated or returned rows on the compute node of a PolarDB-X 2.0 database instance.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB-X 2.0 instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -525,9 +531,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Rows { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows affected.</para>
+                /// <para>The number of affected rows.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB RDS for SQL Server instances are supported.</para>
+                /// <para>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -538,7 +544,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsCountAffected { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows scanned.</para>
+                /// <para>The number of scanned rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -548,7 +554,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsExamined { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows returned.</para>
+                /// <para>The number of returned rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -558,7 +564,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsSent { get; set; }
 
                 /// <summary>
-                /// <para>The total response time at the Redis proxy layer, in microseconds.</para>
+                /// <para>The total response time at the Redis proxy layer in microseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2055</para>
@@ -588,9 +594,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Scheme { get; set; }
 
                 /// <summary>
-                /// <para>The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.</para>
+                /// <para>The number of requests to the data node (DN) from the compute node (CN) of a PolarDB-X 2.0 instance.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB-X 2.0 instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -618,7 +624,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public DescribeSlowLogRecordsResponseBodyDataLogsSqlTag SqlTag { get; set; }
                 public class DescribeSlowLogRecordsResponseBodyDataLogsSqlTag : TeaModel {
                     /// <summary>
-                    /// <para>The remarks.</para>
+                    /// <para>The comment.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -628,7 +634,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Comments { get; set; }
 
                     /// <summary>
-                    /// <para>sqlid。</para>
+                    /// <para>The SQL ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8ad7069f236bcdaaa9b3ae4b6299****</para>
@@ -665,7 +671,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string SqlType { get; set; }
 
                 /// <summary>
-                /// <para>The sub-instance ID.</para>
+                /// <para>The child instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>r-8vb219d10038****</para>
@@ -675,7 +681,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string SubInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The table name.</para>
+                /// <para>The name of the table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tableNameExample</para>
@@ -685,9 +691,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string TableName { get; set; }
 
                 /// <summary>
-                /// <para>The template ID of the PolarDB-X 2.0 database.</para>
+                /// <para>The template ID of a PolarDB-X 2.0 instance.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB-X 2.0 instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -708,7 +714,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string ThreadId { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp.</para>
+                /// <para>The log time. The time is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1747118812</para>
@@ -718,9 +724,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Timestamp { get; set; }
 
                 /// <summary>
-                /// <para>The trace ID of PolarDB-X 2.0, which is the execute ID of the SQL statement on the database data node.</para>
+                /// <para>The trace ID of a PolarDB-X 2.0 instance, which is the execution ID of the SQL statement on the data node.</para>
                 /// <remarks>
-                /// <para>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</para>
+                /// <para>This parameter is supported only by PolarDB-X 2.0 instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -733,7 +739,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of records per page for the paged query. Valid values: 5 to 100.</para>
+            /// <para>The maximum number of records per page for paging. Valid values: 5 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -753,7 +759,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string NodeId { get; set; }
 
             /// <summary>
-            /// <para>The page number for the paged query. The value starts from 1. Default value: 1.</para>
+            /// <para>The page number for paging. Pages start from 1. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -763,7 +769,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? PageNumbers { get; set; }
 
             /// <summary>
-            /// <para>The start time.</para>
+            /// <para>The start time of the query results. The time is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1672531200000</para>
@@ -787,7 +793,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The message returned for the request.</para>
         /// <remarks>
-        /// <para> This parameter returns <b>Successful</b> when the request succeeds. If the request fails, an exception message is returned, such as an error code.</para>
+        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -808,7 +814,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: The request was successful.</para>
         /// </description></item>
