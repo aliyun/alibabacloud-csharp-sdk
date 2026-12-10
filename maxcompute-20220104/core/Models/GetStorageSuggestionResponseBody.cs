@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetStorageSuggestionResponseBodyData Data { get; set; }
         public class GetStorageSuggestionResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date corresponding to the statistical data, in the format of yyyyMMdd.</para>
+            /// <para>The date corresponding to the statistical data, in the yyyyMMdd format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20260101</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The actual page number of the query. Pages start from 1.</para>
+            /// <para>The actual page number of the current query. Pages start from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size used for the query.</para>
+            /// <para>The page size used for the current query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -53,6 +53,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public List<GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList> StorageSuggestionInfoList { get; set; }
             public class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -61,8 +63,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? CreateTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -71,8 +76,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("lastAccessTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? LastAccessTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -81,10 +89,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("partition")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Partition { get; set; }
 
                 /// <summary>
-                /// <para>The current storage cost. For the currency, see priceUnit.</para>
+                /// <para>The current storage cost. The currency is specified by priceUnit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -114,7 +123,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.</para>
+                /// <para>The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>35</para>
@@ -123,6 +132,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public double? SavedPrice { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -131,8 +142,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("schema")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Schema { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -141,10 +155,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("size")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public double? Size { get; set; }
 
                 /// <summary>
-                /// <para>The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.</para>
+                /// <para>The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>65</para>
@@ -153,6 +168,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public double? SuggestedPrice { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -161,8 +178,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("suggestedType")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string SuggestedType { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -171,8 +191,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("table")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Table { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -181,8 +204,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("type")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Type { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -191,6 +217,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("unit")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Unit { get; set; }
 
             }
@@ -238,7 +265,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

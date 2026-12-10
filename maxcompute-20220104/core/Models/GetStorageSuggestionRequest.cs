@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetStorageSuggestionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.</para>
+        /// <para>Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.</para>
         /// </summary>
         [NameInMap("ascOrder")]
         [Validation(Required=false)]

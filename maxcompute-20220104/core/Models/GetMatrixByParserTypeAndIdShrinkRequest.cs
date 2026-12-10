@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetMatrixByParserTypeAndIdShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to specify an AccessKey ID in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessId</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessId { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to specify an AccessKey secret in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessKey</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string H { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.</para>
+        /// <para>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261204000000000example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The project name. This query parameter is optional because the value is obtained from the project path parameter.</para>
+        /// <para>The project name, which is obtained from the project path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_project</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SubkeysShrink { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to specify a token in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide a token in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token</para>

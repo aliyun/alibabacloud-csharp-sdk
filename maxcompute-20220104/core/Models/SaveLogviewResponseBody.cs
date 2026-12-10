@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SaveLogviewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The file stream in the HTTP response. Read this stream upon a successful download.</para>
+        /// <para>The file stream read from the HTTP response upon a successful download.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;currentEpochMilli&quot;:1767225600000,&quot;subStatusHistory&quot;:[],&quot;operationHistory&quot;:[]}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4C10A9B2-301D-4D8F-A772-7EC99C000001</para>

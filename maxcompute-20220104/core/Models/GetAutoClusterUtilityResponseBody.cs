@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetAutoClusterUtilityResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of querying the actual benefits of automatic clustering for the tenant.</para>
+        /// <para>The results of querying the actual benefits of automatic clustering for the tenant.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -26,6 +26,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public long? BenefitJobCount { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
             /// 
@@ -34,8 +36,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("cuUsage")]
             [Validation(Required=false)]
+            [Obsolete]
             public double? CuUsage { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
             /// 
@@ -44,10 +49,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("date")]
             [Validation(Required=false)]
+            [Obsolete]
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The amount of computing resources saved by automatic clustering, in CU hours.</para>
+            /// <para>The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12.5</para>
@@ -66,6 +72,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public double? SavedShuffle { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
             /// 
@@ -74,6 +82,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("savedTime")]
             [Validation(Required=false)]
+            [Obsolete]
             public double? SavedTime { get; set; }
 
         }

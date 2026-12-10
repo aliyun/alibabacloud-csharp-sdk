@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, 50 is used.</para>
+        /// <para>The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The project name used for fuzzy filtering. If omitted, all matching projects are queried.</para>
+        /// <para>The project name for fuzzy filtering. If omitted, all matching projects are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sales</para>

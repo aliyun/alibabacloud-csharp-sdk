@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetMaterializedViewsUtilityByProjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The summary of actual usage benefits of materialized views.</para>
+        /// <para>The summary of the actual usage benefits of materialized views.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetMaterializedViewsUtilityByProjectResponseBodyData Data { get; set; }
         public class GetMaterializedViewsUtilityByProjectResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date for benefit statistics, in the yyyyMMdd format.</para>
+            /// <para>The date when the benefits are calculated, in the yyyyMMdd format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20261120</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string ProjectName { get; set; }
 
             /// <summary>
-            /// <para>The saved computing amount. For the unit, see savedCalculationUnit.</para>
+            /// <para>The saved computing volume. For the unit, see savedCalculationUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedCalculation { get; set; }
 
             /// <summary>
-            /// <para>The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.</para>
+            /// <para>The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.5</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SavedCalculationPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>The unit of the saved computing amount.</para>
+            /// <para>The unit of the saved computing volume.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -86,6 +86,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public double? SavedCu { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
             /// 
@@ -94,8 +96,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("savedPrice")]
             [Validation(Required=false)]
+            [Obsolete]
             public double? SavedPrice { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
             /// 
@@ -104,6 +109,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("savedPriceUnit")]
             [Validation(Required=false)]
+            [Obsolete]
             public string SavedPriceUnit { get; set; }
 
             /// <summary>
@@ -169,7 +175,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
+        /// <para>The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

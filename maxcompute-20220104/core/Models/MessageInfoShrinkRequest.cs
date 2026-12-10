@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class MessageInfoShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current API operation.</para>
+        /// <para>The legacy authentication parameter. The current operation does not require an AccessKey ID in this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessId</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessId { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current API operation.</para>
+        /// <para>The legacy authentication parameter. The current operation does not require an AccessKey Secret in this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessKey</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessKey { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. This parameter is optional because the current API operation uses the request identity to access the job instance.</para>
+        /// <para>The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BEARER_TOKEN</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SubkeysShrink { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to provide a token in this field for the current API operation.</para>
+        /// <para>The legacy authentication parameter. The current operation does not require a token in this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Token { get; set; }
 
         /// <summary>
-        /// <para>The legacy account identifier. This parameter is optional because the current API operation uses the request identity.</para>
+        /// <para>The legacy account identifier. This parameter is optional because the current operation uses the request identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yunKp</para>

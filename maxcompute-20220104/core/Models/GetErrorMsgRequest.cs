@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessId { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessKey</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AuthType { get; set; }
 
         /// <summary>
-        /// <para>The job parsing parameters. You can set the type parameter to sqlrt or maxframe_create_session. By default, the SQL job parser is used.</para>
+        /// <para>The job parsing parameters. You can set the type to sqlrt or maxframe_create_session. By default, the SQL job parser is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;sqlrt&quot;}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string H { get; set; }
 
         /// <summary>
-        /// <para>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</para>
+        /// <para>The instance ID obtained from the path parameter instance. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261204000000000example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The project name, which is obtained from the project path parameter. You can omit this query parameter.</para>
+        /// <para>The project name obtained from the path parameter project. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_project</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.</para>
+        /// <para>The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>

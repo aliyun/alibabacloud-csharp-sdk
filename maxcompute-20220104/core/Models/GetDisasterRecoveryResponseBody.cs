@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetDisasterRecoveryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.</para>
+        /// <para>The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public Dictionary<string, DataAzStatusDetailValue> AzStatusDetail { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the disaster recovery. This field is not returned by the current operation.</para>
+            /// <para>The time when disaster recovery was created. This field is not returned by the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-04T08:00:00Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? DataSize { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735689600000</para>
@@ -59,11 +59,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <summary>
             /// <para>The storage disaster recovery status of the project. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>preparing: Enabling.</description></item>
-            /// <item><description>inuse: Enabled.</description></item>
-            /// <item><description>shrinking: Disabling.</description></item>
-            /// <item><description>normal: Restored to normal storage.</description></item>
-            /// <item><description>failed: The status transition failed.</description></item>
+            /// <item><description>preparing: Disaster recovery is being enabled.</description></item>
+            /// <item><description>inuse: Disaster recovery is enabled.</description></item>
+            /// <item><description>shrinking: Disaster recovery is being disabled.</description></item>
+            /// <item><description>normal: Storage is restored to normal.</description></item>
+            /// <item><description>failed: Status transition failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DrStatus { get; set; }
 
             /// <summary>
-            /// <para>This field is not returned by the current operation.</para>
+            /// <para>This field is not returned by the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -84,21 +84,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether disaster recovery is enabled for compute resources.</para>
+            /// <para>Indicates whether disaster recovery is enabled for compute.</para>
             /// </summary>
             [NameInMap("isComputeDr")]
             [Validation(Required=false)]
             public bool? IsComputeDr { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether disaster recovery is enabled for resources.</para>
+            /// <para>Indicates whether disaster recovery is enabled for resources.</para>
             /// </summary>
             [NameInMap("isResourceDr")]
             [Validation(Required=false)]
             public bool? IsResourceDr { get; set; }
 
             /// <summary>
-            /// <para>The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.</para>
+            /// <para>The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735776000000</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string ProjectName { get; set; }
 
             /// <summary>
-            /// <para>The quota name. This field is not returned by the current operation.</para>
+            /// <para>The quota name. This field is not returned by the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>quota-demo</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string QuotaNickname { get; set; }
 
             /// <summary>
-            /// <para>The region. This field is not returned by the current operation.</para>
+            /// <para>The region. This field is not returned by the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The running status. This field is not returned by the current operation.</para>
+            /// <para>The running status. This field is not returned by the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>inuse</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The error code. This field is empty if the query is successful.</para>
+        /// <para>The error code. This parameter is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_PERMISSION</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is empty if the query is successful.</para>
+        /// <para>The error message. This parameter is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Access denied.</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code in the response body. This field is empty if the query is successful.</para>
+        /// <para>The HTTP status code in the response body. This parameter is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4C10A9B2-301D-4D8F-A772-7EC99C000001</para>

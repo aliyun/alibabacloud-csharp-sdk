@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID. If you do not specify this parameter, the region of the current request is used by default.</para>
+        /// <para>The region ID. If not specified, the region of the current request is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The schema name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by schema.</para>
+        /// <para>The exact schema name used for filtering. If this parameter is omitted or left empty, tables are not filtered by schema.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The table name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by table name.</para>
+        /// <para>The exact table name used for filtering. If this parameter is omitted or left empty, tables are not filtered by table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sales_detail</para>

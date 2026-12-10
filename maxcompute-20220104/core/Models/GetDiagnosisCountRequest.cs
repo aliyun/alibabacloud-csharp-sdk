@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetDiagnosisCountRequest : TeaModel {
         /// <summary>
-        /// <para>The start time of the query, specified as a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.</para>
+        /// <para>The start time of the query. Specify a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? From { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query, specified as a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values must not exceed 604,800 seconds.</para>
+        /// <para>The end time of the query. Specify a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values cannot exceed 604,800 seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

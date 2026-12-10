@@ -26,6 +26,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public long? Count { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> Do not rely on this field. This field is not populated for range summaries.</para>
             /// 
@@ -34,10 +36,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("date")]
             [Validation(Required=false)]
+            [Obsolete]
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The amount of compute data saved. For the unit, see savedCalculationUnit.</para>
+            /// <para>The volume of compute data saved. The unit is specified by savedCalculationUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180</para>
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedCalculation { get; set; }
 
             /// <summary>
-            /// <para>The compute costs saved. For the currency, see savedCalculationPriceUnit.</para>
+            /// <para>The compute costs saved. The currency is specified by savedCalculationPriceUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -67,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SavedCalculationPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>The unit of the saved compute data.</para>
+            /// <para>The unit of the saved compute data volume.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -97,7 +100,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedTime { get; set; }
 
             /// <summary>
-            /// <para>The average storage usage during the statistical period. For the unit, see usedStorageUnit.</para>
+            /// <para>The average storage usage during the statistical period. The unit is specified by usedStorageUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -149,7 +152,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

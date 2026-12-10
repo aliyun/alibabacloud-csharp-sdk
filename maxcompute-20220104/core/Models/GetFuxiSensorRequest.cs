@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessId { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessKey</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessKey { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.</para>
+        /// <para>The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BEARER_TOKEN</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AuthType { get; set; }
 
         /// <summary>
-        /// <para>The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.</para>
+        /// <para>The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string H { get; set; }
 
         /// <summary>
-        /// <para>The instance ID is obtained from the path parameter instance. You can omit this query parameter.</para>
+        /// <para>The instance ID is obtained from the path parameter instance. This query parameter can be omitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261204000000000example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The project name is obtained from the path parameter project. You can omit this query parameter.</para>
+        /// <para>The project name is obtained from the path parameter project. This query parameter can be omitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_project</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.</para>
+        /// <para>The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Token { get; set; }
 
         /// <summary>
-        /// <para>The legacy account identifier. You can omit this parameter because the current operation uses the request identity.</para>
+        /// <para>The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yunKp</para>

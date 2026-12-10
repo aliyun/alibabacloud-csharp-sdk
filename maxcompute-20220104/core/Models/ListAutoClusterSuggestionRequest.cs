@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListAutoClusterSuggestionRequest : TeaModel {
         /// <summary>
-        /// <para>The date of the analysis batch in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.</para>
+        /// <para>The date of the analysis batch, in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20251123</para>
@@ -20,7 +20,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Date { get; set; }
 
         /// <summary>
-        /// <para>The sort order. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Ascending order.</description></item>
+        /// <item><description>false: Descending order.
+        /// Default value: false.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("order")]
         [Validation(Required=false)]

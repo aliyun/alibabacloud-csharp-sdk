@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the schema to which the table belongs. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by schema.</para>
+        /// <para>The name of the schema to which the table belongs. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by schema.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The name of the table. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by table name.</para>
+        /// <para>The name of the table. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sales_detail</para>

@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code in the response body. This parameter is empty if the query is successful.</para>
+        /// <para>The status code in the response body. This parameter is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

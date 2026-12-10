@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string H { get; set; }
 
         /// <summary>
-        /// <para>The instance ID is obtained from the path parameter instance. You can omit this query parameter.</para>
+        /// <para>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261204000000000example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The project name is obtained from the path parameter project. You can omit this query parameter.</para>
+        /// <para>The project name, which is obtained from the project path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_project</para>

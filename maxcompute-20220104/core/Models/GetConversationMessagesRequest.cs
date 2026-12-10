@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned in the previous response. An empty nextToken value in the response indicates that no more data is available.</para>
+        /// <para>The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned from the previous query. An empty nextToken value in the response indicates that no more data is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjUwfQ==</para>

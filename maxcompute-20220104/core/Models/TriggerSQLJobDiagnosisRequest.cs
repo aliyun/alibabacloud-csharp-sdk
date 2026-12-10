@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. If omitted, the tenant of the current request is used.</para>
+        /// <para>The tenant ID. If omitted, the tenant to which the current request belongs is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890123456</para>

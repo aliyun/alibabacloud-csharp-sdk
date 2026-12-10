@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListArtifactsResponseBodyDataArtifacts> Artifacts { get; set; }
             public class ListArtifactsResponseBodyDataArtifacts : TeaModel {
                 /// <summary>
-                /// <para>The artifact ID. This ID uniquely identifies an analysis artifact.</para>
+                /// <para>The artifact ID, which uniquely identifies an analysis artifact.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>01J5ZKQ8M7N2P4R6T8V0W2X4Y6</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The title of the conversation in which the artifact was generated.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales trend analysis for the last 30 days</para>
+                /// <para>Sales Trend Analysis for the Last 30 Days</para>
                 /// </summary>
                 [NameInMap("conversationTitle")]
                 [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The title of the artifact.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales trend analysis report for the last 30 days</para>
+                /// <para>Sales Trend Analysis Report for the Last 30 Days</para>
                 /// </summary>
                 [NameInMap("title")]
                 [Validation(Required=false)]
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries returned in the current request.</para>
+            /// <para>The maximum number of entries to return for the current request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -145,10 +145,27 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public string NextToken { get; set; }
 
+            /// <summary>
+            /// <para>The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <h1>SQL AI Tuning Optimization Daily Report\n\nCheck SQL jobs that consume a large amount of resources</h1>
+            /// </summary>
+            [NameInMap("reportContent")]
+            [Validation(Required=false)]
+            public string ReportContent { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether the shared read permissions of the main account system task are used.</para>
+            /// </summary>
+            [NameInMap("sharedSystemTask")]
+            [Validation(Required=false)]
+            public bool? SharedSystemTask { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.</para>
+        /// <para>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -178,7 +195,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.</para>
+        /// <para>The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A3F5B7C9-1D2E-4F6A-8B9C-0D1E2F3A4B5C</para>

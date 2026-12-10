@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetAutoMvUtilityByProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The start date of the statistical period in the yyyyMMdd format, inclusive.</para>
+        /// <para>The start date of the statistical period in the yyyyMMdd format. This date is inclusive.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The end date of the statistical period in the yyyyMMdd format, inclusive. This date must not be earlier than the start date.</para>
+        /// <para>The end date of the statistical period in the yyyyMMdd format. This date is inclusive and must not be earlier than from.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

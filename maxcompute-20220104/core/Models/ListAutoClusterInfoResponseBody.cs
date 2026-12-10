@@ -33,6 +33,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public int? BenefitJobCount { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
                 /// 
@@ -41,15 +43,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("bucketNum")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? BucketNum { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field.</para>
                 /// </summary>
                 [NameInMap("clusterKey")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public List<string> ClusterKey { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
                 /// 
@@ -58,6 +66,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("clusterType")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string ClusterType { get; set; }
 
                 /// <summary>
@@ -81,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The compute units saved by automatic clustering, in CU hours.</para>
+                /// <para>The compute resources saved by automatic clustering, in CU hours.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12.5</para>
@@ -120,6 +129,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string Schema { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
                 /// 
@@ -128,13 +139,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("score")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public int? Score { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field.</para>
                 /// </summary>
                 [NameInMap("sortKey")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public List<string> SortKey { get; set; }
 
                 /// <summary>

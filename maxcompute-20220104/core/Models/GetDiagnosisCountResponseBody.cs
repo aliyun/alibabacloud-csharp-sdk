@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This field is empty if the request is successful.</para>
+        /// <para>The error code. This parameter is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_PERMISSION</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is empty if the request is successful.</para>
+        /// <para>The error message. This parameter is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Access denied.</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code in the response body. This field is empty if the query is successful.</para>
+        /// <para>The HTTP status code in the response body. This parameter is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID for troubleshooting.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4C10A9B2-301D-4D8F-A772-7EC99C000001</para>

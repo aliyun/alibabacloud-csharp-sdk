@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListCrossRegionRepTablesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The query result, which includes the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.</para>
+        /// <para>The query results, which include the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables> CrossRegionRepTables { get; set; }
             public class ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables : TeaModel {
                 /// <summary>
-                /// <para>The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partition mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.</para>
+                /// <para>The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partitions mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-03 16:19:30</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Delay { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned only when partition statistics are obtained and all partitions involved in the statistics are consistent.</para>
+                /// <para>Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned if partition statistics are obtained and all partitions involved in the statistics are consistent.</para>
                 /// </summary>
                 [NameInMap("isConsistent")]
                 [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string SchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The table ID. This field is not returned in the current API implementation.</para>
+                /// <para>The table ID. The current API implementation does not return this field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tableId-xxx</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of internal tables that match the query conditions. Only tables that have a cluster storage path are counted.</para>
+            /// <para>The total number of internal tables that match the query conditions. Only tables with existing cluster storage paths are counted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

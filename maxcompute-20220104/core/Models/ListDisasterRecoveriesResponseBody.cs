@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListDisasterRecoveriesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paged query results of zone-disaster recovery projects with paging.</para>
+        /// <para>The paged query results of zone-disaster recovery projects returned by paging.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -67,7 +67,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? DrCreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The storage disaster recovery status. Valid values: preparing (enabling), inuse (enabled), shrinking (disabling), normal (restored to normal storage), and failed (conversion failed).</para>
+                /// <para>The storage disaster recovery status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>preparing: The feature is being enabled.</description></item>
+                /// <item><description>inuse: The feature is enabled.</description></item>
+                /// <item><description>shrinking: The feature is being disabled.</description></item>
+                /// <item><description>normal: Normal storage is restored.</description></item>
+                /// <item><description>failed: The conversion failed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>inuse</para>
@@ -101,7 +108,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? IsResourceDr { get; set; }
 
                 /// <summary>
-                /// <para>The time when the default compute quota of the project last switched active zones, represented as a UNIX timestamp in milliseconds. This parameter is empty if no available time exists.</para>
+                /// <para>The time when the default compute quota of the project was last switched to another active zone, represented as a UNIX timestamp in milliseconds. This parameter is empty if there is no available time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735776000000</para>
@@ -183,7 +190,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of disaster recovery registration records that match the filter conditions.</para>
+            /// <para>The total number of disaster recovery registration records that meet the filtering conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>

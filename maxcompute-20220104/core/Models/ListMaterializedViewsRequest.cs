@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string MvFilter { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.</para>
+        /// <para>The sort order. Valid values: asc (ascending order) and desc (descending order). Default value: desc.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.</para>
+        /// <para>The field used for sorting. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>createTime</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SortField { get; set; }
 
         /// <summary>
-        /// <para>The filter condition for the view creation status. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.</para>
+        /// <para>The creation status used to filter materialized views. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CREATED</para>

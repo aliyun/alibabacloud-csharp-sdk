@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListMaterializedViewJobInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The start date for job statistics, inclusive. If omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.</para>
+        /// <para>The start date for job statistics, including the current day. If this parameter is omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261120</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListDisasterRecoveryAzRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID used when querying the compute quota of the project. If omitted, the region of the current request is used.</para>
+        /// <para>The region ID used when querying the compute quotas of the project. If omitted, the region of the current request is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Scene { get; set; }
 
                 /// <summary>
-                /// <para>The tag of the job diagnostic scenario.</para>
+                /// <para>The identifier of the job diagnostic scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SemanticAnalysisException</para>

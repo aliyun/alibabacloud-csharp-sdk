@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListAutoClusterSuggestionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of listing automatic clustering suggestions for the tenant.</para>
+        /// <para>The automatic clustering suggestions for the tenant.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -23,18 +23,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public List<ListAutoClusterSuggestionResponseBodyDataAutoClusterList> AutoClusterList { get; set; }
             public class ListAutoClusterSuggestionResponseBodyDataAutoClusterList : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>24</para>
                 /// </summary>
                 [NameInMap("benefitJobCount")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public int? BenefitJobCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of buckets in the cluster.</para>
+                /// <para>The number of buckets for the cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32</para>
@@ -51,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public List<string> ClusterKey { get; set; }
 
                 /// <summary>
-                /// <para>The recommended cluster type. A value of hash indicates hash clustering.</para>
+                /// <para>The recommended clustering type. A value of hash indicates hash clustering.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hash</para>
@@ -80,18 +83,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string Project { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8.5</para>
                 /// </summary>
                 [NameInMap("savedCu")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public double? SavedCu { get; set; }
 
                 /// <summary>
-                /// <para>The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.</para>
+                /// <para>The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9.75</para>
@@ -100,14 +106,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public double? SavedShuffle { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>15.5</para>
                 /// </summary>
                 [NameInMap("savedTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public double? SavedTime { get; set; }
 
                 /// <summary>
@@ -121,7 +130,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Schema { get; set; }
 
                 /// <summary>
-                /// <para>The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.</para>
+                /// <para>The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
@@ -131,7 +140,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public int? Score { get; set; }
 
                 /// <summary>
-                /// <para>The list of sort column names in the cluster.</para>
+                /// <para>The list of sort key column names within the cluster.</para>
                 /// </summary>
                 [NameInMap("sortKey")]
                 [Validation(Required=false)]
@@ -212,7 +221,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

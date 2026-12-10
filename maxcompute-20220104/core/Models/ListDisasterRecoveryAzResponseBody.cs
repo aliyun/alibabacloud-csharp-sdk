@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListDisasterRecoveryAzResponseBody : TeaModel {
         /// <summary>
-        /// <para>The query result of the zone-disaster recovery zones for the project.</para>
+        /// <para>The query results for the zone-disaster recovery zones of the project.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones> DisasterRecoveriesAvailableZones { get; set; }
             public class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones : TeaModel {
                 /// <summary>
-                /// <para>The ID of the zone corresponding to this entry.</para>
+                /// <para>The zone ID corresponding to this entry.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou-h</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? DataSize { get; set; }
 
                 /// <summary>
-                /// <para>This field is not returned by the current API operation.</para>
+                /// <para>Not returned by the current API operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the project.</para>
+                /// <para>The project name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>demo_project</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string QuotaNickname { get; set; }
 
                 /// <summary>
-                /// <para>The region. This field is not returned by the current API operation.</para>
+                /// <para>The region. Not returned by the current API operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus Status { get; set; }
                 public class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus : TeaModel {
                     /// <summary>
-                    /// <para>The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.</para>
+                    /// <para>The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>inuse</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The error code. This parameter is empty if the query is successful.</para>
+        /// <para>The error code. Empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_PERMISSION</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the query is successful.</para>
+        /// <para>The error message. Empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Access denied.</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code in the response body. This parameter is empty if the query is successful.</para>
+        /// <para>The HTTP status code in the response body. Empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

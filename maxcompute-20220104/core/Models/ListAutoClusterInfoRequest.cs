@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies the scope of benefit statistics. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.</para>
+        /// <para>The benefit statistics scope. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.</para>
         /// </summary>
         [NameInMap("sinceCreated")]
         [Validation(Required=false)]
         public bool? SinceCreated { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Valid values: savedTime, savedCu, savedShuffle, benefitJobCount, and date. Default value: savedCu.</para>
+        /// <para>The sort field. Valid values: <c>savedTime</c>, <c>savedCu</c>, <c>savedShuffle</c>, <c>benefitJobCount</c>, and <c>date</c>. Default value: <c>savedCu</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>savedCu</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListAutoMvProjectsRequest : TeaModel {
         /// <summary>
-        /// <para>The pagination cursor. Use the marker returned from the previous page. You can omit this parameter for the first query.</para>
+        /// <para>The pagination cursor. Use the marker returned from the previous page. Omit this parameter for the first query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_next_marker</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of projects to return on a single page. The value must be a positive integer. Default value: 10.</para>
+        /// <para>The maximum number of projects to return per page. The value must be a positive integer. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? MaxItem { get; set; }
 
         /// <summary>
-        /// <para>The project name prefix.</para>
+        /// <para>The prefix of the project name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>

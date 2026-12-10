@@ -33,11 +33,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public long? CreateTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// </summary>
                 [NameInMap("enableAutoRefresh")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public bool? EnableAutoRefresh { get; set; }
 
                 /// <summary>
@@ -50,6 +53,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string Id { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -58,8 +63,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("lastRefreshBeginTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? LastRefreshBeginTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -68,8 +76,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("lastRefreshEndTime")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? LastRefreshEndTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -78,6 +89,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("lifeCycle")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string LifeCycle { get; set; }
 
                 /// <summary>
@@ -110,6 +122,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string Project { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -118,8 +132,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("query")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Query { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -128,15 +145,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("refreshCron")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string RefreshCron { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// </summary>
                 [NameInMap("refreshHistory")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public List<ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory> RefreshHistory { get; set; }
                 public class ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory : TeaModel {
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                     /// 
@@ -145,8 +168,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// </summary>
                     [NameInMap("endTime")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public long? EndTime { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                     /// 
@@ -155,8 +181,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// </summary>
                     [NameInMap("instId")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string InstId { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                     /// 
@@ -165,8 +194,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// </summary>
                     [NameInMap("startTime")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public long? StartTime { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
+                    /// 
                     /// <summary>
                     /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                     /// 
@@ -175,10 +207,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// </summary>
                     [NameInMap("status")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string Status { get; set; }
 
                 }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -187,10 +222,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("refreshIntervalMinutes")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? RefreshIntervalMinutes { get; set; }
 
                 /// <summary>
-                /// <para>The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.</para>
+                /// <para>The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5368709120</para>
@@ -200,7 +236,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? SavedCalculation { get; set; }
 
                 /// <summary>
-                /// <para>The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.</para>
+                /// <para>The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1073741824</para>
@@ -230,7 +266,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? SavedCuLastDay { get; set; }
 
                 /// <summary>
-                /// <para>The cumulative saved job computing duration. Unit: seconds.</para>
+                /// <para>The cumulative saved computing duration of jobs. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>4800</para>
@@ -240,7 +276,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? SavedTime { get; set; }
 
                 /// <summary>
-                /// <para>The saved job computing duration on the previous statistical day. Unit: seconds.</para>
+                /// <para>The saved computing duration of jobs on the previous statistical day. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>900</para>
@@ -259,6 +295,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string Schema { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -267,10 +305,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("size")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? Size { get; set; }
 
                 /// <summary>
-                /// <para>The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).</para>
+                /// <para>The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CREATED</para>
@@ -280,7 +319,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The cumulative number of times the materialized view is used by jobs.</para>
+                /// <para>The cumulative number of times the materialized view has been used by jobs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>36</para>

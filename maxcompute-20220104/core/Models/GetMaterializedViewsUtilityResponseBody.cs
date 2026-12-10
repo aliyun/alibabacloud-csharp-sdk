@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetMaterializedViewsUtilityResponseBodyData Data { get; set; }
         public class GetMaterializedViewsUtilityResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date of benefit statistics, in the yyyyMMdd format.</para>
+            /// <para>The benefit statistics date in the yyyyMMdd format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20261124</para>
@@ -26,6 +26,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public string Ds { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> A single project name is not populated during summarization.</para>
             /// 
@@ -34,10 +36,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("projectName")]
             [Validation(Required=false)]
+            [Obsolete]
             public string ProjectName { get; set; }
 
             /// <summary>
-            /// <para>The saved computing volume. For the unit, see savedCalculationUnit.</para>
+            /// <para>The saved computing volume. The unit is specified by savedCalculationUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedCalculation { get; set; }
 
             /// <summary>
-            /// <para>The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.</para>
+            /// <para>The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.5</para>
@@ -57,11 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedCalculationPrice { get; set; }
 
             /// <summary>
-            /// <para>The currency of the estimated saved computing costs. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>RMB: Chinese yuan.</description></item>
-            /// <item><description>DOLLAR: US dollar.</description></item>
-            /// </list>
+            /// <para>The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).</para>
             /// 
             /// <b>Example:</b>
             /// <para>RMB</para>
@@ -71,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SavedCalculationPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.</para>
+            /// <para>The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -81,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SavedCalculationUnit { get; set; }
 
             /// <summary>
-            /// <para>The saved usage of compute resources, in CU hours.</para>
+            /// <para>The saved compute resource usage in CU hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>14.5</para>
@@ -90,16 +89,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public double? SavedCu { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.</para>
+            /// <para><b>[Deprecated]</b> The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
             /// </summary>
             [NameInMap("savedPrice")]
             [Validation(Required=false)]
+            [Obsolete]
             public double? SavedPrice { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> The backend does not populate this field. For the currency, see savedCalculationPriceUnit.</para>
             /// 
@@ -108,10 +112,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("savedPriceUnit")]
             [Validation(Required=false)]
+            [Obsolete]
             public string SavedPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>The saved computing duration of jobs. For the unit, see savedTimeUnit.</para>
+            /// <para>The saved computing duration for jobs. The unit is specified by savedTimeUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>35</para>
@@ -121,13 +126,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? SavedTime { get; set; }
 
             /// <summary>
-            /// <para>The duration unit. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>s: seconds.</description></item>
-            /// <item><description>m: minutes.</description></item>
-            /// <item><description>h: hours.</description></item>
-            /// <item><description>d: days.</description></item>
-            /// </list>
+            /// <para>The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).</para>
             /// 
             /// <b>Example:</b>
             /// <para>m</para>
@@ -179,7 +178,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

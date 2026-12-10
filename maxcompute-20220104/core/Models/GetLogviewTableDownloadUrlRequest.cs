@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetLogviewTableDownloadUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the LogView table data version.</para>
+        /// <para>The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the version of the LogView table data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;version&quot;:&quot;detail&quot;}</para>

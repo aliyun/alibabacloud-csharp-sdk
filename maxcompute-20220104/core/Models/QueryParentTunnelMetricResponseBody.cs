@@ -16,6 +16,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         [Validation(Required=false)]
         public QueryParentTunnelMetricResponseBodyData Data { get; set; }
         public class QueryParentTunnelMetricResponseBodyData : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> Do not rely on this field. This field is not populated by this operation.</para>
             /// 
@@ -24,6 +26,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// </summary>
             [NameInMap("category")]
             [Validation(Required=false)]
+            [Obsolete]
             public string Category { get; set; }
 
             /// <summary>
@@ -34,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<QueryParentTunnelMetricResponseBodyDataMetrics> Metrics { get; set; }
             public class QueryParentTunnelMetricResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The dimension label of the time series. The actual key name varies based on the grouping method.</para>
+                /// <para>The dimension label of the time series. The actual key name varies depending on the grouping method.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;quota&quot;:&quot;default&quot;}</para>

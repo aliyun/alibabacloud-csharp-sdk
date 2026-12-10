@@ -17,7 +17,53 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetConversationMessagesResponseBodyData Data { get; set; }
         public class GetConversationMessagesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The maximum number of entries to return for the current request.</para>
+            /// <para>The public failure information of the execution when reading a shared system scheduled task conversation.</para>
+            /// </summary>
+            [NameInMap("executionError")]
+            [Validation(Required=false)]
+            public GetConversationMessagesResponseBodyDataExecutionError ExecutionError { get; set; }
+            public class GetConversationMessagesResponseBodyDataExecutionError : TeaModel {
+                /// <summary>
+                /// <para>The public error code of the system task execution, which can be used to distinguish timeouts from other execution failures.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AGENT_EXECUTION_FAILED</para>
+                /// </summary>
+                [NameInMap("code")]
+                [Validation(Required=false)]
+                public string Code { get; set; }
+
+                /// <summary>
+                /// <para>The cause of the failure that can be displayed to the user.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>This analysis could not be completed. Please try again later.</para>
+                /// </summary>
+                [NameInMap("message")]
+                [Validation(Required=false)]
+                public string Message { get; set; }
+
+                /// <summary>
+                /// <para>The original request ID of the system task execution, which can be used to locate the failure.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e</para>
+                /// </summary>
+                [NameInMap("requestId")]
+                [Validation(Required=false)]
+                public string RequestId { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether the failed system task can be retried.</para>
+                /// </summary>
+                [NameInMap("retryable")]
+                [Validation(Required=false)]
+                public bool? Retryable { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The maximum number of entries to return for this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -44,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public Dictionary<string, object> AnswerPresentation { get; set; }
 
                 /// <summary>
-                /// <para>The list of structured content blocks for the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.</para>
+                /// <para>The list of structured content blocks of the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.</para>
                 /// </summary>
                 [NameInMap("blocks")]
                 [Validation(Required=false)]
@@ -91,7 +137,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Role { get; set; }
 
                     /// <summary>
-                    /// <para>The source information of the content block, which may include the SQL statement used to generate the block, the associated tables, and the project name.</para>
+                    /// <para>The source information of the content block, which may include the SQL statement used to generate the block, associated tables, and project name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;projectName&quot;:&quot;odps_project&quot;,&quot;sql&quot;:&quot;SELECT ds, SUM(amount) AS total FROM sales WHERE ds &gt;= &quot;20260801&quot; GROUP BY ds ORDER BY ds;&quot;,&quot;executionId&quot;:&quot;20260827085338123abcdefg&quot;,&quot;tables&quot;:[&quot;odps_project.sales&quot;],&quot;generatedAt&quot;:1756284818}</para>
@@ -101,13 +147,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public Dictionary<string, object> Source { get; set; }
 
                     /// <summary>
-                    /// <para>The content block status. Valid values:</para>
+                    /// <para>The status of the content block. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>ready: Ready.</description></item>
                     /// <item><description>running: Running.</description></item>
                     /// <item><description>completed: Completed.</description></item>
                     /// <item><description>error: Error.</description></item>
-                    /// <item><description>cancelled: Canceled.</description></item>
+                    /// <item><description>cancelled: Cancelled.</description></item>
                     /// <item><description>required: Pending confirmation.</description></item>
                     /// <item><description>resolved: Resolved.</description></item>
                     /// <item><description>rejected: Rejected.</description></item>
@@ -133,7 +179,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Title { get; set; }
 
                     /// <summary>
-                    /// <para>The content block type. Valid values:</para>
+                    /// <para>The type of the content block. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>table: Table.</description></item>
                     /// <item><description>progress: Execution progress.</description></item>
@@ -160,14 +206,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The task command and display status selected by the server for the current turn, which is used to restore the task entry point during history playback.</para>
+                /// <para>The task command and display status selected by the server for this turn, which is used to restore the task entry point during history playback.</para>
                 /// </summary>
                 [NameInMap("commandSelection")]
                 [Validation(Required=false)]
                 public GetConversationMessagesResponseBodyDataMessagesCommandSelection CommandSelection { get; set; }
                 public class GetConversationMessagesResponseBodyDataMessagesCommandSelection : TeaModel {
                     /// <summary>
-                    /// <para>The analysis mode for the current turn. Valid values:</para>
+                    /// <para>The analysis mode for this turn. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>standard: Standard mode.</description></item>
                     /// <item><description>deep: Deep analysis mode.</description></item>
@@ -236,7 +282,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TurnId { get; set; }
 
                     /// <summary>
-                    /// <para>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.</para>
+                    /// <para>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be supplemented, and the planVersion field identifies the saved plan version.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</para>
@@ -246,7 +292,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public Dictionary<string, object> WorkflowDraft { get; set; }
 
                     /// <summary>
-                    /// <para>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</para>
+                    /// <para>The workflow execution information for the current conversation turn. The executionId field identifies this execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</para>
@@ -322,12 +368,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Role { get; set; }
 
                 /// <summary>
-                /// <para>The message status. Valid values:</para>
+                /// <para>The status of the message. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>running: Generating.</description></item>
                 /// <item><description>completed: Completed.</description></item>
                 /// <item><description>failed: Failed.</description></item>
-                /// <item><description>cancelled: Canceled.</description></item>
+                /// <item><description>cancelled: Cancelled.</description></item>
                 /// <item><description>partial: Partially completed.</description></item>
                 /// </list>
                 /// 
@@ -339,14 +385,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.</para>
+                /// <para>The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.</para>
                 /// </summary>
                 [NameInMap("timeline")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> Timeline { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.</para>
+                /// <para>The ID of the turn to which the message belongs. Messages generated by the same request share the same turn.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9f8e7d6c5b4a39281706f5e4d3c2b1a0</para>
@@ -356,7 +402,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TurnId { get; set; }
 
                 /// <summary>
-                /// <para>The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</para>
+                /// <para>The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, text deduplication returns the collected configurations and the parameters that still need to be supplemented during the planning stage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</para>
@@ -388,14 +434,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.</para>
+            /// <para>The refresh results of the analysis runs for this read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for this read operation and does not represent the execution results of the analysis jobs themselves.</para>
             /// </summary>
             [NameInMap("runRefresh")]
             [Validation(Required=false)]
             public GetConversationMessagesResponseBodyDataRunRefresh RunRefresh { get; set; }
             public class GetConversationMessagesResponseBodyDataRunRefresh : TeaModel {
                 /// <summary>
-                /// <para>The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.</para>
+                /// <para>The list of IDs of the runs that were successfully refreshed. A maximum of five IDs are returned.</para>
                 /// </summary>
                 [NameInMap("refreshedRunIds")]
                 [Validation(Required=false)]
@@ -418,7 +464,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.</para>
+                /// <para>The list of IDs of the runs whose latest status could not be confirmed. A maximum of five IDs are returned.</para>
                 /// </summary>
                 [NameInMap("unconfirmedRunIds")]
                 [Validation(Required=false)]
@@ -434,7 +480,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <item><description>waiting_approval: Waiting for confirmation.</description></item>
             /// <item><description>completed: Completed.</description></item>
             /// <item><description>failed: Failed.</description></item>
-            /// <item><description>cancelled: Canceled.</description></item>
+            /// <item><description>cancelled: Cancelled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -447,7 +493,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.</para>
+        /// <para>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -457,7 +503,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.</para>
+        /// <para>The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified parameter is invalid.</para>
@@ -467,7 +513,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</para>
+        /// <para>The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</para>
         /// 
         /// <b>Example:</b>
         /// <para>400</para>

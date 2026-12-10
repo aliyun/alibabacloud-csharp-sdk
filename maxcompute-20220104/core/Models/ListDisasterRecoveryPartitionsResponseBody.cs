@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListDisasterRecoveryPartitionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The zone-disaster recovery partition query results for the project and table.</para>
+        /// <para>The query results of zone-disaster recovery partitions for the project and table.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions> DisasterRecoveriesPartitions { get; set; }
             public class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions : TeaModel {
                 /// <summary>
-                /// <para>The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.</para>
+                /// <para>The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cn-hangzhou-h&quot;:100.0,&quot;cn-hangzhou-i&quot;:100.0}</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? DataSize { get; set; }
 
                 /// <summary>
-                /// <para>Not returned by the current API operation.</para>
+                /// <para>This parameter is not returned by the current API operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.</para>
+                /// <para>The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735689600000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ProjectName { get; set; }
 
                 /// <summary>
-                /// <para>Not returned by the current API operation.</para>
+                /// <para>This parameter is not returned by the current API operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>

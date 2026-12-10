@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetSQLJobDiagnosisRequest : TeaModel {
         /// <summary>
-        /// <para>The SQL job instance ID.</para>
+        /// <para>The ID of the SQL job instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20250101000000000g0000000001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.</para>
+        /// <para>The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5f6db3ed-0331-30a1-b657-b64621d1eb15</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The region ID. If omitted, the region where the current request is initiated is used.</para>
+        /// <para>The region ID. If omitted, the region where the current request is made is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

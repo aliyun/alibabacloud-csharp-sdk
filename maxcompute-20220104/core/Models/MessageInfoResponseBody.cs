@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class MessageInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.</para>
+        /// <para>The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public object Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This field is empty if the request is successful.</para>
+        /// <para>The error code. This field is empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_PERMISSION</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is empty if the request is successful.</para>
+        /// <para>The error message. This field is empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Access denied.</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The status code in the response body. This field is empty if the query is successful.</para>
+        /// <para>The status code in the response body. This field is empty when the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

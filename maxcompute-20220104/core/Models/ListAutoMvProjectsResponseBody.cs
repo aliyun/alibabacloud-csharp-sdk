@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListAutoMvProjectsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of project configurations and cursor pagination information.</para>
+        /// <para>The list of project configurations and the cursor pagination information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListAutoMvProjectsResponseBodyData Data { get; set; }
         public class ListAutoMvProjectsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of automatic materialized view configurations for projects.</para>
+            /// <para>The list of automatic materialized view configurations for the projects.</para>
             /// </summary>
             [NameInMap("dataList")]
             [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The MaxCompute project name.</para>
+                /// <para>The name of the MaxCompute project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example_project</para>
@@ -50,11 +50,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public long? StorageSize { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
+                /// <para><b>[Deprecated]</b> Do not rely on this field. This operation does not populate this field.</para>
                 /// </summary>
                 [NameInMap("systemGrayscale")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public bool? SystemGrayscale { get; set; }
 
             }
@@ -112,7 +115,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>

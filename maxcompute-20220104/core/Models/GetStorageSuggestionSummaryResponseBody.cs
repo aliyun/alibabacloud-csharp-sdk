@@ -53,6 +53,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string PriceUnit { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -61,6 +63,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("project")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Project { get; set; }
 
                 /// <summary>
@@ -114,7 +117,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string SuggestedUnit { get; set; }
 
                 /// <summary>
-                /// <para>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.</para>
+                /// <para>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standardStorage</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListMaterializedViewJobInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of materialized view jobs and pagination information.</para>
+        /// <para>The details and pagination information of materialized view jobs.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CostTime { get; set; }
 
                 /// <summary>
-                /// <para>The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.</para>
+                /// <para>The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ExtNodeId { get; set; }
 
                 /// <summary>
-                /// <para>The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.</para>
+                /// <para>The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ExtProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.</para>
+                /// <para>The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>87654321</para>
@@ -163,6 +163,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public long? SavedTime { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b> Do not rely on this field. This API operation does not populate this field.</para>
                 /// 
@@ -171,6 +173,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </summary>
                 [NameInMap("tenantId")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string TenantId { get; set; }
 
             }
@@ -196,7 +199,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that meet the conditions.</para>
+            /// <para>The total number of records that meet the specified conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListDisasterRecoveryTablesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The query results of zone-disaster recovery tables in the project.</para>
+        /// <para>The query results for zone-disaster recovery tables in the project.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListDisasterRecoveryTablesResponseBodyData Data { get; set; }
         public class ListDisasterRecoveryTablesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of tables on the current page. If no records exist on the current page, the list is [] and the pagination fields are omitted in the response.</para>
+            /// <para>The list of tables on the current page. If no records exist on the current page, the list is [] and pagination fields are omitted from the response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables> DisasterRecoveriesTables { get; set; }
             public class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables : TeaModel {
                 /// <summary>
-                /// <para>The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this value is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same percentage is returned for the same table across all configured zones.</para>
+                /// <para>The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this percentage is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same table returns the same percentage across all configured zones.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cn-hangzhou-h&quot;:75.0,&quot;cn-hangzhou-i&quot;:75.0}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public Dictionary<string, float?> AzStatus { get; set; }
 
                 /// <summary>
-                /// <para>The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the data sizes of the partitions included in the statistics.</para>
+                /// <para>The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the sizes of the partitions included in the statistics.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1048576</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the table is a partitioned table.</para>
+                /// <para>Indicates whether the table is a partitioned table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? IsPartitioned { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this value is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.</para>
+                /// <para>The last modified time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735689600000</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The actual page size.</para>
+            /// <para>The actual number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4C10A9B2-301D-4D8F-A772-7EC99C000001</para>

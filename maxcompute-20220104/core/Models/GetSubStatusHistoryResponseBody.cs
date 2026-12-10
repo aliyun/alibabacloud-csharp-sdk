@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetSubStatusHistoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of sub-status history records of the instance.</para>
+        /// <para>The list of sub-status history records for the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;code&quot;:1010,&quot;description&quot;:&quot;Waiting&quot;}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public object Data { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter is empty if the request succeeds.</para>
+        /// <para>The error code. This field is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NO_PERMISSION</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is empty if the request succeeds.</para>
+        /// <para>The error message. This field is empty if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Access denied.</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code in the response body. This parameter is empty if the query succeeds.</para>
+        /// <para>The status code in the response body. This field is empty if the query is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

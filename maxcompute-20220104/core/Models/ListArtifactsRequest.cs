@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListArtifactsRequest : TeaModel {
         /// <summary>
-        /// <para>The archive filter condition for managed dashboards. This parameter requires <c>managedOnly=true</c>. Set this parameter to <c>true</c> to query archived dashboards, or <c>false</c> to query unarchived dashboards. If you omit this parameter, dashboards in both states are returned.</para>
+        /// <para>The archive filter condition for managed dashboards. This parameter requires managedOnly to be set to true. A value of true queries archived dashboards, and a value of false queries unarchived dashboards. If omitted, dashboards in both states are returned.</para>
         /// </summary>
         [NameInMap("archived")]
         [Validation(Required=false)]
         public bool? Archived { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by conversation ID. Only artifacts generated in the specified conversation are returned. If you leave this parameter empty, all artifacts for the current account are returned.</para>
+        /// <para>Filters the results by conversation ID to return only the artifacts generated in the specified conversation. If left empty, all artifacts of the current account are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789012****#cn-shanghai#1ee04bea-0488-46b6-b85b-827e3cd37e55</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return only managed dashboards. Default value: <c>false</c>. If you set this parameter to <c>true</c>, you can use the <c>archived</c> parameter to filter dashboards by archive status.</para>
+        /// <para>Specifies whether to return only managed dashboards. Default value: false. If set to true, you can use the archived parameter to filter dashboards by archive status.</para>
         /// </summary>
         [NameInMap("managedOnly")]
         [Validation(Required=false)]
@@ -54,17 +54,27 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Queries records whose artifact titles contain the specified text. The text can be up to 200 characters in length. When you paginate through the results, use the same filter conditions as the first query.</para>
+        /// <para>The file path of the shared report for a system task, which is obtained from the artifact list of the same system task conversation. If you specify this parameter, you must also specify conversationId.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Order dashboard</para>
+        /// <para>artifacts/1000000000000000#cn-shanghai#ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e/8f3e4a1c7b582d0690e2f431-m.md</para>
+        /// </summary>
+        [NameInMap("reportPath")]
+        [Validation(Required=false)]
+        public string ReportPath { get; set; }
+
+        /// <summary>
+        /// <para>Searches for records whose artifact titles contain the specified text. The text can be up to 200 characters in length. The filter conditions from the initial query are retained during pagination.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Order Dashboard</para>
         /// </summary>
         [NameInMap("search")]
         [Validation(Required=false)]
         public string Search { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If you leave this parameter empty, artifacts of all types are returned.</para>
+        /// <para>Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If left empty, artifacts of all types are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>report</para>

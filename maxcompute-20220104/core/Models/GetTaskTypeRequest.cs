@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetTaskTypeRequest : TeaModel {
         /// <summary>
-        /// <para>The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessId</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AccessId { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accessKey</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AuthType { get; set; }
 
         /// <summary>
-        /// <para>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.</para>
+        /// <para>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string H { get; set; }
 
         /// <summary>
-        /// <para>The instance ID is obtained from the instance path parameter. This query parameter can be omitted.</para>
+        /// <para>The instance ID is obtained from the instance path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20261204000000000example</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The project name is obtained from the project path parameter. This query parameter can be omitted.</para>
+        /// <para>The project name is obtained from the project path parameter. You can omit this query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example_project</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public List<string> Subkeys { get; set; }
 
         /// <summary>
-        /// <para>The legacy authentication parameter. A token is not required in this field for the current operation.</para>
+        /// <para>The legacy authentication parameter. You do not need to provide a token in this field for the current operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token</para>

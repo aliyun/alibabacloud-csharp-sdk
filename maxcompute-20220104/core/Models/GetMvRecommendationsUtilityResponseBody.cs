@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetMvRecommendationsUtilityResponseBody : TeaModel {
         /// <summary>
-        /// <para>The statistics on jobs and compute volume for materialized view recommendations.</para>
+        /// <para>The job and compute volume statistics for materialized view recommendations.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetMvRecommendationsUtilityResponseBodyData Data { get; set; }
         public class GetMvRecommendationsUtilityResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.</para>
+            /// <para>The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.25</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? CalculationRate { get; set; }
 
             /// <summary>
-            /// <para>The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.</para>
+            /// <para>The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.25</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? CseTotalCalculation { get; set; }
 
             /// <summary>
-            /// <para>The conversion unit for the estimated compute volume required to create all recommended views.</para>
+            /// <para>The unit of the estimated compute volume for creating all recommended views.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Ds { get; set; }
 
             /// <summary>
-            /// <para>The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.</para>
+            /// <para>The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? EffectedCalculation { get; set; }
 
             /// <summary>
-            /// <para>The conversion unit for the compute volume of jobs that may benefit.</para>
+            /// <para>The unit of the compute volume for potentially benefiting jobs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string EffectedCalculationUnit { get; set; }
 
             /// <summary>
-            /// <para>The compute resource usage consumed by jobs that may benefit, in CU hours.</para>
+            /// <para>The compute resource usage consumed by potentially benefiting jobs, in CU hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>125</para>
@@ -106,14 +106,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             [Validation(Required=false)]
             public long? EffectedInstanceCount { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para><b>[Deprecated]</b> Do not rely on this field. This field is not populated for tenant-level aggregation.</para>
+            /// <para><b>[Deprecated]</b> Do not rely on this field. This field is not populated for tenant-level summaries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
             /// </summary>
             [NameInMap("projectName")]
             [Validation(Required=false)]
+            [Obsolete]
             public string ProjectName { get; set; }
 
             /// <summary>
@@ -127,7 +130,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public double? TotalCalculation { get; set; }
 
             /// <summary>
-            /// <para>The conversion unit for the total compute volume.</para>
+            /// <para>The unit of the total compute volume.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -189,7 +192,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</para>
+        /// <para>The unique identifier of the API request. Provide this identifier when troubleshooting issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0aa16667684362147582e038f</para>
