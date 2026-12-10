@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ranking result of inter-region traffic data.</para>
+        /// <para>The ranking list of cross-region traffic details.</para>
         /// </summary>
         [NameInMap("TransitRouterFlowTopN")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string BandwithPackageId { get; set; }
 
             /// <summary>
-            /// <para>The total volume of traffic in the specified time range.</para>
+            /// <para>The total traffic volume within the specified time period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>188</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CenId { get; set; }
 
             /// <summary>
-            /// <para>The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The end time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-31T06:40:00Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The remote IP address.</para>
+            /// <para>The peer IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>47.216.XX.XX</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherIp { get; set; }
 
             /// <summary>
-            /// <para>The remote port.</para>
+            /// <para>The peer port number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>53470</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherPort { get; set; }
 
             /// <summary>
-            /// <para>The remote region where the <b>remote IP address</b> resides.</para>
+            /// <para>The destination region, which is the region where <b>OtherIp</b> is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ap-southeast-1</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherRegion { get; set; }
 
             /// <summary>
-            /// <para>The total number of packets in the specified time range.</para>
+            /// <para>The total number of packets within the specified time period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The start time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-31T05:40:00Z</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string ThisIp { get; set; }
 
             /// <summary>
-            /// <para>The local port.</para>
+            /// <para>The local port number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string ThisPort { get; set; }
 
             /// <summary>
-            /// <para>The local region where the <b>local IP address</b> resides.</para>
+            /// <para>The local region, which is the region where <b>ThisIp</b> is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>

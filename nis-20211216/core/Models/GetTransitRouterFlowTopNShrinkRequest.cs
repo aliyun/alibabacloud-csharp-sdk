@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string BandwithPackageId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,10 +48,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string CenId { get; set; }
 
         /// <summary>
-        /// <para>The direction of the inter-region traffic in the local regions or for the local IP addresses. Valid values:</para>
+        /// <para>The traffic direction relative to the current region or IP address. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: inbound traffic</description></item>
-        /// <item><description><b>out</b>: outbound traffic</description></item>
+        /// <item><description><b>in</b>: inbound traffic.</description></item>
+        /// <item><description><b>out</b>: outbound traffic.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,15 +74,15 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The dimension for ranking inter-region traffic data. The value of this parameter is case-sensitive. Valid values:</para>
+        /// <para>The dimension by which to rank cross-region traffic. The value is case-sensitive. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1Tuple</b>: queries the rankings of inter-region traffic data for the local regions, Cloud Enterprise Network (CEN) instances, and IP addresses.</description></item>
-        /// <item><description><b>2Tuple</b>: queries the rankings of inter-region traffic data for the local and remote regions, and the local and remote IP addresses.</description></item>
-        /// <item><description><b>5Tuple</b>: queries the rankings of inter-region traffic data for the local and remote IP addresses, local and remote ports, and protocols.</description></item>
-        /// <item><description><b>Cen</b>: queries the rankings of inter-region traffic data for CEN instances.</description></item>
-        /// <item><description><b>RegionPair</b>: queries the rankings of inter-region traffic data for the local and remote regions.</description></item>
-        /// <item><description><b>Port</b>: queries the rankings of inter-region traffic data for the local and remote ports.</description></item>
-        /// <item><description><b>Protocol</b>: queries the rankings of inter-region traffic data for the protocols.</description></item>
+        /// <item><description><b>1Tuple</b>: ranks cross-region traffic by current region, Cloud Enterprise Network (CEN), and IP address.</description></item>
+        /// <item><description><b>2Tuple</b>: ranks cross-region traffic by source and destination regions, and source and destination IP addresses.</description></item>
+        /// <item><description><b>5Tuple</b>: ranks cross-region traffic by source and destination IP addresses, source and destination ports, and protocol.</description></item>
+        /// <item><description><b>Cen</b>: ranks cross-region traffic by CEN instance.</description></item>
+        /// <item><description><b>RegionPair</b>: ranks cross-region traffic by source and destination regions.</description></item>
+        /// <item><description><b>Port</b>: ranks cross-region traffic by port.</description></item>
+        /// <item><description><b>Protocol</b>: ranks cross-region traffic by protocol.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string GroupBy { get; set; }
 
         /// <summary>
-        /// <para>The metric for ranking inter-region traffic data. Default value: Bytes. This value specifies that inter-region traffic data is ranked by traffic volume.</para>
+        /// <para>The metric by which to sort data. Default value: Bytes, which indicates sorting by traffic volume.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Bytes</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The remote IP address.</para>
+        /// <para>The peer IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>122.112.XX.XX</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OtherIp { get; set; }
 
         /// <summary>
-        /// <para>The remote port.</para>
+        /// <para>The peer port.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10869</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OtherPort { get; set; }
 
         /// <summary>
-        /// <para>The remote region.</para>
+        /// <para>The peer region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ap-southeast-1</para>
@@ -134,10 +134,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OtherRegion { get; set; }
 
         /// <summary>
-        /// <para>The protocol number.</para>
-        /// <remarks>
-        /// <para> All protocols are supported. This parameter is required only if you set <b>GroupBy</b> to <b>5Tuple</b> or <b>Protocol</b>.</para>
-        /// </remarks>
+        /// <para>The protocol number. All protocols are supported. You only need to configure this parameter when <b>GroupBy</b> is set to <b>5Tuple</b> or <b>Protocol</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -147,10 +144,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The order for ranking inter-region traffic data. Valid values:</para>
+        /// <para>The sorting order for traffic data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>desc</b>: descending order</description></item>
-        /// <item><description><b>asc</b>: ascending order</description></item>
+        /// <item><description><b>desc</b>: descending order.</description></item>
+        /// <item><description><b>asc</b>: ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -181,7 +178,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string ThisPort { get; set; }
 
         /// <summary>
-        /// <para>The local region where the <b>local IP address</b> resides.</para>
+        /// <para>The current region, which is the region where <b>ThisIp</b> is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -191,7 +188,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string ThisRegion { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of data entries to display. Default value: <b>10</b>. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return. Default value: <b>10</b>. Maximum value: <b>100</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -201,9 +198,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? TopN { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the multi-account management feature. Default value: <b>false</b>. This value specifies that the multi-account management feature is disabled.</para>
+        /// <para>Specifies whether to use the multi-account management feature. Default value: <b>false</b>, which indicates that the feature is not used. </para>
         /// <remarks>
-        /// <para> By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.</para>
+        /// <para>The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

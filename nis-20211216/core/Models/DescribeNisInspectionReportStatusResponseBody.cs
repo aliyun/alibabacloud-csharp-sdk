@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DescribeNisInspectionReportStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The end time.</para>
+        /// <para>The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-07-18 15:13:07</para>
+        /// <para>2026-08-18T04:06:43Z</para>
         /// </summary>
         [NameInMap("EndTime")]
         [Validation(Required=false)]
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The type of inspection plan used for the task.</para>
+        /// <para>The category of the inspection plan used by the inspection task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionTaskName { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A7F0D6EC-E19E-58AC-AC9F-08036763960F</para>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time.</para>
+        /// <para>The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-07-18 15:12:28</para>
+        /// <para>2026-08-18T04:00:12Z</para>
         /// </summary>
         [NameInMap("StartTime")]
         [Validation(Required=false)]

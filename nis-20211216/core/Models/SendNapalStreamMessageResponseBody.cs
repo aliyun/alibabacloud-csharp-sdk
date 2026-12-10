@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class SendNapalStreamMessageResponseBody : TeaModel {
         /// <summary>
-        /// <para>This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This API does not currently return this type. This field is reserved for protocol compatibility only.</para>
+        /// <para>This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public SendNapalStreamMessageResponseBodyMessage Message { get; set; }
         public class SendNapalStreamMessageResponseBodyMessage : TeaModel {
             /// <summary>
-            /// <para>The session context ID.</para>
+            /// <para>The conversation context ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>context-07b0**bcc2</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>Reserved field. A directly returned Message does not create a task, so this field is empty. This API does not currently return a top-level Message.</para>
+            /// <para>Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task-reserved</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 /// <para>The description of the artifact.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Instance health inspection results</para>
+                /// <para>Instance health inspection result</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                     /// <para>The report text fragment.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Diagnostic results</para>
+                    /// <para>Diagnostic result</para>
                     /// </summary>
                     [NameInMap("Text")]
                     [Validation(Required=false)]
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             }
 
             /// <summary>
-            /// <para>The session context ID. Used to maintain context continuity in multi-turn conversations.</para>
+            /// <para>The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>context-07b0**bcc2</para>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public List<SendNapalStreamMessageResponseBodyTaskHistory> History { get; set; }
             public class SendNapalStreamMessageResponseBodyTaskHistory : TeaModel {
                 /// <summary>
-                /// <para>The session context ID.</para>
+                /// <para>The conversation context ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>context-07b0**bcc2</para>
@@ -456,7 +456,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The extended metadata, used to pass additional context information.</para>
+            /// <para>The extended metadata used to pass additional context information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;usage&quot;:&quot;{totalTokens=327672}&quot;}</para>
@@ -473,7 +473,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public SendNapalStreamMessageResponseBodyTaskStatus Status { get; set; }
             public class SendNapalStreamMessageResponseBodyTaskStatus : TeaModel {
                 /// <summary>
-                /// <para>The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this message is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This API does not currently return a top-level Message. This field is reserved for protocol compatibility only.</para>
+                /// <para>The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.</para>
                 /// </summary>
                 [NameInMap("Message")]
                 [Validation(Required=false)]
@@ -571,11 +571,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 }
 
                 /// <summary>
-                /// <para>The task state. Valid values:</para>
+                /// <para>The task status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>TASK_STATE_SUBMITTED: The task has been submitted.</description></item>
+                /// <item><description>TASK_STATE_SUBMITTED: The task is submitted.</description></item>
                 /// <item><description>TASK_STATE_WORKING: The task is being executed.</description></item>
-                /// <item><description>TASK_STATE_COMPLETED: The task has been completed.</description></item>
+                /// <item><description>TASK_STATE_COMPLETED: The task is completed.</description></item>
                 /// <item><description>TASK_STATE_FAILED: The task has failed.</description></item>
                 /// </list>
                 /// 
@@ -608,7 +608,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public SendNapalStreamMessageResponseBodyTaskArtifactUpdate TaskArtifactUpdate { get; set; }
         public class SendNapalStreamMessageResponseBodyTaskArtifactUpdate : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the content is appended. A value of <c>true</c> indicates that the current Text is appended to the end of the existing report content. A value of <c>false</c> indicates that the existing content is overwritten.</para>
+            /// <para>Specifies whether the content is appended. A value of <c>true</c> indicates that the Text in this update is appended to the end of the existing report content. A value of <c>false</c> indicates that the existing content is overwritten.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -709,6 +709,22 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                     public string MediaType { get; set; }
 
                     /// <summary>
+                    /// <para>Metadata</para>
+                    /// </summary>
+                    [NameInMap("Metadata")]
+                    [Validation(Required=false)]
+                    public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata Metadata { get; set; }
+                    public class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata : TeaModel {
+                        /// <summary>
+                        /// <para>Indicates whether the content is a thinking process.</para>
+                        /// </summary>
+                        [NameInMap("Thought")]
+                        [Validation(Required=false)]
+                        public bool? Thought { get; set; }
+
+                    }
+
+                    /// <summary>
                     /// <para>Reserved field. This parameter is not returned by the current operation.</para>
                     /// 
                     /// <b>Example:</b>
@@ -743,7 +759,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             }
 
             /// <summary>
-            /// <para>The session context ID.</para>
+            /// <para>The conversation context ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>context-07b0**bcc2</para>
@@ -782,7 +798,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public SendNapalStreamMessageResponseBodyTaskStatusUpdate TaskStatusUpdate { get; set; }
         public class SendNapalStreamMessageResponseBodyTaskStatusUpdate : TeaModel {
             /// <summary>
-            /// <para>The session context ID.</para>
+            /// <para>The conversation context ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>context-07b0**bcc2</para>
@@ -792,7 +808,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string ContextId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether this is a final event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed after this.</para>
+            /// <para>Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -816,7 +832,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 public SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep Step { get; set; }
                 public class SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep : TeaModel {
                     /// <summary>
-                    /// <para>The execution duration of the step. Unit: milliseconds.</para>
+                    /// <para>The execution duration of the step. Unit: milliseconds (ms).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>203</para>
@@ -886,7 +902,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                     public long? RetryCount { get; set; }
 
                     /// <summary>
-                    /// <para>The content displayed on the frontend.</para>
+                    /// <para>The frontend display content.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>load_skill</para>
@@ -1005,13 +1021,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 }
 
                 /// <summary>
-                /// <para>The task status. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>TASK_STATE_WORKING: The task is running.</description></item>
-                /// <item><description>TASK_STATE_COMPLETED: The task is completed.</description></item>
-                /// <item><description>TASK_STATE_FAILED: The task has failed.</description></item>
-                /// <item><description>TASK_STATE_CANCELED: The task is canceled.</description></item>
-                /// </list>
+                /// <para>The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TASK_STATE_WORKING</para>

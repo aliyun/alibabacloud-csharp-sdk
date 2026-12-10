@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to the value of NextToken returned by the previous API call.</para>
+        /// <para>The query token. The value is the NextToken parameter returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the traffic ranking analysis result. Set this parameter to the value returned by the StartNisTrafficRanking operation.</para>
+        /// <para>The ID of the traffic ranking analysis result. You can obtain the value from the response of the StartNisTrafficRanking operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

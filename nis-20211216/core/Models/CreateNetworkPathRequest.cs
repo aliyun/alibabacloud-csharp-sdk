@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <para>The description of the network path.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Analysis ECS to ECS path</para>
+        /// <para>Analyze ECS-to-ECS path</para>
         /// </summary>
         [NameInMap("NetworkPathDescription")]
         [Validation(Required=false)]
         public string NetworkPathDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the network path.</para>
+        /// <para>The name of the path.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,13 +33,13 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <summary>
         /// <para>The protocol type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>tcp</b>: Transmission Control Protocol (TCP)</para>
-        /// </description></item>
-        /// <item><description><para><b>udp</b>: User Datagram Protocol (UDP)</para>
-        /// </description></item>
-        /// <item><description><para><b>icmp</b>: Internet Control Message Protocol (ICMP)</para>
-        /// </description></item>
+        /// <item><description><b>tcp</b>: Transmission Control Protocol (TCP).</description></item>
+        /// <item><description><b>udp</b>: User Datagram Protocol (UDP).</description></item>
+        /// <item><description><b>icmp</b>: Internet Control Message Protocol (ICMP).</description></item>
         /// </list>
+        /// <remarks>
+        /// <para>You must specify the Protocol parameter when you call this operation.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>tcp</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the network path that you want to create.</para>
+        /// <para>The ID of the region where the network analysis path is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The resource group to which the path belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm27qsxjj****</para>
@@ -67,6 +67,16 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// <para>The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller&quot;s Alibaba Cloud account is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890123456</para>
+        /// </summary>
+        [NameInMap("SourceAliUid")]
+        [Validation(Required=false)]
+        public long? SourceAliUid { get; set; }
 
         /// <summary>
         /// <para>The ID of the source resource.</para>
@@ -83,7 +93,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>172.17.XX.XX</para>
+        /// <para>172.17.0.10</para>
         /// </summary>
         [NameInMap("SourceIpAddress")]
         [Validation(Required=false)]
@@ -102,16 +112,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <summary>
         /// <para>The type of the source resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ecs</b>: the Elastic Compute Service (ECS) instance</para>
-        /// </description></item>
-        /// <item><description><para><b>internetIp</b>: the public IP address</para>
-        /// </description></item>
-        /// <item><description><para><b>vsw</b>: the vSwitch</para>
-        /// </description></item>
-        /// <item><description><para><b>vpn</b>: the VPN gateway</para>
-        /// </description></item>
-        /// <item><description><para><b>vbr</b>: the virtual border router (VBR)</para>
-        /// </description></item>
+        /// <item><description><b>ecs</b>: Elastic Compute Service (ECS) instance.</description></item>
+        /// <item><description><b>internetIp</b>: public IP address.</description></item>
+        /// <item><description><b>vsw</b>: vSwitch.</description></item>
+        /// <item><description><b>vpn</b>: VPN gateway.</description></item>
+        /// <item><description><b>vbr</b>: Virtual Border Router (VBR).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -123,15 +128,18 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags to add to the resource.</para>
+        /// <para>The list of tags.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;Key&quot;:&quot;role&quot;,&quot;Value&quot;:&quot;ops&quot;}]</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<CreateNetworkPathRequestTag> Tag { get; set; }
         public class CreateNetworkPathRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>. The tag key cannot start with <c>acs:</c> or <c>aliyun</c>.</para>
-            /// <para>You can add up to 20 tags in each call.</para>
+            /// <para>The tag key. The key can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>You can add up to 20 tags in a single call.</para>
             /// 
             /// <b>Example:</b>
             /// <para>role</para>
@@ -141,8 +149,8 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.</para>
-            /// <para>The tag value can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>. The tag value cannot start with <c>aliyun</c> or <c>acs:</c>.</para>
+            /// <para>The tag value. You can specify up to 20 tag values. The value can be an empty string.</para>
+            /// <para>The value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ops</para>
@@ -154,7 +162,20 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
+        /// <para>The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller&quot;s Alibaba Cloud account is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890123457</para>
+        /// </summary>
+        [NameInMap("TargetAliUid")]
+        [Validation(Required=false)]
+        public long? TargetAliUid { get; set; }
+
+        /// <summary>
         /// <para>The ID of the destination resource.</para>
+        /// <remarks>
+        /// <para>You must specify the TargetId parameter when you call this operation.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp13d0e064gubm****</para>
@@ -167,7 +188,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <para>The destination IP address.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>192.168.XX.XX</para>
+        /// <para>192.168.0.20</para>
         /// </summary>
         [NameInMap("TargetIpAddress")]
         [Validation(Required=false)]
@@ -186,19 +207,16 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <summary>
         /// <para>The type of the destination resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ecs</b>: the ECS instance</para>
-        /// </description></item>
-        /// <item><description><para><b>internetIp</b>: the public IP address</para>
-        /// </description></item>
-        /// <item><description><para><b>vsw</b>: the vSwitch</para>
-        /// </description></item>
-        /// <item><description><para><b>vpn</b>: the VPN gateway</para>
-        /// </description></item>
-        /// <item><description><para><b>vbr</b>: the VBR</para>
-        /// </description></item>
-        /// <item><description><para><b>clb</b>: the Classic Load Balancer (CLB) instance</para>
-        /// </description></item>
+        /// <item><description><b>ecs</b>: Elastic Compute Service (ECS) instance. </description></item>
+        /// <item><description><b>internetIp</b>: public IP address.</description></item>
+        /// <item><description><b>vsw</b>: vSwitch.</description></item>
+        /// <item><description><b>vpn</b>: VPN gateway.</description></item>
+        /// <item><description><b>vbr</b>: Virtual Border Router (VBR).</description></item>
+        /// <item><description><b>clb</b>: Classic Load Balancer (CLB) instance.</description></item>
         /// </list>
+        /// <remarks>
+        /// <para>You must specify the TargetType parameter when you call this operation.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>
@@ -206,6 +224,16 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         [NameInMap("TargetType")]
         [Validation(Required=false)]
         public string TargetType { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("UseMultiAccount")]
+        [Validation(Required=false)]
+        public bool? UseMultiAccount { get; set; }
 
     }
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class StartNisInspectionTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The inspection report ID.</para>
+        /// <para>The ID of the inspection report.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nir-9923e262c106461d****</para>

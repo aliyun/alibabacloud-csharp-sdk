@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DeleteNetworkPathShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of network paths.</para>
+        /// <para>The collection of network analysis paths.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("NetworkPathIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkPathIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the network path that you want to delete.</para>
+        /// <para>The region ID of the network analysis path to delete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

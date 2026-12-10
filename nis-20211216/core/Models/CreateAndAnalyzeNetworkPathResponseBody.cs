@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class CreateAndAnalyzeNetworkPathResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the task for analyzing network reachability that you initiated.</para>
+        /// <para>The ID of the initiated network reachability analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nra-dfe9e53d2b524568****</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string SourcePort { get; set; }
 
         /// <summary>
-        /// <para>The type of the source resource.</para>
+        /// <para>The source resource type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string TargetPort { get; set; }
 
         /// <summary>
-        /// <para>The type of the destination resource.</para>
+        /// <para>The destination resource type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetNisNetworkMetricsRequest : TeaModel {
         /// <summary>
-        /// <para>Explicitly passes member account IDs.</para>
+        /// <para>Explicitly passes the member account IDs.</para>
         /// </summary>
         [NameInMap("AccountIds")]
         [Validation(Required=false)]
         public List<string> AccountIds { get; set; }
 
         /// <summary>
-        /// <para>The start time, in <b>ms</b>, in <b>UNIX</b> timestamp format. If not specified, the most recent 1 hour is queried by default. The earliest start time can be 7 days ago.</para>
+        /// <para>The start time in <b>ms</b>, in the <b>UNIX</b> timestamp format. If not specified, the last 1 hour is queried by default. The earliest start time can be 7 days ago.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1638239092000</para>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The collection of metric query parameters for specific business scenarios. For metric description of each scenario, see <a href="https://help.aliyun.com/document_detail/2833348.html">GetNisNetworkMetrics</a>.</para>
+        /// <para>The metric query parameter set for specific services. For metric descriptions in each scenario, see <a href="https://help.aliyun.com/document_detail/2833348.html">GetNisNetworkMetrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>bps</para>
+        /// <para>[{&quot;name&quot;:&quot;ResourceId&quot;,&quot;value&quot;:&quot;vbr-uf6axy35jnyxbzenr6ai0&quot;},{&quot;name&quot;:&quot;Direction&quot;,&quot;value&quot;:&quot;out&quot;}]</para>
         /// </summary>
         [NameInMap("Dimensions")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The end time, in <b>ms</b>, in <b>UNIX</b> timestamp format. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The maximum time span between the end time and start time is 24 hours.</para>
+        /// <para>The end time in <b>ms</b>, in the <b>UNIX</b> timestamp format. If not specified, the last 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The end time can be at most 24 hours after the start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1684373700099</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <list type="bullet">
         /// <item><description>bps: bits per second.</description></item>
         /// <item><description>pps: packets per second.</description></item>
-        /// <item><description>rtt: round-trip time when establishing a TCP connection.</description></item>
-        /// <item><description>RetransmitRate: retransmission rate.</description></item>
-        /// <item><description>RatelimitDropPps: rate of packets dropped due to throttling.</description></item>
-        /// <item><description>ActiveSessionCount: concurrent session count.</description></item>
-        /// <item><description>NewSessionPerSecond: new sessions per second.</description></item>
-        /// <item><description>BandwidthUtilization: bandwidth utilization.</description></item>
-        /// <item><description>passRate: inspection pass rate.<remarks>
-        /// <para>If no RTT data is available within the selected time range, the connection is a persistent connection and no initial connection was established during that period.</para>
+        /// <item><description>rtt: the round-trip time (RTT) when a TCP connection is established.</description></item>
+        /// <item><description>RetransmitRate: the retransmission rate.</description></item>
+        /// <item><description>RatelimitDropPps: the rate of packets dropped due to throttling.</description></item>
+        /// <item><description>ActiveSessionCount: the number of concurrent sessions.</description></item>
+        /// <item><description>NewSessionPerSecond: the number of new sessions per second.</description></item>
+        /// <item><description>BandwidthUtilization: the bandwidth utilization.</description></item>
+        /// <item><description>passRate: the inspection pass rate.<remarks>
+        /// <para>If no RTT data is available within the selected time range, it is because the connection is a persistent connection and the initial connection establishment was not triggered during this period.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -106,35 +106,35 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RegionNo { get; set; }
 
         /// <summary>
-        /// <para>Analyzes traffic by the Alibaba Cloud network resource type used for traffic forwarding. Valid values:</para>
+        /// <para>The type of Alibaba Cloud network resource used for traffic forwarding. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>AccessInternetIpV4: all Alibaba Cloud public IPv4 addresses.</description></item>
-        /// <item><description>AccessInternetIpV4Limited: all region-throttled Alibaba Cloud public IPv4 addresses.</description></item>
-        /// <item><description>ElasticIP: Elastic IP Address (EIP) (IPv4).</description></item>
-        /// <item><description>PublicIpEcs: static public IP address bound to an ECS instance (IPv4).</description></item>
-        /// <item><description>PublicIpClb: static public IP address bound to a CLB instance (IPv4).</description></item>
-        /// <item><description>NAT: public network traffic through SNAT.</description></item>
-        /// <item><description>TR: traffic through Cloud Enterprise Network (CEN) transit routers.</description></item>
-        /// <item><description>TRAttachment: traffic through CEN connection instances, including intra-region and inter-region connections. Intra-region connections have inbound and outbound directions. Inter-region connections have only the outbound direction.</description></item>
-        /// <item><description>VBR: traffic through virtual border routers.</description></item>
-        /// <item><description>GA: traffic through Global Accelerator.</description></item>
+        /// <item><description>AccessInternetIpV4Limited: all Alibaba Cloud public IPv4 addresses subject to region-based throttling.</description></item>
+        /// <item><description>ElasticIP: Elastic IP addresses (EIPs) (IPv4).</description></item>
+        /// <item><description>PublicIpEcs: static public IP addresses assigned to ECS instances (IPv4).</description></item>
+        /// <item><description>PublicIpClb: static public IP addresses assigned to CLB instances (IPv4).</description></item>
+        /// <item><description>NAT: Internet access traffic through SNAT.</description></item>
+        /// <item><description>TR: traffic flowing through Cloud Enterprise Network (CEN) transit routers.</description></item>
+        /// <item><description>TRAttachment: traffic flowing through CEN network instances, including intra-region and inter-region connections. Intra-region connections have both inbound and outbound directions, while inter-region connections have only the outbound direction.</description></item>
+        /// <item><description>VBR: traffic flowing through virtual border routers (VBRs).</description></item>
+        /// <item><description>GA: traffic flowing through Global Accelerator (GA).</description></item>
         /// <item><description>IntranetProbing: internal network quality probing data.</description></item>
         /// <item><description>NisInspectionHistoryReportScore: inspection history scores.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>AccessInternetIPV4</para>
+        /// <para>IntranetProbing</para>
         /// </summary>
         [NameInMap("ResourceType")]
         [Validation(Required=false)]
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Default value: TimestampAscending. Valid values:</para>
+        /// <para>The sorting method. Default value: TimestampAscending. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>TimestampAscending: sorts by time in ascending order.</description></item>
-        /// <item><description>TimestampDescending: sorts by time in descending order.</description></item>
+        /// <item><description>TimestampAscending: sorts in ascending order of time.</description></item>
+        /// <item><description>TimestampDescending: sorts in descending order of time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -144,12 +144,18 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         [Validation(Required=false)]
         public string ScanBy { get; set; }
 
+        /// <summary>
+        /// <para>The data aggregation granularity in minutes. If not specified, it is automatically selected based on the query time span: 5 minutes for a query time span of less than 1 hour, 1 hour for a query time span of 1 hour to 5 days, and 1 day for a query time span of more than 5 days.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
         [NameInMap("StepMinutes")]
         [Validation(Required=false)]
         public int? StepMinutes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use multi-account access mode. This is a reserved parameter and is not currently supported.</para>
+        /// <para>Specifies whether to use the multi-account access mode. This parameter is reserved and not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

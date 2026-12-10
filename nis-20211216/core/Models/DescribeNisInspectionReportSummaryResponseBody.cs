@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DescribeNisInspectionReportSummaryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The end time.</para>
+        /// <para>The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-06-03 09:36:00</para>
+        /// <para>2024-06-03T09:36:00Z</para>
         /// </summary>
         [NameInMap("EndTime")]
         [Validation(Required=false)]
@@ -50,27 +50,21 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time.</para>
+        /// <para>The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-06-03 09:35:00</para>
+        /// <para>2024-06-03T09:35:00Z</para>
         /// </summary>
         [NameInMap("StartTime")]
         [Validation(Required=false)]
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the task. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Creating</para>
-        /// </description></item>
-        /// <item><description><para>Active</para>
-        /// </description></item>
-        /// <item><description><para>Running</para>
-        /// </description></item>
-        /// <item><description><para>Inactive</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The running status of the task. Valid values:</para>
+        /// <para>Creating: The task is being created.</para>
+        /// <para>Active: The task is enabled.</para>
+        /// <para>Running: The task is running.</para>
+        /// <para>Inactive: The task is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>
@@ -97,7 +91,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public int? CheckItemCount { get; set; }
 
             /// <summary>
-            /// <para>The number of inspected resources.</para>
+            /// <para>The inspected resource count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -124,7 +118,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 public double? PassRate { get; set; }
 
                 /// <summary>
-                /// <para>The scope of the pass rate.</para>
+                /// <para>The pass rate scope.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Stability</para>
@@ -143,7 +137,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public List<DescribeNisInspectionReportSummaryResponseBodySummaryRiskSummary> RiskSummary { get; set; }
             public class DescribeNisInspectionReportSummaryResponseBodySummaryRiskSummary : TeaModel {
                 /// <summary>
-                /// <para>The number of resources associated with the risk.</para>
+                /// <para>The resource count associated with the risk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>

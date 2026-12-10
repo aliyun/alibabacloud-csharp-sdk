@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetInternetTupleRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of member accounts.</para>
+        /// <para>The list of IDs of the member accounts.</para>
         /// </summary>
         [NameInMap("AccountIds")]
         [Validation(Required=false)]
         public List<long?> AccountIds { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The local IP address.</para>
+        /// <para>The IP address on the Alibaba Cloud side.</para>
         /// 
         /// <b>Example:</b>
         /// <para>112.74.XX.XX</para>
@@ -38,29 +38,29 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string CloudIp { get; set; }
 
         /// <summary>
-        /// <para>The local IP addresses for filtering.</para>
+        /// <para>The list of cloud IP addresses for batch filtering.</para>
         /// </summary>
         [NameInMap("CloudIpList")]
         [Validation(Required=false)]
         public List<string> CloudIpList { get; set; }
 
         /// <summary>
-        /// <para>The local Internet service provider (ISP).</para>
+        /// <para>The ISP on the Alibaba Cloud side.</para>
         /// <remarks>
-        /// <para> In most cases, the value is Alibaba or Alibaba Cloud.</para>
+        /// <para>Typically, the value is Alibaba or Alibaba Cloud.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里巴巴</para>
+        /// <para>Alibaba</para>
         /// </summary>
         [NameInMap("CloudIsp")]
         [Validation(Required=false)]
         public string CloudIsp { get; set; }
 
         /// <summary>
-        /// <para>The local port.</para>
+        /// <para>The port on the Alibaba Cloud side. </para>
         /// <remarks>
-        /// <para> This parameter is required only if you set GroupBy to CloudPort.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string CloudPort { get; set; }
 
         /// <summary>
-        /// <para>The direction of the Internet traffic that you want to query. Valid values:</para>
+        /// <para>The traffic direction to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: inbound</description></item>
-        /// <item><description><b>out</b>: outbound</description></item>
+        /// <item><description><b>in</b>: inbound traffic to Alibaba Cloud.</description></item>
+        /// <item><description><b>out</b>: outbound traffic from Alibaba Cloud.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud instance.</para>
+        /// <para>The instance ID on the Alibaba Cloud side.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip-sample*</para>
@@ -107,21 +107,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs for filtering.</para>
+        /// <para>The list of instance IDs for batch filtering.</para>
         /// </summary>
         [NameInMap("InstanceList")]
         [Validation(Required=false)]
         public List<string> InstanceList { get; set; }
 
         /// <summary>
-        /// <para>The metric for data ranking. Default value: <b>ByteCount</b>. This value indicates that Internet traffic data is ranked by traffic volume.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Rtt</description></item>
-        /// <item><description>ByteCount</description></item>
-        /// <item><description>PacketCount</description></item>
-        /// <item><description>RetransmitRate</description></item>
-        /// </list>
+        /// <para>The metric by which to sort the data. Default value: <b>ByteCount</b>, which indicates sorting by traffic volume.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ByteCount</para>
@@ -131,35 +124,35 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The remote city.</para>
+        /// <para>The city of the peer.</para>
         /// <remarks>
-        /// <para> This parameter is required only if you set <b>TupleType</b> to <b>2</b> or <b>5</b>.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>2</b> or <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>杭州市</para>
+        /// <para>Hangzhou</para>
         /// </summary>
         [NameInMap("OtherCity")]
         [Validation(Required=false)]
         public string OtherCity { get; set; }
 
         /// <summary>
-        /// <para>The remote country.</para>
+        /// <para>The country of the peer.</para>
         /// <remarks>
-        /// <para> This parameter is required only if you set <b>TupleType</b> to <b>2</b> or <b>5</b>.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>2</b> or <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>中国</para>
+        /// <para>China</para>
         /// </summary>
         [NameInMap("OtherCountry")]
         [Validation(Required=false)]
         public string OtherCountry { get; set; }
 
         /// <summary>
-        /// <para>The remote IP address.</para>
+        /// <para>The IP address of the peer.</para>
         /// <remarks>
-        /// <para>This parameter is required only when you set <b>TupleType</b> to <b>2</b> or <b>5</b>.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>2</b> or <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -170,22 +163,22 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OtherIp { get; set; }
 
         /// <summary>
-        /// <para>The remote ISP.</para>
+        /// <para>The ISP of the peer. </para>
         /// <remarks>
-        /// <para>This parameter is required if you want to view the information about the remote ISP.</para>
+        /// <para>Specify this parameter when you want to view ISP information.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>移动</para>
+        /// <para>China Mobile</para>
         /// </summary>
         [NameInMap("OtherIsp")]
         [Validation(Required=false)]
         public string OtherIsp { get; set; }
 
         /// <summary>
-        /// <para>The remote port.</para>
+        /// <para>The port of the peer.</para>
         /// <remarks>
-        /// <para>This parameter is required only when you set <b>TupleType</b> to <b>5</b>.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -196,9 +189,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string OtherPort { get; set; }
 
         /// <summary>
-        /// <para>The protocol number.</para>
+        /// <para>The protocol number. All protocols are supported. </para>
         /// <remarks>
-        /// <para>All protocols are supported. This parameter is required only when you set <b>TupleType</b> to <b>5</b>.</para>
+        /// <para>This parameter is required only when <b>TupleType</b> is set to <b>5</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -209,7 +202,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region for which you want to query the Internet traffic.</para>
+        /// <para>The region ID of the public network traffic to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -220,10 +213,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The order in which instances are ranked by Internet traffic. Valid values:</para>
+        /// <para>The sort order of the traffic data. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><b>desc</b>: the descending order</description></item>
-        /// <item><description><b>asc</b>: the ascending order</description></item>
+        /// <item><description><b>desc</b>: descending order. </description></item>
+        /// <item><description><b>asc</b>: ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -234,7 +227,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Sort { get; set; }
 
         /// <summary>
-        /// <para>Specifies top-N traffic data to display. Default value: <b>10</b>. This value specifies to display top-10 traffic data by default. Max value: <b>100</b>.</para>
+        /// <para>The number of top-ranked entries to display. Default value: <b>10</b>, which indicates that the top 10 entries are displayed. Maximum value: <b>100</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -244,11 +237,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? TopN { get; set; }
 
         /// <summary>
-        /// <para>The type of the tuple. Valid values:</para>
+        /// <para>The tuple type to query. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: 1-tuple</description></item>
-        /// <item><description><b>2</b>: 2-tuple</description></item>
-        /// <item><description><b>5</b>: 5-tuple</description></item>
+        /// <item><description><b>1</b>: 1-tuple. </description></item>
+        /// <item><description><b>2</b>: 2-tuple. </description></item>
+        /// <item><description><b>5</b>: 5-tuple.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -260,9 +253,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? TupleType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the multi-account management feature. Default value: <b>false</b>. This value specifies that the multi-account management feature is disabled.</para>
+        /// <para>Specifies whether to use the multi-account management feature. Default value: <b>false</b>, which indicates that the feature is not used. </para>
         /// <remarks>
-        /// <para> By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.</para>
+        /// <para>The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

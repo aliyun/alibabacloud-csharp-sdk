@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetNisTrafficMetricsRequest : TeaModel {
         /// <summary>
-        /// <para>The start timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default.</para>
+        /// <para>The start timestamp in milliseconds. If not specified, the default query range is the last 1 hour.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The network traffic direction based on Alibaba Cloud resources.</para>
-        /// <para>In: traffic flowing into the target resource.
-        /// Out: traffic flowing out of the target resource.</para>
+        /// <para>The direction of network traffic based on Alibaba Cloud resources. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>In: The inbound traffic direction to the target resource.</description></item>
+        /// <item><description>Out: The outbound traffic direction from the target resource.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +36,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried.</para>
+        /// <para>The end timestamp in milliseconds. If not specified, the default query range is the last 1 hour. If only BeginTime is specified, the query range is 1 hour after BeginTime.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,70 +47,70 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies additional filter conditions for the traffic to perform focused network traffic analysis.</para>
+        /// <para>Specifies the filter conditions for traffic to perform focused network traffic analysis.</para>
         /// </summary>
         [NameInMap("Filter")]
         [Validation(Required=false)]
         public List<GetNisTrafficMetricsRequestFilter> Filter { get; set; }
         public class GetNisTrafficMetricsRequestFilter : TeaModel {
             /// <summary>
-            /// <para>Based on the TupleDimension field and TrafficScenario field, the supported filter condition label keys are as follows:</para>
+            /// <para>Based on the TupleDimension and TrafficScenario fields, the supported filter condition label keys are as follows:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>TrafficScenario = VpcFlowLogAll</c> / <c>VpcFlowLogInternet</c> (VPC flow log scenario):</para>
+            /// <item><description><para><c>TrafficScenario = VpcFlowLogAll</c> / <c>VpcFlowLogInternet</c> (VPC flow log scenarios):</para>
             /// <list type="bullet">
-            /// <item><description><para>When <c>TupleDimension</c> is a 1-tuple, the following keys are supported:</para>
+            /// <item><description><para>When <c>TupleDimension</c> is 1-tuple, the following keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>FlowAction</c>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>VpcId</c>: VPC ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>VSwitchId</c>: vSwitch ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>NetworkInterfaceId</c>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>EcsId</c>: ECS instance ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>CloudIp</c>: cloud IP address (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>FlowAction</c>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</description></item>
+            /// <item><description><c>VpcId</c>: The VPC ID. Multiple values allowed.</description></item>
+            /// <item><description><c>VSwitchId</c>: The vSwitch ID. Multiple values allowed.</description></item>
+            /// <item><description><c>NetworkInterfaceId</c>: The network interface controller (NIC) ID. Multiple values allowed.</description></item>
+            /// <item><description><c>EcsId</c>: The ECS instance ID. Multiple values allowed.</description></item>
+            /// <item><description><c>CloudIp</c>: The cloud IP address. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>When <c>TupleDimension</c> is a 2-tuple, the following keys are supported:</para>
+            /// <item><description><para>When <c>TupleDimension</c> is 2-tuple, the following keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>FlowAction</c>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>VpcId</c>: VPC ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>VSwitchId</c>: vSwitch ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>NetworkInterfaceId</c>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>EcsId</c>: ECS instance ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>SourceIp</c>: source IP address (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>DestinationIp</c>: destination IP address (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>TrafficPath</c>: traffic path (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>FlowAction</c>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</description></item>
+            /// <item><description><c>VpcId</c>: The VPC ID. Multiple values allowed.</description></item>
+            /// <item><description><c>VSwitchId</c>: The vSwitch ID. Multiple values allowed.</description></item>
+            /// <item><description><c>NetworkInterfaceId</c>: The network interface controller (NIC) ID. Multiple values allowed.</description></item>
+            /// <item><description><c>EcsId</c>: The ECS instance ID. Multiple values allowed.</description></item>
+            /// <item><description><c>SourceIp</c>: The source IP address. Multiple values allowed.</description></item>
+            /// <item><description><c>DestinationIp</c>: The destination IP address. Multiple values allowed.</description></item>
+            /// <item><description><c>TrafficPath</c>: The traffic path. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>When <c>TupleDimension</c> is a 5-tuple, the following keys are supported:</para>
+            /// <item><description><para>When <c>TupleDimension</c> is 5-tuple, the following keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>FlowAction</c>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>VpcId</c>: VPC ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>VSwitchId</c>: vSwitch ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>NetworkInterfaceId</c>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>EcsId</c>: ECS instance ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>SourceIp</c>: source IP address</description></item>
-            /// <item><description><c>DestinationIp</c>: destination IP address</description></item>
-            /// <item><description><c>TrafficPath</c>: traffic path (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>SourcePort</c>: source port (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>DestinationPort</c>: destination port (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>Protocol</c>: network protocol (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>FlowAction</c>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</description></item>
+            /// <item><description><c>VpcId</c>: The VPC ID. Multiple values allowed.</description></item>
+            /// <item><description><c>VSwitchId</c>: The vSwitch ID. Multiple values allowed.</description></item>
+            /// <item><description><c>NetworkInterfaceId</c>: The network interface controller (NIC) ID. Multiple values allowed.</description></item>
+            /// <item><description><c>EcsId</c>: The ECS instance ID. Multiple values allowed.</description></item>
+            /// <item><description><c>SourceIp</c>: The source IP address.</description></item>
+            /// <item><description><c>DestinationIp</c>: The destination IP address.</description></item>
+            /// <item><description><c>TrafficPath</c>: The traffic path. Multiple values allowed.</description></item>
+            /// <item><description><c>SourcePort</c>: The source port. Multiple values allowed.</description></item>
+            /// <item><description><c>DestinationPort</c>: The destination port. Multiple values allowed.</description></item>
+            /// <item><description><c>Protocol</c>: The network protocol. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>In the VPC Internet scenario (<c>TrafficScenario = VpcFlowLogInternet</c>), the following additional keys are supported for filtering by Internet location:</para>
+            /// <item><description><para>In the VPC Internet scenario (<c>TrafficScenario = VpcFlowLogInternet</c>), when filtering by the Internet location, the following additional keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>ClientCountry</c>: filters network traffic analysis scope by country (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>ClientCity</c>: filters network traffic analysis scope by city (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>ClientAsn</c>: filters network traffic analysis scope by ASN (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>ClientIsp</c>: filters network traffic analysis scope by client ISP (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>ClientCountry</c>: Filters the network traffic analysis scope by country. Multiple values allowed.</description></item>
+            /// <item><description><c>ClientCity</c>: Filters the network traffic analysis scope by city. Multiple values allowed.</description></item>
+            /// <item><description><c>ClientAsn</c>: Filters the network traffic analysis scope by ASN. Multiple values allowed.</description></item>
+            /// <item><description><c>ClientIsp</c>: Filters the network traffic analysis scope by client ISP. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>In VPC scenarios, the following traffic metrics filters are supported:</para>
+            /// <item><description><para>In VPC scenarios, filtering by traffic metrics is supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>MinBytes</c>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxBytes</c>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinRoundTripTime</c>: specifies the minimum RTT for sorting, in ms (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxRoundTripTime</c>: specifies the maximum RTT for sorting, in ms (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPackages</c>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPackages</c>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
+            /// <item><description><c>MinBytes</c>: The minimum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MaxBytes</c>: The maximum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MinRoundTripTime</c>: The minimum RTT for sorting, in milliseconds. Single value only.</description></item>
+            /// <item><description><c>MaxRoundTripTime</c>: The maximum RTT for sorting, in milliseconds. Single value only.</description></item>
+            /// <item><description><c>MinPackages</c>: The minimum number of packets for sorting. Single value only.</description></item>
+            /// <item><description><c>MaxPackages</c>: The maximum number of packets for sorting. Single value only.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -116,49 +118,49 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// </list>
             /// <hr>
             /// <list type="bullet">
-            /// <item><description><para><c>TrafficScenario = TRFlowlog</c> (TR flow log scenario):</para>
+            /// <item><description><para><c>TrafficScenario = TRFlowlog</c> (Transit router flow log scenario):</para>
             /// <list type="bullet">
-            /// <item><description><para>When querying 2-tuples or adaptively using 2-tuples, the following keys are supported:</para>
+            /// <item><description><para>When querying 2-tuple or adaptively using 2-tuple, the following keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>TransitRouterAttachmentId</c>: network instance connection ID (required, the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>TransitRouterPairAttachmentId</c>: peer TR connection ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>TransitRouterId</c>: transit router instance ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>SourceIp</c>: source IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</description></item>
-            /// <item><description><c>DestinationIp</c>: destination IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</description></item>
-            /// <item><description><c>Dscp</c>: Differentiated Services Code Point (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>TransitRouterAttachmentId</c>: The network instance connection ID. Required. Single value only.</description></item>
+            /// <item><description><c>TransitRouterPairAttachmentId</c>: The peer transit router connection ID. Multiple values allowed.</description></item>
+            /// <item><description><c>TransitRouterId</c>: The transit router instance ID. Multiple values allowed.</description></item>
+            /// <item><description><c>SourceIp</c>: The source IP address. Single value only when Operator is like. Multiple values allowed otherwise.</description></item>
+            /// <item><description><c>DestinationIp</c>: The destination IP address. Single value only when Operator is like. Multiple values allowed otherwise.</description></item>
+            /// <item><description><c>Dscp</c>: The differentiated services code point. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>When querying 5-tuples or adaptively using 5-tuples, the following additional keys are supported in addition to the 2-tuple keys:</para>
+            /// <item><description><para>When querying 5-tuple or adaptively using 5-tuple, the following additional keys are supported on top of the 2-tuple keys:</para>
             /// <list type="bullet">
-            /// <item><description><c>Protocol</c>: network protocol (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>SourcePort</c>: source port (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>DestinationPort</c>: destination port (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>Protocol</c>: The network protocol. Multiple values allowed.</description></item>
+            /// <item><description><c>SourcePort</c>: The source port. Multiple values allowed.</description></item>
+            /// <item><description><c>DestinationPort</c>: The destination port. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>In <c>non-TR cross-region scenarios</c>, the following additional keys are supported:</para>
+            /// <item><description><para>In <c>non-transit router cross-region scenarios</c>, the following additional keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>TransitRouterSourceResourceId</c>: source network instance ID (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>TransitRouterDestinationResourceId</c>: destination network instance ID (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>TransitRouterSourceResourceId</c>: The source network instance ID. Multiple values allowed.</description></item>
+            /// <item><description><c>TransitRouterDestinationResourceId</c>: The destination network instance ID. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para>In <c>VPC connection traffic scenarios</c>, the following additional keys are supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>TransitRouterSourceNetworkInterface</c>: source TR network interface controller (NIC) (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>TransitRouterDestinationNetworkInterface</c>: destination TR network interface controller (NIC) (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>TransitRouterSourceNetworkInterface</c>: The source transit routing network interface controller (NIC). Multiple values allowed.</description></item>
+            /// <item><description><c>TransitRouterDestinationNetworkInterface</c>: The destination transit routing network interface controller (NIC). Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>In TR scenarios, the following traffic metrics filters are supported:</para>
+            /// <item><description><para>In transit router scenarios, filtering by traffic metrics is supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>MinBytes</c>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxBytes</c>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPackages</c>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPackages</c>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPacketsLostNoRoute</c>: minimum number of packets dropped due to no route (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPacketsLostBlackhole</c>: minimum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPacketsLostTTLExpired</c>: minimum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPacketsLostNoRoute</c>: maximum number of packets dropped due to no route (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPacketsLostBlackhole</c>: maximum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPacketsLostTTLExpired</c>: maximum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)</description></item>
+            /// <item><description><c>MinBytes</c>: The minimum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MaxBytes</c>: The maximum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MinPackages</c>: The minimum number of packets for sorting. Single value only.</description></item>
+            /// <item><description><c>MaxPackages</c>: The maximum number of packets for sorting. Single value only.</description></item>
+            /// <item><description><c>MinPacketsLostNoRoute</c>: The minimum no-route packet loss count. Single value only.</description></item>
+            /// <item><description><c>MinPacketsLostBlackhole</c>: The minimum blackhole route packet loss count. Single value only.</description></item>
+            /// <item><description><c>MinPacketsLostTTLExpired</c>: The minimum TTL timeout packet loss count. Single value only.</description></item>
+            /// <item><description><c>MaxPacketsLostNoRoute</c>: The maximum no-route packet loss count. Single value only.</description></item>
+            /// <item><description><c>MaxPacketsLostBlackhole</c>: The maximum blackhole route packet loss count. Single value only.</description></item>
+            /// <item><description><c>MaxPacketsLostTTLExpired</c>: The maximum TTL timeout packet loss count. Single value only.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -168,21 +170,21 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <list type="bullet">
             /// <item><description><para><c>TrafficScenario = CbwpMetric</c> (Internet Shared Bandwidth metric analysis scenario):</para>
             /// <list type="bullet">
-            /// <item><description><para>The following filter condition keys are supported:</para>
+            /// <item><description><para>Filtering by conditions supports the following keys:</para>
             /// <list type="bullet">
-            /// <item><description><c>PublicIpAddress</c>: the public IP address of the associated EIP (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</description></item>
-            /// <item><description><c>BindingResourceType</c>: the type of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>BindingResourceId</c>: the ID of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)</description></item>
-            /// <item><description><c>CbwpId</c>: the Internet Shared Bandwidth instance ID (required, the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>InstanceId</c>: the EIP ID bound to the Internet Shared Bandwidth instance (the corresponding value supports multiple selections)</description></item>
+            /// <item><description><c>PublicIpAddress</c>: The public IP address of the bound EIP. Single value only when Operator is like. Multiple values allowed otherwise.</description></item>
+            /// <item><description><c>BindingResourceType</c>: The resource type of the instance bound to the EIP. Multiple values allowed.</description></item>
+            /// <item><description><c>BindingResourceId</c>: The resource ID of the instance bound to the EIP. Multiple values allowed.</description></item>
+            /// <item><description><c>CbwpId</c>: The Internet Shared Bandwidth plan ID. Required. Single value only.</description></item>
+            /// <item><description><c>InstanceId</c>: The EIP ID bound to the Internet Shared Bandwidth plan. Multiple values allowed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>In CBWP scenarios, the following traffic metrics filters are supported:</para>
+            /// <item><description><para>In Internet Shared Bandwidth scenarios, filtering by traffic metrics is supported:</para>
             /// <list type="bullet">
-            /// <item><description><c>MinBytes</c>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxBytes</c>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MinPackages</c>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
-            /// <item><description><c>MaxPackages</c>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</description></item>
+            /// <item><description><c>MinBytes</c>: The minimum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MaxBytes</c>: The maximum traffic volume for sorting, in bytes. Single value only.</description></item>
+            /// <item><description><c>MinPackages</c>: The minimum number of packets for sorting. Single value only.</description></item>
+            /// <item><description><c>MaxPackages</c>: The maximum number of packets for sorting. Single value only.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -199,12 +201,15 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The filter operator.</para>
             /// <list type="bullet">
-            /// <item><description>TR and Internet Shared Bandwidth scenarios:<list type="bullet">
+            /// <item><description>Transit router and Internet Shared Bandwidth scenarios:<list type="bullet">
             /// <item><description>Defaults to in if not specified.</description></item>
-            /// <item><description>like performs prefix matching and only one Value can be specified.</description></item>
+            /// <item><description>like indicates prefix matching and only one Value can be passed.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>VPC scenarios currently ignore this parameter and uniformly process it as IN.</description></item>
+            /// <item><description>VPC scenarios:<list type="bullet">
+            /// <item><description>This parameter is currently ignored and uniformly processed as IN.</description></item>
+            /// </list>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,26 +220,26 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Operator { get; set; }
 
             /// <summary>
-            /// <para>The filter value corresponding to the specified key type.</para>
-            /// <para>Based on the <c>TupleDimension</c> field and <c>TrafficScenario</c> field, the supported values are as follows:</para>
+            /// <para>The filter value corresponding to the filter key type.</para>
+            /// <para>Based on the <c>TupleDimension</c> and <c>TrafficScenario</c> fields, the supported values are as follows:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>TrafficScenario = VpcFlowLogAll</c> / <c>VpcFlowLogInternet</c> (VPC flow log scenario)</para>
+            /// <item><description><para><c>TrafficScenario = VpcFlowLogAll</c> / <c>VpcFlowLogInternet</c> (VPC flow log scenarios)</para>
             /// <list type="bullet">
-            /// <item><description>When the key is <c>FlowAction</c>, the valid values are:<list type="bullet">
-            /// <item><description><c>ACCEPT</c> (pass <c>Accept</c> by default): traffic allowed by security groups and network ACLs</description></item>
-            /// <item><description><c>REJECT</c>: traffic denied by security groups and network ACLs</description></item>
+            /// <item><description>When the key is <c>FlowAction</c>, the value enumerations are:<list type="bullet">
+            /// <item><description><c>ACCEPT</c> (default is <c>Accept</c>): Traffic allowed by security groups and network ACLs.</description></item>
+            /// <item><description><c>REJECT</c>: Traffic denied by security groups and network ACLs.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><c>TrafficScenario = TRFlowlog</c> (TR flow log scenario)</para>
+            /// <item><description><para><c>TrafficScenario = TRFlowlog</c> (Transit router flow log scenario)</para>
             /// <list type="bullet">
-            /// <item><description>When the key is <c>TransitRouterAttachmentId</c>, this is a required field, and the corresponding value is also required (specify the specific VPC connection / VPN connection / VBR connection / ECR connection / inter-region connection or network instance connection ID).</description></item>
+            /// <item><description>When the key is <c>TransitRouterAttachmentId</c>, it is required, and the corresponding value is also required (specify a specific VPC connection, VPN connection, VBR connection, ECR connection, cross-region connection, or network instance connection ID).</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><c>TrafficScenario = CbwpMetric</c> (shared bandwidth metric analysis scenario)</para>
+            /// <item><description><para><c>TrafficScenario = CbwpMetric</c> (Internet Shared Bandwidth metric analysis scenario)</para>
             /// <list type="bullet">
-            /// <item><description>When the key is <c>CbwpId</c>, this is a required field, and the corresponding value is also required (specify the specific Internet Shared Bandwidth instance ID).</description></item>
+            /// <item><description>When the key is <c>CbwpId</c>, it is required, and the corresponding value is also required (specify a specific Internet Shared Bandwidth plan ID).</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -246,7 +251,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>In VPC scenarios, this parameter specifies the paging size. In TR and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend defaults to 1440.</para>
+        /// <para>The maximum number of results to return. In VPC scenarios, this parameter specifies the paging size. In transit router and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend Settings default to 1440.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1440</para>
@@ -257,29 +262,31 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 
         /// <summary>
         /// <para>The metric name.
-        /// Common parameters supported in network traffic analysis scenarios:
-        ///   bps: bits per second.
-        ///   pps: packets per second.
-        /// Parameters specific to the Internet scenario:
-        ///   rtt: round-trip time when establishing a TCP protocol connection.
-        ///   RetransmitRate: retransmission rate.
-        /// Parameters specific to the area-level bandwidth scenario:
-        ///   RatelimitDropPps: rate of packet loss due to rate limiting.
-        ///   BandwidthUtilization: bandwidth utilization.
-        /// Parameters specific to the NAT scenario:
-        ///   ActiveSessionCount: number of concurrent sessions.
-        ///   NewSessionPerSecond: number of new sessions per second.</para>
+        /// Common parameters supported in network traffic analysis scenarios:</para>
+        /// <list type="bullet">
+        /// <item><description>bps: Bits per second.</description></item>
+        /// <item><description>pps: Packets per second.
+        /// Parameters specific to the Internet scenario:</description></item>
+        /// <item><description>rtt: The round-trip time when a TCP protocol connection is established.</description></item>
+        /// <item><description>RetransmitRate: The retransmission rate.
+        /// Parameters specific to the area-level bandwidth scenario:</description></item>
+        /// <item><description>RatelimitDropPps: The packet loss rate due to throttling.</description></item>
+        /// <item><description>BandwidthUtilization: The bandwidth utilization.
+        /// Parameters specific to the NAT scenario:</description></item>
+        /// <item><description>ActiveSessionCount: The number of concurrent sessions.</description></item>
+        /// <item><description>NewSessionPerSecond: The number of new sessions per second.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>bps</para>
+        /// <para>BandwidthUtilization</para>
         /// </summary>
         [NameInMap("MetricName")]
         [Validation(Required=false)]
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no more results exist. If a next page exists, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios. TR and Internet Shared Bandwidth scenarios do not use this parameter.</para>
+        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios and is not used in transit router and Internet Shared Bandwidth scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f7zUd3gArYj/xjPttJo5L5dK0R+gSbfHElLqi8C2IPWMQxtV8XckOg5lk7F2bhC+</para>
@@ -300,9 +307,11 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RegionNo { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values:
-        /// TimestampAscending: sorts by time in ascending order.
-        /// TimestampDescending: sorts by time in descending order.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>TimestampAscending: Sorts in ascending order of time.</description></item>
+        /// <item><description>TimestampDescending: Sorts in descending order of time.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>TimestampAscending</para>
@@ -312,7 +321,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string ScanBy { get; set; }
 
         /// <summary>
-        /// <para>The aggregation step for time series data, in minutes. The final query granularity is the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated by (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</para>
+        /// <para>The time series data aggregation step, in minutes. The final query granularity takes the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated as (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -323,26 +332,26 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 
         /// <summary>
         /// <para>The storage bucket precision property.</para>
-        /// <para>The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis analyzer.</para>
+        /// <para>The storage bucket precision is used to query a specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day) precision. The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.</para>
         /// <list type="bullet">
-        /// <item><description><para>The storage precisions active for the corresponding tuples of the network traffic analysis analyzer are:</para>
+        /// <item><description><para>The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:</para>
         /// <list type="bullet">
-        /// <item><description><c>1</c>: in minutes (1 minute)</description></item>
-        /// <item><description><c>10</c>: in minutes (10 minutes)</description></item>
-        /// <item><description><c>60</c>: in minutes (60 minutes, i.e., 1 hour)</description></item>
-        /// <item><description><c>1440</c>: in minutes (1440 minutes, i.e., 1 day)</description></item>
+        /// <item><description><c>1</c>: In minutes (1 minute).</description></item>
+        /// <item><description><c>10</c>: In minutes (10 minutes).</description></item>
+        /// <item><description><c>60</c>: In minutes (60 minutes, or 1 hour).</description></item>
+        /// <item><description><c>1440</c>: In minutes (1440 minutes, or 1 day).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The storage bucket precision can be used for two typical purposes:</para>
+        /// <item><description><para>The storage bucket precision can be active for two typical purposes:</para>
         /// <list type="bullet">
-        /// <item><description>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation</description></item>
-        /// <item><description>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation</description></item>
+        /// <item><description>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.</description></item>
+        /// <item><description>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>Specify a value for this field during the query to select the storage aggregation epoch. For example:</para>
+        /// <item><description><para>Pass a value for this field during a query to specify the storage aggregation epoch to query. For example:</para>
         /// <list type="bullet">
-        /// <item><description>Pass <c>10</c>: queries short-epoch data with a 10-minute aggregation granularity</description></item>
-        /// <item><description>Pass <c>1440</c>: queries long-epoch data with a 1-day aggregation granularity</description></item>
+        /// <item><description>Pass <c>10</c>: Queries short-epoch data with a 10-minute aggregation granularity.</description></item>
+        /// <item><description>Pass <c>1440</c>: Queries long-epoch data with a 1-day aggregation granularity.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -370,7 +379,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <list type="bullet">
         /// <item><description>All VPC flow log analysis</description></item>
         /// <item><description>Internet VPC flow log analysis</description></item>
-        /// <item><description>All TR flow log analysis</description></item>
+        /// <item><description>All transit router flow log analysis</description></item>
         /// <item><description>Internet Shared Bandwidth metric analysis</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -386,9 +395,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <para>The traffic storage aggregation dimension.</para>
         /// <para>Based on the TrafficScenario:</para>
         /// <list type="bullet">
-        /// <item><description><para>VpcFlowLogAll/VpcFlowLog: required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</para>
+        /// <item><description><para>VpcFlowLogAll/VpcFlowLog: Required. Used to specify a specific storage aggregation view for querying, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</para>
         /// </description></item>
-        /// <item><description><para>TRFlowLog/CbwpMetric: optional. Automatically adapts based on the storage aggregation property of the network traffic analysis analyzer.</para>
+        /// <item><description><para>TRFlowLog/CbwpMetric: Optional. Adapts automatically based on the storage aggregation property of the network traffic analysis analyzer.</para>
         /// </description></item>
         /// </list>
         /// 

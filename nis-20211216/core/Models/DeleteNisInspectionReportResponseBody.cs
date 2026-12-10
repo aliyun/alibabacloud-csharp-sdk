@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DeleteNisInspectionReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the deletion.</para>
+        /// <para>The deletion result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

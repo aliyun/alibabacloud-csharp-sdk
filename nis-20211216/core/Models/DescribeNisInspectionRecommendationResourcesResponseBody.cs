@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionReportId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned on each page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token to start the next query.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qt0DqY2lXxwBt9/ROQoS/7J9p90D1vF2vFbwzb/1oSWr3AxcM6/KpObZ7Z1PZdcV</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public List<DescribeNisInspectionRecommendationResourcesResponseBodyResourceList> ResourceList { get; set; }
         public class DescribeNisInspectionRecommendationResourcesResponseBodyResourceList : TeaModel {
             /// <summary>
-            /// <para>The details of the abnormal item.</para>
+            /// <para>The details of the exception information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ResourceId: &quot;ngw-p0wn04hi4****q2us6q7q&quot;}</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string AnalysisData { get; set; }
 
             /// <summary>
-            /// <para>The ID of the abnormal instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ngw-p0wn04hi4****q2us6q7q</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The name of the instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Public NAT gateway</para>
+            /// <para>Internet NAT gateway</para>
             /// </summary>
             [NameInMap("ResourceName")]
             [Validation(Required=false)]

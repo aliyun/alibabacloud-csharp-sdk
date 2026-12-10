@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ranking result of hybrid cloud traffic data.</para>
+        /// <para>The list of hybrid cloud traffic detail rankings.</para>
         /// </summary>
         [NameInMap("VirtualBorderRouterFlowlogTopN")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string AccountId { get; set; }
 
             /// <summary>
-            /// <para>The CEN connection ID.</para>
+            /// <para>The ID of the CEN connection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-attach-u6v1j3jre0fe9h****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string AttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The total volume of traffic in the specified time range.</para>
+            /// <para>The total traffic volume within the specified time period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>108</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? Bytes { get; set; }
 
             /// <summary>
-            /// <para>The local IP address.</para>
+            /// <para>The cloud IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120.24.X.X</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudIp { get; set; }
 
             /// <summary>
-            /// <para>The local port.</para>
+            /// <para>The cloud port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudPort { get; set; }
 
             /// <summary>
-            /// <para>The local region where the local IP address resides.</para>
+            /// <para>The cloud region corresponding to the cloud IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudRegion { get; set; }
 
             /// <summary>
-            /// <para>The remote IP address.</para>
+            /// <para>The data center IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>222.85.X.X</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherIp { get; set; }
 
             /// <summary>
-            /// <para>The remote port.</para>
+            /// <para>The data center port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10965</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherPort { get; set; }
 
             /// <summary>
-            /// <para>The total number of packets in the specified time range.</para>
+            /// <para>The total number of packets sent within the specified time period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>66</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VBR that is associated with the Express Connect circuit.</para>
+            /// <para>The ID of the Virtual Border Router (VBR).</para>
             /// 
             /// <b>Example:</b>
             /// <para>vbr-k1atj46citwuek42j****</para>

@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetInternetTupleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ranking result of Internet traffic data.</para>
+        /// <para>The ranked list of Internet traffic details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<GetInternetTupleResponseBodyData> Data { get; set; }
         public class GetInternetTupleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The access point of Alibaba Cloud.</para>
+            /// <para>The access point where traffic enters Alibaba Cloud. </para>
             /// <remarks>
-            /// <para> This parameter is valid only if you set <b>InstanceId</b> to the instance ID of an Anycast elastic IP address (EIP).</para>
+            /// <para>This parameter is valid only when <b>InstanceId</b> is an Anycast elastic IP address.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string AccessRegion { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The data timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684373600099</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string BeginTime { get; set; }
 
             /// <summary>
-            /// <para>The traffic volume. Unit: bytes.</para>
+            /// <para>The traffic volume in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88</para>
@@ -50,27 +50,27 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? ByteCount { get; set; }
 
             /// <summary>
-            /// <para>The local city.</para>
+            /// <para>The city on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>南京市</para>
+            /// <para>Hangzhou</para>
             /// </summary>
             [NameInMap("CloudCity")]
             [Validation(Required=false)]
             public string CloudCity { get; set; }
 
             /// <summary>
-            /// <para>The local country or region.</para>
+            /// <para>The country or region on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>中国</para>
+            /// <para>China</para>
             /// </summary>
             [NameInMap("CloudCountry")]
             [Validation(Required=false)]
             public string CloudCountry { get; set; }
 
             /// <summary>
-            /// <para>The local IP address.</para>
+            /// <para>The IP address on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
             /// <para>112.74.XX.XX</para>
@@ -80,17 +80,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudIp { get; set; }
 
             /// <summary>
-            /// <para>The local ISP.</para>
+            /// <para>The Internet service provider (ISP) on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>移动</para>
+            /// <para>China Mobile</para>
             /// </summary>
             [NameInMap("CloudIsp")]
             [Validation(Required=false)]
             public string CloudIsp { get; set; }
 
             /// <summary>
-            /// <para>The local port.</para>
+            /// <para>The port on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
             /// <para>443</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudPort { get; set; }
 
             /// <summary>
-            /// <para>The service code of the instance to which the local IP address belongs.</para>
+            /// <para>The product code of the instance associated with the Alibaba Cloud IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EIP</para>
@@ -110,20 +110,20 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CloudProduct { get; set; }
 
             /// <summary>
-            /// <para>The local province.</para>
+            /// <para>The province on the Alibaba Cloud side.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>江苏省</para>
+            /// <para>Zhejiang</para>
             /// </summary>
             [NameInMap("CloudProvince")]
             [Validation(Required=false)]
             public string CloudProvince { get; set; }
 
             /// <summary>
-            /// <para>The direction of Internet traffic. Valid values:</para>
+            /// <para>The traffic direction. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>in</b>: inbound</description></item>
-            /// <item><description><b>out</b>: outbound</description></item>
+            /// <item><description><b>in</b>: Inbound traffic to Alibaba Cloud. </description></item>
+            /// <item><description><b>out</b>: Outbound traffic from Alibaba Cloud.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Direction { get; set; }
 
             /// <summary>
-            /// <para>The inbound traffic volume. Unit: bytes.</para>
+            /// <para>The inbound traffic volume to Alibaba Cloud. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InByteCount { get; set; }
 
             /// <summary>
-            /// <para>The number of inbound disordered packets.</para>
+            /// <para>The number of inbound out-of-order packets to Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InOutOrderCount { get; set; }
 
             /// <summary>
-            /// <para>The number of inbound packets.</para>
+            /// <para>The number of inbound traffic packets to Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>33</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InPacketCount { get; set; }
 
             /// <summary>
-            /// <para>The number of inbound repeated packets.</para>
+            /// <para>The number of inbound retransmitted packets to Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InRetranCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance to which the local IP address belongs.</para>
+            /// <para>The instance ID associated with the Alibaba Cloud IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eip-sample*</para>
@@ -184,27 +184,27 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The remote city. In most cases, this parameter is empty if you set <b>OtherCountry</b> to a country except China.</para>
+            /// <para>The peer city. This value is mostly empty when <b>OtherCountry</b> is outside China.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>奥斯汀</para>
+            /// <para>Austin</para>
             /// </summary>
             [NameInMap("OtherCity")]
             [Validation(Required=false)]
             public string OtherCity { get; set; }
 
             /// <summary>
-            /// <para>The remote country or region.</para>
+            /// <para>The peer country or region.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>美国</para>
+            /// <para>United States</para>
             /// </summary>
             [NameInMap("OtherCountry")]
             [Validation(Required=false)]
             public string OtherCountry { get; set; }
 
             /// <summary>
-            /// <para>The remote IP address.</para>
+            /// <para>The peer IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>122.112.XX.XX</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherIp { get; set; }
 
             /// <summary>
-            /// <para>The remote ISP.</para>
+            /// <para>The peer ISP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>amazon.com</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherIsp { get; set; }
 
             /// <summary>
-            /// <para>The remote port.</para>
+            /// <para>The peer port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>40002</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherPort { get; set; }
 
             /// <summary>
-            /// <para>The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.</para>
+            /// <para>The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS</para>
@@ -244,17 +244,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string OtherProduct { get; set; }
 
             /// <summary>
-            /// <para>The remote province. In most cases, this parameter is empty if you set <b>OtherCountry</b> to a country except China.</para>
+            /// <para>The peer province. This value is mostly empty when <b>OtherCountry</b> is outside China.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>得克萨斯州</para>
+            /// <para>Texas</para>
             /// </summary>
             [NameInMap("OtherProvince")]
             [Validation(Required=false)]
             public string OtherProvince { get; set; }
 
             /// <summary>
-            /// <para>The outbound traffic volume. Unit: bytes.</para>
+            /// <para>The outbound traffic volume from Alibaba Cloud. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>66</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutByteCount { get; set; }
 
             /// <summary>
-            /// <para>The number of disordered packets.</para>
+            /// <para>The number of out-of-order packets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutOrderCount { get; set; }
 
             /// <summary>
-            /// <para>The number of outbound disordered packets.</para>
+            /// <para>The number of outbound out-of-order packets from Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutOutOrderCount { get; set; }
 
             /// <summary>
-            /// <para>The number of outbound packets.</para>
+            /// <para>The number of outbound traffic packets from Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>22</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutPacketCount { get; set; }
 
             /// <summary>
-            /// <para>The number of outbound repeated packets.</para>
+            /// <para>The number of outbound retransmitted packets from Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutRetranCount { get; set; }
 
             /// <summary>
-            /// <para>The number of packets.</para>
+            /// <para>The number of traffic packets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>66</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? RetransmitRate { get; set; }
 
             /// <summary>
-            /// <para>The round-trip time (RTT). Unit: milliseconds.</para>
+            /// <para>The round-trip time (RTT). Unit: us.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>

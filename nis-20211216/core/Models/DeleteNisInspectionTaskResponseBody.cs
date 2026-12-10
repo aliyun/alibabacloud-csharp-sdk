@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DeleteNisInspectionTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the deletion.</para>
+        /// <para>The deletion result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public bool? Data { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A7F0D6EC-E19E-58AC-AC9F-08036763960F</para>

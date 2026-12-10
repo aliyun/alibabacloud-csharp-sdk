@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class StartNisInspectionTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The inspection task ID.</para>
+        /// <para>The ID of the inspection task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

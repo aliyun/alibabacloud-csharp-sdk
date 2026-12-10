@@ -10,13 +10,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DeleteNetworkReachableAnalysisResponseBody : TeaModel {
         /// <summary>
-        /// <para>Result of operation.</para>
-        /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Delete Success.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Delete Fail.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The deletion result. A value of true indicates that the deletion was successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

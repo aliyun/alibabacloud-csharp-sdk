@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetNatTopNResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.</para>
+        /// <para>Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: activated</description></item>
-        /// <item><description><b>false</b>: not activated</description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Not enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public bool? IsTopNOpen { get; set; }
 
         /// <summary>
-        /// <para>An array of statistics about real-time SNAT performance ranking.</para>
+        /// <para>The array of real-time SNAT forwarding data rankings for the NAT gateway.</para>
         /// </summary>
         [NameInMap("NatGatewayTopN")]
         [Validation(Required=false)]
         public List<GetNatTopNResponseBodyNatGatewayTopN> NatGatewayTopN { get; set; }
         public class GetNatTopNResponseBodyNatGatewayTopN : TeaModel {
             /// <summary>
-            /// <para>The number of concurrent connections. Unit: connections.</para>
+            /// <para>The number of Concurrent Connections.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? ActiveSessionCount { get; set; }
 
             /// <summary>
-            /// <para>The inbound data transfer. Unit: bit/s.</para>
+            /// <para>The inbound traffic. Unit: bit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? InBps { get; set; }
 
             /// <summary>
-            /// <para>This field is reserved and not in use.</para>
+            /// <para>A reserved field. Not currently in use.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? InFlowPerMinute { get; set; }
 
             /// <summary>
-            /// <para>The inbound packet forwarding rate. Unit: packets per second.</para>
+            /// <para>The inbound packet rate. Unit: packets per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The new connection creation rate. Unit: connections per second.</para>
+            /// <para>The number of New Connections. Unit: connections per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? NewSessionPerSecond { get; set; }
 
             /// <summary>
-            /// <para>The outbound data transfer. Unit: bit/s.</para>
+            /// <para>The outbound traffic. Unit: bit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? OutBps { get; set; }
 
             /// <summary>
-            /// <para>This field is reserved and not in use.</para>
+            /// <para>A reserved field. Not currently in use.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public float? OutFlowPerMinute { get; set; }
 
             /// <summary>
-            /// <para>The outbound packet forwarding rate. Unit: packets per second.</para>
+            /// <para>The outbound packet rate. Unit: packets per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>77C512B5-12f3-f892-BD94-88A98271C1A0</para>

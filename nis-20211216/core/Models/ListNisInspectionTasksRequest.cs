@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class ListNisInspectionTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the network inspection task.</para>
+        /// <para>The name of the inspection task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NIS inspection</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionName { get; set; }
 
         /// <summary>
-        /// <para>The type of inspection solution that the network inspection task uses. Valid values: basic and customized.</para>
+        /// <para>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionProject { get; set; }
 
         /// <summary>
-        /// <para>The ID of the network inspection task.</para>
+        /// <para>The ID of the inspection task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ni-8svm******hzr7fh79</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results. Set this parameter to the NextToken value returned from a previous call.</para>
+        /// <para>The query token. The value is the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hKrS+MVXkuOgztXnvdml1/R9jhHkiH8eW3CfaOYU0CEL7yiT0zae6J8v1zYNg+d1</para>
@@ -62,13 +62,13 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <summary>
         /// <para>The running status of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Creating</para>
+        /// <item><description><para>Creating: The task is being created.</para>
         /// </description></item>
-        /// <item><description><para>Active</para>
+        /// <item><description><para>Active: The task is enabled.</para>
         /// </description></item>
-        /// <item><description><para>Running</para>
+        /// <item><description><para>Running: The task is running.</para>
         /// </description></item>
-        /// <item><description><para>Inactive</para>
+        /// <item><description><para>Inactive: The task is disabled.</para>
         /// </description></item>
         /// </list>
         /// 

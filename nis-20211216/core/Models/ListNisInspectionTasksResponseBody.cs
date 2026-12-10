@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class ListNisInspectionTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of network inspection tasks.</para>
+        /// <para>The list of inspection tasks.</para>
         /// </summary>
         [NameInMap("InspectionTaskList")]
         [Validation(Required=false)]
         public List<ListNisInspectionTasksResponseBodyInspectionTaskList> InspectionTaskList { get; set; }
         public class ListNisInspectionTasksResponseBodyInspectionTaskList : TeaModel {
             /// <summary>
-            /// <para>The time when the task was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-06-18 00:14:46</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the network inspection task.</para>
+            /// <para>The name of the inspection task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NIS inspection</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string InspectionName { get; set; }
 
             /// <summary>
-            /// <para>The type of inspection solution that the network inspection task uses. Valid values: basic and customized.</para>
+            /// <para>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>basic</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string InspectionProject { get; set; }
 
             /// <summary>
-            /// <para>The ID of the network inspection task.</para>
+            /// <para>The ID of the inspection task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ni-8svm******hzr7fh79</para>
@@ -68,13 +68,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 
             /// <summary>
             /// <para>The running status of the task. Valid values:</para>
-            /// <para>Creating: The task is being created.</para>
             /// <list type="bullet">
-            /// <item><description><para>Active</para>
+            /// <item><description><para>Creating: The task is being created.</para>
             /// </description></item>
-            /// <item><description><para>Running</para>
+            /// <item><description><para>Active: The task is enabled.</para>
             /// </description></item>
-            /// <item><description><para>Inactive</para>
+            /// <item><description><para>Running: The task is running.</para>
+            /// </description></item>
+            /// <item><description><para>Inactive: The task is disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -98,7 +99,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token to retrieve the next page of results. If the value of this parameter is not empty, it indicates that there are more results to retrieve. If this parameter is empty, all results have been returned.</para>
+        /// <para>Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</para>
@@ -118,7 +119,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

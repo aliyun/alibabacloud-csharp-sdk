@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public List<string> AcceptedOutputModes { get; set; }
 
             /// <summary>
-            /// <para>The history message length. Controls the number of historical messages carried in multi-turn conversations. Default value: 20.</para>
+            /// <para>The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The message object that contains user input and session context information.</para>
+        /// <para>The message body object that contains user input and conversation context information.</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public SendNapalStreamMessageRequestMessage Message { get; set; }
         public class SendNapalStreamMessageRequestMessage : TeaModel {
             /// <summary>
-            /// <para>The session context ID. Do not specify this parameter for the first conversation. The server creates a new session. For multi-turn conversations, pass the contextId from the previous response to maintain context continuity.</para>
+            /// <para>The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>context-xxx</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string MessageId { get; set; }
 
             /// <summary>
-            /// <para>The extended metadata, used to pass additional context information.</para>
+            /// <para>The extended metadata used to pass additional context information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public List<SendNapalStreamMessageRequestMessageParts> Parts { get; set; }
             public class SendNapalStreamMessageRequestMessageParts : TeaModel {
                 /// <summary>
-                /// <para>The structured data, used to pass JSON-formatted structured content.</para>
+                /// <para>The structured data used to pass JSON-formatted structured content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The raw content, used to pass non-text data.</para>
+                /// <para>The raw content used to pass non-text data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cmVzZXJ2ZWQ=</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
                 public string Text { get; set; }
 
                 /// <summary>
-                /// <para>The file URL, used to pass file-type content.</para>
+                /// <para>The file URL used to pass file-type content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.com/file.txt">https://example.com/file.txt</a></para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             }
 
             /// <summary>
-            /// <para>The list of referenced historical task IDs, used for context association.</para>
+            /// <para>The list of referenced historical task IDs used for context association.</para>
             /// </summary>
             [NameInMap("ReferenceTaskIds")]
             [Validation(Required=false)]
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The task ID. Pass the ID of the previous task in follow-up conversation scenarios.</para>
+            /// <para>The task ID. Specify the ID of the previous task for follow-up conversations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task-xxx</para>
@@ -193,6 +193,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 
         /// <summary>
         /// <para>The additional request information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;tenantId&quot;:&quot;t-10001&quot;}</para>
         /// </summary>
         [NameInMap("Metadata")]
         [Validation(Required=false)]

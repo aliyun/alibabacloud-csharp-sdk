@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class StartNisTrafficRankingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result ID of this traffic ranking analysis. Call the DescribeNisTrafficRanking operation to obtain the final analysis result.</para>
+        /// <para>The result ID of the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>task-6462a7b4c4a54b****</para>

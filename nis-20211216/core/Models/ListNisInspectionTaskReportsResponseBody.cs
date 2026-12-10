@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The number of entries returned per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that no more results are available.</para>
+        /// <para>The pagination token for the next query. This field is empty if it is the first query or no more results are available. If more results are available, this field contains the NextToken value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0D213AF9-7B8A-51A8-B411-2D797A1A447B</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34</para>

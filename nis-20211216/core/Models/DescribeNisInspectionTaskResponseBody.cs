@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DescribeNisInspectionTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The configuration of the inspected resources.</para>
+        /// <para>The resource configurations for the inspection.</para>
         /// </summary>
         [NameInMap("CheckResourceList")]
         [Validation(Required=false)]
         public List<DescribeNisInspectionTaskResponseBodyCheckResourceList> CheckResourceList { get; set; }
         public class DescribeNisInspectionTaskResponseBodyCheckResourceList : TeaModel {
             /// <summary>
-            /// <para>The inspection rule.</para>
+            /// <para>The inspection rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CheckAll</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string CheckScope { get; set; }
 
             /// <summary>
-            /// <para>The resource type.</para>
+            /// <para>The type of the resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EIP</para>
@@ -39,17 +39,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The time when the task was created.</para>
+        /// <para>The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-07-01 10:00:57</para>
+        /// <para>2025-04-15T03:20:03Z</para>
         /// </summary>
         [NameInMap("CreateTime")]
         [Validation(Required=false)]
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The inspection interval. The unit is <b>day</b>.</para>
+        /// <para>The execution interval of the inspection. Unit: <b>days</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionName { get; set; }
 
         /// <summary>
-        /// <para>The type of inspection plan for the task. Valid values: basic and customized.</para>
+        /// <para>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string InspectionTaskId { get; set; }
 
         /// <summary>
-        /// <para>The time when the inspection task was triggered.</para>
+        /// <para>The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-07-01 15:15:57</para>
+        /// <para>2025-04-15T03:20:04Z</para>
         /// </summary>
         [NameInMap("InspectionTriggerTime")]
         [Validation(Required=false)]
@@ -109,17 +109,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string LastUpdateReportId { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was last updated.</para>
+        /// <para>The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-07-01 10:00:59</para>
+        /// <para>2026-08-18T04:06:42Z</para>
         /// </summary>
         [NameInMap("LastUpdateTime")]
         [Validation(Required=false)]
         public string LastUpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A7F0D6EC-E19E-58AC-AC9F-08036763960F</para>
@@ -129,11 +129,17 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The running status of the task.</para>
-        /// <para>Creating</para>
-        /// <para>Active</para>
-        /// <para>Running</para>
-        /// <para>Inactive</para>
+        /// <para>The running status of the task. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>Creating: The task is being created.</para>
+        /// </description></item>
+        /// <item><description><para>Active: The task is enabled.</para>
+        /// </description></item>
+        /// <item><description><para>Running: The task is running.</para>
+        /// </description></item>
+        /// <item><description><para>Inactive: The task is disabled.</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>

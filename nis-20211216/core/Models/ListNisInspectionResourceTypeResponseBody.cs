@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class ListNisInspectionResourceTypeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D5E98683-355B-5867-8D3D-A24755F6895B</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource types for inspection.</para>
+        /// <para>The inspection resource types.</para>
         /// </summary>
         [NameInMap("ResourceTypeList")]
         [Validation(Required=false)]

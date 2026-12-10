@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetNisTrafficMetricsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned per page or per query. In VPC scenarios, this represents the paging size. In TR and Internet Shared Bandwidth scenarios, this represents the SQL query limit.</para>
+        /// <para>The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1440</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public List<GetNisTrafficMetricsResponseBodyMetricStatics> MetricStatics { get; set; }
         public class GetNisTrafficMetricsResponseBodyMetricStatics : TeaModel {
             /// <summary>
-            /// <para>The timestamp of the data point, in milliseconds.</para>
+            /// <para>The millisecond timestamp of the data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1785219000000</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         }
 
         /// <summary>
-        /// <para>The paging token for the next page. Paging is supported only in VPC scenarios. An empty value indicates that no more pages exist. This field is typically not returned in TR and Internet Shared Bandwidth scenarios.</para>
+        /// <para>The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qqt9NJ3/AWeMXCntK4Kyhrt0QclAmfbtYB4899hEUzVNEo/F148UPCh2itDku111</para>
@@ -79,18 +79,18 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para><b>Unit and MetricName mapping</b></para>
+        /// <para><b>Mapping between Unit and MetricName</b></para>
         /// <list type="bullet">
         /// <item><description><para>Bandwidth  </para>
         /// <list type="bullet">
         /// <item><description>Unit: Bits/Second  </description></item>
-        /// <item><description>Description: bits per second.</description></item>
+        /// <item><description>Description: Bits per second.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>PacketsRate  </para>
         /// <list type="bullet">
         /// <item><description>Unit: Packets/Second  </description></item>
-        /// <item><description>Description: packets per second.</description></item>
+        /// <item><description>Description: Packets per second.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>RoundTripTime  </para>
@@ -102,25 +102,25 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <item><description><para>BandwidthUtilization  </para>
         /// <list type="bullet">
         /// <item><description>Unit: Percent  </description></item>
-        /// <item><description>Description: bandwidth utilization.</description></item>
+        /// <item><description>Description: Bandwidth utilization.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>PacketsLostNoRouteRate  </para>
         /// <list type="bullet">
         /// <item><description>Unit: PacketsLostNoRouteRate  </description></item>
-        /// <item><description>Description: rate of packets dropped due to no route.</description></item>
+        /// <item><description>Description: Rate of packets dropped due to no route.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>PacketsLostBlackholeRate  </para>
         /// <list type="bullet">
         /// <item><description>Unit: PacketsLostBlackholeRate  </description></item>
-        /// <item><description>Description: rate of packets dropped due to blackhole routing.</description></item>
+        /// <item><description>Description: Rate of packets dropped due to blackhole routing.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>PacketsLostTTLExpiredRate  </para>
         /// <list type="bullet">
         /// <item><description>Unit: PacketsLostTTLExpiredRate  </description></item>
-        /// <item><description>Description: rate of packets dropped due to TTL expiration.</description></item>
+        /// <item><description>Description: Rate of packets dropped due to TTL expiration.</description></item>
         /// </list>
         /// </description></item>
         /// </list>

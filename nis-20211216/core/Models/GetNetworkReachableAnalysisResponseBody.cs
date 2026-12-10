@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class GetNetworkReachableAnalysisResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID (UID) of the Alibaba Cloud account.</para>
+        /// <para>The user UID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123147627844****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public long? AliUid { get; set; }
 
         /// <summary>
-        /// <para>The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+        /// <para>The creation time in ISO 8601 format (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-03-16T07:11:27Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The network path ID.</para>
+        /// <para>The path ID of the created network instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>np-2a1332214fa346b6****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkPathId { get; set; }
 
         /// <summary>
-        /// <para>The parameters of the network path.</para>
+        /// <para>The detailed parameters of the network path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkPathParameter { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task for analyzing network reachability.</para>
+        /// <para>The ID of the network reachability analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nra-8607514e71c1484****</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkReachableAnalysisId { get; set; }
 
         /// <summary>
-        /// <para>The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.</para>
+        /// <para>The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -350,16 +350,12 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkReachableAnalysisResult { get; set; }
 
         /// <summary>
-        /// <para>The state of the task for analyzing network reachability. Valid values:</para>
+        /// <para>The status of the network reachability analysis task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>init</b>: The task is in progress.</para>
-        /// </description></item>
-        /// <item><description><para><b>finish</b>: The task is complete.</para>
-        /// </description></item>
-        /// <item><description><para><b>error</b>: An analysis error occurred.</para>
-        /// </description></item>
-        /// <item><description><para><b>timeout</b>: The task timed out.</para>
-        /// </description></item>
+        /// <item><description><b>init</b>: initializing.</description></item>
+        /// <item><description><b>finish</b>: complete.</description></item>
+        /// <item><description><b>error</b>: analysis error.</description></item>
+        /// <item><description><b>timeout</b>: timed out.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -372,10 +368,8 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         /// <summary>
         /// <para>Indicates whether the network path is reachable. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The network path is reachable.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: The network path is unreachable.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: reachable.</description></item>
+        /// <item><description><b>false</b>: not reachable.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

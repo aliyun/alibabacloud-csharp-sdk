@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Asn { get; set; }
 
             /// <summary>
-            /// <para>The transit router attachment ID.</para>
+            /// <para>The ID of the transit router attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-sample*</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string AttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth package instance ID.</para>
+            /// <para>The bandwidth plan instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cbwp-sample*</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The city where the client is located.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Chengdu.</para>
+            /// <para>Chengdu</para>
             /// </summary>
             [NameInMap("City")]
             [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The country where the client is located.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>China.</para>
+            /// <para>China</para>
             /// </summary>
             [NameInMap("Country")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The destination ISP.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Alibaba Cloud.</para>
+            /// <para>Alibaba Cloud</para>
             /// </summary>
             [NameInMap("DestinationIsp")]
             [Validation(Required=false)]
@@ -136,10 +136,22 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             [Validation(Required=false)]
             public string DestinationZone { get; set; }
 
+            /// <summary>
+            /// <para>The global country code.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CHN</para>
+            /// </summary>
             [NameInMap("GlobalCountryCode")]
             [Validation(Required=false)]
             public string GlobalCountryCode { get; set; }
 
+            /// <summary>
+            /// <para>The global province code.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>330000</para>
+            /// </summary>
             [NameInMap("GlobalProvinceCode")]
             [Validation(Required=false)]
             public string GlobalProvinceCode { get; set; }
@@ -155,7 +167,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>The inbound bandwidth. Unit: bit/s.</para>
+            /// <para>The inbound bandwidth, in bit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -165,7 +177,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InBps { get; set; }
 
             /// <summary>
-            /// <para>The inbound packet rate. Unit: packets per second.</para>
+            /// <para>The inbound packet rate, in packets per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -175,7 +187,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? InPps { get; set; }
 
             /// <summary>
-            /// <para>The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.</para>
+            /// <para>The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eip-sample*</para>
@@ -188,12 +200,18 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The ISP of the client.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>China Mobile.</para>
+            /// <para>China Mobile</para>
             /// </summary>
             [NameInMap("Isp")]
             [Validation(Required=false)]
             public string Isp { get; set; }
 
+            /// <summary>
+            /// <para>The line type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>BGP</para>
+            /// </summary>
             [NameInMap("LineType")]
             [Validation(Required=false)]
             public string LineType { get; set; }
@@ -209,7 +227,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? NewSessionPerSecond { get; set; }
 
             /// <summary>
-            /// <para>The outbound bandwidth. Unit: bit/s.</para>
+            /// <para>The outbound bandwidth, in bit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88</para>
@@ -219,7 +237,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutBps { get; set; }
 
             /// <summary>
-            /// <para>The outbound packet rate. Unit: packets per second.</para>
+            /// <para>The outbound packet rate, in packets per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -229,7 +247,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? OutPps { get; set; }
 
             /// <summary>
-            /// <para>The number of traffic packets.</para>
+            /// <para>The number of packets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>66</para>
@@ -252,14 +270,14 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <para>The province or state where the client is located.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sichuan.</para>
+            /// <para>Sichuan Province</para>
             /// </summary>
             [NameInMap("Province")]
             [Validation(Required=false)]
             public string Province { get; set; }
 
             /// <summary>
-            /// <para>The latency. Unit: ms.</para>
+            /// <para>The latency, in <b>ms</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23</para>
@@ -299,10 +317,10 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string SourceIp { get; set; }
 
             /// <summary>
-            /// <para>The source Internet Service Provider (ISP).</para>
+            /// <para>The source ISP.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>China Mobile.</para>
+            /// <para>China Mobile</para>
             /// </summary>
             [NameInMap("SourceIsp")]
             [Validation(Required=false)]
@@ -318,6 +336,12 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             [Validation(Required=false)]
             public string SourcePort { get; set; }
 
+            /// <summary>
+            /// <para>The source region.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cn-hangzhou</para>
+            /// </summary>
             [NameInMap("SourceRegion")]
             [Validation(Required=false)]
             public string SourceRegion { get; set; }
@@ -333,7 +357,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string SourceZone { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the virtual border router (VBR).</para>
+            /// <para>The virtual border routing device (VBR) instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vbr-sample*</para>

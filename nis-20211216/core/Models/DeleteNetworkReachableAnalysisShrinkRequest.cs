@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class DeleteNetworkReachableAnalysisShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the tasks for analyzing network reachability.</para>
+        /// <para>The IDs of the network reachability analysis tasks.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("NetworkReachableAnalysisIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string NetworkReachableAnalysisIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region for which you want to delete a task for analyzing network reachability.</para>
+        /// <para>The region ID of the network reachability analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

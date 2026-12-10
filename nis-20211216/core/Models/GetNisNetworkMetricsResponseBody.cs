@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public GetNisNetworkMetricsResponseBodyData Data { get; set; }
         public class GetNisNetworkMetricsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The collection of metric trends data.</para>
+            /// <para>The metric trends collection.</para>
             /// </summary>
             [NameInMap("Metrics")]
             [Validation(Required=false)]

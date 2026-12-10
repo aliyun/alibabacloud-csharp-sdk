@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 {
     public class CreateNetworkReachableAnalysisResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the task for analyzing network reachability.</para>
+        /// <para>The ID of the network reachability analysis task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nra-2fede05617494417****</para>

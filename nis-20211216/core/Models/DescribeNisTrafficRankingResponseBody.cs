@@ -17,9 +17,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public List<DescribeNisTrafficRankingResponseBodyFlowRankingList> FlowRankingList { get; set; }
         public class DescribeNisTrafficRankingResponseBodyFlowRankingList : TeaModel {
             /// <summary>
-            /// <para>The instance resource to which the EIP is bound.</para>
+            /// <para>The instance resource attached to the EIP.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</description></item>
+            /// <item><description>This field is returned only when you query Internet Shared Bandwidth metric analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -30,16 +30,16 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string BindingResourceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the instance resource to which the EIP is attached.</para>
+            /// <para>The type of the instance resource attached to the EIP.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</description></item>
+            /// <item><description>This field is returned only when you query Internet Shared Bandwidth metric analysis.</description></item>
             /// <item><description>Valid values:<list type="bullet">
-            /// <item><description>EIP_ECS: Elastic Compute Service (ECS) instance type.</description></item>
-            /// <item><description>EIP_ENI: Server Load Balancer (SLB) instance type.</description></item>
-            /// <item><description>EIP_NAT: NAT gateway instance type.</description></item>
-            /// <item><description>EIP_SLB: elastic network interface (ENI) instance type.</description></item>
-            /// <item><description>HAVIP_ECS: high availability (HA) virtual IP address type.</description></item>
-            /// <item><description>TARGET_IP: IP address type.</description></item>
+            /// <item><description>EIP_ECS: ECS instance</description></item>
+            /// <item><description>EIP_ENI: Server Load Balancer (SLB) instance</description></item>
+            /// <item><description>EIP_NAT: NAT gateway</description></item>
+            /// <item><description>EIP_SLB: elastic network interface controller (NIC) instance</description></item>
+            /// <item><description>HAVIP_ECS: high-availability (active) virtual IP</description></item>
+            /// <item><description>TARGET_IP: IP address</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The bandwidth.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.</description></item>
+            /// <item><description>This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -65,9 +65,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? Bytes { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth increase.</para>
+            /// <para>The bandwidth increment.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.</description></item>
+            /// <item><description>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -78,9 +78,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? BytesIncrease { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth increase ratio.</para>
+            /// <para>The bandwidth growth rate.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.</description></item>
+            /// <item><description>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The traffic proportion.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR or VPC flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -104,16 +104,19 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public double? BytesRate { get; set; }
 
             /// <summary>
-            /// <para>The CEN instance ID.</para>
+            /// <para>The Cloud Enterprise Network (CEN) instance ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cen-ia8kw1zjv4hyal****</para>
             /// </summary>
             [NameInMap("CenId")]
             [Validation(Required=false)]
             public string CenId { get; set; }
 
             /// <summary>
-            /// <para>The autonomous system number.</para>
+            /// <para>The autonomous system number (ASN).</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</description></item>
+            /// <item><description>This field is returned only in the VPC public network scenario of VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -124,52 +127,52 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string ClientAsn { get; set; }
 
             /// <summary>
-            /// <para>The city where the client is located.</para>
+            /// <para>The city of the client.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</description></item>
+            /// <item><description>This field is returned only in the VPC public network scenario of VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Kowloon.</para>
+            /// <para>Kowloon</para>
             /// </summary>
             [NameInMap("ClientCity")]
             [Validation(Required=false)]
             public string ClientCity { get; set; }
 
             /// <summary>
-            /// <para>The country where the client is located.</para>
+            /// <para>The country or region of the client.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</description></item>
+            /// <item><description>This field is returned only in the VPC public network scenario of VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>China.</para>
+            /// <para>China</para>
             /// </summary>
             [NameInMap("ClientCountry")]
             [Validation(Required=false)]
             public string ClientCountry { get; set; }
 
             /// <summary>
-            /// <para>The network service provider.</para>
+            /// <para>The Internet service provider (ISP).</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</description></item>
+            /// <item><description>This field is returned only in the VPC public network scenario of VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Alibaba Cloud.</para>
+            /// <para>Alibaba Cloud</para>
             /// </summary>
             [NameInMap("ClientIsp")]
             [Validation(Required=false)]
             public string ClientIsp { get; set; }
 
             /// <summary>
-            /// <para>The province where the client is located.</para>
+            /// <para>The province of the client.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</description></item>
+            /// <item><description>This field is returned only in the VPC public network scenario of VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Hong Kong Special Administrative Region.</para>
+            /// <para>Hong Kong SAR</para>
             /// </summary>
             [NameInMap("ClientProvince")]
             [Validation(Required=false)]
@@ -178,7 +181,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The destination IP address.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -191,7 +194,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The destination port.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -204,7 +207,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The destination region ID.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -217,8 +220,8 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The traffic direction based on the Alibaba Cloud network resource instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>in</b>: inbound traffic.</description></item>
-            /// <item><description><b>out</b>: outbound traffic.</description></item>
+            /// <item><description><b>in</b>: Inbound traffic.</description></item>
+            /// <item><description><b>out</b>: Outbound traffic.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -229,9 +232,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Direction { get; set; }
 
             /// <summary>
-            /// <para>The Differentiated Services Code Point (DSCP) value.</para>
+            /// <para>The differentiated services code point (DSCP).</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -242,7 +245,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Dscp { get; set; }
 
             /// <summary>
-            /// <para>The ECS instance ID of the management node.</para>
+            /// <para>The management node ECS instance ID.</para>
             /// <list type="bullet">
             /// <item><description>This field is returned only when VPC flow log analysis is performed.</description></item>
             /// </list>
@@ -255,9 +258,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string EcsId { get; set; }
 
             /// <summary>
-            /// <para>The EIP ID associated with the Internet Shared Bandwidth instance.</para>
+            /// <para>The EIP ID attached to the Internet Shared Bandwidth.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</description></item>
+            /// <item><description>This field is returned only when you query Internet Shared Bandwidth metric analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -268,7 +271,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The elastic network interface (ENI) ID.</para>
+            /// <para>The elastic network interface controller (NIC) ID.</para>
             /// <list type="bullet">
             /// <item><description>This field is returned only when VPC flow log analysis is performed.</description></item>
             /// </list>
@@ -283,7 +286,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The number of packets.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned for VPC, TR, or CBWP flow log analysis.</description></item>
+            /// <item><description>This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -293,18 +296,30 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             [Validation(Required=false)]
             public double? Packets { get; set; }
 
+            /// <summary>
+            /// <para>The packet count increment.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
             [NameInMap("PacketsIncrease")]
             [Validation(Required=false)]
             public double? PacketsIncrease { get; set; }
 
+            /// <summary>
+            /// <para>The packet count growth rate.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
             [NameInMap("PacketsIncreaseRatio")]
             [Validation(Required=false)]
             public double? PacketsIncreaseRatio { get; set; }
 
             /// <summary>
-            /// <para>The number of packets dropped due to blackhole routing.</para>
+            /// <para>The packet loss count due to blackhole routing.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -317,7 +332,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The number of packets dropped due to no route.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -330,7 +345,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The number of packets dropped due to TTL expiration.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -343,7 +358,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The network protocol.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -354,9 +369,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The public IP address of the associated EIP.</para>
+            /// <para>The public IP address of the attached EIP.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</description></item>
+            /// <item><description>This field is returned only when you query Internet Shared Bandwidth metric analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -367,7 +382,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string PublicIpAddress { get; set; }
 
             /// <summary>
-            /// <para>The region where the flow log resides.</para>
+            /// <para>The region of the flow log.</para>
             /// <list type="bullet">
             /// <item><description>This field is returned only when VPC flow log analysis is performed.</description></item>
             /// </list>
@@ -380,9 +395,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The TCP RTT.</para>
+            /// <para>The TCP round-trip time (RTT).</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when VPC flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -392,6 +407,12 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             [Validation(Required=false)]
             public double? RoundTripTime { get; set; }
 
+            /// <summary>
+            /// <para>The round-trip time (RTT) increment.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
+            /// </summary>
             [NameInMap("RoundTripTimeIncrease")]
             [Validation(Required=false)]
             public double? RoundTripTimeIncrease { get; set; }
@@ -399,7 +420,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The source IP address.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -412,7 +433,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The source port.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -425,7 +446,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The source region ID.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -438,7 +459,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The traffic path.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.</description></item>
+            /// <item><description>This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -451,7 +472,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The network instance connection ID.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -464,7 +485,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The account ID of the destination cloud resource instance connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -475,9 +496,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterDestinationAccountId { get; set; }
 
             /// <summary>
-            /// <para>The zone of the destination resource connected to the transit router.</para>
+            /// <para>The zone ID of the destination resource connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -488,9 +509,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterDestinationAvailableZone { get; set; }
 
             /// <summary>
-            /// <para>The ENI ID of the destination resource connected to the transit router.</para>
+            /// <para>The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -503,7 +524,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The ID of the destination cloud resource instance connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -516,7 +537,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The vSwitch ID of the destination resource connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -527,9 +548,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterDestinationVSwitchId { get; set; }
 
             /// <summary>
-            /// <para>The transit router instance ID.</para>
+            /// <para>The ID of the transit router instance used for forward routing.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -540,9 +561,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterId { get; set; }
 
             /// <summary>
-            /// <para>The transit router peering connection instance ID.</para>
+            /// <para>The ID of the transit router peering connection.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -555,7 +576,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The account ID of the source cloud resource instance connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -566,9 +587,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterSourceAccountId { get; set; }
 
             /// <summary>
-            /// <para>The zone of the source resource connected to the transit router.</para>
+            /// <para>The zone ID of the source resource connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -579,9 +600,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             public string TransitRouterSourceAvailableZone { get; set; }
 
             /// <summary>
-            /// <para>The ENI ID of the source resource connected to the transit router.</para>
+            /// <para>The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -594,7 +615,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The ID of the source cloud resource instance connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only when TR flow log analysis is performed.</description></item>
+            /// <item><description>This field is returned only for TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -607,7 +628,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
             /// <summary>
             /// <para>The vSwitch ID of the source resource connected to the transit router.</para>
             /// <list type="bullet">
-            /// <item><description>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</description></item>
+            /// <item><description>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -686,7 +707,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task running status.</para>
+        /// <para>The status of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Complete</para>
@@ -696,7 +717,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>72</para>

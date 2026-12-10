@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
         public string ConfigurationShrink { get; set; }
 
         /// <summary>
-        /// <para>The message object that contains user input and session context information.</para>
+        /// <para>The message body object that contains user input and conversation context information.</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -25,6 +25,9 @@ namespace AlibabaCloud.SDK.Nis20211216.Models
 
         /// <summary>
         /// <para>The additional request information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;tenantId&quot;:&quot;t-10001&quot;}</para>
         /// </summary>
         [NameInMap("Metadata")]
         [Validation(Required=false)]
