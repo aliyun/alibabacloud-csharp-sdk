@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class PutLogMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code.</para>
         /// <remarks>
         /// <para>200 indicates success.</para>
         /// </remarks>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the log monitoring metric.</para>
+        /// <para>The ID of the log monitoring task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16****</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string LogId { get; set; }
 
         /// <summary>
-        /// <para>The returned message. Results:</para>
+        /// <para>The returned message. The results are as follows:</para>
         /// <list type="bullet">
         /// <item><description><para>If the operation is successful, <c>successful</c> is returned.</para>
         /// </description></item>
@@ -61,9 +61,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The operation is successful.</para>
+        /// <item><description><para>true: successful.</para>
         /// </description></item>
-        /// <item><description><para>false: The operation failed.</para>
+        /// <item><description><para>false: failed.</para>
         /// </description></item>
         /// </list>
         /// 

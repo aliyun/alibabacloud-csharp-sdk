@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The pattern of the event-triggered alert rule.</para>
+        /// <para>The event pattern of the event-triggered alert rule.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("EventPattern")]
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutEventRuleRequestEventPattern> EventPattern { get; set; }
         public class PutEventRuleRequestEventPattern : TeaModel {
             /// <summary>
-            /// <para>The keyword for event filtering. When the event content contains this keyword, an alert is automatically triggered.</para>
+            /// <para>The event filter keywords. If the event content contains the keyword, an alert is automatically triggered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Stopping</para>
@@ -38,59 +38,50 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CustomFilters { get; set; }
 
             /// <summary>
-            /// <para>The type of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</para>
+            /// <para>The event types of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>StatusNotification: fault notification.</para>
+            /// <item><description><para>StatusNotification: fault notification</para>
             /// </description></item>
-            /// <item><description><para>Exception: exception.</para>
+            /// <item><description><para>Exception: exception</para>
             /// </description></item>
-            /// <item><description><para>Maintenance: O&amp;M.</para>
+            /// <item><description><para>Maintenance: O&amp;M</para>
             /// </description></item>
-            /// <item><description><para>*: unlimited.</para>
+            /// <item><description><para>*: unlimited</para>
             /// </description></item>
             /// </list>
-            /// 
-            /// <b>Example:</b>
-            /// <para>Exception</para>
             /// </summary>
             [NameInMap("EventTypeList")]
             [Validation(Required=false)]
             public List<string> EventTypeList { get; set; }
 
             /// <summary>
-            /// <para>The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</para>
+            /// <para>The levels of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>CRITICAL: critical.</para>
+            /// <item><description><para>CRITICAL: critical</para>
             /// </description></item>
-            /// <item><description><para>WARN: warning.</para>
+            /// <item><description><para>WARN: warning</para>
             /// </description></item>
-            /// <item><description><para>INFO: information.</para>
+            /// <item><description><para>INFO: information</para>
             /// </description></item>
-            /// <item><description><para>*: all levels.</para>
+            /// <item><description><para>*: all levels</para>
             /// </description></item>
             /// </list>
-            /// 
-            /// <b>Example:</b>
-            /// <para>CRITICAL</para>
             /// </summary>
             [NameInMap("LevelList")]
             [Validation(Required=false)]
             public List<string> LevelList { get; set; }
 
             /// <summary>
-            /// <para>The name of the event-triggered alert rule. Valid values of N: 1 to 50.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>Agent_Status_Stopped</para>
+            /// <para>The names of the event-triggered alert rules. Valid values of N: 1 to 50.</para>
             /// </summary>
             [NameInMap("NameList")]
             [Validation(Required=false)]
             public List<string> NameList { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud service type. Valid values of N: 1 to 50.</para>
+            /// <para>The types of Alibaba Cloud services. Valid values of N: 1 to 50.</para>
             /// <remarks>
-            /// <para>For information about the Alibaba Cloud services supported by event-triggered alert rules, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+            /// <para>For more information about the Alibaba Cloud services supported by event-triggered alert rules, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -102,9 +93,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Product { get; set; }
 
             /// <summary>
-            /// <para>The SQL filter for events. When the event content meets the SQL condition, an alert is automatically triggered.</para>
+            /// <para>The SQL event filter. If the event content meets the SQL conditions, an alert is automatically triggered.</para>
             /// <remarks>
-            /// <para>The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service (SLS).</para>
+            /// <para>The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -115,10 +106,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string SQLFilter { get; set; }
 
             /// <summary>
-            /// <para>The status of the event-triggered alert rule. Valid values of N: 1 to 50.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>Failed</para>
+            /// <para>The statuses of the event-triggered alert rule. Valid values of N: 1 to 50.</para>
             /// </summary>
             [NameInMap("StatusList")]
             [Validation(Required=false)]
@@ -129,8 +117,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The type of the event-triggered alert rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SYSTEM: system event.</description></item>
-        /// <item><description>CUSTOM: custom event.</description></item>
+        /// <item><description>SYSTEM: system event</description></item>
+        /// <item><description>CUSTOM: custom event</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -178,8 +166,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The status of the event-triggered alert rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ENABLED: Enabled.</description></item>
-        /// <item><description>DISABLED: Disabled.</description></item>
+        /// <item><description>ENABLED: enabled</description></item>
+        /// <item><description>DISABLED: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

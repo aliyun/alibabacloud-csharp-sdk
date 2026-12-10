@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public long? Anchor { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code.</para>
         /// <remarks>
-        /// <para>A status code of 200 indicates that the call was successful.</para>
+        /// <para>200 indicates success.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The cursor used for the next call to this operation.</para>
         /// <remarks>
-        /// <para>If the value is null, the monitoring data export is complete.</para>
+        /// <para>If the return value is <c>null</c>, the monitoring data export is complete.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Cursor { get; set; }
 
         /// <summary>
-        /// <para>The data returned in the current call.</para>
+        /// <para>The data returned by the current call.</para>
         /// </summary>
         [NameInMap("DataResults")]
         [Validation(Required=false)]
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Indicates whether the data export is complete. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The data export is not complete.</para>
+        /// <item><description><para>true: The data export is incomplete.</para>
         /// </description></item>
         /// <item><description><para>false: The data export is complete.</para>
         /// </description></item>
@@ -99,11 +99,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The call was successful.</para>
+        /// <item><description><para>true: The operation is successful.</para>
         /// </description></item>
-        /// <item><description><para>false: The call failed.</para>
+        /// <item><description><para>false: The operation fails.</para>
         /// </description></item>
         /// </list>
         /// 

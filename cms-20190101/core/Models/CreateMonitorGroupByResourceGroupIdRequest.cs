@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic installation of the CloudMonitor agent for the application group. CloudMonitor automatically installs the CloudMonitor agent on hosts in the application group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enabled.</para>
+        /// <item><description><para>true: enabled.</para>
         /// </description></item>
-        /// <item><description><para>false: Disabled. This is the default value.</para>
+        /// <item><description><para>false (default): disabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic subscription to event notifications for the application group. When critical or warning events occur on resources in the application group, CloudMonitor sends alert notifications. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enabled.</para>
+        /// <item><description><para>true: enabled.</para>
         /// </description></item>
-        /// <item><description><para>false: Disabled. This is the default value.</para>
+        /// <item><description><para>false (default): disabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public bool? EnableSubscribeEvent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region to which the resource group belongs.</para>
+        /// <para>The region ID of the resource group.</para>
         /// <para>For more information about how to obtain the region ID of a resource group, see <a href="https://help.aliyun.com/document_detail/158866.html">GetResourceGroup</a>.</para>
         /// <para>This parameter is required.</para>
         /// 

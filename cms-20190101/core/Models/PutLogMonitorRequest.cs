@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class PutLogMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The aggregate function definitions.</para>
+        /// <para>The definition of the aggregation calculation.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Aggregates")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutLogMonitorRequestAggregates> Aggregates { get; set; }
         public class PutLogMonitorRequestAggregates : TeaModel {
             /// <summary>
-            /// <para>The alias of the aggregate function. Valid values of N: 1 to 10.</para>
+            /// <para>The alias of the aggregation calculation. Valid values of N: 1 to 10.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The name of the original field for aggregation. Valid values of N: 1 to 10.</para>
+            /// <para>The original field name for the aggregation calculation. Valid values of N: 1 to 10.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -40,16 +40,16 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string FieldName { get; set; }
 
             /// <summary>
-            /// <para>The statistical method used to aggregate log data within a statistical period. Valid values of N: 1 to 10. Valid values:</para>
+            /// <para>The statistical method used to aggregate log data within the calculation period. Valid values of N: 1 to 10. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>count: counts the number of occurrences.</description></item>
-            /// <item><description>sum: calculates the sum.</description></item>
-            /// <item><description>avg: calculates the average.</description></item>
-            /// <item><description>max: returns the maximum value.</description></item>
-            /// <item><description>min: returns the minimum value.</description></item>
-            /// <item><description>countps: calculates the average count per second for the specified field within the statistical period.</description></item>
-            /// <item><description>sumps: calculates the average sum per second for the specified field within the statistical period.</description></item>
-            /// <item><description>distinct: counts the number of occurrences of the specified field after deduplication within the statistical period.</description></item>
+            /// <item><description>count: count.</description></item>
+            /// <item><description>sum: sum.</description></item>
+            /// <item><description>avg: average value.</description></item>
+            /// <item><description>max: maximum value.</description></item>
+            /// <item><description>min: minimum value.</description></item>
+            /// <item><description>countps: the average count per second for the specified field within the statistical period.</description></item>
+            /// <item><description>sumps: the average sum per second for the specified field within the statistical period.</description></item>
+            /// <item><description>distinct: the number of times the specified field appears within the statistical period after deduplication.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -73,14 +73,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The dimensions used for spatial aggregation. This is equivalent to the Group By clause in SQL, which groups monitoring data by specified dimensions. If no dimension is specified, all monitoring data is aggregated based on the aggregate function.</para>
+        /// <para>The spatial dimension aggregation for data. This is equivalent to the GROUP BY clause in SQL, which groups monitoring data based on specified dimensions. If no dimension is selected for GROUP BY, all monitoring data is aggregated based on the aggregation method.</para>
         /// </summary>
         [NameInMap("Groupbys")]
         [Validation(Required=false)]
         public List<PutLogMonitorRequestGroupbys> Groupbys { get; set; }
         public class PutLogMonitorRequestGroupbys : TeaModel {
             /// <summary>
-            /// <para>The alias of the Group By field. Valid values of N: 1 to 10.</para>
+            /// <para>The alias for GROUP BY. Valid values of N: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CPUUtilization</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The name of the Group By field. Valid values of N: 1 to 10.</para>
+            /// <para>The field name for GROUP BY. Valid values of N: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cpu</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the log monitoring metric.</para>
+        /// <para>The ID of the log monitoring task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16****</para>
@@ -112,15 +112,15 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string LogId { get; set; }
 
         /// <summary>
-        /// <para>The extended field. The extended field provides arithmetic operations on the results of the statistical methods.</para>
-        /// <para>For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with HTTP status codes greater than 499 (5xxNumber) in the statistical methods, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.</para>
-        /// <para>JSON format: {&quot;extend&quot;:{&quot;errorPercent&quot;:&quot;5xxNumber/TotalNumber*100&quot;}}. Field description:</para>
+        /// <para>The extended field. The extended field provides arithmetic operations for the results of statistical methods.</para>
+        /// <para>For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with an HTTP status code greater than 499 (5xxNumber) in the statistical method, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.</para>
+        /// <para>JSON format: {&quot;extend&quot;:{&quot;errorPercent&quot;:&quot;5xxNumber/TotalNumber*100&quot;}}. The fields are described as follows:</para>
         /// <list type="bullet">
         /// <item><description><para>extend: required.</para>
         /// </description></item>
-        /// <item><description><para>errorPercent: the alias of the new field generated from the calculation result. You can specify a custom name. </para>
+        /// <item><description><para>errorPercent: the alias of the new field generated from the calculation result. You can name it based on your actual needs. </para>
         /// </description></item>
-        /// <item><description><para>errorPercent: the calculation expression for existing fields.</para>
+        /// <item><description><para>errorPercent: the calculation expression of the existing field.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricExpress { get; set; }
 
         /// <summary>
-        /// <para>The metric name. For information about the metrics supported by CloudMonitor for Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+        /// <para>The name of the metric. For more information about the metrics supported by CloudMonitor for Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the Log Service Logstore.</para>
+        /// <para>The name of the Simple Log Service Logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SlsLogstore { get; set; }
 
         /// <summary>
-        /// <para>The name of the Log Service project.</para>
+        /// <para>The name of the Simple Log Service project.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SlsProject { get; set; }
 
         /// <summary>
-        /// <para>The region where the Log Service project resides.</para>
+        /// <para>The region where the Simple Log Service project resides.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SlsRegionId { get; set; }
 
         /// <summary>
-        /// <para>The tumbling window size for pre-aggregation. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the specified interval.</para>
+        /// <para>The precomputation window time. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the defined precomputation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60,300</para>
@@ -200,14 +200,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Unit { get; set; }
 
         /// <summary>
-        /// <para>The filter rules, used together with ValueFilterRelation. This is equivalent to the Where clause in SQL. If this parameter is not specified, all data is processed. For example, if the log contains Level and Error fields and you want to count the number of Error occurrences per minute, you can define the statistical method to sum the Level field with the condition Level=Error.</para>
+        /// <para>The filtering rule for screening, used together with ValueFilterRelation. This is equivalent to the WHERE clause in SQL. If you do not specify this parameter, all data is processed. For example, if the log contains the Level and Error fields and you want to count the number of times Error occurs per minute, you can define the statistical method as summing Level where Level=Error.</para>
         /// </summary>
         [NameInMap("ValueFilter")]
         [Validation(Required=false)]
         public List<PutLogMonitorRequestValueFilter> ValueFilter { get; set; }
         public class PutLogMonitorRequestValueFilter : TeaModel {
             /// <summary>
-            /// <para>The name of the log field to match. Valid values of N: 1 to 10.</para>
+            /// <para>The name of the field matched in the log. Valid values of N: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lh_source</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Operator { get; set; }
 
             /// <summary>
-            /// <para>The value of the log field to match. Valid values of N: 1 to 10.</para>
+            /// <para>The value of the field matched in the log. Valid values of N: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -247,11 +247,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The logical operator used to combine log filter conditions. Valid values:</para>
+        /// <para>The filter condition for log filtering. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>and</para>
+        /// <item><description><para>and: AND.</para>
         /// </description></item>
-        /// <item><description><para>or</para>
+        /// <item><description><para>or: OR.</para>
         /// </description></item>
         /// </list>
         /// <remarks>

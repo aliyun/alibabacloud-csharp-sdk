@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public CreateGroupMonitoringAgentProcessResponseBodyResource Resource { get; set; }
         public class CreateGroupMonitoringAgentProcessResponseBodyResource : TeaModel {
             /// <summary>
-            /// <para>The group process ID.</para>
+            /// <para>The ID of the group process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7F2B0024-4F21-48B9-A764-211CEC48****</para>
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The operation was successful.</para>
+        /// <item><description><para>true: Successful.</para>
         /// </description></item>
-        /// <item><description><para>false: The operation failed.</para>
+        /// <item><description><para>false: Failed.</para>
         /// </description></item>
         /// </list>
         /// 

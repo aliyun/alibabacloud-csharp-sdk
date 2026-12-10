@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeAlertLogCountResponseBody : TeaModel {
         /// <summary>
-        /// <para>The statistics of the alert history count.</para>
+        /// <para>The alert history statistics.</para>
         /// </summary>
         [NameInMap("AlertLogCount")]
         [Validation(Required=false)]
         public List<DescribeAlertLogCountResponseBodyAlertLogCount> AlertLogCount { get; set; }
         public class DescribeAlertLogCountResponseBodyAlertLogCount : TeaModel {
             /// <summary>
-            /// <para>The number of alert history records.</para>
+            /// <para>The total number of alert history records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The HTTP status code.</para>
         /// <remarks>
-        /// <para>200 indicates success.</para>
+        /// <para>A status code of 200 indicates that the request is successful.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -93,9 +93,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Successful.</para>
+        /// <item><description><para>true: The operation is successful.</para>
         /// </description></item>
-        /// <item><description><para>false: Failed.</para>
+        /// <item><description><para>false: The operation fails.</para>
         /// </description></item>
         /// </list>
         /// 

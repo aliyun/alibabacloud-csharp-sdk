@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
     public class DescribeSystemEventHistogramRequest : TeaModel {
         /// <summary>
         /// <para>The end time.</para>
-        /// <para>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552220485596</para>
@@ -21,10 +21,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The event type.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the types of system events.</para>
-        /// </remarks>
+        /// <para>The event type.
+        /// For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Exception</para>
@@ -44,14 +42,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The level of the event. Valid values:</para>
+        /// <para>The event level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CRITICAL</para>
-        /// </description></item>
-        /// <item><description><para>WARN</para>
-        /// </description></item>
-        /// <item><description><para>INFO</para>
-        /// </description></item>
+        /// <item><description>CRITICAL: Critical.</description></item>
+        /// <item><description>WARN: Warning.</description></item>
+        /// <item><description>INFO: Information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,10 +57,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>The event name.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the names of system events.</para>
-        /// </remarks>
+        /// <para>The event name.
+        /// For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BucketIngressBandwidth</para>
@@ -75,10 +68,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The abbreviation of the service name.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the abbreviations of service names.</para>
-        /// </remarks>
+        /// <para>The abbreviation of the cloud service name.
+        /// For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -92,11 +83,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The keywords that are used to search for the system event. Valid values:</para>
+        /// <para>The keywords used to search for event content. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If you want to search for the system event whose content contains a and b, set the value to <c>a and b</c>.</para>
+        /// <item><description><para>To search for events whose content includes both a and b, search for <c>a and b</c>.</para>
         /// </description></item>
-        /// <item><description><para>If you want to search for the system event whose content contains a or b, set the value to <c>a or b</c>.</para>
+        /// <item><description><para>To search for events whose content includes either a or b, search for <c>a or b</c>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -109,7 +100,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The start time.</para>
-        /// <para>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552209685596</para>
@@ -120,9 +111,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The event status.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the status of system events.</para>
-        /// </remarks>
+        /// <para>For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>normal</para>

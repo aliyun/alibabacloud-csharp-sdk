@@ -138,8 +138,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The type of the detection point. Default value: PC. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PC: fixed network</description></item>
-            /// <item><description>MOBILE: mobile network</description></item>
+            /// <item><description><para>PC: Fixed broadband.</para>
+            /// </description></item>
+            /// <item><description><para>MOBILE: Mobile network.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -150,7 +152,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string AgentGroup { get; set; }
 
             /// <summary>
-            /// <para>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</para>
+            /// <para>The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.</para>
             /// </summary>
             [NameInMap("CustomSchedule")]
             [Validation(Required=false)]
@@ -167,8 +169,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
-                /// <para>The end time of the custom detection.
-                /// Unit: hours.</para>
+                /// <para>The end time of the custom detection schedule.</para>
+                /// <para>Unit: hours.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>18</para>
@@ -178,8 +180,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public int? EndHour { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the custom detection.
-                /// Unit: hours.</para>
+                /// <para>The start time of the custom detection schedule.</para>
+                /// <para>Unit: hours.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -189,7 +191,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public int? StartHour { get; set; }
 
                 /// <summary>
-                /// <para>The time zone for the custom detection.</para>
+                /// <para>The time zone for the custom detection schedule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>local</para>
@@ -295,7 +297,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo AuthInfo { get; set; }
                 public class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo : TeaModel {
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.</para>
+                    /// <para>Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>testAk</para>
@@ -305,7 +307,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string AccessKeyId { get; set; }
 
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.</para>
+                    /// <para>Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>testSk</para>
@@ -315,7 +317,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string AccessKeySecret { get; set; }
 
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.</para>
+                    /// <para>Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example_api</para>
@@ -325,7 +327,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string ApiAction { get; set; }
 
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.</para>
+                    /// <para>Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2019-01-01</para>
@@ -365,7 +367,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string ClientSecret { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.</para>
+                    /// <para>The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>password</para>
@@ -385,7 +387,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Password { get; set; }
 
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.</para>
+                    /// <para>Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -405,7 +407,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     }
 
                     /// <summary>
-                    /// <para>The service name when using AWS authentication.</para>
+                    /// <para>The service name requested when AWS authentication is used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example_service_name</para>
@@ -425,7 +427,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string SessionToken { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication server address in OAuth 2.0.</para>
+                    /// <para>The authorization server URL in OAuth 2.0.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://www.example.com">https://www.example.com</a></para>
@@ -445,7 +447,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.</para>
+                    /// <para>Specifies whether the key is stored in the client cookie during digest authentication.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -465,7 +467,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Username { get; set; }
 
                     /// <summary>
-                    /// <para>Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.</para>
+                    /// <para>Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -529,8 +531,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>Specifies whether to ignore certificate errors. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>false: do not ignore certificate errors</description></item>
-                /// <item><description>true: ignore certificate errors</description></item>
+                /// <item><description>false: Do not ignore certificate errors.</description></item>
+                /// <item><description>true: Ignore certificate errors.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -541,10 +543,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public bool? BrowserInsecure { get; set; }
 
                 /// <summary>
-                /// <para>The browser monitoring version. Valid values:</para>
+                /// <para>The browser probing version. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>1: Single-page monitoring.</description></item>
-                /// <item><description>2: Multi-page monitoring.</description></item>
+                /// <item><description>1: Single-page probing.</description></item>
+                /// <item><description>2: Multi-page probing.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -617,7 +619,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public bool? DiagnosisPing { get; set; }
 
                 /// <summary>
-                /// <para>The DNS hijacking whitelist.</para>
+                /// <para>The DNS hijacking configuration list.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://www.taobao.com:www.taobao.com.danuoyi.tbcache.com">www.taobao.com:www.taobao.com.danuoyi.tbcache.com</a></para>
@@ -645,7 +647,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>The IP address of the DNS server.</para>
                 /// <remarks>
-                /// <para>This parameter applies only to the DNS monitoring type.</para>
+                /// <para>This parameter applies only to the DNS probing type.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -656,9 +658,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string DnsServer { get; set; }
 
                 /// <summary>
-                /// <para>The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:</para>
+                /// <para>The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>A: Specifies the IP address that corresponds to a hostname or domain name.</description></item>
+                /// <item><description>A: Specifies the IP address corresponding to a hostname or domain name.</description></item>
                 /// <item><description>CNAME: Maps multiple domain names to another domain name.</description></item>
                 /// <item><description>NS: Specifies the DNS server that resolves a domain name.</description></item>
                 /// <item><description>MX: Points a domain name to a mail server address.</description></item>
@@ -719,7 +721,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>The alias or address to be resolved.</para>
                 /// <remarks>
-                /// <para>This parameter applies only to the DNS monitoring type.</para>
+                /// <para>This parameter applies only to the DNS probing type.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -732,7 +734,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>The packet loss rate.</para>
                 /// <remarks>
-                /// <para>This parameter applies only to the PING monitoring type.</para>
+                /// <para>This parameter applies only to the PING probing type.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -743,7 +745,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public float? FailureRate { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP request header.</para>
+                /// <para>The HTTP request headers.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testKey:testValue</para>
@@ -763,7 +765,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public int? Hops { get; set; }
 
                 /// <summary>
-                /// <para>The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.</para>
+                /// <para>The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>127.0.0.1:<a href="http://www.aliyun.com">www.aliyun.com</a></para>
@@ -773,7 +775,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string HostBinding { get; set; }
 
                 /// <summary>
-                /// <para>Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.</para>
+                /// <para>The effective method of the custom host. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>0: Random.</description></item>
+                /// <item><description>1: Round-robin.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -808,7 +814,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public int? IcmpTimeoutMillis { get; set; }
 
                 /// <summary>
-                /// <para>The network type of the task. Valid values: v4, v6, and auto. Default value: v4.</para>
+                /// <para>The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v4</para>
@@ -818,10 +824,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string IpNetwork { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to store the password in Base64 encoding. Valid values:</para>
+                /// <para>Specifies whether to decode and store the password in Base64. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The password is stored in Base64 encoding.</description></item>
-                /// <item><description>false: The password is not stored in Base64 encoding.</description></item>
+                /// <item><description>true: The password is decoded and stored in Base64.</description></item>
+                /// <item><description>false: The password is not decoded and stored in Base64.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -866,7 +872,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string MinTlsVersion { get; set; }
 
                 /// <summary>
-                /// <para>The password for the SMTP, POP3, or FTP monitoring type.</para>
+                /// <para>The password for the SMTP, POP3, or FTP probing type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123****</para>
@@ -876,7 +882,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Password { get; set; }
 
                 /// <summary>
-                /// <para>The heartbeat for the PING monitoring type.</para>
+                /// <para>The heartbeat for the PING probing type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>29</para>
@@ -911,7 +917,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string PingType { get; set; }
 
                 /// <summary>
-                /// <para>The port for the TCP, UDP, SMTP, or POP3 monitoring type.</para>
+                /// <para>The port for the TCP, UDP, SMTP, or POP3 probing type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>110</para>
@@ -931,7 +937,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string PrivateCrtFileName { get; set; }
 
                 /// <summary>
-                /// <para>The monitoring protocol.</para>
+                /// <para>The probing protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TCP</para>
@@ -941,7 +947,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Protocol { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:</para>
+                /// <para>Specifies whether the browser probing task uses the QUIC protocol. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: The QUIC protocol is used.</description></item>
                 /// <item><description>false: The QUIC protocol is not used.
@@ -966,7 +972,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
-                /// <para>The request content for the HTTP monitoring type.</para>
+                /// <para>The request content for the HTTP probing type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aa=bb</para>
@@ -990,7 +996,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string RequestFormat { get; set; }
 
                 /// <summary>
-                /// <para>The expected response content to match.</para>
+                /// <para>The matched response content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>txt</para>
@@ -1014,7 +1020,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ResponseFormat { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries after a monitoring task fails.</para>
+                /// <para>The number of retries after a probing failure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1024,7 +1030,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public int? RetryDelay { get; set; }
 
                 /// <summary>
-                /// <para>This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.</para>
+                /// <para>Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1044,7 +1050,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public bool? ScreenShot { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.</para>
+                /// <para>Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1191,7 +1197,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public long? TimeOut { get; set; }
 
                 /// <summary>
-                /// <para>The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.</para>
+                /// <para>The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -1201,7 +1207,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string TraceRegion { get; set; }
 
                 /// <summary>
-                /// <para>The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:</para>
+                /// <para>The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>OpenTelemetry</description></item>
                 /// <item><description>Zipkin</description></item>
@@ -1256,7 +1262,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <para>Specifies whether to use an SSL connection when executing a TCP task.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>tlsv1.0</para>
+                /// <para>true</para>
                 /// </summary>
                 [NameInMap("use_ssl")]
                 [Validation(Required=false)]
@@ -1273,7 +1279,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Username { get; set; }
 
                 /// <summary>
-                /// <para>The additional waiting time after the page is opened in a browser monitoring task.</para>
+                /// <para>The additional waiting time after the page is opened in a browser probing task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -1285,7 +1291,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The ID of the site monitoring task.</para>
+            /// <para>The ID of the monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cc641dff-c19d-45f3-ad0a-818a0c4f****</para>
@@ -1305,7 +1311,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The state of the monitoring task. Valid values:</para>
+            /// <para>The status of the monitoring task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>1: Enabled.</description></item>
             /// <item><description>2: Disabled.</description></item>
@@ -1380,11 +1386,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Successful.</para>
+        /// <item><description><para>true: The operation was successful.</para>
         /// </description></item>
-        /// <item><description><para>false: Failed.</para>
+        /// <item><description><para>false: The operation failed.</para>
         /// </description></item>
         /// </list>
         /// 

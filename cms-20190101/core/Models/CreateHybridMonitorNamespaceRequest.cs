@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class CreateHybridMonitorNamespaceRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the metric namespace.</para>
+        /// <para>The description of the metric repository.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Metric namespace for Alibaba Cloud services</para>
+        /// <para>Metric repository for Alibaba Cloud services</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the metric namespace.</para>
+        /// <para>The name of the metric repository.</para>
         /// <para>Format: The name can contain only lowercase letters, digits, and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The storage solution for monitoring data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>aliyun_prometheus: Monitoring data is stored in Prometheus.</description></item>
+        /// <item><description>aliyun_prometheus: Monitoring data is stored in the Prometheus service.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more information about the storage solutions for monitoring data, see <a href="https://help.aliyun.com/document_detail/2594921.html">Storage solutions for monitoring data in Hybrid Cloud Monitoring</a>.</para>
+        /// <para>For more information about storage solutions for monitoring data, see <a href="https://help.aliyun.com/document_detail/2594921.html">Storage solutions for monitoring data in Hybrid Cloud Monitoring</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The data storage duration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cms.s1.large: 15 days</description></item>
-        /// <item><description>cms.s1.xlarge: 32 days</description></item>
-        /// <item><description>cms.s1.2xlarge: 63 days</description></item>
-        /// <item><description>cms.s1.3xlarge (default value): 93 days</description></item>
-        /// <item><description>cms.s1.6xlarge: 185 days</description></item>
-        /// <item><description>cms.s1.12xlarge: 376 days</description></item>
+        /// <item><description>cms.s1.large: Data is stored for 15 days.</description></item>
+        /// <item><description>cms.s1.xlarge: Data is stored for 32 days.</description></item>
+        /// <item><description>cms.s1.2xlarge: Data is stored for 63 days.</description></item>
+        /// <item><description>cms.s1.3xlarge (default): Data is stored for 93 days.</description></item>
+        /// <item><description>cms.s1.6xlarge: Data is stored for 185 days.</description></item>
+        /// <item><description>cms.s1.12xlarge: Data is stored for 376 days.</description></item>
         /// </list>
-        /// <para>For the prices of different storage duration specifications, see <b>Pricing</b> in <a href="https://help.aliyun.com/document_detail/223532.html">dashboard</a>.</para>
+        /// <para>For the prices of different storage duration specifications, see the <b>Price list</b> in <a href="https://help.aliyun.com/document_detail/223532.html">dashboard</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cms.s1.3xlarge</para>

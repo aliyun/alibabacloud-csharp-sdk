@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <remarks>
-        /// <para>200 indicates success.</para>
+        /// <para>A status code of 200 indicates that the request was successful.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>The HTTP status code.</para>
                 /// <remarks>
-                /// <para>200 indicates success.</para>
+                /// <para>A status code of 200 indicates that the request was successful.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>

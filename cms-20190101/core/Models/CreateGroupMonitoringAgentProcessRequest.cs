@@ -19,19 +19,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<CreateGroupMonitoringAgentProcessRequestAlertConfig> AlertConfig { get; set; }
         public class CreateGroupMonitoringAgentProcessRequestAlertConfig : TeaModel {
             /// <summary>
-            /// <para>The comparison operator for the threshold. Valid values:</para>
+            /// <para>The threshold comparison operator. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
-            /// <item><description>GreaterThanThreshold: greater than.</description></item>
-            /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
-            /// <item><description>LessThanThreshold: less than.</description></item>
-            /// <item><description>NotEqualToThreshold: not equal to.</description></item>
-            /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
-            /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
-            /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
-            /// <item><description>LessThanLastWeek: less than the value at the same time last week.</description></item>
-            /// <item><description>GreaterThanLastPeriod: greater than the value in the previous period.</description></item>
-            /// <item><description>LessThanLastPeriod: less than the value in the previous period.</description></item>
+            /// <item><description>GreaterThanOrEqualToThreshold: Greater than or equal to.</description></item>
+            /// <item><description>GreaterThanThreshold: Greater than.</description></item>
+            /// <item><description>LessThanOrEqualToThreshold: Less than or equal to.</description></item>
+            /// <item><description>LessThanThreshold: Less than.</description></item>
+            /// <item><description>NotEqualToThreshold: Not equal to.</description></item>
+            /// <item><description>GreaterThanYesterday: Greater than the value at the same time yesterday.</description></item>
+            /// <item><description>LessThanYesterday: Less than the value at the same time yesterday.</description></item>
+            /// <item><description>GreaterThanLastWeek: Greater than the value at the same time last week.</description></item>
+            /// <item><description>LessThanLastWeek: Less than the value at the same time last week.</description></item>
+            /// <item><description>GreaterThanLastPeriod: Greater than the value in the previous period.</description></item>
+            /// <item><description>LessThanLastPeriod: Less than the value in the previous period.</description></item>
             /// </list>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <para>This parameter is required.</para>
@@ -57,9 +57,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The alert level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>critical: critical. This is the default value.</description></item>
-            /// <item><description>warn: warning.</description></item>
-            /// <item><description>info: informational.</description></item>
+            /// <item><description>critical: Critical. This is the default value.</description></item>
+            /// <item><description>warn: Warning.</description></item>
+            /// <item><description>info: Info.</description></item>
             /// </list>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <para>This parameter is required.</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string EscalationsLevel { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> This parameter is deprecated and no longer requires attention.</para>
+            /// <para><b>[Deprecated]</b> This parameter is deprecated. Ignore this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00:00-05:30</para>
@@ -82,10 +82,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string NoEffectiveInterval { get; set; }
 
             /// <summary>
-            /// <para>The mute period. Unit: seconds. Minimum value: 3600, which indicates 1 hour. Default value: 86400, which indicates 1 day.</para>
+            /// <para>The mute period. Unit: seconds. Minimum value: 3600 (1 hour). Default value: 86400 (1 day).</para>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <remarks>
-            /// <para>If the monitoring data continuously exceeds the alert rule threshold, the system sends only one alert notification within each mute period.</para>
+            /// <para>If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute period.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string SilenceTime { get; set; }
 
             /// <summary>
-            /// <para>The statistical method for alerts.</para>
+            /// <para>The alert statistical method.</para>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <remarks>
             /// <para>Only Average is supported.</para>
@@ -119,22 +119,22 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public class CreateGroupMonitoringAgentProcessRequestAlertConfigTargetList : TeaModel {
                 /// <summary>
                 /// <para>The Alibaba Cloud Resource Name (ARN) of the resource.</para>
-                /// <para>For information about how to obtain the ARN of a resource, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</para>
-                /// <para>The ARN is in the following format: <c>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</c>. Example: <c>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</c>. The parameters are described as follows:</para>
+                /// <para>For information about how to obtain the resource ARN, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</para>
+                /// <para>The ARN format is <c>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</c>. Example: <c>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</c>. The parameters are described as follows:</para>
                 /// <list type="bullet">
-                /// <item><description><para>{service abbreviation}: the abbreviation of the cloud service. Only Simple Message Queue (formerly MNS) is supported.</para>
+                /// <item><description><para>{service abbreviation}: Only Simple Message Queue (formerly MNS) is supported.</para>
                 /// </description></item>
-                /// <item><description><para>{userId}: the Alibaba Cloud account ID.</para>
+                /// <item><description><para>{userId}: The Alibaba Cloud account ID.</para>
                 /// </description></item>
-                /// <item><description><para>{regionId}: the region where the Simple Message Queue (formerly MNS) queue or topic resides.</para>
+                /// <item><description><para>{regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.</para>
                 /// </description></item>
-                /// <item><description><para>{resource type}: the type of the resource that receives alert notifications. Valid values:</para>
+                /// <item><description><para>{resource type}: The type of the resource to accept alerts. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>queues</b>: queue.</description></item>
-                /// <item><description><b>topics</b>: topic.</description></item>
+                /// <item><description><b>queues</b>: Queue.</description></item>
+                /// <item><description><b>topics</b>: Topic.</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>{resource name}: the name of the resource.</para>
+                /// <item><description><para>{resource name}: The name of the resource.</para>
                 /// <list type="bullet">
                 /// <item><description>If the resource type is <b>queues</b>, the resource name is the queue name.</description></item>
                 /// <item><description>If the resource type is <b>topics</b>, the resource name is the topic name.</description></item>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
                 /// <summary>
                 /// <para>The ID of the alert target.</para>
-                /// <para>For information about how to obtain the ID of an alert target, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</para>
+                /// <para>For information about how to obtain the alert target ID, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -173,9 +173,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <summary>
                 /// <para>The alert level. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>INFO: informational.</description></item>
-                /// <item><description>WARN: warning.</description></item>
-                /// <item><description>CRITICAL: critical.</description></item>
+                /// <item><description>INFO: Info.</description></item>
+                /// <item><description>WARN: Warning.</description></item>
+                /// <item><description>CRITICAL: Critical.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -201,10 +201,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Threshold { get; set; }
 
             /// <summary>
-            /// <para>The number of consecutive times the alert level is triggered. Default value: 3.</para>
+            /// <para>The number of consecutive times the alert condition is met before an alert is triggered. Default value: 3.</para>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <remarks>
-            /// <para>An alert is triggered only when the alert level is reached for the specified number of consecutive times and the alert threshold is met.</para>
+            /// <para>An alert is triggered only when the metric reaches the threshold for the specified number of consecutive times.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The application group ID.</para>
+        /// <para>The ID of the application group.</para>
         /// <para>For information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of match conditional expressions.</para>
+        /// <para>The list of matching conditional expressions.</para>
         /// <para>Valid values of N: 1 to 3.</para>
         /// </summary>
         [NameInMap("MatchExpress")]
@@ -249,14 +249,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<CreateGroupMonitoringAgentProcessRequestMatchExpress> MatchExpress { get; set; }
         public class CreateGroupMonitoringAgentProcessRequestMatchExpress : TeaModel {
             /// <summary>
-            /// <para>The match condition. Valid values:</para>
+            /// <para>The matching condition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>all: matches all. This is the default value.</description></item>
-            /// <item><description>startWith: matches the prefix.</description></item>
-            /// <item><description>endWith: matches the suffix.</description></item>
-            /// <item><description>contains: contains the specified string.</description></item>
-            /// <item><description>notContains: does not contain the specified string.</description></item>
-            /// <item><description>equals: exactly matches.</description></item>
+            /// <item><description>all: All. This is the default value.</description></item>
+            /// <item><description>startWith: Prefix.</description></item>
+            /// <item><description>endWith: Suffix.</description></item>
+            /// <item><description>contains: Contains.</description></item>
+            /// <item><description>notContains: Does not contain.</description></item>
+            /// <item><description>equals: Equals.</description></item>
             /// </list>
             /// <para>Valid values of N: 1 to 3.</para>
             /// 
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Function { get; set; }
 
             /// <summary>
-            /// <para>The type of the match condition.</para>
+            /// <para>The type of the matching condition.</para>
             /// <para>Valid values of N: 1 to 3.</para>
             /// <remarks>
             /// <para>Only Name, which indicates the instance name, is supported.</para>
@@ -295,9 +295,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The logical relation for matching instances. Valid values:</para>
+        /// <para>The condition for matching instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>all: all.</description></item>
+        /// <item><description>all: All instances.</description></item>
         /// <item><description>and: AND.</description></item>
         /// <item><description>or: OR.</description></item>
         /// </list>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MatchExpressFilterRelation { get; set; }
 
         /// <summary>
-        /// <para>The process name.</para>
+        /// <para>The name of the process.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

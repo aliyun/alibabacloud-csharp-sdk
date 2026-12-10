@@ -1,3 +1,6 @@
+2026-12-10 Version: 4.0.15
+- Generated csharp 2019-01-01 for Cms.
+
 2026-11-30 Version: 4.0.14
 - Update API CreateSiteMonitor: add request parameters DryRun.
 - Update API DisableSiteMonitors: add request parameters DryRun.

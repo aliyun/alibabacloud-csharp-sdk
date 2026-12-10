@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class PutEventRuleTargetsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
-        /// <remarks>
-        /// <para>The value 200 indicates success.</para>
-        /// </remarks>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -99,7 +96,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The number of failed parameters.</para>
+        /// <para>The number of invalid parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -129,7 +126,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. The value true indicates success. The value false indicates failure.</para>
+        /// <para>Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

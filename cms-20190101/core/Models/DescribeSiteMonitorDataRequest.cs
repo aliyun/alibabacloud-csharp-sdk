@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeSiteMonitorDataRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. The following formats are supported:</para>
+        /// <para>The end time. Supported formats:</para>
         /// <list type="bullet">
-        /// <item><description><para>UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.</para>
+        /// <item><description><para>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// </description></item>
-        /// <item><description><para>UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.</para>
+        /// <item><description><para>Format: YYYY-MM-DDThh:mm:ssZ.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -36,12 +36,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? Length { get; set; }
 
         /// <summary>
-        /// <para>The metric name. Valid values:</para>
+        /// <para>The name of the metric. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Availability</para>
-        /// </description></item>
-        /// <item><description><para>ResponseTime</para>
-        /// </description></item>
+        /// <item><description>Availability: availability</description></item>
+        /// <item><description>ResponseTime: response time</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -63,9 +61,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The statistical period. The value is an integral multiple of 60. Unit: seconds.</para>
+        /// <para>The statistical period. Unit: seconds. The value must be 60 or an integer multiple of 60.</para>
         /// <remarks>
-        /// <para>The default value equals the minimum interval at which detection requests are sent to the monitored address.</para>
+        /// <para>By default, data is returned based on the minimum period of the probing frequency.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -80,11 +78,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. The following formats are supported:</para>
+        /// <para>The start time. Supported formats:</para>
         /// <list type="bullet">
-        /// <item><description><para>UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.</para>
+        /// <item><description><para>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// </description></item>
-        /// <item><description><para>UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.</para>
+        /// <item><description><para>Format: YYYY-MM-DDThh:mm:ssZ.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -96,7 +94,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The job ID.</para>
+        /// <para>The task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -107,12 +105,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The type of the monitored object whose monitoring data is to be queried. Valid values:</para>
+        /// <para>The type of monitoring data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>metric</para>
-        /// </description></item>
-        /// <item><description><para>event</para>
-        /// </description></item>
+        /// <item><description>metric: time series metric monitoring</description></item>
+        /// <item><description>event: event monitoring</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

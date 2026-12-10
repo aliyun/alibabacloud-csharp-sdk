@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutCustomEventRequestEventInfo> EventInfo { get; set; }
         public class PutCustomEventRequestEventInfo : TeaModel {
             /// <summary>
-            /// <para>The event content. Valid values of N: 1 to 50.</para>
+            /// <para>The content of the event. Valid values of N: 1 to 50.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The event name. Valid values of N: 1 to 50.</para>
+            /// <para>The name of the event. Valid values of N: 1 to 50.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
             /// <summary>
             /// <para>The ID of the application group. Valid values of N: 0 to 50.</para>
-            /// <para>Default value: 0. A value of 0 indicates that the reported event does not belong to any application group.</para>
+            /// <para>Default value: 0.0. A value of 0.0 indicates that the reported event does not belong to any application group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>

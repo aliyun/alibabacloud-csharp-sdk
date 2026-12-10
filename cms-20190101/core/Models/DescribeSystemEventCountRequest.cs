@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeSystemEventCountRequest : TeaModel {
         /// <summary>
-        /// <para>The timestamp of the end time for the event query. Unit: milliseconds.</para>
+        /// <para>The end timestamp of the events to query. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635993921000</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The event type.</para>
-        /// <para>Call the DescribeSystemEventMetaList operation to obtain the value of the <c>EventType</c> response parameter, which provides the event types for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the EventType response parameter to get the event types of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StatusNotification</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EventType { get; set; }
 
         /// <summary>
-        /// <para>The application group ID.</para>
+        /// <para>The ID of the application group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>17285****</para>
@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The event level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Critical: critical.</para>
+        /// <item><description><para>Critical: critical</para>
         /// </description></item>
-        /// <item><description><para>Warn: warning.</para>
+        /// <item><description><para>Warn: warning</para>
         /// </description></item>
-        /// <item><description><para>Info: information.</para>
+        /// <item><description><para>Info: info</para>
         /// </description></item>
         /// </list>
-        /// <para>Call the DescribeSystemEventMetaList operation to obtain the value of the <c>Level</c> response parameter, which provides the event levels for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Level response parameter to get the event levels of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Info</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The event name.</para>
-        /// <para>Call the DescribeSystemEventMetaList operation to obtain the value of the <c>Name</c> response parameter, which provides the event names for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Name response parameter to get the event names of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Instance:StateChange</para>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The name of the Alibaba Cloud service.</para>
-        /// <para>Call the DescribeSystemEventMetaList operation to obtain the value of the <c>Product</c> response parameter, which provides the Alibaba Cloud service names for all events under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+        /// <para>Service name of the Alibaba Cloud service.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Product response parameter to get service names of all Alibaba Cloud services that have events under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS</para>
@@ -86,11 +86,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The keywords contained in the event content for searching. Valid values:</para>
+        /// <para>The keywords used to search for event content. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>To search for event content that contains both a and b, search for <c>a and b</c>.</para>
+        /// <item><description><para>If you want to search for events whose content includes both a and b, you can search for <c>a and b</c>.</para>
         /// </description></item>
-        /// <item><description><para>To search for event content that contains either a or b, search for <c>a or b</c>.</para>
+        /// <item><description><para>If you want to search for events whose content includes either a or b, you can search for <c>a or b</c>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SearchKeywords { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the start time for the event query. Unit: milliseconds.</para>
+        /// <para>The start timestamp of the events to query. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635993541000</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The event status.</para>
-        /// <para>Call the DescribeSystemEventMetaList operation to obtain the value of the <c>Status</c> response parameter, which provides the event statuses for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Status response parameter to get the event statuses of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>

@@ -10,11 +10,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class RemoveTagsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the application group.</para>
+        /// <para>The IDs of the application groups.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>12345</para>
         /// </summary>
         [NameInMap("GroupIds")]
         [Validation(Required=false)]

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The page number.</para>
-        /// <para>Start value: 1. Default value: 1.</para>
+        /// <para>Starting value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,8 +31,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
-        /// <para>Start value: 1. Default value: 30.</para>
+        /// <para>The number of entries per page.</para>
+        /// <para>Starting value: 1. Default value: 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string TagKey { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the tag.</para>
+        /// <para>The region ID to which the tag belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

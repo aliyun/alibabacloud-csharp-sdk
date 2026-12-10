@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ContactGroup { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp for querying alert history.</para>
+        /// <para>The end timestamp of the time range to query the alert history.</para>
         /// <para>Unit: milliseconds.</para>
         /// <para>You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the <c>AlertLogCount</c> parameter is empty.</para>
         /// <remarks>
-        /// <para>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.</para>
+        /// <para>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,11 +35,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The Alarm Metric. Valid values:</para>
+        /// <para>The alert type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>TRIGGERED: Alert triggered.</para>
+        /// <item><description><para>TRIGGERED: The alert is triggered.</para>
         /// </description></item>
-        /// <item><description><para>RESOLVED: Alert recovered.</para>
+        /// <item><description><para>RESOLVED: The alert is resolved.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -51,13 +51,13 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EventType { get; set; }
 
         /// <summary>
-        /// <para>Aggregates data by spatial dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:</para>
+        /// <para>The dimension by which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>product</c>: Aggregates by Alibaba Cloud service.</description></item>
-        /// <item><description><c>level</c>: Aggregates by alert level.</description></item>
-        /// <item><description><c>groupId</c>: Aggregates by application group.</description></item>
-        /// <item><description><c>contactGroup</c>: Aggregates by alert contact group.</description></item>
-        /// <item><description><c>product,metricName</c>: Aggregates by Alibaba Cloud service and metric.</description></item>
+        /// <item><description><c>product</c>: Aggregates data by cloud service.</description></item>
+        /// <item><description><c>level</c>: Aggregates data by alert level.</description></item>
+        /// <item><description><c>groupId</c>: Aggregates data by application group.</description></item>
+        /// <item><description><c>contactGroup</c>: Aggregates data by alert contact group.</description></item>
+        /// <item><description><c>product,metricName</c>: Aggregates data by cloud service and metric.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The time range for retrieving logs. Unit: minutes.</para>
+        /// <para>The time period for querying logs. Unit: minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>360</para>
@@ -90,14 +90,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The alert level and notification method. Valid values:</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;- P2: Phone call, text message, email, and DingTalk chatbot.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;- P3: Text message, email, and DingTalk chatbot.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;- P4: Email and DingTalk chatbot.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;- OK: No alerts.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;- P4: Email and DingTalk chatbot.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;- OK: No alerts.</para>
-        /// <para>&lt;props=&quot;partner&quot;&gt;- P4: Email and DingTalk chatbot.</para>
-        /// <para>&lt;props=&quot;partner&quot;&gt;- OK: No alerts.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;- P2: Phone call + text message + email + DingTalk chatbot.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;- P3: Text message + email + DingTalk chatbot.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;- P4: Email + DingTalk chatbot.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;- OK: No alert.</para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;- P4: Email + DingTalk chatbot.</para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;- OK: No alert.</para>
+        /// <para>&lt;props=&quot;partner&quot;&gt;- P4: Email + DingTalk chatbot.</para>
+        /// <para>&lt;props=&quot;partner&quot;&gt;- OK: No alert.</para>
         /// 
         /// <b>Example:</b>
         /// <para>P4</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The name of the metric.</para>
         /// <remarks>
-        /// <para>For more information about the metrics of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics of Alibaba Cloud services</a>.</para>
+        /// <para>For more information about the metrics of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -120,9 +120,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the Alibaba Cloud service.</para>
+        /// <para>The namespace of the cloud service.</para>
         /// <remarks>
-        /// <para>For more information about the namespaces of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics of Alibaba Cloud services</a>.</para>
+        /// <para>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The abbreviation of the Alibaba Cloud service name.</para>
+        /// <para>The abbreviation of the cloud service name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS</para>
@@ -200,15 +200,15 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The alert status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Alert triggered or recovered to Normal.</description></item>
-        /// <item><description>1: Not in the effective period.</description></item>
-        /// <item><description>2: mute for epoch.</description></item>
-        /// <item><description>3: Host restarting.</description></item>
-        /// <item><description>4: Do not send alerts.</description></item>
+        /// <item><description>0: An alert is triggered or the alert returns to Normal.</description></item>
+        /// <item><description>1: Outside the effective period.</description></item>
+        /// <item><description>2: Mute for.</description></item>
+        /// <item><description>3: The host is restarting.</description></item>
+        /// <item><description>4: Alerts are not sent.</description></item>
         /// </list>
-        /// <para>&lt;props=&quot;china&quot;&gt;When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-        /// &lt;props=&quot;intl&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-        /// &lt;props=&quot;partner&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+        /// &lt;props=&quot;intl&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+        /// &lt;props=&quot;partner&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated. You can ignore this parameter.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -231,11 +231,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp for querying alert history.</para>
+        /// <para>The start timestamp of the time range to query the alert history.</para>
         /// <para>Unit: milliseconds.</para>
         /// <para>You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the <c>AlertLogCount</c> parameter is empty.</para>
         /// <remarks>
-        /// <para>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.</para>
+        /// <para>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

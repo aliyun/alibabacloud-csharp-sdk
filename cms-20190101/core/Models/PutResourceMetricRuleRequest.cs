@@ -18,14 +18,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutResourceMetricRuleRequestEscalationsCritical Critical { get; set; }
             public class PutResourceMetricRuleRequestEscalationsCritical : TeaModel {
                 /// <summary>
-                /// <para>The comparison operator for the Critical-level threshold. Valid values:</para>
+                /// <para>The comparison operator for Critical-level thresholds. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
-                /// <item><description>LessThanThreshold: less than.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
-                /// <item><description>EqualToThreshold: equal to.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
+                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
+                /// <item><description>EqualToThreshold: equal to the threshold.</description></item>
                 /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
                 /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
                 /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -45,10 +45,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for the Critical-level alert.</para>
-                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Critical-level alerts.</para>
+                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</para>
+                /// <para>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -59,9 +59,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The Critical-level alert threshold.</para>
+                /// <para>The threshold for Critical-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for the Critical-level alert.</para>
+                /// <para>The number of retries for Critical-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -91,14 +91,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutResourceMetricRuleRequestEscalationsInfo Info { get; set; }
             public class PutResourceMetricRuleRequestEscalationsInfo : TeaModel {
                 /// <summary>
-                /// <para>The comparison operator for the Info-level threshold. Valid values:</para>
+                /// <para>The comparison operator for Info-level thresholds. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
-                /// <item><description>LessThanThreshold: less than.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
-                /// <item><description>EqualToThreshold: equal to.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
+                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
+                /// <item><description>EqualToThreshold: equal to the threshold.</description></item>
                 /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
                 /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
                 /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -118,10 +118,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for the Info-level alert.</para>
-                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Info-level alerts.</para>
+                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</para>
+                /// <para>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -132,9 +132,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The Info-level alert threshold.</para>
+                /// <para>The threshold for Info-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -145,9 +145,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for the Info-level alert.</para>
+                /// <para>The number of retries for Info-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -164,14 +164,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutResourceMetricRuleRequestEscalationsWarn Warn { get; set; }
             public class PutResourceMetricRuleRequestEscalationsWarn : TeaModel {
                 /// <summary>
-                /// <para>The comparison operator for the Warn-level threshold. Valid values:</para>
+                /// <para>The comparison operator for Warn-level thresholds. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
-                /// <item><description>LessThanThreshold: less than.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
-                /// <item><description>EqualToThreshold: equal to.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
+                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
+                /// <item><description>EqualToThreshold: equal to the threshold.</description></item>
                 /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
                 /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
                 /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -191,10 +191,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for the Warn-level alert.</para>
-                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Warn-level alerts.</para>
+                /// <para>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</para>
+                /// <para>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -205,9 +205,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The Warn-level alert threshold.</para>
+                /// <para>The threshold for Warn-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -218,9 +218,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for the Warn-level alert.</para>
+                /// <para>The number of retries for Warn-level alerts.</para>
                 /// <remarks>
-                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
+                /// <para>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique across different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6868E9A1-56E6-5FD7-9684-E2963BBAFB5F</para>
@@ -255,21 +255,21 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public PutResourceMetricRuleRequestCompositeExpression CompositeExpression { get; set; }
         public class PutResourceMetricRuleRequestCompositeExpression : TeaModel {
             /// <summary>
-            /// <para>The list of alert conditions created by using the standard method.</para>
+            /// <para>The list of standard alert conditions.</para>
             /// </summary>
             [NameInMap("ExpressionList")]
             [Validation(Required=false)]
             public List<PutResourceMetricRuleRequestCompositeExpressionExpressionList> ExpressionList { get; set; }
             public class PutResourceMetricRuleRequestCompositeExpressionExpressionList : TeaModel {
                 /// <summary>
-                /// <para>The threshold comparison operator. Valid values:</para>
+                /// <para>The comparison operator for the threshold. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
-                /// <item><description>LessThanThreshold: less than.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
-                /// <item><description>EqualToThreshold: equal to.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
+                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
+                /// <item><description>EqualToThreshold: equal to the threshold.</description></item>
                 /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
                 /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
                 /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
@@ -312,10 +312,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 /// <item><description>$Maximum: the maximum value.</description></item>
                 /// <item><description>$Minimum: the minimum value.</description></item>
                 /// <item><description>$Average: the average value.</description></item>
-                /// <item><description>$Availability: the active rate. This value is typically used for site monitoring.</description></item>
+                /// <item><description>$Availability: the active rate. This is typically used for site monitoring.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para><c>$</c> is the unified prefix for metrics. For more information about supported Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+                /// <para><c>$</c> is the unified prefix for metrics. For supported Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The relationship between the alert conditions for multiple metrics. Valid values: </para>
+            /// <para>The logical relationship between multi-metric alert conditions. Valid values: </para>
             /// <list type="bullet">
             /// <item><description><para><c>&amp;&amp;</c>: triggers an alert only when all metrics meet the alert conditions. An alert is triggered only when all expressions in ExpressionList evaluate to <c>true</c>.</para>
             /// </description></item>
@@ -356,9 +356,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The alert conditions created by using expressions. This includes but is not limited to the following scenarios:</para>
             /// <list type="bullet">
-            /// <item><description>Set an alert blacklist for specific resources. Example: <c>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; &amp;&amp; $Average &gt; 50</c>. This indicates that no alert is triggered even if the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 50.</description></item>
-            /// <item><description>Set a special alert threshold for a specific instance in the rule. Example: <c>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</c>. This indicates that an alert is triggered only when the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 80. For other instances, an alert is triggered when the <c>Average</c> value is greater than 50.</description></item>
-            /// <item><description>Limit the number of instances that exceed the threshold in the rule. Example: <c>count($Average &gt; 20) &gt; 3</c>. This indicates that an alert is triggered only when the number of instances whose <c>Average</c> value is greater than 20 in the alert rule is greater than 3.</description></item>
+            /// <item><description>Configure an alert blacklist for specific resources. Example: <c>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; ``&amp;&amp;`` $Average &gt; 50</c>. This indicates that no alert is triggered even if the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 50.</description></item>
+            /// <item><description>Configure a special alert threshold for a specific instance in the rule. Example: <c>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</c>. This indicates that an alert is triggered only when the <c>Average</c> value of the instance <c>i-io8kfvcpp7x5****</c> in the alert rule is greater than 80. For other instances, an alert is triggered when the <c>Average</c> value is greater than 50.</description></item>
+            /// <item><description>Limit the number of instances that exceed the threshold in the rule. Example: <c>count($Average &gt; 20) &gt; 3</c>. This indicates that an alert is triggered only when the number of instances whose <c>Average</c> value is greater than 20 exceeds 3.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -412,8 +412,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: sends a check request and does not bind a security group to the instance. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code <c>DryRunOperation</c>.</description></item>
-        /// <item><description><b>false</b>: sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</description></item>
+        /// <item><description><b>true</b>: sends a check request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the error code <c>DryRunOperation</c>.</description></item>
+        /// <item><description><b>false</b>: sends a normal request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -446,7 +446,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The trigger epoch of the alert rule. Unit: seconds.</para>
         /// <remarks>
-        /// <para>For more information about how to query the statistical period of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>For more information about how to query the statistical epoch of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -492,9 +492,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The metric name. For more information about how to query the metric name, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>The metric name. For more information about how to query the metric name, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// <remarks>
-        /// <para>When you create a Prometheus alert rule for Hybrid CloudMonitor, this parameter specifies the metric repository name. For more information about how to obtain the metric repository name, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
+        /// <para>When you create a Prometheus alert rule for Hybrid Cloud Monitoring, this parameter specifies the name of the metric repository. For more information about how to obtain the name of the metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -506,9 +506,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// <remarks>
-        /// <para>When you create a Prometheus alert rule for Hybrid CloudMonitor, you must set this parameter to <c>acs_prometheus</c>.</para>
+        /// <para>When you create a Prometheus alert rule for Hybrid Cloud Monitoring, you must set this parameter to <c>acs_prometheus</c>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -535,7 +535,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string NoDataPolicy { get; set; }
 
         /// <summary>
-        /// <para>The period during which the alert rule is inactive.</para>
+        /// <para>The time range during which the alert rule is inactive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00-06:00</para>
@@ -545,9 +545,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string NoEffectiveInterval { get; set; }
 
         /// <summary>
-        /// <para>The statistical period of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.</para>
+        /// <para>The statistical epoch of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.</para>
         /// <remarks>
-        /// <para>For more information about how to query the statistical period of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>For more information about how to query the statistical epoch of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -558,7 +558,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The Prometheus alert.</para>
+        /// <para>The Prometheus alert configurations.</para>
         /// <remarks>
         /// <para>You need to configure this parameter only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.</para>
         /// </remarks>
@@ -568,7 +568,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public PutResourceMetricRuleRequestPrometheus Prometheus { get; set; }
         public class PutResourceMetricRuleRequestPrometheus : TeaModel {
             /// <summary>
-            /// <para>The annotations whose keys and values are rendered during Prometheus alerts to help you understand the metrics or alert rules.</para>
+            /// <para>The annotations that are rendered with their keys and values during Prometheus alerts to help you understand the metrics or alert rules.</para>
             /// <remarks>
             /// <para>This feature is equivalent to the Annotation feature in Prometheus.</para>
             /// </remarks>
@@ -641,7 +641,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The resource information. Examples: <c>[{&quot;instanceId&quot;:&quot;i-uf6j91r34rnwawoo****&quot;}]</c> and <c>[{&quot;userId&quot;:&quot;100931896542****&quot;}]</c>.</para>
-        /// <para>For more information about the dimensions supported by the resource information, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>For more information about the dimensions supported by the resource information, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;instanceId&quot;:&quot;i-uf6j91r34rnwawoo****&quot;}]</para>
@@ -654,7 +654,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The alert rule ID.</para>
         /// <para>You can enter a new alert rule ID or use an existing alert rule ID in CloudMonitor. For more information about how to query the alert rule ID, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// <remarks>
-        /// <para>Entering a new alert rule ID indicates that a threshold-based alert rule is created.</para>
+        /// <para>Entering a new alert rule ID indicates that a threshold alert rule is created.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -669,7 +669,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The alert rule name.</para>
         /// <para>You can enter a new alert rule name or use an existing alert rule name in CloudMonitor. For more information about how to query the alert rule name, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// <remarks>
-        /// <para>Entering a new alert rule name indicates that a threshold-based alert rule is created.</para>
+        /// <para>Entering a new alert rule name indicates that a threshold alert rule is created.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -681,7 +681,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to send a recovery notification.</para>
+        /// <para>Specifies whether to send recovery notifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

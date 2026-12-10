@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutHybridMonitorMetricDataRequestMetricList> MetricList { get; set; }
         public class PutHybridMonitorMetricDataRequestMetricList : TeaModel {
             /// <summary>
-            /// <para>The list of labels for the metric.</para>
+            /// <para>The list of labels for the monitoring metrics.</para>
             /// <para>Valid values of N: 1 to 100.</para>
-            /// <para>Identifiers such as app, ip, and hostName.</para>
+            /// <para>Identity information such as app, ip, and hostName.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;Key&quot;:&quot;IP&quot;,&quot;Value&quot;:&quot;192.168.XX.XX&quot;}]</para>
@@ -31,11 +31,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public List<PutHybridMonitorMetricDataRequestMetricListLabels> Labels { get; set; }
             public class PutHybridMonitorMetricDataRequestMetricListLabels : TeaModel {
                 /// <summary>
-                /// <para>The label key of the metric.</para>
+                /// <para>The label key of the monitoring metrics.</para>
                 /// <para>Valid values of N: 1 to 100.</para>
                 /// <para>Format: The key can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase letter, a lowercase letter, or an underscore.</para>
                 /// <remarks>
-                /// <para>You must specify both Key and Value.</para>
+                /// <para>You must specify the Settings for both Key and Value.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -46,10 +46,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The label value of the metric.</para>
+                /// <para>The label value of the monitoring metrics.</para>
                 /// <para>Valid values of N: 1 to 100.</para>
                 /// <remarks>
-                /// <para>You must specify both Key and Value.</para>
+                /// <para>You must specify the Settings for both Key and Value.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The name of the metric.</para>
+            /// <para>The name of the monitoring metrics.</para>
             /// <para>Valid values of N: 1 to 100.</para>
             /// <para>Format: The name can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase or lowercase letter.</para>
             /// <para>This parameter is required.</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public long? TS { get; set; }
 
             /// <summary>
-            /// <para>The value of the metric.</para>
+            /// <para>The value of the monitoring metrics.</para>
             /// <para>Valid values of N: 1 to 100.</para>
             /// <para>Format: integer or floating-point number.</para>
             /// <para>This parameter is required.</para>
@@ -102,8 +102,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The name of the metric namespace.</para>
-        /// <para>For more information about how to obtain the name of a metric namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
+        /// <para>The name of the metric repository.</para>
+        /// <para>For information about how to obtain the name of a metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

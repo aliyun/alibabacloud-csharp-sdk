@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The application policy of the template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>all: deletes all rules created by using alert templates on the selected application groups, and then creates new alert rules based on the current template. This is the default value.</para>
+        /// <item><description><para>all: deletes all rules created by using alert templates on the selected application group, and then creates new alert rules based on the current template. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>append: deletes the rules created by using the current alert template on the selected application groups, and then creates new alert rules based on the current template.</para>
+        /// <item><description><para>append: deletes the rules created by using the current alert template on the selected application group, and then creates new alert rules based on the current template.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -28,9 +28,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The application mode of the template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>GROUP_INSTANCE_FIRST: application group instances take precedence. When the alert template is applied, the instances in the application group take precedence. If an instance specified in the template does not exist in the application group, the rule for the instance in the template is ignored.</para>
+        /// <item><description><para>GROUP_INSTANCE_FIRST: The instances in the application group take precedence. When the alert template is applied, the instances in the application group take precedence. If an instance specified in the template does not exist in the application group, the rule for the instance in the template is ignored.</para>
         /// </description></item>
-        /// <item><description><para>ALARM_TEMPLATE_FIRST: alert template instances take precedence. When the alert template is applied, alert rules are created regardless of whether the instances exist in the application group.</para>
+        /// <item><description><para>ALARM_TEMPLATE_FIRST: The instances in the alert template take precedence. When the alert template is applied, alert rules are created regardless of whether the instances exist in the application group.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ApplyMode { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and you must make sure that the token is globally unique. The token can be up to 64 characters in length, and can contain letters, digits, hyphens (-), and underscores (_). For more information, see How to ensure idempotence.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 characters in length, and can contain letters, digits, hyphens (-), and underscores (_). For more information, see How to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6868E9A1-56E6-5FD7-9684-E2963BBAFB5F</para>
@@ -54,8 +54,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: sends a check request. No security groups are bound to instances. The check items include whether the required parameters are specified, the request format, and the service limits. If the check fails, the corresponding error is returned. If the check succeeds, the error code <c>DryRunOperation</c> is returned.</description></item>
-        /// <item><description><b>false</b> (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is performed.</description></item>
+        /// <item><description><b>true</b>: The system only prechecks the request and does not perform the actual operation. The system checks items such as whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): The system sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The end hour of the effective period for the alert. The value is a two-digit string, such as &quot;00&quot;, &quot;18&quot;, or &quot;23&quot;. Valid values: 00 to 23. The value specifies the hour when the effective period ends, and the period actually ends at the 59th minute of the hour. For example, &quot;23&quot; indicates that the effective period ends at 23:59. The default time zone is UTC+8.</para>
+        /// <para>The end time of the effective period for the alert rule. The value is a two-digit string in hours, such as &quot;00&quot;, &quot;18&quot;, or &quot;23&quot;. Valid values: 00 to 23. The value specifies the hour of the end time, and the actual effective period ends at the 59th minute of the hour. For example, &quot;23&quot; indicates that the effective period ends at 23:59. The default time zone is UTC+8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public long? EnableEndTime { get; set; }
 
         /// <summary>
-        /// <para>The start hour of the effective period for the alert. The value is a two-digit string, such as &quot;00&quot;, &quot;09&quot;, or &quot;23&quot;. Valid values: 00 to 23, which represent 00:00 to 23:00. The default time zone is UTC+8.</para>
+        /// <para>The start time of the effective period for the alert rule. The value is a two-digit string in hours, such as &quot;00&quot;, &quot;09&quot;, or &quot;23&quot;. Valid values: 00 to 23, which represent 00:00 to 23:00. The default time zone is UTC+8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string TemplateIds { get; set; }
 
         /// <summary>
-        /// <para>The webhook URL to which an HTTP POST request is sent when an alert is triggered.</para>
+        /// <para>The webhook URL to which a POST request is sent when an alert is triggered.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.aliyun.com">https://www.aliyun.com</a></para>

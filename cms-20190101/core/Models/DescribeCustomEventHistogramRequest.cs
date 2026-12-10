@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeCustomEventHistogramRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query.</para>
-        /// <para>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The end time.</para>
+        /// <para>The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552220485596</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EventId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the application group.</para>
+        /// <para>The application group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>
@@ -41,14 +41,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The severity level of the event. Valid values:</para>
+        /// <para>The event level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>CRITICAL</para>
-        /// </description></item>
-        /// <item><description><para>WARN</para>
-        /// </description></item>
-        /// <item><description><para>INFO</para>
-        /// </description></item>
+        /// <item><description>CRITICAL: Critical.</description></item>
+        /// <item><description>WARN: Warning.</description></item>
+        /// <item><description>INFO: Information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,12 +70,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The keywords that are used to search for the event.</para>
+        /// <para>The keywords used to search the event content.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you need to query the custom event whose content contains a and b, set the value to &quot;a and b&quot;.</para>
-        /// </description></item>
-        /// <item><description><para>If you need to query the custom event whose content contains a or b, set the value to &quot;a or b&quot;.</para>
-        /// </description></item>
+        /// <item><description>If the event content you want to search contains A and B, you can search for A and B.</description></item>
+        /// <item><description>If the event content you want to search contains A or B, you can search for A or B.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -89,8 +84,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string SearchKeywords { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query.</para>
-        /// <para>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The start time.</para>
+        /// <para>The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552209685596</para>

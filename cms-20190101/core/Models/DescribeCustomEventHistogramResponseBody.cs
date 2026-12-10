@@ -10,10 +10,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeCustomEventHistogramResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
-        /// <remarks>
-        /// <para>The status code 200 indicates that the request was successful.</para>
-        /// </remarks>
+        /// <para>The status code.
+        /// A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -47,7 +45,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.</para>
+        /// <para>The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: true and false.</para>
+        /// <para>Indicates whether the operation was successful. A value of true indicates success, and a value of false indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

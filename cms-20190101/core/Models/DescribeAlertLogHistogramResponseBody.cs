@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeAlertLogHistogramResponseBody : TeaModel {
         /// <summary>
-        /// <para>The histogram list of the queried alert history.</para>
+        /// <para>The histogram list of alert history.</para>
         /// </summary>
         [NameInMap("AlertLogHistogramList")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The start timestamp of the queried alert history.</para>
+            /// <para>The start timestamp for querying alert history.</para>
             /// <para>Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public long? From { get; set; }
 
             /// <summary>
-            /// <para>The end timestamp of the queried alert history.</para>
+            /// <para>The end timestamp for querying alert history.</para>
             /// <para>Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
@@ -84,11 +84,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation is successful. Valid values:</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The operation is successful.</para>
+        /// <item><description><para>true: The operation was successful.</para>
         /// </description></item>
-        /// <item><description><para>false: The operation fails.</para>
+        /// <item><description><para>false: The operation failed.</para>
         /// </description></item>
         /// </list>
         /// 

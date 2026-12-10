@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
     public class DescribeCustomEventAttributeRequest : TeaModel {
         /// <summary>
         /// <para>The end time.</para>
-        /// <para>The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.</para>
+        /// <para>The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552227965971</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The start time.</para>
-        /// <para>The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.</para>
+        /// <para>The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1552224365971</para>

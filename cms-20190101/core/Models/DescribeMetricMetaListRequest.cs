@@ -10,21 +10,15 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeMetricMetaListRequest : TeaModel {
         /// <summary>
-        /// <para>The tags for filtering metrics. Specify a JSON string.</para>
-        /// <para>Format: <c>[{&quot;name&quot;:&quot;tag key&quot;,&quot;value&quot;:&quot;tag value&quot;},{&quot;name&quot;:&quot;tag key&quot;,&quot;value&quot;:&quot;tag value&quot;}] </c>. The following tags are available:</para>
+        /// <para>Filters resources by tag. The value is a JSON string.</para>
+        /// <para>Format: <c>[{&quot;name&quot;:&quot;Tag key&quot;,&quot;value&quot;:&quot;Tag value&quot;},{&quot;name&quot;:&quot;Tag key&quot;,&quot;value&quot;:&quot;Tag value&quot;}]</c>. The following tags are supported: </para>
         /// <list type="bullet">
-        /// <item><description><para>metricCategory: the category of the metric.</para>
-        /// </description></item>
-        /// <item><description><para>alertEnable: specifies whether to report alerts for the metric.</para>
-        /// </description></item>
-        /// <item><description><para>alertUnit: the unit of the metric in the alerts.</para>
-        /// </description></item>
-        /// <item><description><para>unitFactor: the factor for metric unit conversion.</para>
-        /// </description></item>
-        /// <item><description><para>minAlertPeriod: the minimum interval at which the alert is reported.</para>
-        /// </description></item>
-        /// <item><description><para>productCategory: the category of the service.</para>
-        /// </description></item>
+        /// <item><description>metricCategory: the category of the metric.  </description></item>
+        /// <item><description>alertEnable: specifies whether alerts are enabled.  </description></item>
+        /// <item><description>alertUnit: the recommended alert unit. </description></item>
+        /// <item><description>unitFactor: the unit conversion factor.  </description></item>
+        /// <item><description>minAlertPeriod: the minimum alert period.  </description></item>
+        /// <item><description>productCategory: the category of the service.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +29,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Labels { get; set; }
 
         /// <summary>
-        /// <para>The metric name. For more information, see <a href="https://help.aliyun.com/document_detail/163515.html">Appendix 1: Metrics</a>.</para>
+        /// <para>The name of the metric. For more details, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CPUUtilization</para>
@@ -45,8 +39,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the cloud service.</para>
-        /// <para>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Appendix 1: Metrics</a>.</para>
+        /// <para>The namespace of the Alibaba Cloud service.</para>
+        /// <para>For more information about the namespaces of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs_kvstore</para>

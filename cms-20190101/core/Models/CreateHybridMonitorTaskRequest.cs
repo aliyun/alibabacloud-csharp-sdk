@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The list of Alibaba Cloud account IDs used by other cloud providers to connect to CloudMonitor.</para>
+        /// <para>The list of Alibaba Cloud account IDs used to connect other cloud providers to CloudMonitor.</para>
         /// </summary>
         [NameInMap("CloudAccessId")]
         [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The type of the collection target for monitoring data.</para>
         /// <list type="bullet">
-        /// <item><description>If TaskType is set to aliyun_fc, set this parameter to aliyun_fc.</description></item>
+        /// <item><description>If TaskType is set to aliyun_fc, enter aliyun_fc.</description></item>
         /// <item><description>If TaskType is set to aliyun_sls, enter the name of the Logstore group for SLS logs.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The ID of the application group.</para>
-        /// <para>For information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
+        /// <para>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// <remarks>
         /// <para>This parameter is required only when TaskType is set to aliyun_sls.</para>
         /// </remarks>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The name of the metric repository.</para>
-        /// <para>For information about how to obtain the name of a metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
+        /// <para>For more information about how to obtain the name of a metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The configurations for SLS logs.</para>
+        /// <para>The SLS log configuration.</para>
         /// <remarks>
         /// <para>This parameter is required only when TaskType is set to aliyun_sls.</para>
         /// </remarks>
@@ -175,22 +175,22 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public List<CreateHybridMonitorTaskRequestSLSProcessConfigFilterFilters> Filters { get; set; }
                 public class CreateHybridMonitorTaskRequestSLSProcessConfigFilterFilters : TeaModel {
                     /// <summary>
-                    /// <para>The filtering method for parameter values in SLS logs. Valid values:</para>
+                    /// <para>The filter method for parameter values in SLS logs. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>contain: includes</description></item>
-                    /// <item><description>notContain: does not include</description></item>
+                    /// <item><description>contain: Contains.</description></item>
+                    /// <item><description>notContain: Does not contain.</description></item>
                     /// <item><description><remarks>
-                    /// <para>: greater than</para>
+                    /// <para>: Greater than.</para>
                     /// </remarks>
                     /// </description></item>
-                    /// <item><description>&lt;: less than</description></item>
-                    /// <item><description>=: equal to</description></item>
-                    /// <item><description>!=: not equal to</description></item>
+                    /// <item><description>&lt;: Less than.</description></item>
+                    /// <item><description>=: Equal to.</description></item>
+                    /// <item><description>!=: Not equal to.</description></item>
                     /// <item><description><remarks>
-                    /// <para>=: greater than or equal to</para>
+                    /// <para>=: Greater than or equal to.</para>
                     /// </remarks>
                     /// </description></item>
-                    /// <item><description>&lt;=: less than or equal to</description></item>
+                    /// <item><description>&lt;=: Less than or equal to.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>Aggregates data by dimension, which is equivalent to GROUP BY in SQL.</para>
+            /// <para>Aggregates data by spatial dimension, which is equivalent to the GROUP BY clause in SQL.</para>
             /// </summary>
             [NameInMap("GroupBy")]
             [Validation(Required=false)]
@@ -285,19 +285,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Alias { get; set; }
 
                 /// <summary>
-                /// <para>The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:</para>
+                /// <para>Aggregates log data based on the selected statistical method within the calculation period. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>count: count</description></item>
-                /// <item><description>sum: sum</description></item>
-                /// <item><description>avg: average value</description></item>
-                /// <item><description>max: maximum value</description></item>
-                /// <item><description>min: minimum value</description></item>
-                /// <item><description>value: sampling within the period</description></item>
-                /// <item><description>countps: average count per second of the specified field within the statistical period</description></item>
-                /// <item><description>sumps: average sum per second of the specified field within the statistical period</description></item>
-                /// <item><description>distinct: number of occurrences of the specified field within the statistical period after deduplication</description></item>
-                /// <item><description>distribution: number of occurrences of the field value within a specified range</description></item>
-                /// <item><description>percentile: percentile of the field value, such as P50</description></item>
+                /// <item><description>count: Counts the occurrences.</description></item>
+                /// <item><description>sum: Calculates the sum.</description></item>
+                /// <item><description>avg: Calculates the average value.</description></item>
+                /// <item><description>max: Calculates the maximum value.</description></item>
+                /// <item><description>min: Calculates the minimum value.</description></item>
+                /// <item><description>value: Samples data within the period.</description></item>
+                /// <item><description>countps: Calculates the average count per second of the specified field within the statistical period.</description></item>
+                /// <item><description>sumps: Calculates the average sum per second of the specified field within the statistical period.</description></item>
+                /// <item><description>distinct: Calculates the number of occurrences of the specified field after deduplication within the statistical period.</description></item>
+                /// <item><description>distribution: Calculates the number of occurrences of field values within a specific range.</description></item>
+                /// <item><description>percentile: Calculates the percentile distribution of field values, such as P50.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -352,9 +352,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The ID of the member.</para>
-        /// <para>When you invoke this API by using a management account, you can use the cloud native mode to connect the Alibaba Cloud services of any member in the resource folder to Hybrid Cloud Monitoring (CloudMonitor). This allows you to monitor the target Alibaba Cloud services across accounts in an enterprise by using the resource folder.</para>
+        /// <para>When you call this operation by using a management account, you can import the Alibaba Cloud services of any member in the resource directory to Hybrid Cloud Monitoring. This allows you to implement unified cross-account monitoring of target Alibaba Cloud services in an enterprise by using the resource directory.</para>
         /// <remarks>
-        /// <para>The Settings for this parameter are required only when TaskType is set to aliyun_fc.</para>
+        /// <para>This parameter is required only when TaskType is set to aliyun_fc.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -394,8 +394,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The type of the monitoring task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>aliyun_fc: data import task for Alibaba Cloud services</description></item>
-        /// <item><description>aliyun_sls: metric for SLS logs</description></item>
+        /// <item><description>aliyun_fc: data import task for Alibaba Cloud services.</description></item>
+        /// <item><description>aliyun_sls: metric for SLS logs.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -409,8 +409,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The configuration file for the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.</para>
         /// <list type="bullet">
-        /// <item><description>namespace: the namespace of the Alibaba Cloud service. For information about how to query the namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a>.</description></item>
-        /// <item><description>metric_list: the metrics of the Alibaba Cloud service. For information about how to query the metrics of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a>.</description></item>
+        /// <item><description>namespace: the namespace of the Alibaba Cloud service. For more information about how to query the namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a>.</description></item>
+        /// <item><description>metric_list: the metrics of the Alibaba Cloud service. For more information about how to query the metrics of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a>.</description></item>
         /// </list>
         /// <para>Sample configuration file:</para>
         /// <pre><c>products:

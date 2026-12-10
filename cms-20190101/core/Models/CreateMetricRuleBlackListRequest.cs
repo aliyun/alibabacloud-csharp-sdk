@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class CreateMetricRuleBlackListRequest : TeaModel {
         /// <summary>
-        /// <para>The category of the Alibaba Cloud service. For example, Redis includes <c>kvstore_standard</c> (Standard Edition), <c>kvstore_sharding</c> (Cluster Edition), and <c>kvstore_splitrw</c> (Read/Write Splitting Edition).</para>
+        /// <para>The category of the Alibaba Cloud service. For example, ApsaraDB for Redis has categories such as <c>kvstore_standard</c> (Standard Edition), <c>kvstore_sharding</c> (Cluster Edition), and <c>kvstore_splitrw</c> (Read/Write Splitting Edition).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,12 +23,12 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The effective period of the alert blacklist policy.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, the alert blacklist policy is permanently valid.</para>
+        /// <item><description><para>If you do not specify the Settings for this parameter, the alert blacklist policy is permanently valid.</para>
         /// </description></item>
-        /// <item><description><para>If you specify this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two formats:</para>
+        /// <item><description><para>If you specify the Settings for this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two format examples:</para>
         /// <list type="bullet">
         /// <item><description><c>03:00-04:59</c>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) local time.</description></item>
-        /// <item><description><c>03:00-04:59 UTC+0700</c>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+07:00.</description></item>
+        /// <item><description><c>03:00-04:59 UTC+0700</c>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+7.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -71,11 +71,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<string> Instances { get; set; }
 
         /// <summary>
-        /// <para>The metrics of the instances.</para>
+        /// <para>The monitoring metrics of the instance.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, the alert blacklist policy applies to all metrics of the specified Alibaba Cloud service.</para>
+        /// <item><description><para>If you do not specify the Settings for this parameter, the alert blacklist policy applies to all monitoring metrics of the specified Alibaba Cloud service.</para>
         /// </description></item>
-        /// <item><description><para>If you specify this parameter, the blacklist policy applies only to the specified metrics.</para>
+        /// <item><description><para>If you specify the Settings for this parameter, the blacklist policy applies only to the current monitoring metrics.</para>
         /// </description></item>
         /// </list>
         /// </summary>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<CreateMetricRuleBlackListRequestMetrics> Metrics { get; set; }
         public class CreateMetricRuleBlackListRequestMetrics : TeaModel {
             /// <summary>
-            /// <para>The name of the metric.</para>
+            /// <para>The name of the monitoring metrics.</para>
             /// <para>Valid values of N: 1 to 10.</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string MetricName { get; set; }
 
             /// <summary>
-            /// <para>The extended dimension information of the instance. For example, <c>{&quot;device&quot;:&quot;C:&quot;}</c> indicates that the blacklist policy applies to all C drives of the ECS instance.</para>
+            /// <para>The extension dimension information of the instance. For example, <c>{&quot;device&quot;:&quot;C:&quot;}</c> indicates that the blacklist policy applies to all C drives of the server in the ECS instance of the Alibaba Cloud service.</para>
             /// <para>Valid values of N: 1 to 10.</para>
             /// 
             /// <b>Example:</b>
@@ -138,9 +138,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The effective scope of the alert blacklist policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>USER: The alert blacklist policy takes effect only within the current Alibaba Cloud account. This is the default value.</para>
+        /// <item><description><para>USER (default): The alert blacklist policy takes effect only within the current Alibaba Cloud account.</para>
         /// </description></item>
-        /// <item><description><para>GROUP: The alert blacklist policy takes effect within the specified application group. You must specify an application group. For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
+        /// <item><description><para>GROUP: The alert blacklist policy takes effect within the specified application group. You must select a specific application group. For more information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// </description></item>
         /// </list>
         /// 

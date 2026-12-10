@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <para>The name of the alert contact group. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>默认报警联系组</para>
+            /// <para>Default alert contact group</para>
             /// </summary>
             [NameInMap("ContactGroupName")]
             [Validation(Required=false)]
             public string ContactGroupName { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the rule target. Valid values of N: 1 to 5.</para>
+            /// <para>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <para>&lt;props=&quot;china&quot;&gt;- 3: text message, DingTalk, and email</para>
             /// <para>&lt;props=&quot;china&quot;&gt;- 4: DingTalk and email</para>
             /// <para>&lt;props=&quot;intl&quot;&gt;4: DingTalk and email</para>
-            /// <para>&lt;props=&quot;partner&quot;&gt;4: DingTalk and email.</para>
+            /// <para>&lt;props=&quot;partner&quot;&gt;4: DingTalk and email</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string FunctionName { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the rule target. Valid values of N: 1 to 5.</para>
+            /// <para>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutEventRuleTargetsRequestMnsParameters> MnsParameters { get; set; }
         public class PutEventRuleTargetsRequestMnsParameters : TeaModel {
             /// <summary>
-            /// <para>The unique identifier of the rule target. Valid values of N: 1 to 5.</para>
+            /// <para>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public List<PutEventRuleTargetsRequestOpenApiParameters> OpenApiParameters { get; set; }
         public class PutEventRuleTargetsRequestOpenApiParameters : TeaModel {
             /// <summary>
-            /// <para>The API name.</para>
+            /// <para>The name of the API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PutLogs</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Action { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+            /// <para>The ARN of the resource. Valid values of N: 1 to 5.
             /// Format: <c>arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}</c>. The fields are described as follows:</para>
             /// <list type="bullet">
             /// <item><description>Service: the Alibaba Cloud service.</description></item>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The JSON-formatted parameters of the alert callback.</para>
+            /// <para>The JSON-formatted parameters for the alert callback.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;customField1&quot;:&quot;value1&quot;,&quot;customField2&quot;:&quot;$.name&quot;}</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string JsonParams { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud service to which the API belongs.</para>
+            /// <para>The ID of the Alibaba Cloud service corresponding to the API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>log</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The role name.</para>
+            /// <para>The name of the role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MyRole</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>The API version.</para>
+            /// <para>The version of the API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-01-01</para>
@@ -261,14 +261,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The Simple Log Service notification method.</para>
+        /// <para>The Simple Log Service (SLS) notification method.</para>
         /// </summary>
         [NameInMap("SlsParameters")]
         [Validation(Required=false)]
         public List<PutEventRuleTargetsRequestSlsParameters> SlsParameters { get; set; }
         public class PutEventRuleTargetsRequestSlsParameters : TeaModel {
             /// <summary>
-            /// <para>The unique identifier of the rule target. Valid values of N: 1 to 5.</para>
+            /// <para>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -310,14 +310,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The URL callback notification method.</para>
+        /// <para>The webhook URL notification method.</para>
         /// </summary>
         [NameInMap("WebhookParameters")]
         [Validation(Required=false)]
         public List<PutEventRuleTargetsRequestWebhookParameters> WebhookParameters { get; set; }
         public class PutEventRuleTargetsRequestWebhookParameters : TeaModel {
             /// <summary>
-            /// <para>The unique identifier of the rule target. Valid values of N: 1 to 5.</para>
+            /// <para>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The request method of the HTTP callback. Valid values of N: 1 to 5.</para>
+            /// <para>The HTTP request method for the webhook. Valid values of N: 1 to 5.</para>
             /// <para>Only GET and POST are supported.</para>
             /// 
             /// <b>Example:</b>
@@ -338,11 +338,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Method { get; set; }
 
             /// <summary>
-            /// <para>The protocol name. Valid values of N: 1 to 5. Valid values:</para>
+            /// <para>The name of the protocol. Valid values of N: 1 to 5. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>http</description></item>
             /// <item><description>telnet</description></item>
-            /// <item><description>ping.</description></item>
+            /// <item><description>ping</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The callback URL. Valid values of N: 1 to 5.</para>
+            /// <para>The webhook URL. Valid values of N: 1 to 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.aliyun.com">http://www.aliyun.com</a></para>

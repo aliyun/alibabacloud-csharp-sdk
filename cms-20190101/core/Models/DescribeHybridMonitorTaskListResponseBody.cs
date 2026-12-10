@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeHybridMonitorTaskListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The HTTP status code.</para>
         /// <remarks>
-        /// <para>The status code 200 indicates that the request was successful.</para>
+        /// <para>A status code of 200 indicates that the operation was successful.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -25,10 +25,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The returned message.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the request was successful, the value <c>successful</c> is returned.</para>
-        /// </description></item>
-        /// <item><description><para>If the request failed, an error message is returned.</para>
-        /// </description></item>
+        /// <item><description>If the operation is successful, success is returned.</description></item>
+        /// <item><description>If the operation fails, an error message is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11145B76-566A-5D80-A8A3-FAD98D310079</para>
@@ -69,11 +67,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the operation was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
+        /// <item><description><para>true: The operation was successful.</para>
         /// </description></item>
-        /// <item><description><para>false</para>
+        /// <item><description><para>false: The operation failed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -85,14 +83,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The metric import tasks.</para>
+        /// <para>The list of monitoring tasks.</para>
         /// </summary>
         [NameInMap("TaskList")]
         [Validation(Required=false)]
         public List<DescribeHybridMonitorTaskListResponseBodyTaskList> TaskList { get; set; }
         public class DescribeHybridMonitorTaskListResponseBodyTaskList : TeaModel {
             /// <summary>
-            /// <para>The tags of the metric import task.</para>
+            /// <para>The tags of the monitoring task.</para>
             /// </summary>
             [NameInMap("AttachLabels")]
             [Validation(Required=false)]
@@ -123,12 +121,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The interval at which the CloudMonitor agent collects host monitoring data. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>15</para>
-            /// </description></item>
-            /// <item><description><para>30</para>
-            /// </description></item>
-            /// <item><description><para>60</para>
-            /// </description></item>
+            /// <item><description>15</description></item>
+            /// <item><description>30</description></item>
+            /// <item><description>60</description></item>
             /// </list>
             /// <para>Unit: seconds.</para>
             /// 
@@ -140,7 +135,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public int? CollectInterval { get; set; }
 
             /// <summary>
-            /// <para>The URL of the destination from which the CloudMonitor agent collects host monitoring data.</para>
+            /// <para>The endpoint from which the CloudMonitor agent collects host monitoring data.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://localhost">http://localhost</a></para>
@@ -150,7 +145,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CollectTargetEndpoint { get; set; }
 
             /// <summary>
-            /// <para>The relative path from which the CloudMonitor agent collects monitoring data.</para>
+            /// <para>The relative path used by the CloudMonitor agent for data collection.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/metrics</para>
@@ -160,7 +155,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CollectTargetPath { get; set; }
 
             /// <summary>
-            /// <para>The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.</para>
+            /// <para>The type of the collection target, such as Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nginx</para>
@@ -170,16 +165,12 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CollectTargetType { get; set; }
 
             /// <summary>
-            /// <para>The timeout period during which the CloudMonitor agent collects host monitoring data. Valid values:</para>
+            /// <para>The timeout period for the CloudMonitor agent to collect host monitoring data. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0</para>
-            /// </description></item>
-            /// <item><description><para>15</para>
-            /// </description></item>
-            /// <item><description><para>30</para>
-            /// </description></item>
-            /// <item><description><para>60</para>
-            /// </description></item>
+            /// <item><description>0</description></item>
+            /// <item><description>15</description></item>
+            /// <item><description>30</description></item>
+            /// <item><description>60</description></item>
             /// </list>
             /// <para>Unit: seconds.</para>
             /// 
@@ -191,7 +182,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public int? CollectTimout { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the metric import task was created.</para>
+            /// <para>The timestamp when the monitoring task was created.</para>
             /// <para>Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
@@ -202,7 +193,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the metric import task.</para>
+            /// <para>The description of the monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun</para>
@@ -232,7 +223,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string GroupId { get; set; }
 
             /// <summary>
-            /// <para>The instances where monitoring data is collected in batches.</para>
+            /// <para>The list of instances from which monitoring data is collected in batches.</para>
             /// </summary>
             [NameInMap("Instances")]
             [Validation(Required=false)]
@@ -247,7 +238,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string LogFilePath { get; set; }
 
             /// <summary>
-            /// <para>The method that is used to aggregate on-premises log data.</para>
+            /// <para>The calculation method for local log monitoring.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;metric&quot;: &quot;metric1&quot;,&quot;filters&quot;: [{&quot;column&quot;: &quot;filed2&quot;,&quot;type&quot;: &quot;include&quot;,&quot;values&quot;: [&quot;222222&quot;]}],&quot;groupBys&quot;: [{&quot;column&quot;: &quot;filed3&quot;,&quot;name&quot;: &quot;filed3&quot;}],&quot;calculates&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;name&quot;: &quot;avg&quot;,&quot;type&quot;: &quot;avg&quot;}]},{&quot;metric&quot;: &quot;metric2&quot;,&quot;filters&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;type&quot;: &quot;include&quot;,&quot;values&quot;: [&quot;11111&quot;]}],&quot;groupBys&quot;: [{&quot;column&quot;: &quot;filed2&quot;,&quot;name&quot;: &quot;filed2&quot;}],&quot;calculates&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;name&quot;: &quot;avg&quot;,&quot;type&quot;: &quot;avg&quot;}]}]</para>
@@ -257,7 +248,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string LogProcess { get; set; }
 
             /// <summary>
-            /// <para>The sample on-premises log.</para>
+            /// <para>The sample of local log data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;logContent&quot;:&quot;100.116.134.26 1119 - [13/Aug/2019:16:55:46 +0800] POST metrichub-cn-hongkong.aliyun.com /agent/metrics/putLines 200 0 &quot;-&quot; &quot;127.0.0.1:7001&quot; &quot;Go-http-client/1.1&quot; &quot;-&quot; &quot;-&quot; &quot;0a98a21a15656865460656276e&quot;&quot;,&quot;addData&quot;:{&quot;field1&quot;:[&quot;1119&quot;,&quot;1119&quot;],&quot;filed2&quot;:[&quot;POSTx&quot;,&quot;POST&quot;],&quot;filed3&quot;:[&quot;true&quot;,&quot;200&quot;]}}</para>
@@ -267,9 +258,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string LogSample { get; set; }
 
             /// <summary>
-            /// <para>The result that is returned after on-premises log data is split based on the specified matching mode.</para>
+            /// <para>The splitting results of binary log data based on different matching modes.</para>
             /// <remarks>
-            /// <para>The matching modes of on-premises log data include full regex mode, delimiter mode, and JSON mode.</para>
+            /// <para>The matching modes for binary log data include the full regex mode, delimiter mode, and JSON mode.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -280,27 +271,21 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string LogSplit { get; set; }
 
             /// <summary>
-            /// <para>The conditions that are used to match the instances in the application group.</para>
+            /// <para>The matching conditions for instances in the application group.</para>
             /// </summary>
             [NameInMap("MatchExpress")]
             [Validation(Required=false)]
             public List<DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress> MatchExpress { get; set; }
             public class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress : TeaModel {
                 /// <summary>
-                /// <para>The method that is used to match the instance name. Valid values:</para>
+                /// <para>The matching method for the instance name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>startWith: starts with a prefix</para>
-                /// </description></item>
-                /// <item><description><para>endWith: ends with a suffix</para>
-                /// </description></item>
-                /// <item><description><para>all: matches all</para>
-                /// </description></item>
-                /// <item><description><para>equals: equals</para>
-                /// </description></item>
-                /// <item><description><para>contains: contains</para>
-                /// </description></item>
-                /// <item><description><para>notContains: does not contain</para>
-                /// </description></item>
+                /// <item><description>startWith: prefix match.</description></item>
+                /// <item><description>endWith: suffix match.</description></item>
+                /// <item><description>all: matches all.</description></item>
+                /// <item><description>equals: exact match.</description></item>
+                /// <item><description>contains: includes.</description></item>
+                /// <item><description>notContains: does not include.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -311,7 +296,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Function { get; set; }
 
                 /// <summary>
-                /// <para>The instance name.</para>
+                /// <para>The name of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>name</para>
@@ -321,7 +306,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The keyword that corresponds to the instance name.</para>
+                /// <para>The value of the instance name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ECS_instance1</para>
@@ -333,12 +318,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The relationship between the conditions that are used to filter metric import tasks. Valid values:</para>
+            /// <para>The logical relationship between the instance filtering conditions of the monitoring task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>or</para>
-            /// </description></item>
-            /// <item><description><para>and</para>
-            /// </description></item>
+            /// <item><description>or: OR.</description></item>
+            /// <item><description>and: AND.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -361,10 +344,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             /// <summary>
             /// <para>The network type of the host. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>vpc</c></para>
-            /// </description></item>
-            /// <item><description><para><c>Internet</c></para>
-            /// </description></item>
+            /// <item><description>vpc: Virtual Private Cloud (VPC).</description></item>
+            /// <item><description>Internet: Internet.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -375,7 +356,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string NetworkType { get; set; }
 
             /// <summary>
-            /// <para>The configurations of the logs that are imported from Log Service.</para>
+            /// <para>The configuration information of Simple Log Service (SLS) log data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;express&quot;: [],&quot;filter&quot;: {&quot;filters&quot;: [{&quot;key&quot;: &quot;task_type&quot;,&quot;operator&quot;: &quot;=&quot;,&quot;value&quot;: &quot;1&quot;}]},&quot;groupby&quot;: [{&quot;alias&quot;: &quot;isp&quot;,&quot;key&quot;: &quot;isp&quot;,&quot;sqlKey&quot;: &quot;t.<c>isp</c>&quot;,&quot;valueKey&quot;: &quot;isp&quot;}],&quot;interval&quot;: 60,&quot;labels&quot;: [{&quot;name&quot;: &quot;<b>cms_app</b>&quot;,&quot;type&quot;: 0,&quot;value&quot;: &quot;sitemonitor&quot;}],&quot;statistics&quot;: [{&quot;alias&quot;: &quot;http_dns_time_avg&quot;,&quot;function&quot;: &quot;avg&quot;,&quot;key&quot;: &quot;http_dns_time&quot;}]}</para>
@@ -385,9 +366,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string SLSProcess { get; set; }
 
             /// <summary>
-            /// <para>The configurations of the logs that are imported from Log Service.</para>
+            /// <para>The SLS log configuration.</para>
             /// <remarks>
-            /// <para>This parameter is returned only if the <c>TaskType</c> parameter is set to <c>aliyun_sls</c>.</para>
+            /// <para>This parameter is returned only when TaskType is aliyun_sls.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("SLSProcessConfig")]
@@ -395,14 +376,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig SLSProcessConfig { get; set; }
             public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig : TeaModel {
                 /// <summary>
-                /// <para>The extended fields that indicate the results of basic operations that are performed on aggregation results.</para>
+                /// <para>The arithmetic operation result of the extended fields in the SLS log statistical results.</para>
                 /// </summary>
                 [NameInMap("Express")]
                 [Validation(Required=false)]
                 public List<DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigExpress> Express { get; set; }
                 public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigExpress : TeaModel {
                     /// <summary>
-                    /// <para>The alias of the extended field that indicates the result of basic operations that are performed on aggregation results.</para>
+                    /// <para>The alias of the arithmetic operation result of the extended fields in the SLS log statistical results.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SuccRate</para>
@@ -412,7 +393,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Alias { get; set; }
 
                     /// <summary>
-                    /// <para>The extended field that indicates the result of basic operations that are performed on aggregation results.</para>
+                    /// <para>The arithmetic operation result of the extended fields in the SLS log statistical results.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>success_count</para>
@@ -424,38 +405,36 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
-                /// <para>The conditions that are used to filter logs imported from Log Service.</para>
+                /// <para>The filtering conditions for parameters in SLS logs.</para>
                 /// </summary>
                 [NameInMap("Filter")]
                 [Validation(Required=false)]
                 public DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilter Filter { get; set; }
                 public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilter : TeaModel {
                     /// <summary>
-                    /// <para>The conditions that are used to filter logs imported from Log Service.</para>
+                    /// <para>The filtering conditions for parameters in SLS logs.</para>
                     /// </summary>
                     [NameInMap("Filters")]
                     [Validation(Required=false)]
                     public List<DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFilters> Filters { get; set; }
                     public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFilters : TeaModel {
                         /// <summary>
-                        /// <para>The method that is used to filter logs imported from Log Service. Valid values:</para>
+                        /// <para>The filtering method for the parameter value in SLS logs. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><para><c>contain</c>: contains</para>
+                        /// <item><description>contain: includes.</description></item>
+                        /// <item><description>notContain: does not include.</description></item>
+                        /// <item><description><remarks>
+                        /// <para>: greater than.</para>
+                        /// </remarks>
                         /// </description></item>
-                        /// <item><description><para><c>notContain</c>: does not contain</para>
+                        /// <item><description>&lt;: less than.</description></item>
+                        /// <item><description>=: equal to.</description></item>
+                        /// <item><description>!=: not equal to.</description></item>
+                        /// <item><description><remarks>
+                        /// <para>=: greater than or equal to.</para>
+                        /// </remarks>
                         /// </description></item>
-                        /// <item><description><para><c>&gt;</c>: greater than</para>
-                        /// </description></item>
-                        /// <item><description><para><c>&lt;</c>: less than</para>
-                        /// </description></item>
-                        /// <item><description><para><c>=</c>: equal to</para>
-                        /// </description></item>
-                        /// <item><description><para><c>! =</c>: not equal to</para>
-                        /// </description></item>
-                        /// <item><description><para><c>&gt;=</c>: greater than or equal to</para>
-                        /// </description></item>
-                        /// <item><description><para><c>&lt;=</c>: less than or equal to</para>
-                        /// </description></item>
+                        /// <item><description>&lt;=: less than or equal to.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -466,7 +445,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                         public string Operator { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the key that is used to filter logs imported from Log Service.</para>
+                        /// <para>The name of the parameter to be filtered in SLS logs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>host</para>
@@ -476,7 +455,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                         public string SLSKeyName { get; set; }
 
                         /// <summary>
-                        /// <para>The value of the key that is used to filter logs imported from Log Service.</para>
+                        /// <para>The filtering value of the parameter in SLS logs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>200</para>
@@ -488,12 +467,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     }
 
                     /// <summary>
-                    /// <para>The relationship between multiple filter conditions. Valid values:</para>
+                    /// <para>The logical relationship between multiple parameter filtering conditions. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>and (default): Logs are processed only if all filter conditions are met.</para>
-                    /// </description></item>
-                    /// <item><description><para>or: Logs are processed if one of the filter conditions is met.</para>
-                    /// </description></item>
+                    /// <item><description>and: Logs are processed only when all filtering conditions are met. This is the default value.</description></item>
+                    /// <item><description>or: Logs are processed when any filtering condition is met.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -506,14 +483,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
-                /// <para>The dimensions based on which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL.</para>
+                /// <para>Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL.</para>
                 /// </summary>
                 [NameInMap("GroupBy")]
                 [Validation(Required=false)]
                 public List<DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy> GroupBy { get; set; }
                 public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy : TeaModel {
                     /// <summary>
-                    /// <para>The alias of the aggregation result.</para>
+                    /// <para>The alias of the SLS log statistical result.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ApiResult</para>
@@ -523,7 +500,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Alias { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the key that is used to aggregate logs imported from Log Service.</para>
+                    /// <para>The name of the parameter for SLS log statistics.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>code</para>
@@ -535,14 +512,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
-                /// <para>The methods that are used to aggregate logs imported from Log Service.</para>
+                /// <para>The statistical method for SLS logs.</para>
                 /// </summary>
                 [NameInMap("Statistics")]
                 [Validation(Required=false)]
                 public List<DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics> Statistics { get; set; }
                 public class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics : TeaModel {
                     /// <summary>
-                    /// <para>The alias of the aggregation result.</para>
+                    /// <para>The alias of the SLS log statistical result.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>level_count</para>
@@ -552,30 +529,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Alias { get; set; }
 
                     /// <summary>
-                    /// <para>The function that is used to aggregate log data within a statistical period. Valid values:</para>
+                    /// <para>The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>count: counts the number.</para>
-                    /// </description></item>
-                    /// <item><description><para>sum: calculates the total value.</para>
-                    /// </description></item>
-                    /// <item><description><para>avg: calculates the average value.</para>
-                    /// </description></item>
-                    /// <item><description><para>max: calculates the maximum value.</para>
-                    /// </description></item>
-                    /// <item><description><para>min: calculates the minimum value.</para>
-                    /// </description></item>
-                    /// <item><description><para>value: collects samples within the statistical period.</para>
-                    /// </description></item>
-                    /// <item><description><para>countps: calculates the average number of the specified field per second by using the following formula: Counted number of the specified field/Total number of seconds within the statistical period.</para>
-                    /// </description></item>
-                    /// <item><description><para>sumps: calculates the average number of the specified field per second by using the following formula: Total value of the specified field/Total number of seconds within the statistical period.</para>
-                    /// </description></item>
-                    /// <item><description><para>distinct: counts the number of logs where the specified field appears within the statistical period.</para>
-                    /// </description></item>
-                    /// <item><description><para>distribution: counts the number of logs that meet a specified condition within the statistical period.</para>
-                    /// </description></item>
-                    /// <item><description><para>percentile: sorts the values of the specified field in ascending order, and then returns the value that is at the specified percentile within the statistical period. Example: P50.</para>
-                    /// </description></item>
+                    /// <item><description>count: counts the occurrences.</description></item>
+                    /// <item><description>sum: calculates the sum.</description></item>
+                    /// <item><description>avg: calculates the average value.</description></item>
+                    /// <item><description>max: calculates the maximum value.</description></item>
+                    /// <item><description>min: calculates the minimum value.</description></item>
+                    /// <item><description>value: samples data within the period.</description></item>
+                    /// <item><description>countps: calculates the average number of occurrences per second for a specified field within the statistical period.</description></item>
+                    /// <item><description>sumps: calculates the average sum per second for a specified field within the statistical period.</description></item>
+                    /// <item><description>distinct: counts the number of times a specified field appears after deduplication within the statistical period.</description></item>
+                    /// <item><description>distribution: calculates the number of times a field value falls within a specific range.</description></item>
+                    /// <item><description>percentile: calculates the percentile of a field value, such as P50.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -586,11 +552,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Function { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the function that is used to aggregate logs imported from Log Service.</para>
+                    /// <para>The statistical value of SLS logs.</para>
                     /// <list type="bullet">
-                    /// <item><description><para>If the <c>Function</c> parameter is set to <c>distribution</c>, this parameter indicates the lower limit of the statistical interval. For example, 200 indicates that the number of HTTP requests whose status code is 2XX is calculated.</para>
+                    /// <item><description><para>If Function is distribution, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.</para>
                     /// </description></item>
-                    /// <item><description><para>If the <c>Function</c> parameter is set to <c>percentile</c>, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.</para>
+                    /// <item><description><para>If Function is percentile, this parameter specifies the percentile of the statistical distribution. For example, 0.5 represents P50.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -602,9 +568,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Parameter1 { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the function that is used to aggregate logs imported from Log Service.</para>
+                    /// <para>The statistical value of SLS logs.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only if the <c>Function</c> parameter is set to <c>distribution</c>. This parameter indicates the upper limit of the statistical interval. For example, 299 indicates that the number of HTTP requests whose status code is 2XX is calculated.</para>
+                    /// <para>This parameter is required only when Function is distribution. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -615,7 +581,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                     public string Parameter2 { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the key that is used to aggregate logs imported from Log Service.</para>
+                    /// <para>The name of the parameter for SLS log statistics.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>name</para>
@@ -629,9 +595,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             }
 
             /// <summary>
-            /// <para>The ID of the member account.</para>
+            /// <para>The ID of the member.</para>
             /// <remarks>
-            /// <para>This parameter is displayed only when you call this operation by using a management account.</para>
+            /// <para>This parameter is returned only when you use a management account to call this operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -642,7 +608,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string TargetUserId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the metric import task.</para>
+            /// <para>The ID of the monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>36****</para>
@@ -652,7 +618,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The name of the metric import task.</para>
+            /// <para>The name of the monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun_task</para>
@@ -662,12 +628,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The type of the metric import task. Valid values:</para>
+            /// <para>The type of the monitoring task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>aliyun_fc: metric import tasks for Alibaba Cloud services</para>
-            /// </description></item>
-            /// <item><description><para>aliyun_sls: metrics for logs imported from Log Service</para>
-            /// </description></item>
+            /// <item><description>aliyun_fc: data import tasks for Alibaba Cloud services.</description></item>
+            /// <item><description>aliyun_sls: metrics for Simple Log Service (SLS) logs.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -678,7 +642,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The region where the host resides.</para>
+            /// <para>The region to which the host belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -688,12 +652,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string UploadRegion { get; set; }
 
             /// <summary>
-            /// <para>The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.</para>
+            /// <para>The configuration file of the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.</para>
             /// <list type="bullet">
-            /// <item><description><para>namespace: the namespace of the Alibaba Cloud service.</para>
-            /// </description></item>
-            /// <item><description><para>metric_list: the metrics of the Alibaba Cloud service.</para>
-            /// </description></item>
+            /// <item><description>namespace: the namespace of the Alibaba Cloud service.</description></item>
+            /// <item><description>metric_list: the metrics of the Alibaba Cloud service.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -706,7 +668,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

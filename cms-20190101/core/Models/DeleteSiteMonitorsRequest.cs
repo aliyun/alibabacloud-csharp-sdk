@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to delete alert rules when deleting tasks. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true (default): Deletes alert rules.</para>
+        /// <item><description><para>true (default): Deletes the alert rules.</para>
         /// </description></item>
-        /// <item><description><para>false: Does not delete alert rules.</para>
+        /// <item><description><para>false: Does not delete the alert rules.</para>
         /// </description></item>
         /// </list>
         /// 

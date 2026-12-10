@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The details of the node modification task result.</para>
+        /// <para>The task result details of the node modification.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

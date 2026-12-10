@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class PutHybridMonitorMetricDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code.</para>
         /// <remarks>
-        /// <para>A status code of 200 indicates a successful call.</para>
+        /// <para>200 indicates success.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The details of the invalid parameters.</para>
-        /// <para>If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.</para>
+        /// <para>If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.</para>
         /// </summary>
         [NameInMap("ErrorDetail")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5DB1CBCA-D14A-55FA-814F-B4DBD9735F68</para>

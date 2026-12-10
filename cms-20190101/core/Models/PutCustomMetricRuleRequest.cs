@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// </description></item>
         /// <item><description><para><c>&lt;</c></para>
         /// </description></item>
-        /// <item><description><para><c>!=</c>.</para>
+        /// <item><description><para><c>!=</c></para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ComparisonOperator { get; set; }
 
         /// <summary>
-        /// <para>The alert contact group. Separate multiple alert contact groups with commas (,).</para>
+        /// <para>The alert contact groups. Separate multiple alert contact groups with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ContactGroups { get; set; }
 
         /// <summary>
-        /// <para>The time range during which the alert rule is effective. Valid values: 00:00-23:59.</para>
+        /// <para>The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00-23:59</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EmailSubject { get; set; }
 
         /// <summary>
-        /// <para>The number of retries for the alert.</para>
+        /// <para>The number of alert retries.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,11 +92,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The severity level of the alert. Valid values:</para>
+        /// <para>The alert level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CRITICAL: critical.</description></item>
-        /// <item><description>WARN: warning.</description></item>
-        /// <item><description>INFO: information.</description></item>
+        /// <item><description>CRITICAL: critical</description></item>
+        /// <item><description>WARN: warning</description></item>
+        /// <item><description>INFO: info</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The name of the metric.</para>
         /// <remarks>
-        /// <para>For information about how to obtain the metric name, see <a href="https://help.aliyun.com/document_detail/115005.html">DescribeCustomMetricList</a>.</para>
+        /// <para>For more information about how to obtain the metric name, see <a href="https://help.aliyun.com/document_detail/115005.html">DescribeCustomMetricList</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. Default value: the original reporting period of the custom monitoring data.</para>
+        /// <para>The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. The default value is the original reporting period of the custom monitoring data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The custom monitoring data to which the alert rule applies. The value consists of the application group ID to which the custom monitoring data belongs and the dimensions of the metric.</para>
+        /// <para>The custom monitoring data to which the alert rule applies. The data consists of the ID of the application group to which the custom monitoring data belongs and the dimension to which the metric belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -167,9 +167,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The mute for period. Unit: seconds. Default value: 86400 (1 day).</para>
+        /// <para>The mute for. Unit: seconds. Default value: 86400 (1 day).</para>
         /// <remarks>
-        /// <para>If monitoring data continuously exceeds the alert rule threshold, only one alert notification is sent within each mute for period.</para>
+        /// <para>If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute for epoch.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Threshold { get; set; }
 
         /// <summary>
-        /// <para>The webhook URL that is called when an alert is triggered. A POST request is sent to this URL.</para>
+        /// <para>The webhook URL to which a POST request is sent when an alert is triggered.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.aliyun.com">https://www.aliyun.com</a></para>

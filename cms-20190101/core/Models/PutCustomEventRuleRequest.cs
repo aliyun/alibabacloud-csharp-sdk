@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class PutCustomEventRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The alert contact group. Separate multiple contact groups with commas (,).</para>
+        /// <para>The alert contact groups. Separate multiple alert contact groups with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ContactGroups { get; set; }
 
         /// <summary>
-        /// <para>The time period during which the alert rule is effective. Valid values: 00:00-23:59.</para>
+        /// <para>The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00-23:59</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EmailSubject { get; set; }
 
         /// <summary>
-        /// <para>The name of the custom event. For information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</para>
+        /// <para>The name of the custom event. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the application group. For information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</para>
+        /// <para>The ID of the application group. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</para>
         /// <remarks>
-        /// <para>A value of 0 indicates that the reported custom event does not belong to any application group.</para>
+        /// <para>0 indicates that the reported custom event does not belong to any application group.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -68,9 +68,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The alert level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CRITICAL</description></item>
-        /// <item><description>WARN</description></item>
-        /// <item><description>INFO</description></item>
+        /// <item><description>CRITICAL: critical.</description></item>
+        /// <item><description>WARN: warning.</description></item>
+        /// <item><description>INFO: information.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>The aggregation period of the monitoring data for the custom event. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.</para>
+        /// <para>The aggregation period of the event monitoring data for custom events. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The ID of the alert rule.</para>
         /// <remarks>
-        /// <para>If the alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.</para>
+        /// <para>If the specified alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Threshold { get; set; }
 
         /// <summary>
-        /// <para>The callback URL to which a POST request is sent when an alert is triggered.</para>
+        /// <para>The webhook URL to which a POST request is sent when an alert is triggered.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.aliyun.com">https://www.aliyun.com</a></para>

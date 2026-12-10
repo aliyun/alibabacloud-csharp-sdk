@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of attaching a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
+        /// <para>This topic provides an example to attach a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of attaching a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
+        /// <para>This topic provides an example to attach a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of attaching a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
+        /// <para>This topic provides an example to attach a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of attaching a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
+        /// <para>This topic provides an example to attach a tag to the application group <c>7301****</c>. The tag key is <c>key1</c> and the tag value is <c>value1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to apply the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
+        /// <para>This topic provides an example of applying the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to apply the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
+        /// <para>This topic provides an example of applying the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to apply the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
+        /// <para>This topic provides an example of applying the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -435,7 +435,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to apply the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
+        /// <para>This topic provides an example of applying the alert template <c>700****</c> to the application group <c>123456</c>. The ID of the generated alert rule is <c>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</c>, and the name is <c>test123</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -599,9 +599,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</para>
+        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <c>Cursor</c>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</para>
+        /// <para>This topic provides an example on how to export the monitoring data of the <c>cpu_idle</c> metric for the <c>acs_ecs_dashboard</c> Alibaba Cloud service by using an initial <c>Cursor</c>. A maximum of 1,000 data records are returned each time.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -671,9 +671,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</para>
+        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <c>Cursor</c>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</para>
+        /// <para>This topic provides an example on how to export the monitoring data of the <c>cpu_idle</c> metric for the <c>acs_ecs_dashboard</c> Alibaba Cloud service by using an initial <c>Cursor</c>. A maximum of 1,000 data records are returned each time.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -743,9 +743,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</para>
+        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <c>Cursor</c>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</para>
+        /// <para>This topic provides an example on how to export the monitoring data of the <c>cpu_idle</c> metric for the <c>acs_ecs_dashboard</c> Alibaba Cloud service by using an initial <c>Cursor</c>. A maximum of 1,000 data records are returned each time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -769,9 +769,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</para>
+        /// <para>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <c>Cursor</c>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</para>
+        /// <para>This topic provides an example on how to export the monitoring data of the <c>cpu_idle</c> metric for the <c>acs_ecs_dashboard</c> Alibaba Cloud service by using an initial <c>Cursor</c>. A maximum of 1,000 data records are returned each time.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -789,13 +789,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically creates an application group based on tags.</para>
+        /// <para>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-        /// This topic provides an example of automatically creating an application group for resources attached with the <c>ecs_instance</c> tag key. The alert contact group for the application group is <c>ECS_Group</c>.</para>
+        /// <para>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+        /// This topic provides an example of automatically creating an application group for resources that are attached with the <c>ecs_instance</c> tag key. The alert contact group of the application group is <c>ECS_Group</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -873,13 +873,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically creates an application group based on tags.</para>
+        /// <para>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-        /// This topic provides an example of automatically creating an application group for resources attached with the <c>ecs_instance</c> tag key. The alert contact group for the application group is <c>ECS_Group</c>.</para>
+        /// <para>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+        /// This topic provides an example of automatically creating an application group for resources that are attached with the <c>ecs_instance</c> tag key. The alert contact group of the application group is <c>ECS_Group</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -957,13 +957,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically creates an application group based on tags.</para>
+        /// <para>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-        /// This topic provides an example of automatically creating an application group for resources attached with the <c>ecs_instance</c> tag key. The alert contact group for the application group is <c>ECS_Group</c>.</para>
+        /// <para>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+        /// This topic provides an example of automatically creating an application group for resources that are attached with the <c>ecs_instance</c> tag key. The alert contact group of the application group is <c>ECS_Group</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -981,13 +981,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Automatically creates an application group based on tags.</para>
+        /// <para>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-        /// This topic provides an example of automatically creating an application group for resources attached with the <c>ecs_instance</c> tag key. The alert contact group for the application group is <c>ECS_Group</c>.</para>
+        /// <para>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+        /// This topic provides an example of automatically creating an application group for resources that are attached with the <c>ecs_instance</c> tag key. The alert contact group of the application group is <c>ECS_Group</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1153,7 +1153,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a group process monitoring task.</para>
+        /// <para>Creates a group process monitoring configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1211,7 +1211,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a group process monitoring task.</para>
+        /// <para>Creates a group process monitoring configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1269,7 +1269,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a group process monitoring task.</para>
+        /// <para>Creates a group process monitoring configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1287,7 +1287,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a group process monitoring task.</para>
+        /// <para>Creates a group process monitoring configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1310,7 +1310,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</para>
+        /// <para>This topic provides an example of creating an availability monitoring task named <c>task1</c> with the <c>HTTP</c> probe type in the application group <c>123456</c>. Alert notifications are sent to you by email and DingTalk chatbot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1389,7 +1389,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</para>
+        /// <para>This topic provides an example of creating an availability monitoring task named <c>task1</c> with the <c>HTTP</c> probe type in the application group <c>123456</c>. Alert notifications are sent to you by email and DingTalk chatbot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1468,7 +1468,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</para>
+        /// <para>This topic provides an example of creating an availability monitoring task named <c>task1</c> with the <c>HTTP</c> probe type in the application group <c>123456</c>. Alert notifications are sent to you by email and DingTalk chatbot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1491,7 +1491,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</para>
+        /// <para>This topic provides an example of creating an availability monitoring task named <c>task1</c> with the <c>HTTP</c> probe type in the application group <c>123456</c>. Alert notifications are sent to you by email and DingTalk chatbot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1509,7 +1509,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a metric namespace.</para>
+        /// <para>Creates a metric repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1517,7 +1517,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Before you begin</h2>
         /// <para>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example of creating a metric namespace named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric namespace is created.</para>
+        /// <para>This topic provides an example of creating a metric repository named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric repository was created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1575,7 +1575,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a metric namespace.</para>
+        /// <para>Creates a metric repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1583,7 +1583,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Before you begin</h2>
         /// <para>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example of creating a metric namespace named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric namespace is created.</para>
+        /// <para>This topic provides an example of creating a metric repository named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric repository was created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1641,7 +1641,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a metric namespace.</para>
+        /// <para>Creates a metric repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1649,7 +1649,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Before you begin</h2>
         /// <para>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example of creating a metric namespace named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric namespace is created.</para>
+        /// <para>This topic provides an example of creating a metric repository named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric repository was created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1667,7 +1667,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a metric namespace.</para>
+        /// <para>Creates a metric repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1675,7 +1675,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Before you begin</h2>
         /// <para>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example of creating a metric namespace named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric namespace is created.</para>
+        /// <para>This topic provides an example of creating a metric repository named <c>aliyun</c> with a data storage duration of <c>cms.s1.3xlarge</c>. The response indicates that the metric repository was created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1701,7 +1701,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Before you begin</h3>
         /// <para>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response shows that the Logstore group is created.</para>
+        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response indicates that the Logstore group is created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1759,7 +1759,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Before you begin</h3>
         /// <para>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response shows that the Logstore group is created.</para>
+        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response indicates that the Logstore group is created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1817,7 +1817,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Before you begin</h3>
         /// <para>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response shows that the Logstore group is created.</para>
+        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response indicates that the Logstore group is created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1843,7 +1843,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Before you begin</h3>
         /// <para>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response shows that the Logstore group is created.</para>
+        /// <para>This topic provides an example of creating a Logstore group named <c>Logstore_test</c>. The region is <c>cn-hangzhou</c>, the project is <c>aliyun-project</c>, and the Logstore is <c>Logstore-ECS</c>. The response indicates that the Logstore group is created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1861,7 +1861,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
+        /// <para>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1869,9 +1869,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</description></item>
-        /// <item><description>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
-        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</description></item>
-        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</description></item>
+        /// <item><description>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
+        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</description></item>
+        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1962,7 +1962,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
+        /// <para>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1970,9 +1970,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</description></item>
-        /// <item><description>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
-        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</description></item>
-        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</description></item>
+        /// <item><description>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
+        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</description></item>
+        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2063,7 +2063,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
+        /// <para>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2071,9 +2071,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</description></item>
-        /// <item><description>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
-        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</description></item>
-        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</description></item>
+        /// <item><description>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
+        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</description></item>
+        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2092,7 +2092,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
+        /// <para>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2100,9 +2100,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</description></item>
-        /// <item><description>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
-        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</description></item>
-        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</description></item>
+        /// <item><description>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</description></item>
+        /// <item><description>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</description></item>
+        /// <item><description>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2127,7 +2127,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-        /// This topic provides an example on how to create a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
+        /// This topic provides an example of creating a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2199,7 +2199,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-        /// This topic provides an example on how to create a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
+        /// This topic provides an example of creating a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2271,7 +2271,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-        /// This topic provides an example on how to create a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
+        /// This topic provides an example of creating a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2295,7 +2295,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-        /// This topic provides an example on how to create a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
+        /// This topic provides an example of creating a one-time detection task. The name of the detection task is <c>task1</c>, the detection address is <c>http://www.aliyun.com</c>, the detection type is <c>HTTP</c>, and the number of detection points is <c>1</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2320,8 +2320,8 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <description>
         /// <h3>Background information</h3>
         /// <list type="bullet">
-        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
-        /// <item><description>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
+        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
+        /// <item><description>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2407,8 +2407,8 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <description>
         /// <h3>Background information</h3>
         /// <list type="bullet">
-        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
-        /// <item><description>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
+        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
+        /// <item><description>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2494,8 +2494,8 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <description>
         /// <h3>Background information</h3>
         /// <list type="bullet">
-        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
-        /// <item><description>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
+        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
+        /// <item><description>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2521,8 +2521,8 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <description>
         /// <h3>Background information</h3>
         /// <list type="bullet">
-        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
-        /// <item><description>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
+        /// <item><description>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</description></item>
+        /// <item><description>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2541,7 +2541,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</para>
+        /// <para>Creates a resource associated with an alert rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2591,7 +2591,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</para>
+        /// <para>Creates a resource associated with an alert rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2641,7 +2641,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</para>
+        /// <para>Creates a resource associated with an alert rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2659,7 +2659,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</para>
+        /// <para>Creates a resource associated with an alert rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2813,7 +2813,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates process monitoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2863,7 +2863,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates process monitoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2913,7 +2913,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates process monitoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2931,7 +2931,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates process monitoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3113,7 +3113,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application group by using a resource group.</para>
+        /// <para>Creates an application group based on a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3180,7 +3180,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application group by using a resource group.</para>
+        /// <para>Creates an application group based on a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3247,7 +3247,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application group by using a resource group.</para>
+        /// <para>Creates an application group based on a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3270,7 +3270,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application group by using a resource group.</para>
+        /// <para>Creates an application group based on a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3293,13 +3293,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds specified resources to a specified application group.</para>
+        /// <para>Adds the specified resources to the specified application group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-        /// This topic provides an example to show how to add a cloud server (ECS) instance in the <c>cn-hangzhou</c> region (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) to the application group <c>3607****</c>.</para>
+        /// This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) in the <c>cn-hangzhou</c> region to the application group <c>3607****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3353,13 +3353,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds specified resources to a specified application group.</para>
+        /// <para>Adds the specified resources to the specified application group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-        /// This topic provides an example to show how to add a cloud server (ECS) instance in the <c>cn-hangzhou</c> region (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) to the application group <c>3607****</c>.</para>
+        /// This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) in the <c>cn-hangzhou</c> region to the application group <c>3607****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3413,13 +3413,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds specified resources to a specified application group.</para>
+        /// <para>Adds the specified resources to the specified application group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-        /// This topic provides an example to show how to add a cloud server (ECS) instance in the <c>cn-hangzhou</c> region (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) to the application group <c>3607****</c>.</para>
+        /// This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) in the <c>cn-hangzhou</c> region to the application group <c>3607****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3437,13 +3437,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds specified resources to a specified application group.</para>
+        /// <para>Adds the specified resources to the specified application group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-        /// This topic provides an example to show how to add a cloud server (ECS) instance in the <c>cn-hangzhou</c> region (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) to the application group <c>3607****</c>.</para>
+        /// This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <c>i-2ze26xj5wwy12****</c>, instance name: <c>test-instance-ecs</c>) in the <c>cn-hangzhou</c> region to the application group <c>3607****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3625,7 +3625,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates a process monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3675,7 +3675,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates a process monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3725,7 +3725,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates a process monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3743,7 +3743,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to monitor a process.</para>
+        /// <para>Creates a process monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3981,7 +3981,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</para>
+        /// <para>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3991,7 +3991,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Background information</h3>
         /// <para>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example to define the export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response displays the <c>Cursor</c> information.</para>
+        /// <para>This topic provides an example to define the data export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response shows the <c>Cursor</c> information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4059,7 +4059,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</para>
+        /// <para>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4069,7 +4069,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Background information</h3>
         /// <para>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example to define the export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response displays the <c>Cursor</c> information.</para>
+        /// <para>This topic provides an example to define the data export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response shows the <c>Cursor</c> information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4137,7 +4137,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</para>
+        /// <para>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4147,7 +4147,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Background information</h3>
         /// <para>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example to define the export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response displays the <c>Cursor</c> information.</para>
+        /// <para>This topic provides an example to define the data export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response shows the <c>Cursor</c> information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4165,7 +4165,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</para>
+        /// <para>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4175,7 +4175,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <h3>Background information</h3>
         /// <para>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</para>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example to define the export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response displays the <c>Cursor</c> information.</para>
+        /// <para>This topic provides an example to define the data export scope for the <c>cpu_idle</c> metric of the <c>acs_ecs_dashboard</c> cloud service at a 60-second interval from <c>1641627000000</c> (2022-01-08 15:30:00) to <c>1641645000000</c> (2022-01-08 20:30:00). The response shows the <c>Cursor</c> information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7233,12 +7233,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</para>
+        /// <para>Deletes a specified process monitoring task on a specified host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <c>InstanceId</c> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7288,12 +7288,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</para>
+        /// <para>Deletes a specified process monitoring task on a specified host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <c>InstanceId</c> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7343,12 +7343,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</para>
+        /// <para>Deletes a specified process monitoring task on a specified host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <c>InstanceId</c> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7366,12 +7366,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</para>
+        /// <para>Deletes a specified process monitoring task on a specified host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <c>InstanceId</c> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7394,7 +7394,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan information. If the available quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7445,7 +7445,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan information. If the available quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7496,7 +7496,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan information. If the available quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7519,7 +7519,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <c>TaskId</c>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <c>ResourceQuota.SiteMonitorTask</c> 的配额和使用量，以及 <c>SuitInfo</c> 套餐信息；没有可用创建配额时先调整套餐或配额。</para>
+        /// <para>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan information. If the available quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7909,13 +7909,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of alert history.</para>
+        /// <para>Queries the alert history statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can only query the statistics of alert history within the last year.
-        /// This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of Alibaba Cloud services.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of cloud services.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8025,13 +8025,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of alert history.</para>
+        /// <para>Queries the alert history statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can only query the statistics of alert history within the last year.
-        /// This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of Alibaba Cloud services.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of cloud services.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8141,13 +8141,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of alert history.</para>
+        /// <para>Queries the alert history statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can only query the statistics of alert history within the last year.
-        /// This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of Alibaba Cloud services.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of cloud services.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8165,13 +8165,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of alert history.</para>
+        /// <para>Queries the alert history statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can only query the statistics of alert history within the last year.
-        /// This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of Alibaba Cloud services.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <c>product</c> dimension of cloud services.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8194,7 +8194,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <c>product</c> dimension of cloud services.</para>
+        /// <para>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <c>product</c> dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8309,7 +8309,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <c>product</c> dimension of cloud services.</para>
+        /// <para>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <c>product</c> dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8424,7 +8424,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <c>product</c> dimension of cloud services.</para>
+        /// <para>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <c>product</c> dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8447,7 +8447,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <c>product</c> dimension of cloud services.</para>
+        /// <para>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <c>product</c> dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8465,13 +8465,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert history by calling the DescribeAlertLogList operation.</para>
+        /// <para>Queries the alert history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can query the alert history only within the last year.
-        /// This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <c>product</c> dimension.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <c>product</c> dimension of the Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8581,13 +8581,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert history by calling the DescribeAlertLogList operation.</para>
+        /// <para>Queries the alert history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can query the alert history only within the last year.
-        /// This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <c>product</c> dimension.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <c>product</c> dimension of the Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8697,13 +8697,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert history by calling the DescribeAlertLogList operation.</para>
+        /// <para>Queries the alert history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can query the alert history only within the last year.
-        /// This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <c>product</c> dimension.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <c>product</c> dimension of the Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8721,13 +8721,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert history by calling the DescribeAlertLogList operation.</para>
+        /// <para>Queries the alert history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation can query the alert history only within the last year.
-        /// This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <c>product</c> dimension.</para>
+        /// <para>This operation queries only the alert history within the last year.
+        /// This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <c>product</c> dimension of the Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8745,14 +8745,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources that are triggering alerts for a specified alert rule.</para>
+        /// <para>Queries the resources that are triggering alerts for a specified alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to set a threshold-based alert rule for the metric <c>cpu_total</c> of the Elastic Compute Service (ECS) instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example of configuring a threshold-based alert rule for the <c>cpu_total</c> metric of the instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace of Elastic Compute Service (ECS). The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the number of alert retries is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8791,14 +8791,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources that are triggering alerts for a specified alert rule.</para>
+        /// <para>Queries the resources that are triggering alerts for a specified alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to set a threshold-based alert rule for the metric <c>cpu_total</c> of the Elastic Compute Service (ECS) instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example of configuring a threshold-based alert rule for the <c>cpu_total</c> metric of the instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace of Elastic Compute Service (ECS). The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the number of alert retries is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8837,14 +8837,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources that are triggering alerts for a specified alert rule.</para>
+        /// <para>Queries the resources that are triggering alerts for a specified alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to set a threshold-based alert rule for the metric <c>cpu_total</c> of the Elastic Compute Service (ECS) instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example of configuring a threshold-based alert rule for the <c>cpu_total</c> metric of the instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace of Elastic Compute Service (ECS). The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the number of alert retries is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8863,14 +8863,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of resources that are triggering alerts for a specified alert rule.</para>
+        /// <para>Queries the resources that are triggering alerts for a specified alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example to show how to set a threshold-based alert rule for the metric <c>cpu_total</c> of the Elastic Compute Service (ECS) instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example of configuring a threshold-based alert rule for the <c>cpu_total</c> metric of the instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace of Elastic Compute Service (ECS). The alert contact group is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the number of alert retries is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8889,7 +8889,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</para>
+        /// <para>Queries alert contact groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8935,7 +8935,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</para>
+        /// <para>Queries alert contact groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8981,7 +8981,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</para>
+        /// <para>Queries alert contact groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8999,7 +8999,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</para>
+        /// <para>Queries alert contact groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9017,7 +9017,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeContactList operation to query a list of alert contacts.</para>
+        /// <para>Queries alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9075,7 +9075,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeContactList operation to query a list of alert contacts.</para>
+        /// <para>Queries alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9133,7 +9133,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeContactList operation to query a list of alert contacts.</para>
+        /// <para>Queries alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9151,7 +9151,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeContactList operation to query a list of alert contacts.</para>
+        /// <para>Queries alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9465,13 +9465,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred within a period of time.</para>
+        /// <para>Queries the statistics of custom events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This operation queries the number of times that a custom event occurred for each service.</para>
+        /// <para>This API operation counts the number of custom events for each Alibaba Cloud service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9534,13 +9534,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred within a period of time.</para>
+        /// <para>Queries the statistics of custom events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This operation queries the number of times that a custom event occurred for each service.</para>
+        /// <para>This API operation counts the number of custom events for each Alibaba Cloud service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9603,13 +9603,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred within a period of time.</para>
+        /// <para>Queries the statistics of custom events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This operation queries the number of times that a custom event occurred for each service.</para>
+        /// <para>This API operation counts the number of custom events for each Alibaba Cloud service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9628,13 +9628,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred within a period of time.</para>
+        /// <para>Queries the statistics of custom events.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>This operation queries the number of times that a custom event occurred for each service.</para>
+        /// <para>This API operation counts the number of custom events for each Alibaba Cloud service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9653,7 +9653,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred during each interval within a period of time.</para>
+        /// <para>Queries the time-segmented count distribution of custom reported events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9719,7 +9719,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred during each interval within a period of time.</para>
+        /// <para>Queries the time-segmented count distribution of custom reported events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9785,7 +9785,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred during each interval within a period of time.</para>
+        /// <para>Queries the time-segmented count distribution of custom reported events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9803,7 +9803,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that a custom event occurred during each interval within a period of time.</para>
+        /// <para>Queries the time-segmented count distribution of custom reported events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10009,12 +10009,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</para>
+        /// <para>Queries the list of dynamic tag rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the rules for the tag key <c>tagkey1</c>. The response shows that two rules are returned. The rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
+        /// <para>This topic provides an example of querying the rule list for the tag key <c>tagkey1</c>. The response shows that two rules exist, and their rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10076,12 +10076,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</para>
+        /// <para>Queries the list of dynamic tag rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the rules for the tag key <c>tagkey1</c>. The response shows that two rules are returned. The rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
+        /// <para>This topic provides an example of querying the rule list for the tag key <c>tagkey1</c>. The response shows that two rules exist, and their rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10143,12 +10143,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</para>
+        /// <para>Queries the list of dynamic tag rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the rules for the tag key <c>tagkey1</c>. The response shows that two rules are returned. The rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
+        /// <para>This topic provides an example of querying the rule list for the tag key <c>tagkey1</c>. The response shows that two rules exist, and their rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10166,12 +10166,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</para>
+        /// <para>Queries the list of dynamic tag rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the rules for the tag key <c>tagkey1</c>. The response shows that two rules are returned. The rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
+        /// <para>This topic provides an example of querying the rule list for the tag key <c>tagkey1</c>. The response shows that two rules exist, and their rule IDs are <c>1536df65-a719-429d-8813-73cc40d7****</c> and <c>56e8cebb-b3d7-4a91-9880-78a8c84f****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10785,8 +10785,13 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Queries the list of data export rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeExporterRuleListRequest
@@ -10837,8 +10842,13 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Queries the list of data export rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeExporterRuleListRequest
@@ -10889,8 +10899,13 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Queries the list of data export rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeExporterRuleListRequest
@@ -10913,8 +10928,13 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporterrule</para>
+        /// <para>Queries the list of data export rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeExporterRuleListRequest
@@ -11805,12 +11825,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric import tasks.</para>
+        /// <para>Queries the list of data import tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <c>aliyun_task</c>.</para>
+        /// <para>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11884,12 +11904,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric import tasks.</para>
+        /// <para>Queries the list of data import tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <c>aliyun_task</c>.</para>
+        /// <para>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11963,12 +11983,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric import tasks.</para>
+        /// <para>Queries the list of data import tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <c>aliyun_task</c>.</para>
+        /// <para>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11986,12 +12006,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric import tasks.</para>
+        /// <para>Queries the list of data import tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <c>aliyun_task</c>.</para>
+        /// <para>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12522,23 +12542,23 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Before you begin</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</description></item>
-        /// <item><description>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
-        /// <para>When you invoke an API operation, if the response contains <c>Throttling.User</c> or <c>Request was denied due to user flow control</c>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</para>
+        /// <item><description>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</description></item>
+        /// <item><description>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
+        /// <para>If the <c>Throttling.User</c> or <c>Request was denied due to user flow control</c> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>Notes</h3>
-        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</para>
+        /// <h3>Precautions</h3>
+        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</para>
         /// <list type="bullet">
         /// <item><description>If <c>Period</c> is less than 60 seconds, the storage duration is 7 days.</description></item>
-        /// <item><description>If <c>Period</c> is equal to 60 seconds, the storage duration is 31 days.</description></item>
+        /// <item><description>If <c>Period</c> is 60 seconds, the storage duration is 31 days.</description></item>
         /// <item><description>If <c>Period</c> is greater than or equal to 300 seconds, the storage duration is 91 days.</description></item>
         /// </list>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the latest monitoring data of the <c>CPUUtilization</c> metric for the cloud service <c>acs_ecs_dashboard</c>. The response shows that for instance <c>i-abcdefgh12****</c> under account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the latest monitoring data of the <c>CPUUtilization</c> metric for the <c>acs_ecs_dashboard</c> cloud service. The response shows that for the instance <c>i-abcdefgh12****</c> under the account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12617,23 +12637,23 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Before you begin</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</description></item>
-        /// <item><description>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
-        /// <para>When you invoke an API operation, if the response contains <c>Throttling.User</c> or <c>Request was denied due to user flow control</c>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</para>
+        /// <item><description>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</description></item>
+        /// <item><description>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
+        /// <para>If the <c>Throttling.User</c> or <c>Request was denied due to user flow control</c> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>Notes</h3>
-        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</para>
+        /// <h3>Precautions</h3>
+        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</para>
         /// <list type="bullet">
         /// <item><description>If <c>Period</c> is less than 60 seconds, the storage duration is 7 days.</description></item>
-        /// <item><description>If <c>Period</c> is equal to 60 seconds, the storage duration is 31 days.</description></item>
+        /// <item><description>If <c>Period</c> is 60 seconds, the storage duration is 31 days.</description></item>
         /// <item><description>If <c>Period</c> is greater than or equal to 300 seconds, the storage duration is 91 days.</description></item>
         /// </list>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the latest monitoring data of the <c>CPUUtilization</c> metric for the cloud service <c>acs_ecs_dashboard</c>. The response shows that for instance <c>i-abcdefgh12****</c> under account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the latest monitoring data of the <c>CPUUtilization</c> metric for the <c>acs_ecs_dashboard</c> cloud service. The response shows that for the instance <c>i-abcdefgh12****</c> under the account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12712,23 +12732,23 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Before you begin</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</description></item>
-        /// <item><description>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
-        /// <para>When you invoke an API operation, if the response contains <c>Throttling.User</c> or <c>Request was denied due to user flow control</c>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</para>
+        /// <item><description>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</description></item>
+        /// <item><description>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
+        /// <para>If the <c>Throttling.User</c> or <c>Request was denied due to user flow control</c> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>Notes</h3>
-        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</para>
+        /// <h3>Precautions</h3>
+        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</para>
         /// <list type="bullet">
         /// <item><description>If <c>Period</c> is less than 60 seconds, the storage duration is 7 days.</description></item>
-        /// <item><description>If <c>Period</c> is equal to 60 seconds, the storage duration is 31 days.</description></item>
+        /// <item><description>If <c>Period</c> is 60 seconds, the storage duration is 31 days.</description></item>
         /// <item><description>If <c>Period</c> is greater than or equal to 300 seconds, the storage duration is 91 days.</description></item>
         /// </list>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the latest monitoring data of the <c>CPUUtilization</c> metric for the cloud service <c>acs_ecs_dashboard</c>. The response shows that for instance <c>i-abcdefgh12****</c> under account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the latest monitoring data of the <c>CPUUtilization</c> metric for the <c>acs_ecs_dashboard</c> cloud service. The response shows that for the instance <c>i-abcdefgh12****</c> under the account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12751,23 +12771,23 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Before you begin</h3>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</description></item>
-        /// <item><description>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
-        /// <para>When you invoke an API operation, if the response contains <c>Throttling.User</c> or <c>Request was denied due to user flow control</c>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</para>
+        /// <item><description>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</description></item>
+        /// <item><description>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<remarks>
+        /// <para>If the <c>Throttling.User</c> or <c>Request was denied due to user flow control</c> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>Notes</h3>
-        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</para>
+        /// <h3>Precautions</h3>
+        /// <para>The storage duration of cloud service monitoring data depends on the <c>Period</c> (statistical period). A larger <c>Period</c> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</para>
         /// <list type="bullet">
         /// <item><description>If <c>Period</c> is less than 60 seconds, the storage duration is 7 days.</description></item>
-        /// <item><description>If <c>Period</c> is equal to 60 seconds, the storage duration is 31 days.</description></item>
+        /// <item><description>If <c>Period</c> is 60 seconds, the storage duration is 31 days.</description></item>
         /// <item><description>If <c>Period</c> is greater than or equal to 300 seconds, the storage duration is 91 days.</description></item>
         /// </list>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the latest monitoring data of the <c>CPUUtilization</c> metric for the cloud service <c>acs_ecs_dashboard</c>. The response shows that for instance <c>i-abcdefgh12****</c> under account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the latest monitoring data of the <c>CPUUtilization</c> metric for the <c>acs_ecs_dashboard</c> cloud service. The response shows that for the instance <c>i-abcdefgh12****</c> under the account <c>123456789876****</c>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13053,12 +13073,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metrics that are supported in CloudMonitor.</para>
+        /// <para>Queries the details of metrics available in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</para>
+        /// <para>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13116,12 +13136,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metrics that are supported in CloudMonitor.</para>
+        /// <para>Queries the details of metrics available in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</para>
+        /// <para>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13179,12 +13199,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metrics that are supported in CloudMonitor.</para>
+        /// <para>Queries the details of metrics available in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</para>
+        /// <para>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13202,12 +13222,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metrics that are supported in CloudMonitor.</para>
+        /// <para>Queries the details of metrics available in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</para>
+        /// <para>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15449,7 +15469,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quotas of various CloudMonitor resources.</para>
+        /// <para>Queries the quotas of various resources in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15491,7 +15511,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quotas of various CloudMonitor resources.</para>
+        /// <para>Queries the quotas of various resources in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15533,7 +15553,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quotas of various CloudMonitor resources.</para>
+        /// <para>Queries the quotas of various resources in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15551,7 +15571,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the quotas of various CloudMonitor resources.</para>
+        /// <para>Queries the quotas of various resources in CloudMonitor.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15673,7 +15693,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the CloudMonitor agent.</para>
+        /// <para>Queries the configuration information of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15707,7 +15727,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the CloudMonitor agent.</para>
+        /// <para>Queries the configuration information of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15741,7 +15761,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the CloudMonitor agent.</para>
+        /// <para>Queries the configuration information of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15759,7 +15779,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of the CloudMonitor agent.</para>
+        /// <para>Queries the configuration information of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16121,7 +16141,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</para>
+        /// <para>Queries the status of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16172,7 +16192,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</para>
+        /// <para>Queries the status of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16223,7 +16243,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</para>
+        /// <para>Queries the status of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16246,7 +16266,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</para>
+        /// <para>Queries the status of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16758,7 +16778,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the name of the site monitoring task is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
+        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the task name is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16809,7 +16829,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the name of the site monitoring task is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
+        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the task name is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16860,7 +16880,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the name of the site monitoring task is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
+        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the task name is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16883,7 +16903,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the name of the site monitoring task is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
+        /// <para>This topic provides an example of querying the details of the site monitoring task <c>cc641dff-c19d-45f3-ad0a-818a0c4f****</c>. The response shows that the task name is <c>test123</c>, the probe address is <c>https://aliyun.com</c>, and the carrier is <c>Alibaba</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16901,7 +16921,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the fine-grained monitoring data of a site monitoring task.</para>
+        /// <para>Queries the fine-grained monitoring data of a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16971,7 +16991,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the fine-grained monitoring data of a site monitoring task.</para>
+        /// <para>Queries the fine-grained monitoring data of a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17041,7 +17061,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the fine-grained monitoring data of a site monitoring task.</para>
+        /// <para>Queries the fine-grained monitoring data of a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17059,7 +17079,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the fine-grained monitoring data of a site monitoring task.</para>
+        /// <para>Queries the fine-grained monitoring data of a task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17773,12 +17793,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</para>
+        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the average statistics of the <c>Availability</c> metric in the site monitoring task whose ID is <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The returned result shows that the availability is <c>100</c>.</para>
+        /// <para>This topic provides an example to query the average statistics of the <c>Availability</c> (availability) metric in the site monitoring task <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The response shows that the availability is <c>100</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17832,12 +17852,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</para>
+        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the average statistics of the <c>Availability</c> metric in the site monitoring task whose ID is <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The returned result shows that the availability is <c>100</c>.</para>
+        /// <para>This topic provides an example to query the average statistics of the <c>Availability</c> (availability) metric in the site monitoring task <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The response shows that the availability is <c>100</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17891,12 +17911,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</para>
+        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the average statistics of the <c>Availability</c> metric in the site monitoring task whose ID is <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The returned result shows that the availability is <c>100</c>.</para>
+        /// <para>This topic provides an example to query the average statistics of the <c>Availability</c> (availability) metric in the site monitoring task <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The response shows that the availability is <c>100</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17914,12 +17934,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</para>
+        /// <para>Queries the average statistics of a specified metric in a specified site monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the average statistics of the <c>Availability</c> metric in the site monitoring task whose ID is <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The returned result shows that the availability is <c>100</c>.</para>
+        /// <para>This topic provides an example to query the average statistics of the <c>Availability</c> (availability) metric in the site monitoring task <c>ef4cdc8b-9dc7-43e7-810e-f950e56c****</c>. The response shows that the availability is <c>100</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18339,9 +18359,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Background information</h3>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</para>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<c>ECS</c>) under the current account. The response shows that a total of 3 events occurred.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</para>
+        /// <h3>Instructions</h3>
+        /// <para>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18421,9 +18441,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Background information</h3>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</para>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<c>ECS</c>) under the current account. The response shows that a total of 3 events occurred.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</para>
+        /// <h3>Instructions</h3>
+        /// <para>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18503,9 +18523,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Background information</h3>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</para>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<c>ECS</c>) under the current account. The response shows that a total of 3 events occurred.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</para>
+        /// <h3>Instructions</h3>
+        /// <para>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18529,9 +18549,9 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Background information</h3>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</para>
-        /// <h3>Operation description</h3>
-        /// <para>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<c>ECS</c>) under the current account. The response shows that a total of 3 events occurred.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</para>
+        /// <h3>Instructions</h3>
+        /// <para>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18549,7 +18569,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times a system event occurred during each interval within a period of time.</para>
+        /// <para>Queries the histogram of system event counts by time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18623,7 +18643,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times a system event occurred during each interval within a period of time.</para>
+        /// <para>Queries the histogram of system event counts by time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18697,7 +18717,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times a system event occurred during each interval within a period of time.</para>
+        /// <para>Queries the histogram of system event counts by time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18715,7 +18735,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times a system event occurred during each interval within a period of time.</para>
+        /// <para>Queries the histogram of system event counts by time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18733,7 +18753,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</para>
+        /// <para>Queries the metadata of system events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18767,7 +18787,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</para>
+        /// <para>Queries the metadata of system events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18801,7 +18821,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</para>
+        /// <para>Queries the metadata of system events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18819,7 +18839,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</para>
+        /// <para>Queries the metadata of system events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18837,7 +18857,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeTagKeyList operation to query a list of tag keys.</para>
+        /// <para>Queries a list of tag keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18883,7 +18903,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeTagKeyList operation to query a list of tag keys.</para>
+        /// <para>Queries a list of tag keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18929,7 +18949,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeTagKeyList operation to query a list of tag keys.</para>
+        /// <para>Queries a list of tag keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18947,7 +18967,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeTagKeyList operation to query a list of tag keys.</para>
+        /// <para>Queries a list of tag keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19221,7 +19241,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the initiative alert feature for a cloud service.</para>
+        /// <para>Disables one-click alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19263,7 +19283,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the initiative alert feature for a cloud service.</para>
+        /// <para>Disables one-click alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19305,7 +19325,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the initiative alert feature for a cloud service.</para>
+        /// <para>Disables one-click alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19323,7 +19343,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the initiative alert feature for a cloud service.</para>
+        /// <para>Disables one-click alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20133,7 +20153,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a specified availability monitoring task.</para>
+        /// <para>Enables the specified availability monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20175,7 +20195,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a specified availability monitoring task.</para>
+        /// <para>Enables the specified availability monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20217,7 +20237,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a specified availability monitoring task.</para>
+        /// <para>Enables the specified availability monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20235,7 +20255,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables a specified availability monitoring task.</para>
+        /// <para>Enables the specified availability monitoring task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20637,18 +20657,18 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</para>
+        /// <para>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
+        /// <para>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
         /// <h2>Background information</h2>
         /// <para>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-        /// The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</para>
+        /// The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</para>
+        /// <para>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <c>i-m5e0k0bexac8tykr****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20706,18 +20726,18 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</para>
+        /// <para>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
+        /// <para>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
         /// <h2>Background information</h2>
         /// <para>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-        /// The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</para>
+        /// The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</para>
+        /// <para>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <c>i-m5e0k0bexac8tykr****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20775,18 +20795,18 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</para>
+        /// <para>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
+        /// <para>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
         /// <h2>Background information</h2>
         /// <para>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-        /// The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</para>
+        /// The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</para>
+        /// <para>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <c>i-m5e0k0bexac8tykr****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20804,18 +20824,18 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</para>
+        /// <para>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
+        /// <para>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</para>
         /// <h2>Background information</h2>
         /// <para>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-        /// The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</para>
+        /// The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</para>
+        /// <para>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <c>i-m5e0k0bexac8tykr****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20833,7 +20853,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies process monitoring in an application group.</para>
+        /// <para>Modifies the process monitoring in an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20887,7 +20907,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies process monitoring in an application group.</para>
+        /// <para>Modifies the process monitoring in an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20941,7 +20961,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies process monitoring in an application group.</para>
+        /// <para>Modifies the process monitoring in an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20959,7 +20979,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies process monitoring in an application group.</para>
+        /// <para>Modifies the process monitoring in an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21181,7 +21201,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</para>
+        /// <para>Modifies the display information of a non-Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21232,7 +21252,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</para>
+        /// <para>Modifies the display information of a non-Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21283,7 +21303,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</para>
+        /// <para>Modifies the display information of a non-Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21306,7 +21326,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</para>
+        /// <para>Modifies the display information of a non-Alibaba Cloud host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21641,12 +21661,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a metric for Simple Log Service (SLS) logs.</para>
+        /// <para>Modifies the metric for Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of modifying the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is modified.</para>
+        /// <para>This topic provides an example of changing the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is successfully modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21708,12 +21728,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a metric for Simple Log Service (SLS) logs.</para>
+        /// <para>Modifies the metric for Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of modifying the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is modified.</para>
+        /// <para>This topic provides an example of changing the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is successfully modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21775,12 +21795,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a metric for Simple Log Service (SLS) logs.</para>
+        /// <para>Modifies the metric for Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of modifying the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is modified.</para>
+        /// <para>This topic provides an example of changing the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is successfully modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21798,12 +21818,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a metric for Simple Log Service (SLS) logs.</para>
+        /// <para>Modifies the metric for Simple Log Service (SLS) logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of modifying the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is modified.</para>
+        /// <para>This topic provides an example of changing the collection interval of the SLS log monitoring task <c>36****</c> to <c>15</c> seconds. The response indicates that the metric is successfully modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22193,7 +22213,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the ModifyMonitorGroup operation to modify an application group.</para>
+        /// <para>Modifies an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22243,7 +22263,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the ModifyMonitorGroup operation to modify an application group.</para>
+        /// <para>Modifies an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22293,7 +22313,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the ModifyMonitorGroup operation to modify an application group.</para>
+        /// <para>Modifies an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22311,7 +22331,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the ModifyMonitorGroup operation to modify an application group.</para>
+        /// <para>Modifies an application group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22462,7 +22482,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
+        /// <para>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan details. If no quota is available for creation, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22545,7 +22565,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
+        /// <para>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan details. If no quota is available for creation, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22628,7 +22648,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
+        /// <para>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan details. If no quota is available for creation, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22651,7 +22671,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <c>TaskId</c>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <c>ResourceQuota.SiteMonitorTask</c>, as well as the <c>SuitInfo</c> package information. If no available quota exists, adjust the package or quota first.</para>
+        /// <para>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <c>TaskId</c>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <c>ResourceQuota.SiteMonitorTask</c> and the <c>SuitInfo</c> plan details. If no quota is available for creation, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23093,12 +23113,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</para>
+        /// <para>Creates a custom event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
+        /// <para>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23180,12 +23200,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</para>
+        /// <para>Creates a custom event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
+        /// <para>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23267,12 +23287,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</para>
+        /// <para>Creates a custom event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
+        /// <para>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23290,12 +23310,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</para>
+        /// <para>Creates a custom event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
+        /// <para>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23721,13 +23741,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</para>
+        /// <para>Creates or modifies an event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-        /// This topic provides an example on how to create an event-triggered alert rule named <c>myRuleName</c> for the Alibaba Cloud service <c>ecs</c>.</para>
+        /// <para>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+        /// This topic provides an example of creating an event-triggered alert rule named <c>myRuleName</c> for the <c>ecs</c> Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23793,13 +23813,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</para>
+        /// <para>Creates or modifies an event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-        /// This topic provides an example on how to create an event-triggered alert rule named <c>myRuleName</c> for the Alibaba Cloud service <c>ecs</c>.</para>
+        /// <para>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+        /// This topic provides an example of creating an event-triggered alert rule named <c>myRuleName</c> for the <c>ecs</c> Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23865,13 +23885,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</para>
+        /// <para>Creates or modifies an event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-        /// This topic provides an example on how to create an event-triggered alert rule named <c>myRuleName</c> for the Alibaba Cloud service <c>ecs</c>.</para>
+        /// <para>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+        /// This topic provides an example of creating an event-triggered alert rule named <c>myRuleName</c> for the <c>ecs</c> Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23889,13 +23909,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</para>
+        /// <para>Creates or modifies an event-triggered alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-        /// This topic provides an example on how to create an event-triggered alert rule named <c>myRuleName</c> for the Alibaba Cloud service <c>ecs</c>.</para>
+        /// <para>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+        /// This topic provides an example of creating an event-triggered alert rule named <c>myRuleName</c> for the <c>ecs</c> Alibaba Cloud service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23913,7 +23933,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</para>
+        /// <para>Adds or modifies the notification channels for a rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23979,7 +23999,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</para>
+        /// <para>Adds or modifies the notification channels for a rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24045,7 +24065,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</para>
+        /// <para>Adds or modifies the notification channels for a rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24063,7 +24083,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</para>
+        /// <para>Adds or modifies the notification channels for a rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24253,7 +24273,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24321,7 +24341,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24389,7 +24409,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24413,7 +24433,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporter</para>
+        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24438,7 +24458,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the threshold comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
+        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24569,7 +24589,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the threshold comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
+        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24700,7 +24720,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the threshold comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
+        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24723,7 +24743,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the threshold comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
+        /// <para>This topic provides an example on how to create an alert rule for the <c>cpu_total</c> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <c>17285****</c>. The alert rule ID is <c>123456</c>, the alert rule name is <c>Rule_test</c>, the alert level is <c>Critical</c>, the statistical method is <c>Average</c>, the comparison operator is <c>GreaterThanOrEqualToThreshold</c>, the threshold is <c>90</c>, and the retry count is <c>3</c>. The response shows that the alert rule is created and the alert rule ID is <c>123456</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24741,17 +24761,17 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
+        /// <para>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Limits</h2>
-        /// <para>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</para>
+        /// <para>The size of monitoring data reported in a single call cannot exceed 1 MB.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to report the monitoring data of the <c>CPU_Usage</c> metric to the <c>default-aliyun</c> metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>This topic provides an example to show how to report the monitoring data of the monitoring metrics <c>CPU_Usage</c> to the <c>default-aliyun</c> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24797,17 +24817,17 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
+        /// <para>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Limits</h2>
-        /// <para>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</para>
+        /// <para>The size of monitoring data reported in a single call cannot exceed 1 MB.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to report the monitoring data of the <c>CPU_Usage</c> metric to the <c>default-aliyun</c> metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>This topic provides an example to show how to report the monitoring data of the monitoring metrics <c>CPU_Usage</c> to the <c>default-aliyun</c> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24853,17 +24873,17 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
+        /// <para>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Limits</h2>
-        /// <para>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</para>
+        /// <para>The size of monitoring data reported in a single call cannot exceed 1 MB.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to report the monitoring data of the <c>CPU_Usage</c> metric to the <c>default-aliyun</c> metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>This topic provides an example to show how to report the monitoring data of the monitoring metrics <c>CPU_Usage</c> to the <c>default-aliyun</c> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24881,17 +24901,17 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Before you begin</h2>
-        /// <para>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
+        /// <para>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</para>
         /// <h2>Limits</h2>
-        /// <para>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</para>
+        /// <para>The size of monitoring data reported in a single call cannot exceed 1 MB.</para>
         /// <h2>Usage notes</h2>
-        /// <para>This topic provides an example on how to report the monitoring data of the <c>CPU_Usage</c> metric to the <c>default-aliyun</c> metric namespace in Hybrid Cloud Monitoring.</para>
+        /// <para>This topic provides an example to show how to report the monitoring data of the monitoring metrics <c>CPU_Usage</c> to the <c>default-aliyun</c> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24909,12 +24929,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</para>
+        /// <para>Creates or modifies a log monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to create a log monitoring metric named <c>cpu_total</c>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <c>16****</c>.</para>
+        /// <para>This topic provides an example of creating a log monitoring task named <c>cpu_total</c>. The response shows that the log monitoring task is created and the log monitoring ID is <c>16****</c>.
+        /// Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <c>ResourceQuota.LogMonitor</c> quota and <c>SuitInfo</c> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25004,12 +25025,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</para>
+        /// <para>Creates or modifies a log monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to create a log monitoring metric named <c>cpu_total</c>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <c>16****</c>.</para>
+        /// <para>This topic provides an example of creating a log monitoring task named <c>cpu_total</c>. The response shows that the log monitoring task is created and the log monitoring ID is <c>16****</c>.
+        /// Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <c>ResourceQuota.LogMonitor</c> quota and <c>SuitInfo</c> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25099,12 +25121,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</para>
+        /// <para>Creates or modifies a log monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to create a log monitoring metric named <c>cpu_total</c>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <c>16****</c>.</para>
+        /// <para>This topic provides an example of creating a log monitoring task named <c>cpu_total</c>. The response shows that the log monitoring task is created and the log monitoring ID is <c>16****</c>.
+        /// Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <c>ResourceQuota.LogMonitor</c> quota and <c>SuitInfo</c> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25122,12 +25145,13 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</para>
+        /// <para>Creates or modifies a log monitoring task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to create a log monitoring metric named <c>cpu_total</c>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <c>16****</c>.</para>
+        /// <para>This topic provides an example of creating a log monitoring task named <c>cpu_total</c>. The response shows that the log monitoring task is created and the log monitoring ID is <c>16****</c>.
+        /// Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <c>ResourceQuota.LogMonitor</c> quota and <c>SuitInfo</c> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25457,7 +25481,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the global configurations of the CloudMonitor agent.</para>
+        /// <para>Configures the global settings of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25511,7 +25535,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the global configurations of the CloudMonitor agent.</para>
+        /// <para>Configures the global settings of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25565,7 +25589,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the global configurations of the CloudMonitor agent.</para>
+        /// <para>Configures the global settings of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25583,7 +25607,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the global configurations of the CloudMonitor agent.</para>
+        /// <para>Configures the global settings of the CloudMonitor agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25601,14 +25625,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets an alert rule.</para>
+        /// <para>Configures an alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of the Settings for a threshold-based alert rule for the <c>cpu_total</c> metric of an Elastic Computing Service (ECS) server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group of the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the alert retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example on how to configure the Settings for a threshold alert rule for the <c>cpu_total</c> metric of the ECS cloud server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group for the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the number of alert retries for the Critical level is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25741,14 +25765,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets an alert rule.</para>
+        /// <para>Configures an alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of the Settings for a threshold-based alert rule for the <c>cpu_total</c> metric of an Elastic Computing Service (ECS) server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group of the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the alert retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example on how to configure the Settings for a threshold alert rule for the <c>cpu_total</c> metric of the ECS cloud server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group for the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the number of alert retries for the Critical level is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25881,14 +25905,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets an alert rule.</para>
+        /// <para>Configures an alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of the Settings for a threshold-based alert rule for the <c>cpu_total</c> metric of an Elastic Computing Service (ECS) server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group of the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the alert retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example on how to configure the Settings for a threshold alert rule for the <c>cpu_total</c> metric of the ECS cloud server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group for the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the number of alert retries for the Critical level is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25907,14 +25931,14 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets an alert rule.</para>
+        /// <para>Configures an alert rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of the Settings for a threshold-based alert rule for the <c>cpu_total</c> metric of an Elastic Computing Service (ECS) server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group of the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the alert retry count for the Critical level is <c>3</c>.</para>
+        /// <para>This topic provides an example on how to configure the Settings for a threshold alert rule for the <c>cpu_total</c> metric of the ECS cloud server instance <c>i-uf6j91r34rnwawoo****</c> in the <c>acs_ecs_dashboard</c> namespace. The alert contact group for the alert rule is <c>ECS_Group</c>, the alert rule name is <c>test123</c>, the alert rule ID is <c>a151cd6023eacee2f0978e03863cc1697c89508****</c>, the statistical method for the Critical level is <c>Average</c>, the comparison operator for the Critical level is <c>GreaterThanOrEqualToThreshold</c>, the threshold for the Critical level is <c>90</c>, and the number of alert retries for the Critical level is <c>3</c>.</para>
         /// <remarks>
-        /// <para>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26101,7 +26125,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The RemoveTags operation removes one or more tags.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26147,7 +26171,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The RemoveTags operation removes one or more tags.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26193,7 +26217,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The RemoveTags operation removes one or more tags.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26211,7 +26235,7 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The RemoveTags operation removes one or more tags.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26229,12 +26253,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Debugs a system event of an Alibaba Cloud service.</para>
+        /// <para>Simulates system events for cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</para>
+        /// <para>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26288,12 +26312,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Debugs a system event of an Alibaba Cloud service.</para>
+        /// <para>Simulates system events for cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</para>
+        /// <para>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26347,12 +26371,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Debugs a system event of an Alibaba Cloud service.</para>
+        /// <para>Simulates system events for cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</para>
+        /// <para>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26370,12 +26394,12 @@ namespace AlibabaCloud.SDK.Cms20190101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Debugs a system event of an Alibaba Cloud service.</para>
+        /// <para>Simulates system events for cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</para>
+        /// <para>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</para>
         /// </description>
         /// 
         /// <param name="request">

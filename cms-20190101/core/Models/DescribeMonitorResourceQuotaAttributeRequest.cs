@@ -14,10 +14,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the response includes used quotas. Valid values:</para>
+        /// <para>Specifies whether the response includes the used quotas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true (default): Included.</description></item>
-        /// <item><description>false: Not included.</description></item>
+        /// <item><description>true (default): The used quotas are included.</description></item>
+        /// <item><description>false: The used quotas are not included.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

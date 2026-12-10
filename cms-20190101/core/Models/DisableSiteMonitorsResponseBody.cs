@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <remarks>
-        /// <para>A value of 200 indicates success.</para>
+        /// <para>200 indicates success.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The number of detection point records affected by the site monitoring tasks.</para>
+        /// <para>The number of records of detection points affected by the site monitoring tasks.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DisableSiteMonitorsResponseBodyData Data { get; set; }
         public class DisableSiteMonitorsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of detection point records.</para>
+            /// <para>The number of records of detection points.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Successful.</para>
+        /// <item><description><para>true: The operation is successful.</para>
         /// </description></item>
-        /// <item><description><para>false: Failed.</para>
+        /// <item><description><para>false: The operation fails.</para>
         /// </description></item>
         /// </list>
         /// 

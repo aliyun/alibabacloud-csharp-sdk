@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to enable the event-triggered alert rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: enabled. This is the default value.</para>
+        /// <item><description><para>true (default): The rule is enabled.</para>
         /// </description></item>
-        /// <item><description><para>false: disabled.</para>
+        /// <item><description><para>false: The rule is disabled.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -46,7 +46,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string NamePrefix { get; set; }
 
         /// <summary>
-        /// <para>The page number. Minimum value: 1. Default value: 1.</para>
+        /// <para>The page number.</para>
+        /// <para>Starting value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -56,7 +57,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Minimum value: 1. Default value: 10.</para>
+        /// <para>The number of entries to return on each page.</para>
+        /// <para>Starting value: 1. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

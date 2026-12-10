@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeMonitorGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the intelligent tag rule.</para>
+        /// <para>The ID of the dynamic tag rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6b882d9a-5117-42e2-9d0c-4749a0c6****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string DynamicTagRuleId { get; set; }
 
         /// <summary>
-        /// <para>The tag key used to create the application group by using intelligent tags.</para>
+        /// <para>The tag key used to create the application group by using dynamic tags.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GroupKey1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupFounderTagKey { get; set; }
 
         /// <summary>
-        /// <para>The tag value used to create the application group by using intelligent tags.</para>
+        /// <para>The tag value used to create the application group by using dynamic tags.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GroupValue1</para>
@@ -166,12 +166,12 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The type of the application group. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>custom: custom application group</description></item>
-        /// <item><description>ehpc_cluster: application group from EHPC cluster synchronization</description></item>
-        /// <item><description>kubernetes: application group from Container Service for Kubernetes synchronization</description></item>
-        /// <item><description>tag: application group from automatic creation by using labels</description></item>
+        /// <item><description>ehpc_cluster: application group created through synchronization with an EHPC cluster</description></item>
+        /// <item><description>kubernetes: application group created through synchronization with Container Service for Kubernetes</description></item>
+        /// <item><description>tag: application group created through automatic creation by using labels</description></item>
         /// <item><description>resMgr: application group created by using resource groups</description></item>
-        /// <item><description>ess: application group from elastic scaling synchronization</description></item>
-        /// <item><description>aone_group: application group synchronized from or associated with an Aone application</description></item>
+        /// <item><description>ess: application group created through synchronization with elastic scaling (ESS)</description></item>
+        /// <item><description>aone_group: application group created through synchronization with or associated with an Aone application</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -185,12 +185,12 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The types of the application groups. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>custom: custom application group</description></item>
-        /// <item><description>ehpc_cluster: application group from EHPC cluster synchronization</description></item>
-        /// <item><description>kubernetes: application group from Container Service for Kubernetes synchronization</description></item>
-        /// <item><description>tag: application group from automatic creation by using labels</description></item>
+        /// <item><description>ehpc_cluster: application group created through synchronization with an EHPC cluster</description></item>
+        /// <item><description>kubernetes: application group created through synchronization with Container Service for Kubernetes</description></item>
+        /// <item><description>tag: application group created through automatic creation by using labels</description></item>
         /// <item><description>resMgr: application group created by using resource groups</description></item>
-        /// <item><description>ess: application group from elastic scaling synchronization</description></item>
-        /// <item><description>aone_group: application group synchronized from or associated with an Aone application</description></item>
+        /// <item><description>ess: application group created through synchronization with elastic scaling (ESS)</description></item>
+        /// <item><description>aone_group: application group created through synchronization with or associated with an Aone application</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

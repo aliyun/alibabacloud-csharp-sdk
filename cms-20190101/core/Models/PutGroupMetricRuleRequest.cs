@@ -18,19 +18,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutGroupMetricRuleRequestEscalationsCritical Critical { get; set; }
             public class PutGroupMetricRuleRequestEscalationsCritical : TeaModel {
                 /// <summary>
-                /// <para>The threshold comparison operator for Critical alerts. Valid values:</para>
+                /// <para>The comparison operator for the Critical-level threshold. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
-                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
-                /// <item><description>GreaterThanYesterday: greater than the metric value at the same time yesterday.</description></item>
-                /// <item><description>LessThanYesterday: less than the metric value at the same time yesterday.</description></item>
-                /// <item><description>GreaterThanLastWeek: greater than the metric value at the same time last week.</description></item>
-                /// <item><description>LessThanLastWeek: less than the metric value at the same time last week.</description></item>
-                /// <item><description>GreaterThanLastPeriod: greater than the metric value in the last period.</description></item>
-                /// <item><description>LessThanLastPeriod: less than the metric value in the last period.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
+                /// <item><description>LessThanThreshold: less than.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
+                /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
+                /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
+                /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
+                /// <item><description>LessThanLastWeek: less than the value at the same time last week.</description></item>
+                /// <item><description>GreaterThanLastPeriod: greater than the value in the last period.</description></item>
+                /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -41,8 +41,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for Critical alerts. Separate multiple statistical methods with commas (,).</para>
-                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column corresponding to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Critical-level alerts. Separate multiple statistical methods with commas (,).</para>
+                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column that corresponds to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Average</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for Critical alerts.</para>
+                /// <para>The threshold for Critical-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for Critical alerts.</para>
+                /// <para>The number of retries for Critical-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -78,19 +78,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutGroupMetricRuleRequestEscalationsInfo Info { get; set; }
             public class PutGroupMetricRuleRequestEscalationsInfo : TeaModel {
                 /// <summary>
-                /// <para>The threshold comparison operator for Info alerts. Valid values:</para>
+                /// <para>The comparison operator for the Info-level threshold. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
-                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
-                /// <item><description>GreaterThanYesterday: greater than the metric value at the same time yesterday.</description></item>
-                /// <item><description>LessThanYesterday: less than the metric value at the same time yesterday.</description></item>
-                /// <item><description>GreaterThanLastWeek: greater than the metric value at the same time last week.</description></item>
-                /// <item><description>LessThanLastWeek: less than the metric value at the same time last week.</description></item>
-                /// <item><description>GreaterThanLastPeriod: greater than the metric value in the last period.</description></item>
-                /// <item><description>LessThanLastPeriod: less than the metric value in the last period.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
+                /// <item><description>LessThanThreshold: less than.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
+                /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
+                /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
+                /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
+                /// <item><description>LessThanLastWeek: less than the value at the same time last week.</description></item>
+                /// <item><description>GreaterThanLastPeriod: greater than the value in the last period.</description></item>
+                /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -101,8 +101,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for Info alerts. Separate multiple statistical methods with commas (,).</para>
-                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column corresponding to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Info-level alerts. Separate multiple statistical methods with commas (,).</para>
+                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column that corresponds to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Average</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for Info alerts.</para>
+                /// <para>The threshold for Info-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for Info alerts.</para>
+                /// <para>The number of retries for Info-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -138,19 +138,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public PutGroupMetricRuleRequestEscalationsWarn Warn { get; set; }
             public class PutGroupMetricRuleRequestEscalationsWarn : TeaModel {
                 /// <summary>
-                /// <para>The threshold comparison operator for Warn alerts. Valid values:</para>
+                /// <para>The comparison operator for the Warn-level threshold. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</description></item>
-                /// <item><description>GreaterThanThreshold: greater than the threshold.</description></item>
-                /// <item><description>LessThanOrEqualToThreshold: less than or equal to the threshold.</description></item>
-                /// <item><description>LessThanThreshold: less than the threshold.</description></item>
-                /// <item><description>NotEqualToThreshold: not equal to the threshold.</description></item>
-                /// <item><description>GreaterThanYesterday: greater than the metric value at the same time yesterday.</description></item>
-                /// <item><description>LessThanYesterday: less than the metric value at the same time yesterday.</description></item>
-                /// <item><description>GreaterThanLastWeek: greater than the metric value at the same time last week.</description></item>
-                /// <item><description>LessThanLastWeek: less than the metric value at the same time last week.</description></item>
-                /// <item><description>GreaterThanLastPeriod: greater than the metric value in the last period.</description></item>
-                /// <item><description>LessThanLastPeriod: less than the metric value in the last period.</description></item>
+                /// <item><description>GreaterThanOrEqualToThreshold: greater than or equal to.</description></item>
+                /// <item><description>GreaterThanThreshold: greater than.</description></item>
+                /// <item><description>LessThanOrEqualToThreshold: less than or equal to.</description></item>
+                /// <item><description>LessThanThreshold: less than.</description></item>
+                /// <item><description>NotEqualToThreshold: not equal to.</description></item>
+                /// <item><description>GreaterThanYesterday: greater than the value at the same time yesterday.</description></item>
+                /// <item><description>LessThanYesterday: less than the value at the same time yesterday.</description></item>
+                /// <item><description>GreaterThanLastWeek: greater than the value at the same time last week.</description></item>
+                /// <item><description>LessThanLastWeek: less than the value at the same time last week.</description></item>
+                /// <item><description>GreaterThanLastPeriod: greater than the value in the last period.</description></item>
+                /// <item><description>LessThanLastPeriod: less than the value in the last period.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -161,8 +161,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string ComparisonOperator { get; set; }
 
                 /// <summary>
-                /// <para>The statistical method for Warn alerts. Separate multiple statistical methods with commas (,).</para>
-                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column corresponding to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+                /// <para>The statistical method for Warn-level alerts. Separate multiple statistical methods with commas (,).</para>
+                /// <para>The valid values of this parameter are determined by the <c>Statistics</c> column that corresponds to the <c>MetricName</c> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Average</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Statistics { get; set; }
 
                 /// <summary>
-                /// <para>The threshold for Warn alerts.</para>
+                /// <para>The threshold for Warn-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 public string Threshold { get; set; }
 
                 /// <summary>
-                /// <para>The number of retries for Warn alerts.</para>
+                /// <para>The number of retries for Warn-level alerts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The abbreviation of the Alibaba Cloud service name.</para>
-        /// <para>For information about how to obtain the abbreviation of the Alibaba Cloud service name, see <c>metricCategory</c> in the <c>Labels</c> response parameter of the <a href="https://help.aliyun.com/document_detail/114916.html">DescribeProjectMeta</a> operation.</para>
+        /// <para>For more information about how to obtain the abbreviation of an Alibaba Cloud service name, see the <c>metricCategory</c> field in the <c>Labels</c> response parameter of the <a href="https://help.aliyun.com/document_detail/114916.html">DescribeProjectMeta</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS</para>
@@ -207,10 +207,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotence of the request. You can generate a unique value for this parameter from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>550e8400-e29b-41d4-a716-446655440000</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
@@ -240,8 +240,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: sends a precheck request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the <c>DryRunOperation</c> error code.</description></item>
-        /// <item><description><b>false</b>: sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</description></item>
+        /// <item><description><b>true</b>: A check request is sent, and no security group is associated with the instance. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, an error is returned. If the check succeeds, the error code <c>DryRunOperation</c> is returned.</description></item>
+        /// <item><description><b>false</b>: A normal request is sent. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -284,8 +284,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ExtraDimensionJson { get; set; }
 
         /// <summary>
-        /// <para>The application group ID.</para>
-        /// <para>For information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
+        /// <para>The ID of the application group.</para>
+        /// <para>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The detection period of the alert rule. Unit: seconds.</para>
         /// <remarks>
-        /// <para>Set the detection period of the alert rule to the same value as the data reporting period. If the detection period is shorter than the data reporting period, alerts cannot be triggered due to insufficient data.</para>
+        /// <para>Set the detection period of the alert rule to the same as the data reporting period. If the detection period is shorter than the data reporting period, alerts may not be triggered due to insufficient data.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -339,8 +339,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         }
 
         /// <summary>
-        /// <para>The metric name.</para>
-        /// <para>For information about how to obtain the metric name, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+        /// <para>The name of the metric.</para>
+        /// <para>For more information about how to obtain the name of a metric, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The namespace of the Alibaba Cloud service.</para>
-        /// <para>For information about how to obtain the namespace of the Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+        /// <para>For more information about how to obtain the namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -365,9 +365,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The action to take when no monitoring data is available. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>KEEP_LAST_STATE: no action is taken. This is the default value.</description></item>
-        /// <item><description>INSUFFICIENT_DATA: an alert indicating no data is triggered.</description></item>
-        /// <item><description>OK: normal.</description></item>
+        /// <item><description>KEEP_LAST_STATE: No action is taken. This is the default value.</description></item>
+        /// <item><description>INSUFFICIENT_DATA: An alert indicating that no data is available is triggered.</description></item>
+        /// <item><description>OK: A normal status is reported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string NoDataPolicy { get; set; }
 
         /// <summary>
-        /// <para>The time range during which the alert rule is inactive.</para>
+        /// <para>The inactive time range of the alert rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00-05:30</para>
@@ -389,7 +389,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The advanced settings.</para>
-        /// <para>Format: <c>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</c>. Example: <c>{&quot;NotSendOK&quot;:true}</c>, which specifies whether to send alert recovery notifications. The key is <c>NotSendOK</c>, and the value is <c>true</c> (do not send) or <c>false</c> (send, default).</para>
+        /// <para>Format: <c>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</c>. Example: <c>{&quot;NotSendOK&quot;:true}</c>, which specifies whether to send alert recovery notifications. The key is <c>NotSendOK</c>, and the value is <c>true</c> (do not send) or <c>false</c> (send, which is the default).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;NotSendOK&quot;:true}</para>
@@ -410,11 +410,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The alert rule ID.</para>
+        /// <para>The ID of the alert rule.</para>
         /// <list type="bullet">
-        /// <item><description><para>When you create an alert rule for the application group, enter the alert rule ID.</para>
+        /// <item><description><para>If you create an alert rule for the application group, enter the ID of the alert rule.</para>
         /// </description></item>
-        /// <item><description><para>When you modify a specified alert rule in the application group, you must obtain the alert rule ID. For information about how to obtain the alert rule ID, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
+        /// <item><description><para>If you modify a specified alert rule in the application group, you must obtain the ID of the alert rule. For more information about how to obtain the ID of an alert rule, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -427,11 +427,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>The alert rule name.</para>
+        /// <para>The name of the alert rule.</para>
         /// <list type="bullet">
-        /// <item><description><para>When you create an alert rule for the application group, enter the alert rule name.</para>
+        /// <item><description><para>If you create an alert rule for the application group, enter the name of the alert rule.</para>
         /// </description></item>
-        /// <item><description><para>When you modify a specified alert rule in the application group, you must obtain the alert rule name. For information about how to obtain the alert rule name, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
+        /// <item><description><para>If you modify a specified alert rule in the application group, you must obtain the name of the alert rule. For more information about how to obtain the name of an alert rule, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -444,7 +444,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The mute period.</para>
+        /// <para>The mute for epoch.</para>
         /// <para>Unit: seconds. Default value: 86400.</para>
         /// 
         /// <b>Example:</b>
@@ -455,7 +455,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? SilenceTime { get; set; }
 
         /// <summary>
-        /// <para>The alert callback URL.</para>
+        /// <para>The webhook URL that is called when an alert is triggered.</para>
         /// <para>Enter a publicly accessible URL. CloudMonitor pushes alert notifications to this URL by sending POST requests. Only HTTP is supported.</para>
         /// 
         /// <b>Example:</b>

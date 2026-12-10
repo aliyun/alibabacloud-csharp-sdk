@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed broadband detection point. MOBILE indicates a mobile detection point. Default value: PC.</para>
+        /// <para>The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed-network detection point. MOBILE indicates a mobile detection point. Default value: PC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PC</para>
@@ -32,11 +32,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The information about the detection points. If this parameter is left empty, the system randomly selects three detection points.</para>
-        /// <para>The value is a JSON array. Example: [{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;IDC&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;LASTMILE&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}], which correspond to Beijing, Hangzhou, and Qingdao.</para>
-        /// <para>type indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a residential area that uses a fixed broadband network. type is optional and defaults to IDC. When AgentGroup is set to MOBILE, you do not need to specify type.</para>
-        /// <para>For more information about how to obtain detection point information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>.</para>
+        /// <para>The value is a JSON array. Example: [{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;IDC&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;LASTMILE&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]. The values correspond to Beijing, Hangzhou, and Qingdao.</para>
+        /// <para>The type field indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a user&quot;s home that uses a fixed network. The type field is optional and defaults to IDC. When AgentGroup is set to MOBILE, this field is not required.</para>
+        /// <para>For more information about how to obtain the detection point information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>.</para>
         /// <remarks>
-        /// <para>You must specify either IspCities or RandomIspCity.</para>
+        /// <para>You must specify one of <c>IspCities</c> and <c>RandomIspCity</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string IspCities { get; set; }
 
         /// <summary>
-        /// <para>The advanced extension options for the protocol type of the detection task. Different protocol types correspond to different extension options.</para>
+        /// <para>The advanced extended options for the protocol type of the detection task. Different protocol types correspond to different extended options.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;time_out&quot;:5000}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>The number of detection points.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You must specify either IspCities or RandomIspCity. - If you specify RandomIspCity, IspCities automatically becomes invalid.</description></item>
+        /// <item><description>You must specify one of <c>IspCities</c> and <c>RandomIspCity</c>. - If you specify the <c>RandomIspCity</c> parameter, the <c>IspCities</c> parameter automatically becomes invalid.</description></item>
         /// </list>
         /// </remarks>
         /// 

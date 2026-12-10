@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The names of the event rules to enable.</para>
+        /// <para>The list of event rule names to enable.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RuleNames")]

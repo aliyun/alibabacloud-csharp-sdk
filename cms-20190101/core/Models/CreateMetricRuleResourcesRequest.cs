@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class CreateMetricRuleResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to overwrite. Valid values:</para>
+        /// <para>Specifies whether to overwrite existing resources. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: overwrites. The resources submitted this time overwrite the previously associated resources. That is, full modification is performed.</para>
+        /// <item><description><para>true: Overwrites existing resources. The resources submitted in this request overwrite the previously associated resources. This performs a full update.</para>
         /// </description></item>
-        /// <item><description><para>false: does not overwrite. The resources submitted this time do not overwrite the previously associated resources (the associated resources are the historical associated resources plus the resources submitted this time). That is, incremental modification is performed.</para>
+        /// <item><description><para>false: Does not overwrite existing resources. The resources submitted in this request do not overwrite the previously associated resources. The associated resources include both the previously associated resources and the newly submitted resources. This performs an incremental update.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Overwrite { get; set; }
 
         /// <summary>
-        /// <para>The associated resources. The value is in the JSON array format.</para>
+        /// <para>The associated resources. The value must be a JSON array.</para>
         /// <remarks>
-        /// <para>A maximum of 100 resource instances can be added at a time, and an alert rule can be associated with a maximum of 3,000 instances.</para>
+        /// <para>You can add up to 100 resource instances at a time. An alert rule can be associated with up to 3,000 instances.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

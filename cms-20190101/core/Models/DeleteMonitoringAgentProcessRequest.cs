@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The process ID.</para>
         /// <remarks>
-        /// <para>You must specify either ProcessId or ProcessName.</para>
+        /// <para>You must specify either <c>ProcessId</c> or <c>ProcessName</c>. Obtain the ProcessId from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <summary>
         /// <para>The process name.</para>
         /// <remarks>
-        /// <para>You must specify either ProcessId or ProcessName.</para>
+        /// <para>You must specify either <c>ProcessId</c> or <c>ProcessName</c>. Obtain the ProcessName from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

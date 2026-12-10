@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DisableSiteMonitorsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
+        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs a dry run. The system validates parameters, permissions, resources, quotas, and dependencies. No resources are created or modified, and no probes, billing, or notifications are triggered. If the validation passes, an HTTP 400 error with the DryRunOperation code is returned. If the validation fails, the actual business error is returned.</description></item>
-        /// <item><description>false: performs the actual operation.
+        /// <item><description>true: The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering probing, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns the actual business error.</description></item>
+        /// <item><description>false: The system performs the actual operation.
         /// Default value: false.</description></item>
         /// </list>
         /// </summary>

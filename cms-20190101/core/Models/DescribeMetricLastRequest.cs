@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeMetricLastRequest : TeaModel {
         /// <summary>
-        /// <para>The monitoring dimensions of the specified resource.</para>
-        /// <para>Format: a collection of <c>key:value</c> pairs. Example: <c>{&quot;userId&quot;:&quot;120886317861****&quot;}</c> or <c>{&quot;instanceId&quot;:&quot;i-2ze2d6j5uhg20x47****&quot;}</c>.</para>
+        /// <para>The monitoring dimensions of the specified resources.</para>
+        /// <para>Format: a set of <c>key:value</c> pairs, such as <c>{&quot;userId&quot;:&quot;120886317861****&quot;}</c> and <c>{&quot;instanceId&quot;:&quot;i-2ze2d6j5uhg20x47****&quot;}</c>.</para>
         /// <remarks>
-        /// <para>A maximum of 50 instances can be queried in a single request.</para>
+        /// <para>A single request supports batch queries for up to 50 instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,15 +24,15 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Dimensions { get; set; }
 
         /// <summary>
-        /// <para>The end time for querying the metric.</para>
-        /// <para>The system automatically limits the query start time (query window size) based on data granularity:</para>
+        /// <para>The end time of the query for the metric.</para>
+        /// <para>The system automatically limits the start time of the query (the query window size) based on the data precision:</para>
         /// <ol>
         /// <item><description>Second-level data: The maximum query span is 20 minutes (start time = Max(startTime, EndTime - 20min)).</description></item>
         /// <item><description>Minute-level data: The maximum query span is 2 hours (start time = Max(startTime, EndTime - 2h)).</description></item>
         /// <item><description>Hour-level data: The maximum query span is 2 days (start time = Max(startTime, EndTime - 2d)).</description></item>
         /// </ol>
         /// <remarks>
-        /// <para>If the specified startTime is earlier than the limit, the system automatically uses the limit as the actual query start time.</para>
+        /// <para>If the specified startTime is earlier than the limited time, the system automatically uses the limited time as the actual start time of the query.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The expression for real-time computation on existing query results.</para>
+        /// <para>The expression used for real-time computation on existing query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;groupby&quot;:[&quot;userId&quot;,&quot;instanceId&quot;]}</para>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Express { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for monitoring data. This parameter is used for paged query.</para>
-        /// <para>Default value: 1000, which indicates 1000 entries of monitoring data per page.</para>
+        /// <para>The number of entries to return on each page for a paged query. This parameter is used for paging.</para>
+        /// <para>Default value: 1000, which means 1,000 entries of monitoring data per page.</para>
         /// <remarks>
-        /// <para>The maximum value of Length in a single request is 1440.</para>
+        /// <para>The maximum value of Length for a single request is 1440.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Length { get; set; }
 
         /// <summary>
-        /// <para>The metric name of the cloud service.</para>
-        /// <para>For information about metric names, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+        /// <para>The name of the metric for the cloud service.</para>
+        /// <para>For more information about metric names, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,8 +79,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the cloud service.</para>
-        /// <para>For information about namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
+        /// <para>The data namespace of the cloud service.</para>
+        /// <para>For more information about the data namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor.</para>
+        /// <para>The pagination token.</para>
         /// <list type="bullet">
-        /// <item><description>If the query results that match the filter conditions exceed the page size, a pagination cursor is returned.</description></item>
-        /// <item><description>To retrieve the next page of data, use the returned cursor value as the request parameter until no cursor value is returned, which indicates that all data has been retrieved.</description></item>
+        /// <item><description>If the number of returned results that match the query conditions exceeds the page size, this pagination token is returned.</description></item>
+        /// <item><description>To obtain the next page of data, use the returned token as a request parameter. Repeat this process until no token is returned, which indicates that all data has been retrieved.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -110,8 +110,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         /// <para>Unit: seconds.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not set the statistical period, monitoring data is queried based on the reporting period that was specified when the metric was registered.<list type="bullet">
-        /// <item><description>The statistical period varies by metric (<c>MetricName</c>) for each cloud service. For more information, see the <c>Min Periods</c> column on the metric list page of the target cloud service in <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</description></item>
+        /// <item><description>If you do not specify the statistical period, the monitoring data is queried based on the reporting period applied for when the metric was registered.<list type="bullet">
+        /// <item><description>The statistical period varies with the metric (<c>MetricName</c>) of each cloud service. For more information, see the <c>Min Periods</c> column on the <b>Metric list</b> page of the target cloud service in <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -130,9 +130,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The start time.</para>
-        /// <para>Two formats are supported: 1. A UNIX timestamp string in milliseconds (ms), which represents the number of milliseconds elapsed since 1970-01-01 00:00:00 UTC. 2. A time string in the ISO 8601 format of YYYY-MM-DDThh:mm:ssZ in UTC.</para>
+        /// <para>Two formats are supported: 1. UNIX timestamp string in milliseconds, which is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970; 2. ISO 8601 standard time string in the YYYY-MM-DDThh:mm:ssZ format, in UTC.</para>
         /// <remarks>
-        /// <para>The query range uses a left-exclusive and right-inclusive mode. StartTime cannot be equal to or greater than EndTime, and the interval between them must be less than or equal to 31 days.</para>
+        /// <para>The query range uses a left-open and right-closed interval. StartTime cannot be equal to or greater than EndTime, and the interval between them must be less than or equal to 31 days.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query.</para>
-        /// <para>Unit: milliseconds. Default value: 1 hour before the current time.</para>
+        /// <para>The start timestamp.</para>
+        /// <para>Unit: milliseconds. Default value: the time one hour before the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1576142850527</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The ID of the site monitoring task.</para>
-        /// <para>For information about how to obtain the ID of a site monitoring task, see <a href="https://help.aliyun.com/document_detail/115052.html">DescribeSiteMonitorList</a>.</para>
+        /// <para>For more information about how to obtain the ID of a site monitoring task, see <a href="https://help.aliyun.com/document_detail/115052.html">DescribeSiteMonitorList</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The statistical period.</para>
-        /// <para>Unit: minutes. Default value: 1440 (1 day). Maximum value: 43200 (30 days).</para>
+        /// <para>Unit: minutes. Default value: 1440, which indicates one day. Maximum value: 43200, which indicates 30 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1440</para>

@@ -10,30 +10,19 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DisableActiveMetricRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud service for which you want to disable proactive alerting. Valid values:</para>
+        /// <para>The name of the Alibaba Cloud service that supports one-click alert rules. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ECS: Elastic Compute Service (ECS)</para>
-        /// </description></item>
-        /// <item><description><para>rds: ApsaraDB RDS</para>
-        /// </description></item>
-        /// <item><description><para>slb: Server Load Balancer (SLB)</para>
-        /// </description></item>
-        /// <item><description><para>redis_standard: Redis Open-Source Edition (standard architecture)</para>
-        /// </description></item>
-        /// <item><description><para>redis_sharding: Redis Open-Source Edition (cluster architecture)</para>
-        /// </description></item>
-        /// <item><description><para>redis_splitrw: Redis Open-Source Edition (read/write splitting architecture)</para>
-        /// </description></item>
-        /// <item><description><para>mongodb: ApsaraDB for MongoDB of the replica set architecture</para>
-        /// </description></item>
-        /// <item><description><para>mongodb_sharding: ApsaraDB for MongoDB of the sharded cluster architecture</para>
-        /// </description></item>
-        /// <item><description><para>hbase: ApsaraDB for HBase</para>
-        /// </description></item>
-        /// <item><description><para>elasticsearch: Elasticsearch</para>
-        /// </description></item>
-        /// <item><description><para>opensearch: OpenSearch</para>
-        /// </description></item>
+        /// <item><description>ecs: cloud server.</description></item>
+        /// <item><description>rds: ApsaraDB RDS.</description></item>
+        /// <item><description>slb: load balancing.</description></item>
+        /// <item><description>redis_standard: open-source Redis standard architecture.</description></item>
+        /// <item><description>redis_sharding: open-source Redis cluster architecture.</description></item>
+        /// <item><description>redis_splitrw: open-source Redis read/write splitting architecture.</description></item>
+        /// <item><description>mongodb: ApsaraDB for MongoDB (replica set).</description></item>
+        /// <item><description>mongodb_sharding: ApsaraDB for MongoDB (sharded cluster).</description></item>
+        /// <item><description>hbase: ApsaraDB for HBase.</description></item>
+        /// <item><description>elasticsearch: Elasticsearch.</description></item>
+        /// <item><description>opensearch: OpenSearch.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

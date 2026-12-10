@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public PutContactRequestChannels Channels { get; set; }
         public class PutContactRequestChannels : TeaModel {
             /// <summary>
-            /// <para>The TradeManager contact.</para>
+            /// <para>The TradeManager account.</para>
             /// <para>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
             /// &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
             /// &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string AliIM { get; set; }
 
             /// <summary>
-            /// <para>The DingTalk chatbot.</para>
+            /// <para>The webhook URL of the DingTalk chatbot.</para>
             /// <para>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
             /// &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
             /// &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string DingWebHook { get; set; }
 
             /// <summary>
-            /// <para>The email address. The email address receives an activation link. The contact is added only after the link is activated.</para>
+            /// <para>The email address. An activation link is sent to this email address, and the contact is added only after the link is activated.</para>
             /// <para>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
             /// &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
             /// &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
             public string Mail { get; set; }
 
             /// <summary>
-            /// <para>The mobile phone number. The mobile phone number receives an activation link. The contact is added only after the link is activated.</para>
+            /// <para>The mobile phone number. An activation link is sent to this number, and the contact is added only after the link is activated.</para>
             /// <para>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
             /// &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
             /// &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Describe { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run.</para>
+        /// <para>Specifies whether to perform a dry run on the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -100,13 +100,13 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The language of the alert notification. Valid values:</para>
+        /// <para>The language of alert notifications. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh-cn: Simplified Chinese.</description></item>
         /// <item><description>en: English.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically determines the language based on the region of the account.</para>
+        /// <para>If you do not specify this parameter, the system automatically determines the language based on the region to which the account belongs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

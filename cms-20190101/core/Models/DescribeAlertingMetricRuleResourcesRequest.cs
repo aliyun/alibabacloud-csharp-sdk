@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class DescribeAlertingMetricRuleResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Queries alerts that occurred before this point in time. The value is a millisecond-level timestamp.</para>
+        /// <para>The time before which alerts are queried. Millisecond timestamps are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1698827400000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string AlertBeforeTime { get; set; }
 
         /// <summary>
-        /// <para>The dimension map used to query monitoring data of a specified resource.</para>
+        /// <para>The dimension map, which is used to query the monitoring data of a specified resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;userId&quot;:&quot;120886317861****&quot;,&quot;region&quot;:&quot;cn-huhehaote&quot;,&quot;queue&quot;:&quot;test-0128&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string Dimensions { get; set; }
 
         /// <summary>
-        /// <para>The ID of the application group. For more information about how to query application group IDs, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
+        /// <para>The application group ID. For more information about how to query the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7671****</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The data namespace of the Alibaba Cloud service.</para>
-        /// <para>For more information about how to obtain the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</para>
+        /// <para>For more information about how to obtain the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs_mns_new</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the alert rule. For more information about how to query alert rule IDs, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
+        /// <para>The alert rule ID. For more information about how to query the alert rule ID, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>putNewAlarm_user_7e78d765-0e3e-4671-ba6d-7ce39108****</para>

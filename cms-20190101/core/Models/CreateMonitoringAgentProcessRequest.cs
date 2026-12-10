@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string ProcessName { get; set; }
 
         /// <summary>
-        /// <para>The user who launches the process.</para>
+        /// <para>The user that runs the process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>admin</para>

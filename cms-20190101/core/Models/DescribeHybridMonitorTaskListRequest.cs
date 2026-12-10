@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
     public class DescribeHybridMonitorTaskListRequest : TeaModel {
         /// <summary>
         /// <para>The ID of the application group.</para>
-        /// <para>For information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
+        /// <para>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3607****</para>
@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the returned result includes metric import tasks for Alibaba Cloud services. Valid values:</para>
+        /// <para>Specifies whether the response includes data import tasks for Alibaba Cloud services. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true (default): The returned result includes metric import tasks for Alibaba Cloud services.</para>
-        /// </description></item>
-        /// <item><description><para>false: The returned result excludes metric import tasks for Alibaba Cloud services.</para>
-        /// </description></item>
+        /// <item><description>true: The response includes data import tasks for Alibaba Cloud services. This is the default value.</description></item>
+        /// <item><description>false: The response does not include data import tasks for Alibaba Cloud services.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public bool? IncludeAliyunTask { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used for the search.</para>
+        /// <para>The search keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>task</para>
@@ -48,7 +46,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The name of the namespace.</para>
-        /// <para>For information about how to obtain the name of a namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
+        /// <para>For more information about how to obtain the name of a namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun</para>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 
         /// <summary>
         /// <para>The page number.</para>
-        /// <para>Pages start from page 1. Default value: 1.</para>
+        /// <para>Minimum value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -69,8 +67,8 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
-        /// <para>Pages start from page 1. Default value: 10.</para>
+        /// <para>The number of entries to return on each page.</para>
+        /// <para>Minimum value: 1. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -84,9 +82,9 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member account.</para>
+        /// <para>The ID of the member.</para>
         /// <remarks>
-        /// <para>This parameter is required only if you use a management account to call this operation to delete the metric import tasks that belong to a member in a resource directory. In this case, the <c>TaskType</c> parameter is set to <c>aliyun_fc</c>.</para>
+        /// <para>This parameter is required only when you use a management account to call this operation to delete an Alibaba Cloud data import task (where TaskType is aliyun_fc) of a member.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -97,7 +95,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public long? TargetUserId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the metric import task.</para>
+        /// <para>The ID of the monitoring task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>36****</para>
@@ -107,12 +105,10 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The type of the metric import task. Valid values:</para>
+        /// <para>The type of the monitoring task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>aliyun_fc: metric import tasks for Alibaba Cloud services</para>
-        /// </description></item>
-        /// <item><description><para>aliyun_sls: metrics for logs imported from Log Service</para>
-        /// </description></item>
+        /// <item><description>aliyun_fc: data import tasks for Alibaba Cloud services.</description></item>
+        /// <item><description>aliyun_sls: metrics for Simple Log Service (SLS) logs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

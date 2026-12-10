@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
 {
     public class ModifyHostInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The host name.</para>
+        /// <para>The hostname.</para>
         /// 
         /// <b>Example:</b>
         /// <para>portalHost</para>
