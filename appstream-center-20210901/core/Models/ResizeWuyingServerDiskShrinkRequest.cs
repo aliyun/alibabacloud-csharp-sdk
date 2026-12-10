@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ResizeWuyingServerDiskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The size and specifications of the data cloud disks.</para>
+        /// <para>The size and specification configurations of the data cloud disks.</para>
         /// </summary>
         [NameInMap("DataDiskList")]
         [Validation(Required=false)]

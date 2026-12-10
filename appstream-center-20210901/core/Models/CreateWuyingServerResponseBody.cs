@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public CreateWuyingServerResponseBodyData Data { get; set; }
         public class CreateWuyingServerResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the order.</para>
+            /// <para>The order ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23429322113****</para>
@@ -27,9 +27,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string OrderId { get; set; }
 
             /// <summary>
-            /// <para>The list of workstation IDs.</para>
-            /// <para><b>If AutoPay is set to false and the order is unpaid, these IDs are the workstation IDs pre-allocated for the order. The actual workstations are not yet created, and you cannot use these IDs to perform deletion or other resource operations.</b> Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to confirm that the workstations are created and check their current status.
-            /// <a href="~~ListWuyingServer~~">ListWuyingServer</a></para>
+            /// <para>The list of WUYING server IDs.</para>
+            /// <para><b>When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.</b> Pay the order corresponding to the returned OrderId first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to confirm that the WUYING servers are created and check their current status.</para>
             /// </summary>
             [NameInMap("WuyingServerIdList")]
             [Validation(Required=false)]
@@ -38,7 +37,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</para>

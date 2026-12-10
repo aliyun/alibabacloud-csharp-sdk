@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<string> RuntimeIds { get; set; }
 
         /// <summary>
-        /// <para>The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.</para>
+        /// <para>The runtime environment type. Only CloudDesktop (cloud desktop) is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

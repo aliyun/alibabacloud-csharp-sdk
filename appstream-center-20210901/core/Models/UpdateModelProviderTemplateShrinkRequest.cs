@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The description of the model provider template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云百炼服务商</para>
+        /// <para>Alibaba Cloud Model Studio provider</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the WUYING security gateway proxy.</para>
+        /// <para>Specifies whether to enable the Wuying secure gateway proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The name of the model provider template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云百炼</para>
+        /// <para>Alibaba Cloud Model Studio</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

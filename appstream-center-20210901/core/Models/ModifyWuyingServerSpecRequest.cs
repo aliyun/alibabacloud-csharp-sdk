@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ModifyWuyingServerSpecRequest : TeaModel {
         /// <summary>
-        /// <para>The status of the workstation after the specification change is complete.</para>
+        /// <para>The status after the specification change is complete.</para>
         /// <list type="bullet">
         /// <item><description><c>stopped</c>: Shuts down the workstation after the specification change is complete.</description></item>
         /// </list>
-        /// <para>This option is applicable to Enterprise Edition or container workstations that support this setting.</para>
+        /// <para>This option applies to Enterprise Edition or container workstations that support this setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>stopped</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AfterStatus { get; set; }
 
         /// <summary>
-        /// <para>The product type of the target workstation, which must be consistent with the actual type of the resource. For Enterprise Edition workstations, use <c>WuyingServer</c>. If this parameter is omitted, <c>WuyingServer</c> is used by default.</para>
+        /// <para>The product type of the target workstation, which must match the actual type of the resource. For Enterprise Edition workstations, use <c>WuyingServer</c>. If this parameter is omitted, <c>WuyingServer</c> is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WuyingServer</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string PromotionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation is located and compatible with existing resources.</para>
+        /// <para>The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation resides and is compatible with existing resources.</para>
         /// <para><b>Limits:</b> Conversion between CPU specifications and GPU specifications is not supported.</para>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ServerInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workstation whose specifications you want to modify. This parameter is required.</para>
+        /// <para>The ID of the workstation whose specifications you want to change. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ws-0bw2f11****dial</para>

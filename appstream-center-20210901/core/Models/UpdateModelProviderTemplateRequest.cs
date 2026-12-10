@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public UpdateModelProviderTemplateRequestConfig Config { get; set; }
         public class UpdateModelProviderTemplateRequestConfig : TeaModel {
             /// <summary>
-            /// <para>The API key of the model service, used for authentication. The key is stored in encrypted form after creation.</para>
+            /// <para>The API key of the model service, used for authentication. The key is encrypted and stored after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sk-xxxxxxxxxxxxxxxxxxxx</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ApiType { get; set; }
 
             /// <summary>
-            /// <para>The base URL of the model service API.</para>
+            /// <para>The base API URL of the model service.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></para>
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The description of the model provider template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云百炼服务商</para>
+        /// <para>Alibaba Cloud Model Studio provider</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the WUYING security gateway proxy.</para>
+        /// <para>Specifies whether to enable the Wuying secure gateway proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The name of the model provider template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>阿里云百炼</para>
+        /// <para>Alibaba Cloud Model Studio</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

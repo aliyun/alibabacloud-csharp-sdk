@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<ListModelTemplatesResponseBodyData> Data { get; set; }
         public class ListModelTemplatesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).</para>
+            /// <para>The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ENTERPRISE_AGENTIC_COMPUTER</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string AgentPlatform { get; set; }
 
             /// <summary>
-            /// <para>The Agent provider name.</para>
+            /// <para>The name of the agent provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenClaw</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string AgentProvider { get; set; }
 
             /// <summary>
-            /// <para>The model group configuration JSON object.</para>
+            /// <para>The JSON object for the model group configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The template group description.</para>
+            /// <para>The description of the template group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test model group</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether models are configured in the group.</para>
+            /// <para>Specifies whether a model is configured in the group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? HasModel { get; set; }
 
             /// <summary>
-            /// <para>The number of models in the model group, including referenced system provider models.</para>
+            /// <para>The number of models in the model group, including the number of referenced system provider models.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? ModelCount { get; set; }
 
             /// <summary>
-            /// <para>The model group ID.</para>
+            /// <para>The ID of the model group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mt-xxxx</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ModelTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The template group name.</para>
+            /// <para>The name of the template group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>model-template-001</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).</para>
+            /// <para>The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALL_USER</para>
@@ -113,7 +113,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string RefScope { get; set; }
 
             /// <summary>
-            /// <para>The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</para>
+            /// <para>The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>System</para>
+            /// </summary>
+            [NameInMap("Source")]
+            [Validation(Required=false)]
+            public string Source { get; set; }
+
+            /// <summary>
+            /// <para>The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -123,7 +133,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? UserCount { get; set; }
 
             /// <summary>
-            /// <para>The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</para>
+            /// <para>The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -135,7 +145,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current query results.</para>
+        /// <para>The current page number of the query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

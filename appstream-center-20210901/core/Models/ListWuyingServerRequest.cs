@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The list of statuses for joining a virtual node pool.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>RUNNING</para>
+        /// <para>[&quot;RUNNING&quot;]</para>
         /// </summary>
         [NameInMap("AddVirtualNodePoolStatusList")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The end time of the creation time range. The time is in ISO 8601 format and exclusive.</para>
+        /// <para>The end time of the creation time range in ISO 8601 format, exclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01T00:00:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string CreateTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the creation time range. The time is in ISO 8601 format and inclusive.</para>
+        /// <para>The start time of the creation time range in ISO 8601 format, inclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-01T00:00:00Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string CreateTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The end time of the expiration time range. The time is in ISO 8601 format and exclusive.</para>
+        /// <para>The end time of the expiration time range in ISO 8601 format, exclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01T00:00:00Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ExpiredTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the expiration time range. The time is in ISO 8601 format and inclusive.</para>
+        /// <para>The start time of the expiration time range in ISO 8601 format, inclusive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-01T00:00:00Z</para>
@@ -100,8 +100,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ImageId { get; set; }
 
         /// <summary>
+        /// <para>The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>示例</para>
+        /// <para>Example</para>
         /// </summary>
         [NameInMap("ModelName")]
         [Validation(Required=false)]
@@ -181,7 +183,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The list of authorized users.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>user1</para>
+        /// <para>[&quot;user1&quot;]</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]
@@ -201,7 +203,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The list of workstation IDs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1</para>
+        /// <para>[&quot;ws-0bydg****2lwi&quot;]</para>
         /// </summary>
         [NameInMap("WuyingServerIdList")]
         [Validation(Required=false)]

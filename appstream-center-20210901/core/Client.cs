@@ -42,6 +42,134 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProviderTemplateToModelTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProviderTemplateToModelTemplateResponse
+        /// </returns>
+        public AddProviderTemplateToModelTemplateResponse AddProviderTemplateToModelTemplateWithOptions(AddProviderTemplateToModelTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddProviderTemplateToModelTemplate",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddProviderTemplateToModelTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProviderTemplateToModelTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProviderTemplateToModelTemplateResponse
+        /// </returns>
+        public async Task<AddProviderTemplateToModelTemplateResponse> AddProviderTemplateToModelTemplateWithOptionsAsync(AddProviderTemplateToModelTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddProviderTemplateToModelTemplate",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddProviderTemplateToModelTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProviderTemplateToModelTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProviderTemplateToModelTemplateResponse
+        /// </returns>
+        public AddProviderTemplateToModelTemplateResponse AddProviderTemplateToModelTemplate(AddProviderTemplateToModelTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddProviderTemplateToModelTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AddProviderTemplateToModelTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddProviderTemplateToModelTemplateResponse
+        /// </returns>
+        public async Task<AddProviderTemplateToModelTemplateResponse> AddProviderTemplateToModelTemplateAsync(AddProviderTemplateToModelTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddProviderTemplateToModelTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Sets the execution time settings for an OTA upgrade.</para>
         /// </summary>
         /// 
@@ -850,7 +978,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
+        /// <para>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -904,7 +1032,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
+        /// <para>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -958,7 +1086,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
+        /// <para>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -976,7 +1104,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
+        /// <para>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -994,12 +1122,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates LLM templates in batches.</para>
+        /// <para>Creates multiple LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</para>
+        /// <para>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1023,6 +1152,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
             {
                 body["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderName))
+            {
+                body["ProviderName"] = request.ProviderName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
             {
@@ -1049,12 +1182,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates LLM templates in batches.</para>
+        /// <para>Creates multiple LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</para>
+        /// <para>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1078,6 +1212,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
             {
                 body["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderName))
+            {
+                body["ProviderName"] = request.ProviderName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
             {
@@ -1104,12 +1242,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates LLM templates in batches.</para>
+        /// <para>Creates multiple LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</para>
+        /// <para>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1127,12 +1266,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates LLM templates in batches.</para>
+        /// <para>Creates multiple LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</para>
+        /// <para>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2818,23 +2958,23 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Prerequisites</h2>
         /// <list type="bullet">
         /// <item><description>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</description></item>
-        /// <item><description>Specify <c>CloudBrowserName</c> and <c>BizRegionId</c>. You must set <c>OsType</c> to <c>Windows</c>.</description></item>
-        /// <item><description>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</description></item>
-        /// <item><description><b><c>Users</c> and <c>UserGroupIds</c> cannot be both non-empty.</b></description></item>
+        /// <item><description>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</description></item>
+        /// <item><description>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</description></item>
+        /// <item><description><b>Users and UserGroupIds cannot be specified at the same time.</b></description></item>
         /// </list>
         /// <h2>MAU billing parameters</h2>
         /// <list type="bullet">
-        /// <item><description>Set <c>ChargeType</c> to <c>PostPaid</c>.</description></item>
-        /// <item><description><b>You must explicitly set <c>SubPayType</c> to <c>mau</c>. Omitting this field does not enable MAU billing.</b></description></item>
-        /// <item><description>Set <c>ChargeResourceMode</c> to <c>AppInstance</c>.</description></item>
-        /// <item><description>You do not need to specify <c>Period</c>, <c>PeriodUnit</c>, <c>AppPackageType</c>, <c>AutoPay</c>, <c>AutoRenew</c>, or <c>NodePool</c>.</description></item>
+        /// <item><description>Set ChargeType to PostPaid.</description></item>
+        /// <item><description><b>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</b></description></item>
+        /// <item><description>Set ChargeResourceMode to AppInstance.</description></item>
+        /// <item><description>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</description></item>
         /// </list>
         /// <h2>Post-call processing</h2>
         /// <para><b>A successful API response does not indicate that the browser resources are ready.</b> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-        /// This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</para>
+        /// This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</para>
         /// <h2>Example descriptions</h2>
-        /// <para>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-        /// An example value of <c>-</c> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <c>-</c> character.</para>
+        /// <para>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+        /// <b>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</b> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3030,23 +3170,23 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Prerequisites</h2>
         /// <list type="bullet">
         /// <item><description>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</description></item>
-        /// <item><description>Specify <c>CloudBrowserName</c> and <c>BizRegionId</c>. You must set <c>OsType</c> to <c>Windows</c>.</description></item>
-        /// <item><description>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</description></item>
-        /// <item><description><b><c>Users</c> and <c>UserGroupIds</c> cannot be both non-empty.</b></description></item>
+        /// <item><description>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</description></item>
+        /// <item><description>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</description></item>
+        /// <item><description><b>Users and UserGroupIds cannot be specified at the same time.</b></description></item>
         /// </list>
         /// <h2>MAU billing parameters</h2>
         /// <list type="bullet">
-        /// <item><description>Set <c>ChargeType</c> to <c>PostPaid</c>.</description></item>
-        /// <item><description><b>You must explicitly set <c>SubPayType</c> to <c>mau</c>. Omitting this field does not enable MAU billing.</b></description></item>
-        /// <item><description>Set <c>ChargeResourceMode</c> to <c>AppInstance</c>.</description></item>
-        /// <item><description>You do not need to specify <c>Period</c>, <c>PeriodUnit</c>, <c>AppPackageType</c>, <c>AutoPay</c>, <c>AutoRenew</c>, or <c>NodePool</c>.</description></item>
+        /// <item><description>Set ChargeType to PostPaid.</description></item>
+        /// <item><description><b>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</b></description></item>
+        /// <item><description>Set ChargeResourceMode to AppInstance.</description></item>
+        /// <item><description>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</description></item>
         /// </list>
         /// <h2>Post-call processing</h2>
         /// <para><b>A successful API response does not indicate that the browser resources are ready.</b> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-        /// This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</para>
+        /// This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</para>
         /// <h2>Example descriptions</h2>
-        /// <para>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-        /// An example value of <c>-</c> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <c>-</c> character.</para>
+        /// <para>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+        /// <b>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</b> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3242,23 +3382,23 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Prerequisites</h2>
         /// <list type="bullet">
         /// <item><description>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</description></item>
-        /// <item><description>Specify <c>CloudBrowserName</c> and <c>BizRegionId</c>. You must set <c>OsType</c> to <c>Windows</c>.</description></item>
-        /// <item><description>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</description></item>
-        /// <item><description><b><c>Users</c> and <c>UserGroupIds</c> cannot be both non-empty.</b></description></item>
+        /// <item><description>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</description></item>
+        /// <item><description>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</description></item>
+        /// <item><description><b>Users and UserGroupIds cannot be specified at the same time.</b></description></item>
         /// </list>
         /// <h2>MAU billing parameters</h2>
         /// <list type="bullet">
-        /// <item><description>Set <c>ChargeType</c> to <c>PostPaid</c>.</description></item>
-        /// <item><description><b>You must explicitly set <c>SubPayType</c> to <c>mau</c>. Omitting this field does not enable MAU billing.</b></description></item>
-        /// <item><description>Set <c>ChargeResourceMode</c> to <c>AppInstance</c>.</description></item>
-        /// <item><description>You do not need to specify <c>Period</c>, <c>PeriodUnit</c>, <c>AppPackageType</c>, <c>AutoPay</c>, <c>AutoRenew</c>, or <c>NodePool</c>.</description></item>
+        /// <item><description>Set ChargeType to PostPaid.</description></item>
+        /// <item><description><b>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</b></description></item>
+        /// <item><description>Set ChargeResourceMode to AppInstance.</description></item>
+        /// <item><description>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</description></item>
         /// </list>
         /// <h2>Post-call processing</h2>
         /// <para><b>A successful API response does not indicate that the browser resources are ready.</b> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-        /// This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</para>
+        /// This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</para>
         /// <h2>Example descriptions</h2>
-        /// <para>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-        /// An example value of <c>-</c> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <c>-</c> character.</para>
+        /// <para>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+        /// <b>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</b> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3284,23 +3424,23 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Prerequisites</h2>
         /// <list type="bullet">
         /// <item><description>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</description></item>
-        /// <item><description>Specify <c>CloudBrowserName</c> and <c>BizRegionId</c>. You must set <c>OsType</c> to <c>Windows</c>.</description></item>
-        /// <item><description>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</description></item>
-        /// <item><description><b><c>Users</c> and <c>UserGroupIds</c> cannot be both non-empty.</b></description></item>
+        /// <item><description>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</description></item>
+        /// <item><description>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</description></item>
+        /// <item><description><b>Users and UserGroupIds cannot be specified at the same time.</b></description></item>
         /// </list>
         /// <h2>MAU billing parameters</h2>
         /// <list type="bullet">
-        /// <item><description>Set <c>ChargeType</c> to <c>PostPaid</c>.</description></item>
-        /// <item><description><b>You must explicitly set <c>SubPayType</c> to <c>mau</c>. Omitting this field does not enable MAU billing.</b></description></item>
-        /// <item><description>Set <c>ChargeResourceMode</c> to <c>AppInstance</c>.</description></item>
-        /// <item><description>You do not need to specify <c>Period</c>, <c>PeriodUnit</c>, <c>AppPackageType</c>, <c>AutoPay</c>, <c>AutoRenew</c>, or <c>NodePool</c>.</description></item>
+        /// <item><description>Set ChargeType to PostPaid.</description></item>
+        /// <item><description><b>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</b></description></item>
+        /// <item><description>Set ChargeResourceMode to AppInstance.</description></item>
+        /// <item><description>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</description></item>
         /// </list>
         /// <h2>Post-call processing</h2>
         /// <para><b>A successful API response does not indicate that the browser resources are ready.</b> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-        /// This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</para>
+        /// This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</para>
         /// <h2>Example descriptions</h2>
-        /// <para>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-        /// An example value of <c>-</c> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <c>-</c> character.</para>
+        /// <para>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+        /// <b>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</b> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4226,23 +4366,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <para>Creates one or more workstations.</para>
         /// <h3>Before you begin</h3>
         /// <ol>
-        /// <item><description>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</description></item>
-        /// <item><description>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</description></item>
-        /// <item><description>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</description></item>
-        /// <item><description>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-        /// <a href="~~ListZones~~">ListZones</a>
-        /// <a href="~~ListImage~~">ListImage</a>
-        /// <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></description></item>
+        /// <item><description>Determine the region where the workstation is located and specify <c>BizRegionId</c>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</description></item>
+        /// <item><description>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <c>ImageId</c>.</description></item>
+        /// <item><description>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <c>ServerInstanceType</c>, and confirm that the specification supports the selected billing method.</description></item>
+        /// <item><description>To specify an office network, specify an available <c>OfficeSiteId</c> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <c>Password</c> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</description></item>
         /// </ol>
         /// <h3>Billing parameters</h3>
         /// <list type="bullet">
-        /// <item><description>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</description></item>
-        /// <item><description>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
+        /// <item><description>To use the subscription billing method, set <c>ChargeType</c> to <c>PrePaid</c> and specify both <c>Period</c> and <c>PeriodUnit</c>. Set <c>SubPayType</c> to <c>prePaid</c>. If <c>SubPayType</c> is not specified, the corresponding value is selected based on the billing method.</description></item>
+        /// <item><description>The combination of <c>Period</c> and <c>PeriodUnit</c> indicates the subscription duration. For example, <c>1</c> and <c>Month</c> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
         /// </list>
         /// <h3>Creation results and subsequent operations</h3>
-        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-        /// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-        /// <a href="~~ListWuyingServer~~">ListWuyingServer</a></para>
+        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If <c>AutoPay</c> is set to <c>false</c> and the order is unpaid, the returned <c>WuyingServerIdList</c> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <c>OrderId</c> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+        /// To associate the workstation with a virtual node pool, you must prepare an existing <c>VirtualNodePoolId</c> under the current account. This operation only associates existing node pools and does not create virtual node pools.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4424,23 +4560,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <para>Creates one or more workstations.</para>
         /// <h3>Before you begin</h3>
         /// <ol>
-        /// <item><description>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</description></item>
-        /// <item><description>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</description></item>
-        /// <item><description>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</description></item>
-        /// <item><description>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-        /// <a href="~~ListZones~~">ListZones</a>
-        /// <a href="~~ListImage~~">ListImage</a>
-        /// <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></description></item>
+        /// <item><description>Determine the region where the workstation is located and specify <c>BizRegionId</c>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</description></item>
+        /// <item><description>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <c>ImageId</c>.</description></item>
+        /// <item><description>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <c>ServerInstanceType</c>, and confirm that the specification supports the selected billing method.</description></item>
+        /// <item><description>To specify an office network, specify an available <c>OfficeSiteId</c> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <c>Password</c> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</description></item>
         /// </ol>
         /// <h3>Billing parameters</h3>
         /// <list type="bullet">
-        /// <item><description>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</description></item>
-        /// <item><description>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
+        /// <item><description>To use the subscription billing method, set <c>ChargeType</c> to <c>PrePaid</c> and specify both <c>Period</c> and <c>PeriodUnit</c>. Set <c>SubPayType</c> to <c>prePaid</c>. If <c>SubPayType</c> is not specified, the corresponding value is selected based on the billing method.</description></item>
+        /// <item><description>The combination of <c>Period</c> and <c>PeriodUnit</c> indicates the subscription duration. For example, <c>1</c> and <c>Month</c> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
         /// </list>
         /// <h3>Creation results and subsequent operations</h3>
-        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-        /// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-        /// <a href="~~ListWuyingServer~~">ListWuyingServer</a></para>
+        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If <c>AutoPay</c> is set to <c>false</c> and the order is unpaid, the returned <c>WuyingServerIdList</c> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <c>OrderId</c> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+        /// To associate the workstation with a virtual node pool, you must prepare an existing <c>VirtualNodePoolId</c> under the current account. This operation only associates existing node pools and does not create virtual node pools.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4622,23 +4754,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <para>Creates one or more workstations.</para>
         /// <h3>Before you begin</h3>
         /// <ol>
-        /// <item><description>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</description></item>
-        /// <item><description>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</description></item>
-        /// <item><description>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</description></item>
-        /// <item><description>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-        /// <a href="~~ListZones~~">ListZones</a>
-        /// <a href="~~ListImage~~">ListImage</a>
-        /// <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></description></item>
+        /// <item><description>Determine the region where the workstation is located and specify <c>BizRegionId</c>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</description></item>
+        /// <item><description>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <c>ImageId</c>.</description></item>
+        /// <item><description>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <c>ServerInstanceType</c>, and confirm that the specification supports the selected billing method.</description></item>
+        /// <item><description>To specify an office network, specify an available <c>OfficeSiteId</c> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <c>Password</c> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</description></item>
         /// </ol>
         /// <h3>Billing parameters</h3>
         /// <list type="bullet">
-        /// <item><description>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</description></item>
-        /// <item><description>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
+        /// <item><description>To use the subscription billing method, set <c>ChargeType</c> to <c>PrePaid</c> and specify both <c>Period</c> and <c>PeriodUnit</c>. Set <c>SubPayType</c> to <c>prePaid</c>. If <c>SubPayType</c> is not specified, the corresponding value is selected based on the billing method.</description></item>
+        /// <item><description>The combination of <c>Period</c> and <c>PeriodUnit</c> indicates the subscription duration. For example, <c>1</c> and <c>Month</c> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
         /// </list>
         /// <h3>Creation results and subsequent operations</h3>
-        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-        /// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-        /// <a href="~~ListWuyingServer~~">ListWuyingServer</a></para>
+        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If <c>AutoPay</c> is set to <c>false</c> and the order is unpaid, the returned <c>WuyingServerIdList</c> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <c>OrderId</c> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+        /// To associate the workstation with a virtual node pool, you must prepare an existing <c>VirtualNodePoolId</c> under the current account. This operation only associates existing node pools and does not create virtual node pools.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4664,23 +4792,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <para>Creates one or more workstations.</para>
         /// <h3>Before you begin</h3>
         /// <ol>
-        /// <item><description>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</description></item>
-        /// <item><description>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</description></item>
-        /// <item><description>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</description></item>
-        /// <item><description>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-        /// <a href="~~ListZones~~">ListZones</a>
-        /// <a href="~~ListImage~~">ListImage</a>
-        /// <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></description></item>
+        /// <item><description>Determine the region where the workstation is located and specify <c>BizRegionId</c>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</description></item>
+        /// <item><description>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <c>ImageId</c>.</description></item>
+        /// <item><description>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <c>ServerInstanceType</c>, and confirm that the specification supports the selected billing method.</description></item>
+        /// <item><description>To specify an office network, specify an available <c>OfficeSiteId</c> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <c>Password</c> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</description></item>
         /// </ol>
         /// <h3>Billing parameters</h3>
         /// <list type="bullet">
-        /// <item><description>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</description></item>
-        /// <item><description>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
+        /// <item><description>To use the subscription billing method, set <c>ChargeType</c> to <c>PrePaid</c> and specify both <c>Period</c> and <c>PeriodUnit</c>. Set <c>SubPayType</c> to <c>prePaid</c>. If <c>SubPayType</c> is not specified, the corresponding value is selected based on the billing method.</description></item>
+        /// <item><description>The combination of <c>Period</c> and <c>PeriodUnit</c> indicates the subscription duration. For example, <c>1</c> and <c>Month</c> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</description></item>
         /// </list>
         /// <h3>Creation results and subsequent operations</h3>
-        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-        /// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-        /// <a href="~~ListWuyingServer~~">ListWuyingServer</a></para>
+        /// <para><b>A returned workstation ID does not indicate that the resource has been created.</b> If <c>AutoPay</c> is set to <c>false</c> and the order is unpaid, the returned <c>WuyingServerIdList</c> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <c>OrderId</c> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+        /// To associate the workstation with a virtual node pool, you must prepare an existing <c>VirtualNodePoolId</c> under the current account. This operation only associates existing node pools and does not create virtual node pools.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5534,21 +5658,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an LLM template.</para>
+        /// <para>Deletes a large language model (LLM) template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</para>
+        /// <para>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</para>
         /// <h3>Before you begin</h3>
-        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-        /// For model groups that allow modifying the default model, proceed as follows:</para>
+        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <c>LlmTemplate.IsDefaultModel</c> is returned.
+        /// For model groups that allow modifying the default model, follow these steps:</para>
         /// <ol>
-        /// <item><description>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</description></item>
-        /// <item><description>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</description></item>
-        /// <item><description>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-        /// When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</description></item>
+        /// <item><description>Confirm the <c>ProviderTemplateId</c> to which the model to be deleted belongs, and the <c>ModelTemplateId</c> of the model group that sets it as the default model.</description></item>
+        /// <item><description>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <c>IsDefaultModel</c> parameter of the new model to <c>true</c>. Specify the model group for which you want to switch the default model by using the <c>ModelTemplateId</c> parameter.</description></item>
+        /// <item><description>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <c>LlmTemplateId</c> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+        /// When you invoke <c>BatchCreateLlmTemplates</c>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <c>IsDefaultModel=false</c>, and it cannot be directly deleted. The default model for the <c>Common</c> model group is fixed and cannot be modified by using the preceding method.
+        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5569,6 +5693,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LlmTemplateId))
             {
                 query["LlmTemplateId"] = request.LlmTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -5591,21 +5719,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an LLM template.</para>
+        /// <para>Deletes a large language model (LLM) template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</para>
+        /// <para>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</para>
         /// <h3>Before you begin</h3>
-        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-        /// For model groups that allow modifying the default model, proceed as follows:</para>
+        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <c>LlmTemplate.IsDefaultModel</c> is returned.
+        /// For model groups that allow modifying the default model, follow these steps:</para>
         /// <ol>
-        /// <item><description>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</description></item>
-        /// <item><description>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</description></item>
-        /// <item><description>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-        /// When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</description></item>
+        /// <item><description>Confirm the <c>ProviderTemplateId</c> to which the model to be deleted belongs, and the <c>ModelTemplateId</c> of the model group that sets it as the default model.</description></item>
+        /// <item><description>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <c>IsDefaultModel</c> parameter of the new model to <c>true</c>. Specify the model group for which you want to switch the default model by using the <c>ModelTemplateId</c> parameter.</description></item>
+        /// <item><description>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <c>LlmTemplateId</c> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+        /// When you invoke <c>BatchCreateLlmTemplates</c>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <c>IsDefaultModel=false</c>, and it cannot be directly deleted. The default model for the <c>Common</c> model group is fixed and cannot be modified by using the preceding method.
+        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5626,6 +5754,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LlmTemplateId))
             {
                 query["LlmTemplateId"] = request.LlmTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -5648,21 +5780,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an LLM template.</para>
+        /// <para>Deletes a large language model (LLM) template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</para>
+        /// <para>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</para>
         /// <h3>Before you begin</h3>
-        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-        /// For model groups that allow modifying the default model, proceed as follows:</para>
+        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <c>LlmTemplate.IsDefaultModel</c> is returned.
+        /// For model groups that allow modifying the default model, follow these steps:</para>
         /// <ol>
-        /// <item><description>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</description></item>
-        /// <item><description>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</description></item>
-        /// <item><description>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-        /// When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</description></item>
+        /// <item><description>Confirm the <c>ProviderTemplateId</c> to which the model to be deleted belongs, and the <c>ModelTemplateId</c> of the model group that sets it as the default model.</description></item>
+        /// <item><description>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <c>IsDefaultModel</c> parameter of the new model to <c>true</c>. Specify the model group for which you want to switch the default model by using the <c>ModelTemplateId</c> parameter.</description></item>
+        /// <item><description>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <c>LlmTemplateId</c> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+        /// When you invoke <c>BatchCreateLlmTemplates</c>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <c>IsDefaultModel=false</c>, and it cannot be directly deleted. The default model for the <c>Common</c> model group is fixed and cannot be modified by using the preceding method.
+        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5681,21 +5813,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an LLM template.</para>
+        /// <para>Deletes a large language model (LLM) template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</para>
+        /// <para>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</para>
         /// <h3>Before you begin</h3>
-        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-        /// For model groups that allow modifying the default model, proceed as follows:</para>
+        /// <para><b>The model to be deleted cannot be the default model of any associated model group.</b> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <c>LlmTemplate.IsDefaultModel</c> is returned.
+        /// For model groups that allow modifying the default model, follow these steps:</para>
         /// <ol>
-        /// <item><description>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</description></item>
-        /// <item><description>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</description></item>
-        /// <item><description>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-        /// When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</description></item>
+        /// <item><description>Confirm the <c>ProviderTemplateId</c> to which the model to be deleted belongs, and the <c>ModelTemplateId</c> of the model group that sets it as the default model.</description></item>
+        /// <item><description>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <c>IsDefaultModel</c> parameter of the new model to <c>true</c>. Specify the model group for which you want to switch the default model by using the <c>ModelTemplateId</c> parameter.</description></item>
+        /// <item><description>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <c>LlmTemplateId</c> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+        /// When you invoke <c>BatchCreateLlmTemplates</c>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <c>IsDefaultModel=false</c>, and it cannot be directly deleted. The default model for the <c>Common</c> model group is fixed and cannot be modified by using the preceding method.
+        /// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5719,8 +5851,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-        /// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5767,8 +5899,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-        /// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5815,8 +5947,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-        /// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5839,8 +5971,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-        /// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5863,8 +5995,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-        /// Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5911,8 +6042,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-        /// Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5959,8 +6089,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-        /// Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5983,8 +6112,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-        /// Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6961,9 +7089,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <description>
         /// <h2>Query description</h2>
         /// <list type="bullet">
-        /// <item><description>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</description></item>
-        /// <item><description>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
-        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</description></item>
+        /// <item><description>Queries existing delivery configurations under the current account without creating or modifying configurations.</description></item>
+        /// <item><description>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
+        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</description></item>
         /// <item><description>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</description></item>
         /// </list>
         /// <h2>Example description</h2>
@@ -7036,9 +7164,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <description>
         /// <h2>Query description</h2>
         /// <list type="bullet">
-        /// <item><description>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</description></item>
-        /// <item><description>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
-        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</description></item>
+        /// <item><description>Queries existing delivery configurations under the current account without creating or modifying configurations.</description></item>
+        /// <item><description>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
+        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</description></item>
         /// <item><description>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</description></item>
         /// </list>
         /// <h2>Example description</h2>
@@ -7111,9 +7239,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <description>
         /// <h2>Query description</h2>
         /// <list type="bullet">
-        /// <item><description>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</description></item>
-        /// <item><description>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
-        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</description></item>
+        /// <item><description>Queries existing delivery configurations under the current account without creating or modifying configurations.</description></item>
+        /// <item><description>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
+        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</description></item>
         /// <item><description>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</description></item>
         /// </list>
         /// <h2>Example description</h2>
@@ -7142,9 +7270,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <description>
         /// <h2>Query description</h2>
         /// <list type="bullet">
-        /// <item><description>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</description></item>
-        /// <item><description>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
-        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</description></item>
+        /// <item><description>Queries existing delivery configurations under the current account without creating or modifying configurations.</description></item>
+        /// <item><description>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</description></item>
+        /// <item><description>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</description></item>
         /// <item><description>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</description></item>
         /// </list>
         /// <h2>Example description</h2>
@@ -9011,7 +9139,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</para>
+        /// <para>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9058,7 +9186,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</para>
+        /// <para>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9105,7 +9233,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</para>
+        /// <para>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9128,7 +9256,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</para>
+        /// <para>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11894,7 +12022,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</para>
+        /// <para>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11993,7 +12121,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</para>
+        /// <para>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -12092,7 +12220,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</para>
+        /// <para>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -12115,7 +12243,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</para>
+        /// <para>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15591,9 +15719,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-        /// Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</para>
+        /// <para>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+        /// Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15674,9 +15802,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-        /// Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</para>
+        /// <para>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+        /// Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15757,9 +15885,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-        /// Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</para>
+        /// <para>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+        /// Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15782,9 +15910,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-        /// Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</para>
+        /// <para>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+        /// Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+        /// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16778,13 +16906,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of LLM templates.</para>
+        /// <para>Queries the list of LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16864,13 +16992,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of LLM templates.</para>
+        /// <para>Queries the list of LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16950,13 +17078,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of LLM templates.</para>
+        /// <para>Queries the list of LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16974,13 +17102,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of LLM templates.</para>
+        /// <para>Queries the list of LLM templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17026,6 +17154,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizType))
             {
                 query["BizType"] = request.BizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderName))
             {
@@ -17080,6 +17212,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizType))
             {
                 query["BizType"] = request.BizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderName))
             {
@@ -17142,7 +17278,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
+        /// <para>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17159,6 +17295,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Capabilities))
+            {
+                query["Capabilities"] = request.Capabilities;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
             {
                 query["Language"] = request.Language;
@@ -17216,7 +17356,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
+        /// <para>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17233,6 +17373,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Capabilities))
+            {
+                query["Capabilities"] = request.Capabilities;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
             {
                 query["Language"] = request.Language;
@@ -17290,7 +17434,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
+        /// <para>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17308,7 +17452,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
+        /// <para>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17326,12 +17470,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model provider templates.</para>
+        /// <para>Queries model provider templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17386,6 +17531,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             {
                 query["ProviderTemplateIds"] = request.ProviderTemplateIdsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTypes))
+            {
+                query["ProviderTypes"] = request.ProviderTypes;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -17407,12 +17556,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model provider templates.</para>
+        /// <para>Queries model provider templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17467,6 +17617,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             {
                 query["ProviderTemplateIds"] = request.ProviderTemplateIdsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTypes))
+            {
+                query["ProviderTypes"] = request.ProviderTypes;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -17488,12 +17642,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model provider templates.</para>
+        /// <para>Queries model provider templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17511,12 +17666,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model provider templates.</para>
+        /// <para>Queries model provider templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
+        /// <para>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17530,6 +17686,126 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListModelProviderTemplatesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListModelProvidersForRoutingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListModelProvidersForRoutingResponse
+        /// </returns>
+        public ListModelProvidersForRoutingResponse ListModelProvidersForRoutingWithOptions(ListModelProvidersForRoutingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingScene))
+            {
+                query["RoutingScene"] = request.RoutingScene;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListModelProvidersForRouting",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListModelProvidersForRoutingResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListModelProvidersForRoutingRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListModelProvidersForRoutingResponse
+        /// </returns>
+        public async Task<ListModelProvidersForRoutingResponse> ListModelProvidersForRoutingWithOptionsAsync(ListModelProvidersForRoutingRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingScene))
+            {
+                query["RoutingScene"] = request.RoutingScene;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListModelProvidersForRouting",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListModelProvidersForRoutingResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListModelProvidersForRoutingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListModelProvidersForRoutingResponse
+        /// </returns>
+        public ListModelProvidersForRoutingResponse ListModelProvidersForRouting(ListModelProvidersForRoutingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListModelProvidersForRoutingWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListModelProvidersForRoutingRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListModelProvidersForRoutingResponse
+        /// </returns>
+        public async Task<ListModelProvidersForRoutingResponse> ListModelProvidersForRoutingAsync(ListModelProvidersForRoutingRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListModelProvidersForRoutingWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -17702,13 +17978,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model templates.</para>
+        /// <para>Queries the list of model templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17755,6 +18031,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             {
                 query["HasModel"] = request.HasModel;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSystemDefaultGroup))
+            {
+                query["IncludeSystemDefaultGroup"] = request.IncludeSystemDefaultGroup;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateIdListShrink))
             {
                 query["ModelTemplateIdList"] = request.ModelTemplateIdListShrink;
@@ -17800,13 +18084,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model templates.</para>
+        /// <para>Queries the list of model templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -17853,6 +18137,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
             {
                 query["HasModel"] = request.HasModel;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSystemDefaultGroup))
+            {
+                query["IncludeSystemDefaultGroup"] = request.IncludeSystemDefaultGroup;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateIdListShrink))
             {
                 query["ModelTemplateIdList"] = request.ModelTemplateIdListShrink;
@@ -17898,13 +18190,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model templates.</para>
+        /// <para>Queries the list of model templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17922,13 +18214,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of model templates.</para>
+        /// <para>Queries the list of model templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</para>
+        /// <para>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+        /// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17946,7 +18238,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource specifications available for selection when creating a delivery group.</para>
+        /// <para>Queries the resource specifications available for purchase when creating a delivery group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18064,7 +18356,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource specifications available for selection when creating a delivery group.</para>
+        /// <para>Queries the resource specifications available for purchase when creating a delivery group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18182,7 +18474,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource specifications available for selection when creating a delivery group.</para>
+        /// <para>Queries the resource specifications available for purchase when creating a delivery group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18200,7 +18492,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource specifications available for selection when creating a delivery group.</para>
+        /// <para>Queries the resource specifications available for purchase when creating a delivery group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22626,7 +22918,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shares an image with other WUYING users or cancels the sharing of an image.</para>
+        /// <para>Shares an image with other WUYING Workspace users or cancels image sharing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22684,7 +22976,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shares an image with other WUYING users or cancels the sharing of an image.</para>
+        /// <para>Shares an image with other WUYING Workspace users or cancels image sharing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22742,7 +23034,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shares an image with other WUYING users or cancels the sharing of an image.</para>
+        /// <para>Shares an image with other WUYING Workspace users or cancels image sharing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22760,7 +23052,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shares an image with other WUYING users or cancels the sharing of an image.</para>
+        /// <para>Shares an image with other WUYING Workspace users or cancels image sharing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23222,11 +23514,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Before you begin</h2>
         /// <list type="bullet">
         /// <item><description>The workstation is created and belongs to the current account.</description></item>
-        /// <item><description>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</description></item>
+        /// <item><description>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</description></item>
         /// <item><description>Conversion between CPU specifications and GPU specifications is not supported.</description></item>
         /// </list>
-        /// <h2>Post-processing</h2>
-        /// <para>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
+        /// <h2>Post-call processing</h2>
+        /// <para>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23292,11 +23584,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Before you begin</h2>
         /// <list type="bullet">
         /// <item><description>The workstation is created and belongs to the current account.</description></item>
-        /// <item><description>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</description></item>
+        /// <item><description>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</description></item>
         /// <item><description>Conversion between CPU specifications and GPU specifications is not supported.</description></item>
         /// </list>
-        /// <h2>Post-processing</h2>
-        /// <para>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
+        /// <h2>Post-call processing</h2>
+        /// <para>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23362,11 +23654,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Before you begin</h2>
         /// <list type="bullet">
         /// <item><description>The workstation is created and belongs to the current account.</description></item>
-        /// <item><description>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</description></item>
+        /// <item><description>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</description></item>
         /// <item><description>Conversion between CPU specifications and GPU specifications is not supported.</description></item>
         /// </list>
-        /// <h2>Post-processing</h2>
-        /// <para>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
+        /// <h2>Post-call processing</h2>
+        /// <para>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23392,11 +23684,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <h2>Before you begin</h2>
         /// <list type="bullet">
         /// <item><description>The workstation is created and belongs to the current account.</description></item>
-        /// <item><description>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</description></item>
+        /// <item><description>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</description></item>
         /// <item><description>Conversion between CPU specifications and GPU specifications is not supported.</description></item>
         /// </list>
-        /// <h2>Post-processing</h2>
-        /// <para>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
+        /// <h2>Post-call processing</h2>
+        /// <para>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24348,15 +24640,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <c>StatDateType</c> to <c>1d</c> and specify both <c>StartDate</c> and <c>EndDate</c>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// If no statistical results are available for <c>24h</c> or <c>1d</c> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <c>BizType</c>, <c>StatDateType</c>, <c>StartDate</c>, <c>EndDate</c>, and <c>ModelType</c> must be consistent. <c>Keyword</c> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</para>
+        /// <para>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+        /// <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+        /// <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, <c>StatDateType=1d</c>, <c>StartDate=2026-08-01</c>, and <c>EndDate=2026-08-07</c> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <c>StatDateType=1w</c> and omit both date parameters.
-        /// The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24420,15 +24714,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <c>StatDateType</c> to <c>1d</c> and specify both <c>StartDate</c> and <c>EndDate</c>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// If no statistical results are available for <c>24h</c> or <c>1d</c> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <c>BizType</c>, <c>StatDateType</c>, <c>StartDate</c>, <c>EndDate</c>, and <c>ModelType</c> must be consistent. <c>Keyword</c> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</para>
+        /// <para>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+        /// <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+        /// <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, <c>StatDateType=1d</c>, <c>StartDate=2026-08-01</c>, and <c>EndDate=2026-08-07</c> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <c>StatDateType=1w</c> and omit both date parameters.
-        /// The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24492,15 +24788,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <c>StatDateType</c> to <c>1d</c> and specify both <c>StartDate</c> and <c>EndDate</c>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// If no statistical results are available for <c>24h</c> or <c>1d</c> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <c>BizType</c>, <c>StatDateType</c>, <c>StartDate</c>, <c>EndDate</c>, and <c>ModelType</c> must be consistent. <c>Keyword</c> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</para>
+        /// <para>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+        /// <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+        /// <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, <c>StatDateType=1d</c>, <c>StartDate=2026-08-01</c>, and <c>EndDate=2026-08-07</c> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <c>StatDateType=1w</c> and omit both date parameters.
-        /// The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24524,15 +24822,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <c>StatDateType</c> to <c>1d</c> and specify both <c>StartDate</c> and <c>EndDate</c>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// If no statistical results are available for <c>24h</c> or <c>1d</c> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <c>BizType</c>, <c>StatDateType</c>, <c>StartDate</c>, <c>EndDate</c>, and <c>ModelType</c> must be consistent. <c>Keyword</c> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</para>
+        /// <para>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+        /// <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+        /// <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, <c>StatDateType=1d</c>, <c>StartDate=2026-08-01</c>, and <c>EndDate=2026-08-07</c> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <c>StatDateType=1w</c> and omit both date parameters.
-        /// The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24550,26 +24850,26 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</para>
+        /// <para>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
+        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
         /// <h2>Pagination and metrics</h2>
-        /// <para>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
+        /// <para>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
         /// <h2>Missing statistical records for a single model</h2>
-        /// <para>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</para>
+        /// <para>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24647,26 +24947,26 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</para>
+        /// <para>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
+        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
         /// <h2>Pagination and metrics</h2>
-        /// <para>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
+        /// <para>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
         /// <h2>Missing statistical records for a single model</h2>
-        /// <para>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</para>
+        /// <para>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24744,26 +25044,26 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</para>
+        /// <para>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
+        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
         /// <h2>Pagination and metrics</h2>
-        /// <para>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
+        /// <para>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
         /// <h2>Missing statistical records for a single model</h2>
-        /// <para>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</para>
+        /// <para>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24781,26 +25081,26 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</para>
+        /// <para>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Prerequisites</h2>
-        /// <para>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</para>
+        /// <para>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</para>
         /// <h2>Time and missing data</h2>
-        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-        /// When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <b>This does not mean that no actual calls were made.</b> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</para>
+        /// <para>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+        /// If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <b>This does not mean that no actual calls were made.</b> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</para>
         /// <h2>Combined calls</h2>
-        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
+        /// <para>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</para>
         /// <h2>Pagination and metrics</h2>
-        /// <para>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
+        /// <para>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+        /// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</para>
         /// <h2>Request example combinations</h2>
-        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
+        /// <para>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+        /// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</para>
         /// <h2>Missing statistical records for a single model</h2>
-        /// <para>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</para>
+        /// <para>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25940,9 +26240,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries user usage reports. <b><c>ProductType</c>, <c>StartDate</c>, and <c>EndDate</c> are all required.</b> The interval between the start and end times calculated by full months must not exceed 60 months.
-        /// The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
+        /// The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
         /// <h3>Response handling</h3>
-        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the response can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
+        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the API can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
         /// Example of a successful response when no matching records are found (HTTP status code: 200):</para>
         /// <pre><code class="language-json">{
         ///   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -26031,9 +26331,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries user usage reports. <b><c>ProductType</c>, <c>StartDate</c>, and <c>EndDate</c> are all required.</b> The interval between the start and end times calculated by full months must not exceed 60 months.
-        /// The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
+        /// The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
         /// <h3>Response handling</h3>
-        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the response can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
+        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the API can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
         /// Example of a successful response when no matching records are found (HTTP status code: 200):</para>
         /// <pre><code class="language-json">{
         ///   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -26122,9 +26422,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries user usage reports. <b><c>ProductType</c>, <c>StartDate</c>, and <c>EndDate</c> are all required.</b> The interval between the start and end times calculated by full months must not exceed 60 months.
-        /// The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
+        /// The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
         /// <h3>Response handling</h3>
-        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the response can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
+        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the API can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
         /// Example of a successful response when no matching records are found (HTTP status code: 200):</para>
         /// <pre><code class="language-json">{
         ///   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -26157,9 +26457,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries user usage reports. <b><c>ProductType</c>, <c>StartDate</c>, and <c>EndDate</c> are all required.</b> The interval between the start and end times calculated by full months must not exceed 60 months.
-        /// The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
+        /// The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <c>ConnectionStatus</c>, <c>UserId</c>, <c>BizRegionId</c>, and <c>AppInstanceGroupId</c> for filtering.</para>
         /// <h3>Response handling</h3>
-        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the response can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
+        /// <para>A successful response may not contain <c>Code</c> and <c>Message</c>. Do not require these two fields to be <c>200</c> and <c>success</c> respectively. When no matching records are found, the API can normally return <c>Count=0</c> and an empty <c>UserUsageReportDataModel</c> list. This does not indicate a request failure.
         /// Example of a successful response when no matching records are found (HTTP status code: 200):</para>
         /// <pre><code class="language-json">{
         ///   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -26182,6 +26482,134 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await QueryUserUsageReportWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProviderTemplateFromModelTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProviderTemplateFromModelTemplateResponse
+        /// </returns>
+        public RemoveProviderTemplateFromModelTemplateResponse RemoveProviderTemplateFromModelTemplateWithOptions(RemoveProviderTemplateFromModelTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveProviderTemplateFromModelTemplate",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveProviderTemplateFromModelTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProviderTemplateFromModelTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProviderTemplateFromModelTemplateResponse
+        /// </returns>
+        public async Task<RemoveProviderTemplateFromModelTemplateResponse> RemoveProviderTemplateFromModelTemplateWithOptionsAsync(RemoveProviderTemplateFromModelTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTemplateId))
+            {
+                query["ModelTemplateId"] = request.ModelTemplateId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveProviderTemplateFromModelTemplate",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveProviderTemplateFromModelTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProviderTemplateFromModelTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProviderTemplateFromModelTemplateResponse
+        /// </returns>
+        public RemoveProviderTemplateFromModelTemplateResponse RemoveProviderTemplateFromModelTemplate(RemoveProviderTemplateFromModelTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveProviderTemplateFromModelTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveProviderTemplateFromModelTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveProviderTemplateFromModelTemplateResponse
+        /// </returns>
+        public async Task<RemoveProviderTemplateFromModelTemplateResponse> RemoveProviderTemplateFromModelTemplateAsync(RemoveProviderTemplateFromModelTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveProviderTemplateFromModelTemplateWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -27102,12 +27530,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</para>
+        /// <para>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation expands the disks of a WUYING workstation.</para>
+        /// <para>This operation expands the disks of a WUYING Workspace.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -27167,12 +27595,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</para>
+        /// <para>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation expands the disks of a WUYING workstation.</para>
+        /// <para>This operation expands the disks of a WUYING Workspace.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -27232,12 +27660,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</para>
+        /// <para>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation expands the disks of a WUYING workstation.</para>
+        /// <para>This operation expands the disks of a WUYING Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27255,12 +27683,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</para>
+        /// <para>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation expands the disks of a WUYING workstation.</para>
+        /// <para>This operation expands the disks of a WUYING Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27430,15 +27858,15 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
+        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-        /// The delivery scope supports two methods:</para>
+        /// <para>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+        /// You can specify the delivery scope in two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
+        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
         /// <item><description>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
         /// You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
         /// This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</description></item>
@@ -27524,15 +27952,15 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
+        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-        /// The delivery scope supports two methods:</para>
+        /// <para>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+        /// You can specify the delivery scope in two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
+        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
         /// <item><description>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
         /// You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
         /// This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</description></item>
@@ -27618,15 +28046,15 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
+        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-        /// The delivery scope supports two methods:</para>
+        /// <para>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+        /// You can specify the delivery scope in two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
+        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
         /// <item><description>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
         /// You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
         /// This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</description></item>
@@ -27648,15 +28076,15 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
+        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-        /// The delivery scope supports two methods:</para>
+        /// <para>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+        /// You can specify the delivery scope in two ways:</para>
         /// <list type="bullet">
-        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
+        /// <item><description>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</description></item>
         /// <item><description>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
         /// You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
         /// This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</description></item>
@@ -27678,19 +28106,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
+        /// <para>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+        /// <para>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
         /// Usage notes:</para>
         /// <list type="bullet">
-        /// <item><description>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
-        /// <item><description>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
-        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</description></item>
-        /// <item><description>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</description></item>
-        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
+        /// <item><description>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
+        /// <item><description>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
+        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</description></item>
+        /// <item><description>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</description></item>
+        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27749,19 +28177,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
+        /// <para>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+        /// <para>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
         /// Usage notes:</para>
         /// <list type="bullet">
-        /// <item><description>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
-        /// <item><description>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
-        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</description></item>
-        /// <item><description>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</description></item>
-        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
+        /// <item><description>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
+        /// <item><description>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
+        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</description></item>
+        /// <item><description>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</description></item>
+        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27820,19 +28248,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
+        /// <para>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+        /// <para>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
         /// Usage notes:</para>
         /// <list type="bullet">
-        /// <item><description>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
-        /// <item><description>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
-        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</description></item>
-        /// <item><description>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</description></item>
-        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
+        /// <item><description>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
+        /// <item><description>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
+        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</description></item>
+        /// <item><description>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</description></item>
+        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27851,19 +28279,19 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
+        /// <para>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+        /// <para>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
         /// Usage notes:</para>
         /// <list type="bullet">
-        /// <item><description>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
-        /// <item><description>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
-        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</description></item>
-        /// <item><description>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</description></item>
-        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
+        /// <item><description>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</description></item>
+        /// <item><description>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</description></item>
+        /// <item><description>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</description></item>
+        /// <item><description>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</description></item>
+        /// <item><description>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29242,6 +29670,126 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestModelProviderConnectionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestModelProviderConnectionResponse
+        /// </returns>
+        public TestModelProviderConnectionResponse TestModelProviderConnectionWithOptions(TestModelProviderConnectionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TestModelProviderConnection",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TestModelProviderConnectionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestModelProviderConnectionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestModelProviderConnectionResponse
+        /// </returns>
+        public async Task<TestModelProviderConnectionResponse> TestModelProviderConnectionWithOptionsAsync(TestModelProviderConnectionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTemplateId))
+            {
+                query["ProviderTemplateId"] = request.ProviderTemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TestModelProviderConnection",
+                Version = "2021-09-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TestModelProviderConnectionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestModelProviderConnectionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestModelProviderConnectionResponse
+        /// </returns>
+        public TestModelProviderConnectionResponse TestModelProviderConnection(TestModelProviderConnectionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return TestModelProviderConnectionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// TestModelProviderConnectionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TestModelProviderConnectionResponse
+        /// </returns>
+        public async Task<TestModelProviderConnectionResponse> TestModelProviderConnectionAsync(TestModelProviderConnectionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await TestModelProviderConnectionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Disassociates secondary private IP addresses from a development host.</para>
         /// </summary>
         /// 
@@ -30302,15 +30850,30 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image of a delivery group.</para>
+        /// <para>Updates the image of an app instance group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</para>
+        /// <list type="bullet">
+        /// <item><description><c>PUBLISHED</c> (Published successfully).</description></item>
+        /// <item><description><c>DEPLOYED</c> (Deployed successfully, pending publish).</description></item>
+        /// <item><description><c>MAINTAIN_FAILED</c> (Update failed).
+        /// Other states such as <c>DEPLOYING</c> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <c>DEPLOYING</c> state to any of the preceding updatable states.</description></item>
+        /// </list>
+        /// <h2>Call sequence and state exception handling</h2>
+        /// <ol>
+        /// <item><description>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <c>AppInstanceGroupId</c> and <c>ProductType</c> of the target app instance group to query the <c>AppInstanceGroupModels.Status</c> in the response.</description></item>
+        /// <item><description>Call this operation to update the image only when the state is <c>PUBLISHED</c>, <c>DEPLOYED</c>, or <c>MAINTAIN_FAILED</c>.</description></item>
+        /// <item><description>If <c>InvalidAppInstanceGroup.StatusInvalid</c> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</description></item>
+        /// <item><description>If the app instance group remains in the <c>DEPLOYING</c> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</description></item>
+        /// </ol>
+        /// <h2>Precautions</h2>
         /// <remarks>
-        /// <para>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-        /// Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-        /// After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</para>
+        /// <para>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+        /// After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30365,15 +30928,30 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image of a delivery group.</para>
+        /// <para>Updates the image of an app instance group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</para>
+        /// <list type="bullet">
+        /// <item><description><c>PUBLISHED</c> (Published successfully).</description></item>
+        /// <item><description><c>DEPLOYED</c> (Deployed successfully, pending publish).</description></item>
+        /// <item><description><c>MAINTAIN_FAILED</c> (Update failed).
+        /// Other states such as <c>DEPLOYING</c> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <c>DEPLOYING</c> state to any of the preceding updatable states.</description></item>
+        /// </list>
+        /// <h2>Call sequence and state exception handling</h2>
+        /// <ol>
+        /// <item><description>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <c>AppInstanceGroupId</c> and <c>ProductType</c> of the target app instance group to query the <c>AppInstanceGroupModels.Status</c> in the response.</description></item>
+        /// <item><description>Call this operation to update the image only when the state is <c>PUBLISHED</c>, <c>DEPLOYED</c>, or <c>MAINTAIN_FAILED</c>.</description></item>
+        /// <item><description>If <c>InvalidAppInstanceGroup.StatusInvalid</c> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</description></item>
+        /// <item><description>If the app instance group remains in the <c>DEPLOYING</c> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</description></item>
+        /// </ol>
+        /// <h2>Precautions</h2>
         /// <remarks>
-        /// <para>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-        /// Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-        /// After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</para>
+        /// <para>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+        /// After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30428,15 +31006,30 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image of a delivery group.</para>
+        /// <para>Updates the image of an app instance group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</para>
+        /// <list type="bullet">
+        /// <item><description><c>PUBLISHED</c> (Published successfully).</description></item>
+        /// <item><description><c>DEPLOYED</c> (Deployed successfully, pending publish).</description></item>
+        /// <item><description><c>MAINTAIN_FAILED</c> (Update failed).
+        /// Other states such as <c>DEPLOYING</c> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <c>DEPLOYING</c> state to any of the preceding updatable states.</description></item>
+        /// </list>
+        /// <h2>Call sequence and state exception handling</h2>
+        /// <ol>
+        /// <item><description>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <c>AppInstanceGroupId</c> and <c>ProductType</c> of the target app instance group to query the <c>AppInstanceGroupModels.Status</c> in the response.</description></item>
+        /// <item><description>Call this operation to update the image only when the state is <c>PUBLISHED</c>, <c>DEPLOYED</c>, or <c>MAINTAIN_FAILED</c>.</description></item>
+        /// <item><description>If <c>InvalidAppInstanceGroup.StatusInvalid</c> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</description></item>
+        /// <item><description>If the app instance group remains in the <c>DEPLOYING</c> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</description></item>
+        /// </ol>
+        /// <h2>Precautions</h2>
         /// <remarks>
-        /// <para>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-        /// Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-        /// After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</para>
+        /// <para>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+        /// After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30455,15 +31048,30 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image of a delivery group.</para>
+        /// <para>Updates the image of an app instance group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</para>
+        /// <list type="bullet">
+        /// <item><description><c>PUBLISHED</c> (Published successfully).</description></item>
+        /// <item><description><c>DEPLOYED</c> (Deployed successfully, pending publish).</description></item>
+        /// <item><description><c>MAINTAIN_FAILED</c> (Update failed).
+        /// Other states such as <c>DEPLOYING</c> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <c>DEPLOYING</c> state to any of the preceding updatable states.</description></item>
+        /// </list>
+        /// <h2>Call sequence and state exception handling</h2>
+        /// <ol>
+        /// <item><description>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <c>AppInstanceGroupId</c> and <c>ProductType</c> of the target app instance group to query the <c>AppInstanceGroupModels.Status</c> in the response.</description></item>
+        /// <item><description>Call this operation to update the image only when the state is <c>PUBLISHED</c>, <c>DEPLOYED</c>, or <c>MAINTAIN_FAILED</c>.</description></item>
+        /// <item><description>If <c>InvalidAppInstanceGroup.StatusInvalid</c> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</description></item>
+        /// <item><description>If the app instance group remains in the <c>DEPLOYING</c> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</description></item>
+        /// </ol>
+        /// <h2>Precautions</h2>
         /// <remarks>
-        /// <para>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-        /// Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-        /// After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</para>
+        /// <para>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+        /// After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30875,8 +31483,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</para>
+        /// <para>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -30947,8 +31555,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</para>
+        /// <para>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -31019,8 +31627,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</para>
+        /// <para>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31043,8 +31651,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-        /// Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</para>
+        /// <para>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+        /// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</para>
         /// </description>
         /// 
         /// <param name="request">

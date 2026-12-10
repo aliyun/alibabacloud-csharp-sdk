@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<ListCommandInvocationResultsResponseBodyCommandInvocationResultModel> CommandInvocationResultModel { get; set; }
         public class ListCommandInvocationResultsResponseBodyCommandInvocationResultModel : TeaModel {
             /// <summary>
-            /// <para>The ID of the delivery group to which the persistent session that executed the command belongs.</para>
+            /// <para>The app instance group ID to which the persistent session that executed the command belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ws-0bxls9m9arax6****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string AppInstanceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the application that executed the command.</para>
+            /// <para>The instance ID of the app instance that executed the command.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ai-azn3kmwruh1vl****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string AppInstancePersistentId { get; set; }
 
             /// <summary>
-            /// <para>The time when the command finished executing. The time is displayed in UTC and follows the RFC 3339 standard in the yyyy-MM-ddTHH:mm:ssZ format. If the command has not finished executing, an empty string is returned.</para>
+            /// <para>The time when the command execution finished. The time is displayed in UTC and follows the RFC 3339 standard in the yyyy-MM-ddTHH:mm:ssZ format. If the command has not finished, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-10T08:49:30Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Output { get; set; }
 
             /// <summary>
-            /// <para>The time when the command started to execute. The time is displayed in UTC and follows the RFC 3339 standard in the yyyy-MM-ddTHH:mm:ssZ format. If the command has not started to execute, an empty string is returned.</para>
+            /// <para>The time when the command started to execute. The time is displayed in UTC and follows the RFC 3339 standard in the yyyy-MM-ddTHH:mm:ssZ format. If the command has not started, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-10T08:49:24Z</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The current page number of the query results. In the current version, this field always returns 0 and does not echo echo request parameter PageNumber. Refer to echo request parameter for the actual value.</para>
+        /// <para>The current page number of the query results. In the current version, this field always returns 0 and does not echo request parameter PageNumber. Refer to the request parameter for the actual value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of query results on each page. In the current version, this field always returns 0 and does not echo echo request parameter PageSize. Refer to echo request parameter for the actual value.</para>
+        /// <para>The number of query results on each page. In the current version, this field always returns 0 and does not echo request parameter PageSize. Refer to the request parameter for the actual value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

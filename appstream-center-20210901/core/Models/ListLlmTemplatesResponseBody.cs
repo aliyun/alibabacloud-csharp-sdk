@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The credit consumption multiplier. An empty value indicates that the model is not billed by credits.</para>
+            /// <para>The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.</para>
             /// </summary>
             [NameInMap("CreditMultiplier")]
             [Validation(Required=false)]
             public ListLlmTemplatesResponseBodyDataCreditMultiplier CreditMultiplier { get; set; }
             public class ListLlmTemplatesResponseBodyDataCreditMultiplier : TeaModel {
                 /// <summary>
-                /// <para>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if Min=1 and Max is empty, it is displayed as starting from 1x.</para>
+                /// <para>The upper limit of the multiplier. If this field is empty, there is no upper limit. For example, if Min is 1 and Max is empty, it is displayed as starting from 1x.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public float? Max { get; set; }
 
                 /// <summary>
-                /// <para>The lower limit of the multiplier. When it is equal to the maximum value, it is a fixed multiplier. For example, if Min=Max=2, it is displayed as 2x.</para>
+                /// <para>The lower limit of the multiplier. When this value is equal to the maximum multiplier, it is a fixed multiplier. For example, if Min and Max are both 2, it is displayed as 2x.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of price information.</para>
+            /// <para>The list of pricing information.</para>
             /// </summary>
             [NameInMap("Prices")]
             [Validation(Required=false)]
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             }
 
             /// <summary>
-            /// <para>The model provider template ID.</para>
+            /// <para>The ID of the parent model provider template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mpt-xxxx</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string PublishedTime { get; set; }
 
             /// <summary>
-            /// <para>The authorization scope of the associated model group. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources). This parameter is returned only when SmartModel is true.</para>
+            /// <para>The authorization scope of the associated model group. This field is returned only when SmartModel is set to true. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALL_USER</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string RefScope { get; set; }
 
             /// <summary>
-            /// <para>The number of route policies. This is the number of route policies configured for the model tier. This parameter is returned only when SmartModel is true. If no policies are configured for the tier, 0 is returned.</para>
+            /// <para>The number of route policies configured for the model tier. This field is returned only when SmartModel is set to true. If no policies are configured for the tier, 0 is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -258,6 +258,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             [NameInMap("RoutePolicyCount")]
             [Validation(Required=false)]
             public int? RoutePolicyCount { get; set; }
+
+            /// <summary>
+            /// <para>The listing status of the model in the associated provider directory when you query common groups by ModelTemplateId. Enabled indicates that the model is listed. Disabled indicates that the model is explicitly delisted. This field is omitted when no authoritative basis is available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Enabled</para>
+            /// </summary>
+            [NameInMap("Status")]
+            [Validation(Required=false)]
+            public string Status { get; set; }
 
         }
 

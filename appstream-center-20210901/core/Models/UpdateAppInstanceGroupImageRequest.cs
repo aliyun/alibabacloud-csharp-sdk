@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class UpdateAppInstanceGroupImageRequest : TeaModel {
         /// <summary>
-        /// <para>The application image ID. You can obtain this value from the Image Management page in the WUYING Cloud Application console.</para>
+        /// <para>The ID of the application image. You can obtain the ID from the Image Management page in the Wuying Cloud App console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AppCenterImageId { get; set; }
 
         /// <summary>
-        /// <para>The delivery group ID.</para>
+        /// <para>The ID of the app instance group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AppInstanceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the delivery group. For more information about supported regions, see <a href="https://help.aliyun.com/document_detail/426036.html">Limits</a>.</para>
+        /// <para>The region ID of the app instance group. For more information about supported regions, see <a href="https://help.aliyun.com/document_detail/426036.html">Limits</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

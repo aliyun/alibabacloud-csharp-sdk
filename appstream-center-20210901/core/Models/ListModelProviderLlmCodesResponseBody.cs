@@ -10,19 +10,26 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ListModelProviderLlmCodesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paginated data object that contains the list of LLM information.</para>
+        /// <para>The paginated data object that contains a list of LLM information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListModelProviderLlmCodesResponseBodyData Data { get; set; }
         public class ListModelProviderLlmCodesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of LLM information.</para>
+            /// <para>The LLM information list.</para>
             /// </summary>
             [NameInMap("LlmInfoList")]
             [Validation(Required=false)]
             public List<ListModelProviderLlmCodesResponseBodyDataLlmInfoList> LlmInfoList { get; set; }
             public class ListModelProviderLlmCodesResponseBodyDataLlmInfoList : TeaModel {
+                /// <summary>
+                /// <para>The catalog capability codes matched by the model. This parameter is returned only for wuying-plan. An empty array is returned if no capabilities are matched.</para>
+                /// </summary>
+                [NameInMap("Capabilities")]
+                [Validation(Required=false)]
+                public List<string> Capabilities { get; set; }
+
                 /// <summary>
                 /// <para>The credit consumption multiplier. An empty value indicates that the model does not participate in credit billing.</para>
                 /// </summary>
@@ -31,7 +38,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public ListModelProviderLlmCodesResponseBodyDataLlmInfoListCreditMultiplier CreditMultiplier { get; set; }
                 public class ListModelProviderLlmCodesResponseBodyDataLlmInfoListCreditMultiplier : TeaModel {
                     /// <summary>
-                    /// <para>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum multiplier is 1 and the maximum multiplier is empty, it is displayed as starting from 1x.</para>
+                    /// <para>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum value is 1 and the maximum value is empty, it is displayed as starting from 1x.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -41,7 +48,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                     public float? Max { get; set; }
 
                     /// <summary>
-                    /// <para>The lower limit of the multiplier. When this value is equal to the maximum multiplier, it represents a fixed multiplier. For example, if both the minimum and maximum multipliers are 2, it is displayed as 2x.</para>
+                    /// <para>The lower limit of the multiplier. If this value is equal to the maximum value, it is a fixed multiplier. For example, if both the minimum and maximum values are 2, it is displayed as 2x.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -56,7 +63,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 /// <para>The model description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Qwen image generation model, supporting text-to-image and image editing capabilities</para>
+                /// <para>Qwen image generation model that supports text-to-image generation and image editing</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -113,7 +120,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelBrand { get; set; }
 
                 /// <summary>
-                /// <para>The model information, such as context window size and maximum input/output tokens.</para>
+                /// <para>The model information, such as the context window size and the maximum number of input/output tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;contextWindow&quot;:1000000,&quot;maxInputTokens&quot;:991808,&quot;maxReasoningTokens&quot;:262144,&quot;reasoningMaxInputTokens&quot;:983616,&quot;maxOutputTokens&quot;:131072,&quot;reasoningMaxOutputTokens&quot;:131072}</para>
@@ -211,7 +218,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string PublishedTime { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is recommended. This is a tri-state parameter. A value of true indicates that the model is recommended for display. A value of false indicates that the model is explicitly not recommended. A value of null indicates that the parameter is not applicable, such as for non-Bailian models or unannotated models.</para>
+                /// <para>Indicates whether the model is recommended. This is a tri-state parameter. Valid values: true (recommended for display), false (explicitly not recommended), and null (not applicable, such as non-Bailian or unannotated models).</para>
                 /// </summary>
                 [NameInMap("Recommended")]
                 [Validation(Required=false)]
@@ -252,7 +259,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to uniquely identify the request.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</para>

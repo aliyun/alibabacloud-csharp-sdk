@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The list of all endpoints under this provider.</para>
+            /// <para>The list of all endpoints under the provider.</para>
             /// </summary>
             [NameInMap("Endpoints")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string BaseUrl { get; set; }
 
                 /// <summary>
-                /// <para>The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.</para>
+                /// <para>The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Coding Plan - OpenAI</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The provider URL.</para>
+                /// <para>The URL of the provider.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://test">https://test</a></para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ProviderName { get; set; }
 
             /// <summary>
-            /// <para>The URL of the provider&quot;s official website, which directs users to obtain an API key.</para>
+            /// <para>The URL of the provider&quot;s official website, used to prompt users to obtain an API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://test">https://test</a></para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</para>

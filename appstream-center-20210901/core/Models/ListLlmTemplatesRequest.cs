@@ -20,7 +20,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? BizType { get; set; }
 
         /// <summary>
-        /// <para>The display language of the model. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the model is not recorded in Model Studio or the English copy is missing, the original source copy is retained without automatic translation.</para>
+        /// <para>The display language of the model. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh-CN: Simplified Chinese.</description></item>
+        /// <item><description>en-US: English.</description></item>
+        /// <item><description>ja-JP: Japanese.</description></item>
+        /// <item><description>zh-TW: Traditional Chinese.
+        /// Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>en-US</para>
@@ -30,7 +37,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The model code for filtering. Fuzzy match is supported.</para>
+        /// <para>The filter for model codes. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen3.6-plus</para>
@@ -40,14 +47,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string LlmCode { get; set; }
 
         /// <summary>
-        /// <para>The model template IDs for filtering.</para>
+        /// <para>The filter for model template IDs.</para>
         /// </summary>
         [NameInMap("LlmTemplateIds")]
         [Validation(Required=false)]
         public List<string> LlmTemplateIds { get; set; }
 
         /// <summary>
-        /// <para>The associated model group ID.</para>
+        /// <para>The ID of the associated model group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mt-xxxx</para>
@@ -57,7 +64,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ModelTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as when you set it to 1.</para>
+        /// <para>The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as page 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -77,7 +84,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The model provider template ID.</para>
+        /// <para>The ID of the parent model provider template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mpt-xxxx</para>

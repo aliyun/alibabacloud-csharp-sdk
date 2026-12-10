@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class QueryUserUsageReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business processing status code. <b>A successful response may not contain this field. Do not use <c>Code=200</c> as a necessary condition for success.</b> This field is not equivalent to the HTTP status code. If the request fails, handle it based on the HTTP status code, error code, and error message.</para>
+        /// <para>The business processing status code. <b>A successful response may not contain this field. Do not use <c>Code=200</c> as a necessary condition for success.</b> This field is not equivalent to the HTTP status code. If a request fails, handle it based on the HTTP status code, error code, and error message.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>200</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -27,7 +30,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The description of the business processing result. <b>A successful response may not contain this field. Do not rely on the fixed <c>success</c> text.</b> If the request fails, read the specific error message based on the error code.</para>
+        /// <para>The description of the business processing result. <b>A successful response may not contain this field. Do not rely on the fixed <c>success</c> text.</b> If a request fails, read the specific error message based on the error code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -44,7 +50,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page in the request. If this parameter is not specified, the default value <c>200</c> is returned. If the requested value exceeds <c>1500</c>, this field still returns the echo request value, but the actual query uses a maximum of <c>1500</c>. Refer to the length of the data list for the actual number of returned records.</para>
+        /// <para>The number of records per page in the request. If this parameter is not specified, the echo request is the default value <c>200</c>. If the requested value exceeds <c>1500</c>, this field still returns the echo request value, but the actual query uses a maximum of <c>1500</c>. Refer to the length of the data list for the actual number of returned records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -54,7 +60,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot the request.</para>
+        /// <para>The unique identifier of the request, which can be used to troubleshoot request issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</para>
@@ -107,8 +113,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ConnectionStatus { get; set; }
 
             /// <summary>
-            /// <para>The last connection time. Format: <c>yyyy-MM-dd HH:mm:ss</c>. If a current session binding record exists, the connection time of this record is used. Otherwise, the historical connection record is used. If no available connection time exists, <c>-</c> is returned. This time is not limited by the statistical date range in the request.</para>
-            /// <para>The time is in Beijing time (UTC+8). The returned string does not carry <c>Z</c> or a time zone offset. For example, <c>2026-09-01 10:00:00</c> indicates 10:00:00 on September 1, 2026, Beijing time. Do not parse it as UTC time.</para>
+            /// <para>The time of the last connection. Format: <c>yyyy-MM-dd HH:mm:ss</c>. If a current session binding record exists, the connection time of that record is used. Otherwise, the historical connection record is used. If no connection time is available, <c>-</c> is returned. This time is not limited by the statistical date range in the request.</para>
+            /// <para>The time is in Beijing time (UTC+8). The returned string does not carry <c>Z</c> or a time zone offset. For example, <c>2026-09-01 10:00:00</c> indicates 10:00 on September 1, 2026, Beijing time. Do not parse it as UTC time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-01 10:00:00</para>
@@ -128,7 +134,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The cumulative session persistence duration within the query range, which is the duration that the user occupies the session from attach to session release. Multiple sessions under the same app instance group are accumulated. Unit: hours.</para>
+            /// <para>The cumulative session persistence duration within the query range, which is the duration a user occupies a session from attach to session release. Multiple sessions under the same app instance group are accumulated. Unit: hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3.5</para>
@@ -138,7 +144,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public double? SessionsHoldDuration { get; set; }
 
             /// <summary>
-            /// <para>The cumulative user usage duration within the query range. The usage duration of the same user under the same app instance group is aggregated by day. Unit: hours.</para>
+            /// <para>The cumulative user usage duration within the query range. Data for the same user under the same app instance group is aggregated by day. Unit: hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

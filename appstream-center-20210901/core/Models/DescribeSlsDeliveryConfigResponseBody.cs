@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class DescribeSlsDeliveryConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of delivery configurations that match the filter conditions. If no configurations match the conditions, an empty list is returned.</para>
+        /// <para>The list of delivery configurations that match the filter conditions. If no configurations match, an empty list is returned.</para>
         /// </summary>
         [NameInMap("DeliveryConfigs")]
         [Validation(Required=false)]
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                     /// <list type="bullet">
                     /// <item><description><c>Stopped</c>: Delivery is stopped.</description></item>
                     /// <item><description><c>Enabled</c>: Delivery is enabled.</description></item>
-                    /// <item><description><c>AbnormalLogstoreDeleted</c>: Delivery is abnormal because the destination Logstore is deleted.</description></item>
-                    /// <item><description><c>AbnormalProjectDeleted</c>: Delivery is abnormal because the destination project is deleted.</description></item>
+                    /// <item><description><c>AbnormalLogstoreDeleted</c>: The destination Logstore is deleted, causing a delivery exception.</description></item>
+                    /// <item><description><c>AbnormalProjectDeleted</c>: The destination project is deleted, causing a delivery exception.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID, which is used to locate this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</para>

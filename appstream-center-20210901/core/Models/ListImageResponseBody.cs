@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>FOTA channel supported by the image, currently disabled</para>
+            /// <para>The FOTA channel supported by the image. Not enabled</para>
             /// </summary>
             [NameInMap("FotaChannel")]
             [Validation(Required=false)]
@@ -223,6 +223,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             /// <summary>
             /// <para>The URL of the image icon.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png">https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png</a></para>
             /// </summary>
             [NameInMap("ImageIconUrl")]
             [Validation(Required=false)]
@@ -249,7 +252,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ImageName { get; set; }
 
             /// <summary>
-            /// <para>The effective region information.</para>
+            /// <para>The layered valid region information.</para>
             /// </summary>
             [NameInMap("ImageRegionDistributeList")]
             [Validation(Required=false)]
@@ -325,7 +328,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ImageType { get; set; }
 
             /// <summary>
-            /// <para>The image language. If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.</para>
+            /// <para>The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zh-CN</para>
@@ -345,7 +348,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string LatestVersionId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current version is the active version.</para>
+            /// <para>Specifies whether the current version is the active version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -385,7 +388,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string PackageType { get; set; }
 
             /// <summary>
-            /// <para>The parent image ID. This ID only indicates an inheritance relationship. System images do not have parent images.</para>
+            /// <para>The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.</para>
             /// 
             /// <b>Example:</b>
             /// <para>imgc-xxx</para>
@@ -407,11 +410,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             /// <summary>
             /// <para>The operating system platform of the image.</para>
             /// <remarks>
-            /// <para>If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.</para>
+            /// <para>If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>Windows</para>
+            /// <para>33</para>
             /// </summary>
             [NameInMap("Platform")]
             [Validation(Required=false)]
@@ -448,7 +451,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The rating of the image, with a maximum score of 100.</para>
+            /// <para>The image rating out of 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>95</para>
@@ -458,7 +461,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? Rating { get; set; }
 
             /// <summary>
-            /// <para>The supported resource type for the image.</para>
+            /// <para>The supported resource type of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;eds.cpu.category&quot;]</para>
@@ -468,7 +471,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ResourceInstanceCategory { get; set; }
 
             /// <summary>
-            /// <para>The usage scenario of the image.</para>
+            /// <para>The scenario description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AIGC</para>
@@ -487,34 +490,106 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             [Validation(Required=false)]
             public string SessionType { get; set; }
 
+            /// <summary>
+            /// <para>The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.</para>
+            /// </summary>
             [NameInMap("SnapshotList")]
             [Validation(Required=false)]
             public List<ListImageResponseBodyDataSnapshotList> SnapshotList { get; set; }
             public class ListImageResponseBodyDataSnapshotList : TeaModel {
+                /// <summary>
+                /// <para>The object type to which the disk associated with the snapshot is attached.</para>
+                /// <list type="bullet">
+                /// <item><description><c>user</c>: Attached to a user.</description></item>
+                /// <item><description><c>node</c>: Attached to a resource node.</description></item>
+                /// <item><description><c>appInstancePersistent</c>: Attached to a persistent session.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>node</para>
+                /// </summary>
                 [NameInMap("BindType")]
                 [Validation(Required=false)]
                 public string BindType { get; set; }
 
+                /// <summary>
+                /// <para>The cloud disk type of the disk corresponding to the snapshot. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><c>cloud</c>: Standard cloud disk.</description></item>
+                /// <item><description><c>cloud_efficiency</c>: Ultra disk.</description></item>
+                /// <item><description><c>cloud_ssd</c>: Standard SSD.</description></item>
+                /// <item><description><c>cloud_essd</c>: ESSD.</description></item>
+                /// <item><description><c>cloud_auto</c>: ESSD AutoPL.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cloud_essd</para>
+                /// </summary>
                 [NameInMap("DiskCategory")]
                 [Validation(Required=false)]
                 public string DiskCategory { get; set; }
 
+                /// <summary>
+                /// <para>The specific purpose classification of the cloud disk. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><c>COMPONENT_WY</c>: WUYING component disk.</description></item>
+                /// <item><description><c>COMPONENT_BIZ</c>: business component disk.</description></item>
+                /// <item><description><c>COMPONENT_GPU</c>: GPU component disk.</description></item>
+                /// <item><description><c>USER_SYSTEM</c>: user system cloud disk.</description></item>
+                /// <item><description><c>USER_DATA</c>: user data cloud disk.</description></item>
+                /// <item><description><c>CONTAINER_IMAGE</c>: container image disk.</description></item>
+                /// <item><description><c>CACHE_OSS</c>: Object Storage Service (OSS) cache disk.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CONTAINER_IMAGE</para>
+                /// </summary>
                 [NameInMap("DiskSubType")]
                 [Validation(Required=false)]
                 public string DiskSubType { get; set; }
 
+                /// <summary>
+                /// <para>The purpose of the cloud disk corresponding to the snapshot. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><c>SYSTEM</c>: system cloud disk.</description></item>
+                /// <item><description><c>DATA</c>: data cloud disk that retains data.</description></item>
+                /// <item><description><c>IMMUTABLE_DATA</c>: read-only data cloud disk that does not retain data.</description></item>
+                /// <item><description><c>COMPONENT</c>: component disk used to provide runtime components.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>DATA</para>
+                /// </summary>
                 [NameInMap("DiskType")]
                 [Validation(Required=false)]
                 public string DiskType { get; set; }
 
+                /// <summary>
+                /// <para>The size of the disk corresponding to the snapshot, in GB.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>50</para>
+                /// </summary>
                 [NameInMap("Size")]
                 [Validation(Required=false)]
                 public int? Size { get; set; }
 
+                /// <summary>
+                /// <para>The snapshot ID, which is used together with VersionId to identify the snapshot and its version.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>snap-WuyingW****</para>
+                /// </summary>
                 [NameInMap("SnapshotId")]
                 [Validation(Required=false)]
                 public string SnapshotId { get; set; }
 
+                /// <summary>
+                /// <para>The snapshot version identifier, which is used together with SnapshotId.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sv-0aae4rg****</para>
+                /// </summary>
                 [NameInMap("VersionId")]
                 [Validation(Required=false)]
                 public string VersionId { get; set; }
@@ -541,7 +616,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             /// <summary>
             /// <para>The size of the system cloud disk. Unit: GiB.</para>
             /// <remarks>
-            /// <para>The size of the system cloud disk cannot be smaller than the image file.</para>
+            /// <para>The system cloud disk size cannot be smaller than the image file.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -601,7 +676,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string VersionName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether disk encryption is enabled.</para>
+            /// <para>Indicates whether cloud disk encryption is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -611,7 +686,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? VolumeEncryptionEnabled { get; set; }
 
             /// <summary>
-            /// <para>The KMS key ID used when disk encryption is enabled.</para>
+            /// <para>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a7b3c0c8-xxxx</para>
@@ -623,7 +698,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The message returned by the API request.</para>
+        /// <para>The message returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -663,7 +738,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

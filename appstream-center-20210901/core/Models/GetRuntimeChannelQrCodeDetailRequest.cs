@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string RuntimeId { get; set; }
 
         /// <summary>
-        /// <para>The runtime environment type of the runtime resource.</para>
+        /// <para>The runtime environment type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

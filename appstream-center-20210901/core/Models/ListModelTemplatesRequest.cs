@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ListModelTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The Agent platform.</para>
+        /// <para>The agent platform.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ENTERPRISE_AGENTIC_COMPUTER</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AgentPlatform { get; set; }
 
         /// <summary>
-        /// <para>The list of Agent platforms. Supports COMMON. If specified together with AgentPlatform, AgentPlatform takes precedence and this list is ignored. If neither platform filter is specified, the default value is ENTERPRISE. To query Common model groups, explicitly include COMMON. If filtering by Provider at the same time, set the value to Common.</para>
+        /// <para>The list of agent platforms. This parameter supports Common. If both AgentPlatform and this list are specified, AgentPlatform takes precedence and this list is ignored. If no platform filter is specified, ENTERPRISE is used by default, and you must explicitly include COMMON to query Common model groups. If you also filter by provider, set the value to Common.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ENTERPRISE</para>
+        /// <para>[&quot;ENTERPRISE&quot;]</para>
         /// </summary>
         [NameInMap("AgentPlatformList")]
         [Validation(Required=false)]
         public List<string> AgentPlatformList { get; set; }
 
         /// <summary>
-        /// <para>The Agent provider name.</para>
+        /// <para>The name of the agent provider.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OpenClaw</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AgentProvider { get; set; }
 
         /// <summary>
-        /// <para>The list of Agent providers. Supports Common. If specified together with AgentProvider, AgentProvider takes precedence and this list is ignored. To query Common model groups, explicitly include COMMON in the platform filter.</para>
+        /// <para>The list of agent providers. This parameter supports Common. If both AgentProvider and this list are specified, AgentProvider takes precedence and this list is ignored. You must explicitly include COMMON in the platform filter when querying Common model groups.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>OpenClaw</para>
+        /// <para>[&quot;OpenClaw&quot;]</para>
         /// </summary>
         [NameInMap("AgentProviderList")]
         [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? BizType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether models are configured in the group.</para>
+        /// <para>Specifies whether a model is configured in the group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -71,14 +71,34 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public bool? HasModel { get; set; }
 
         /// <summary>
-        /// <para>The list of template group IDs used for filtering.</para>
+        /// <para>Specifies whether to include the system default group when querying User in the Enterprise and Commercial Edition COMMON or Common authorization list. Default value: false. Matched default groups are ranked after all tenant-created groups.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("IncludeSystemDefaultGroup")]
+        [Validation(Required=false)]
+        public bool? IncludeSystemDefaultGroup { get; set; }
+
+        /// <summary>
+        /// <para>The display language for the names and descriptions of system default groups. This parameter is also used for name-based searches. Valid values: zh-CN, en-US, ja-JP, and zh-TW. If this parameter is not specified or an unsupported value is provided, Simplified Chinese is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>en-US</para>
+        /// </summary>
+        [NameInMap("Language")]
+        [Validation(Required=false)]
+        public string Language { get; set; }
+
+        /// <summary>
+        /// <para>The list of template group IDs to filter.</para>
         /// </summary>
         [NameInMap("ModelTemplateIdList")]
         [Validation(Required=false)]
         public List<string> ModelTemplateIdList { get; set; }
 
         /// <summary>
-        /// <para>The model group name. Fuzzy match is supported.</para>
+        /// <para>The name of the model group. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>coding-openai</para>
@@ -88,7 +108,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The page number, starting from 1. Values 0 and 1 return the same result.</para>
+        /// <para>The page number. Pages start from 1. Specifying 0 or 1 returns the same result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -108,7 +128,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED (strictly uppercase. Case variants and unknown values return InvalidParameter). If not specified, no filtering is applied. Unlike the create/update operations, the filter scenario allows RESOURCE_MIXED (to filter non-Common model groups).</para>
+        /// <para>The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED in strict uppercase. Case variants and unknown values return an InvalidParameter error. If this parameter is not specified, no filtering is applied. Unlike the create and update operations, RESOURCE_MIXED is allowed in filter scenarios to filter non-Common model groups.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALL_USER</para>
@@ -118,7 +138,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string RefScope { get; set; }
 
         /// <summary>
-        /// <para>The template source filter. Valid values: User (tenant-created, default if not specified) and System (system preset).</para>
+        /// <para>The template source filter. Valid values: User for tenant-created templates (default if not specified) and System for system-preset templates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>User</para>

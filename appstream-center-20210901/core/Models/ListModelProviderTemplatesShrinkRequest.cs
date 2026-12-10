@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AgentProvider { get; set; }
 
         /// <summary>
-        /// <para>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.</para>
+        /// <para>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? BizType { get; set; }
 
         /// <summary>
-        /// <para>The model group ID.</para>
+        /// <para>The filter for the model group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mt-xxxx</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ModelTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. Entering 0 or 1 returns the same result.</para>
+        /// <para>The page number. Pages start from 1. Entering 0 or 1 returns the same result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The model provider name.</para>
+        /// <para>The filter for the model provider name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bailian</para>
@@ -82,11 +82,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProviderName { get; set; }
 
         /// <summary>
-        /// <para>The model provider template IDs.</para>
+        /// <para>The filter for the model provider template IDs.</para>
         /// </summary>
         [NameInMap("ProviderTemplateIds")]
         [Validation(Required=false)]
         public string ProviderTemplateIdsShrink { get; set; }
+
+        /// <summary>
+        /// <para>Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;Managed&quot;,&quot;Custom&quot;]</para>
+        /// </summary>
+        [NameInMap("ProviderTypes")]
+        [Validation(Required=false)]
+        public List<string> ProviderTypes { get; set; }
 
     }
 

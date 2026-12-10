@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The workstation information list.</para>
+        /// <para>The list of workstation information.</para>
         /// </summary>
         [NameInMap("WuyingServerList")]
         [Validation(Required=false)]
         public List<ListWuyingServerResponseBodyWuyingServerList> WuyingServerList { get; set; }
         public class ListWuyingServerResponseBodyWuyingServerList : TeaModel {
             /// <summary>
-            /// <para>The status of adding to the virtual node pool.</para>
+            /// <para>The status of joining a virtual node pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Added</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string AddVirtualNodePoolStatus { get; set; }
 
             /// <summary>
-            /// <para>The UID of the tenant.</para>
+            /// <para>The tenant UID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123456</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth, in Mbit/s.</para>
+            /// <para>The bandwidth in Mbit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<ListWuyingServerResponseBodyWuyingServerListDataDisk> DataDisk { get; set; }
             public class ListWuyingServerResponseBodyWuyingServerListDataDisk : TeaModel {
                 /// <summary>
-                /// <para>The category of the data cloud disk.</para>
+                /// <para>The data cloud disk type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_auto</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DataDiskCategory { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the data cloud disk.</para>
+                /// <para>The data cloud disk ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>d-bp1234567890abcde</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DataDiskId { get; set; }
 
                 /// <summary>
-                /// <para>The serial number of the data cloud disk.</para>
+                /// <para>The data cloud disk sequence number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DataDiskNo { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the data cloud disk.</para>
+                /// <para>The data cloud disk performance level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PL0</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DataDiskPerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The size of the data cloud disk, in GB.</para>
+                /// <para>The data cloud disk size in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ExpiredTime { get; set; }
 
             /// <summary>
-            /// <para>The FOTA version number.</para>
+            /// <para>The FOTA version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0.0</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ImageId { get; set; }
 
             /// <summary>
-            /// <para>The name of the image.</para>
+            /// <para>The image name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud Linux 3.2104 LTS 64-bit</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ImageName { get; set; }
 
             /// <summary>
-            /// <para>The list of workstation instance information.</para>
+            /// <para>The list of workspace instance information.</para>
             /// </summary>
             [NameInMap("InstanceInfoList")]
             [Validation(Required=false)]
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the ENI.</para>
+                /// <para>The ID of the elastic network interface.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eni-uf65b****dfnt3wb</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             }
 
             /// <summary>
-            /// <para>The maximum price for the spot instance.</para>
+            /// <para>The maximum price of a spot instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.5</para>
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string OfficeSiteId { get; set; }
 
             /// <summary>
-            /// <para>The name of the office network.</para>
+            /// <para>The office network name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleOfficeSite</para>
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string OfficeSiteName { get; set; }
 
             /// <summary>
-            /// <para>The network type.</para>
+            /// <para>The office network type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SIMPLE</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string OfficeSiteType { get; set; }
 
             /// <summary>
-            /// <para>The type of the operating system.</para>
+            /// <para>The operating system type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Linux</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<ListWuyingServerResponseBodyWuyingServerListPrivateIpSets> PrivateIpSets { get; set; }
             public class ListWuyingServerResponseBodyWuyingServerListPrivateIpSets : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the IP address is the primary private IP address. A value of true indicates that it is the primary private IP address. A value of false indicates that it is a secondary private IP address.</para>
+                /// <para>Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             }
 
             /// <summary>
-            /// <para>The resource session status.</para>
+            /// <para>The status of the resource session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Connected</para>
@@ -408,14 +408,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 /// <para>The GPU memory size in MB.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>196,608</para>
+                /// <para>196608</para>
                 /// </summary>
                 [NameInMap("GpuMemory")]
                 [Validation(Required=false)]
                 public int? GpuMemory { get; set; }
 
                 /// <summary>
-                /// <para>The description of the GPU specifications.</para>
+                /// <para>The GPU specification description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NVIDIA T4</para>
@@ -428,7 +428,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 /// <para>The memory size in MB.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>393,216</para>
+                /// <para>393216</para>
                 /// </summary>
                 [NameInMap("Memory")]
                 [Validation(Required=false)]
@@ -446,11 +446,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             }
 
+            /// <summary>
+            /// <para>The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.</para>
+            /// </summary>
             [NameInMap("ServerModelInfo")]
             [Validation(Required=false)]
             public ListWuyingServerResponseBodyWuyingServerListServerModelInfo ServerModelInfo { get; set; }
             public class ListWuyingServerResponseBodyWuyingServerListServerModelInfo : TeaModel {
                 /// <summary>
+                /// <para>The default inference engine in the deployment configuration.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>vLLM</para>
                 /// </summary>
@@ -459,6 +464,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string InferenceEngine { get; set; }
 
                 /// <summary>
+                /// <para>The list of model input modalities.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;text&quot;]</para>
                 /// </summary>
@@ -467,6 +474,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> InputModalities { get; set; }
 
                 /// <summary>
+                /// <para>The maximum context length in the runtime configuration, in tokens.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>16384</para>
                 /// </summary>
@@ -475,6 +484,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLen { get; set; }
 
                 /// <summary>
+                /// <para>The maximum concurrency in the runtime configuration.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
                 /// </summary>
@@ -483,6 +494,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? MaxNumSeqs { get; set; }
 
                 /// <summary>
+                /// <para>The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>Lan</para>
                 /// </summary>
@@ -491,6 +504,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelAccessMethod { get; set; }
 
                 /// <summary>
+                /// <para>The ID of the real model associated with the workspace.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>demo-model</para>
                 /// </summary>
@@ -499,14 +514,18 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelId { get; set; }
 
                 /// <summary>
+                /// <para>The display name of the model.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>示例模型</para>
+                /// <para>Sample model</para>
                 /// </summary>
                 [NameInMap("ModelName")]
                 [Validation(Required=false)]
                 public string ModelName { get; set; }
 
                 /// <summary>
+                /// <para>The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>Running</para>
                 /// </summary>
@@ -515,6 +534,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelServiceInferenceStatus { get; set; }
 
                 /// <summary>
+                /// <para>The list of model output modalities.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;text&quot;]</para>
                 /// </summary>
@@ -523,6 +544,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> OutputModalities { get; set; }
 
                 /// <summary>
+                /// <para>The custom model ID used when accessing the model service.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>demo-model</para>
                 /// </summary>
@@ -550,7 +573,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ResourceSessionStartTime { get; set; }
 
                 /// <summary>
-                /// <para>The user ID.</para>
+                /// <para>The ID of the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user1</para>
@@ -592,7 +615,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? SupportASP { get; set; }
 
             /// <summary>
-            /// <para>The category of the system cloud disk.</para>
+            /// <para>The system cloud disk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_auto</para>
@@ -612,7 +635,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string SystemDiskId { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the system cloud disk.</para>
+            /// <para>The system cloud disk performance level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PL0</para>
@@ -622,7 +645,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string SystemDiskPerformanceLevel { get; set; }
 
             /// <summary>
-            /// <para>The size of the system cloud disk in GB.</para>
+            /// <para>The system cloud disk size in GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -669,7 +692,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string VirtualNodePoolId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a Virtual Kubelet upgrade is required.</para>
+            /// <para>Specifies whether a Virtual Kubelet upgrade is required.</para>
             /// </summary>
             [NameInMap("VkUpgradeNeeded")]
             [Validation(Required=false)]
@@ -696,7 +719,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string WuyingServerId { get; set; }
 
             /// <summary>
-            /// <para>The name of the workstation.</para>
+            /// <para>The workstation name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exampleServerName</para>

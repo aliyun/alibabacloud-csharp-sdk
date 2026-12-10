@@ -10,13 +10,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class CreateBrowserInstanceGroupShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The package identifier.</para>
+        /// <para>The package ID.</para>
         /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>browser.package.5.250.appstreaming.general.basic</para>
         /// </summary>
         [NameInMap("AppPackageType")]
         [Validation(Required=false)]
@@ -26,8 +24,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>Specifies whether to send notification emails for authorization and deauthorization.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Sends notification emails.</description></item>
-        /// <item><description><c>false</c>: Does not send notification emails.</description></item>
+        /// <item><description><c>true</c>: sends notification emails.</description></item>
+        /// <item><description><c>false</c>: does not send notification emails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,9 +40,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("AutoPay")]
         [Validation(Required=false)]
@@ -55,16 +51,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("AutoRenew")]
         [Validation(Required=false)]
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The business region identifier. This parameter is required.</para>
+        /// <para>The ID of the business region. This parameter is required.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -94,7 +88,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The billing method.</para>
-        /// <para><b>For MAU scenarios:</b> Set this parameter to <c>PostPaid</c>, which indicates pay-as-you-go.</para>
+        /// <para><b>For MAU scenarios:</b> Set this parameter to PostPaid, which indicates pay-as-you-go.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PostPaid</para>
@@ -116,8 +110,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The image ID used by the cloud browser. The image must be compatible with the operating system.</para>
-        /// <para>If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.</para>
-        /// <para><b>Usage condition:</b> When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.</para>
+        /// <para>If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.</para>
+        /// <para><b>Usage conditions:</b> When <c>CookiesSync</c> is enabled, explicitly specify an image that supports cookie synchronization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>img-bp13mu****</para>
@@ -127,8 +121,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.</para>
-        /// <para>If this parameter is omitted, the default instance type is used.</para>
+        /// <para>The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.</para>
+        /// <para>If you omit this parameter, the default instance type is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>appstreaming.general.basic</para>
@@ -148,7 +142,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? MaxAmount { get; set; }
 
         /// <summary>
-        /// <para>The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by <c>BizRegionId</c>.</para>
+        /// <para>The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.</para>
         /// </summary>
         [NameInMap("Network")]
         [Validation(Required=false)]
@@ -157,11 +151,6 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <summary>
         /// <para>The node pool configuration.</para>
         /// <para>You do not need to specify this parameter.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
         /// </summary>
         [NameInMap("NodePool")]
         [Validation(Required=false)]
@@ -169,7 +158,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The operating system type. This parameter is required.</para>
-        /// <para>Only Windows is supported. Other operating systems are not supported.</para>
+        /// <para>Only <c>Windows</c> is supported. Other operating systems are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Windows</para>
@@ -179,40 +168,36 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string OsType { get; set; }
 
         /// <summary>
-        /// <para>The number of billing cycles for the purchase.</para>
+        /// <para>The number of billing cycles.</para>
         /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("Period")]
         [Validation(Required=false)]
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the billing cycle for the purchase.</para>
+        /// <para>The unit of the billing cycle.</para>
         /// <para>You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Week</para>
         /// </summary>
         [NameInMap("PeriodUnit")]
         [Validation(Required=false)]
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The configurations for clipboard, video, watermark, session, and client access policies.</para>
+        /// <para>Configures policies for the clipboard, video, watermark, session, and client access.</para>
         /// </summary>
         [NameInMap("Policy")]
         [Validation(Required=false)]
         public string PolicyShrink { get; set; }
 
         /// <summary>
-        /// <para>The promotion identifier, which is used to specify the promotional offer applied to the order.</para>
+        /// <para>The promotion ID, which is used to specify the promotional offer applied to the order.</para>
         /// <para>Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.</para>
         /// 
         /// <b>Example:</b>
@@ -238,7 +223,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The billing sub-type.</para>
-        /// <para><b>You must explicitly set this parameter to <c>mau</c>, which indicates billing by monthly active users.</b> Omitting this field does not enable MAU billing.</para>
+        /// <para><b>You must explicitly set this parameter to mau, which indicates billing by monthly active users.</b> Omitting this parameter does not enable MAU billing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mau</para>
@@ -248,24 +233,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string SubPayType { get; set; }
 
         /// <summary>
-        /// <para>Not supported. Leave this parameter empty.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Not supported. You do not need to specify this parameter.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public string TagShrink { get; set; }
 
         /// <summary>
-        /// <para>Not supported. Leave this parameter empty.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Not supported. You do not need to specify this parameter.</para>
         /// </summary>
         [NameInMap("Timers")]
         [Validation(Required=false)]
@@ -273,7 +248,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.</para>
-        /// <para><b>Limits:</b> This parameter cannot be specified together with a non-empty Users parameter.</para>
+        /// <para><b>Limits:</b> This parameter cannot be specified together with a non-empty <c>Users</c> parameter.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -290,8 +265,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string UserInfoShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.</para>
-        /// <para><b>Limits:</b> This parameter cannot be specified together with a non-empty <c>UserGroupIds</c> parameter.</para>
+        /// <para>The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.</para>
+        /// <para><b>Limits:</b> This parameter cannot be specified together with a non-empty UserGroupIds parameter.</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]

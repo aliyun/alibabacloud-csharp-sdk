@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <summary>
         /// <para>The agent provider.</para>
         /// <list type="bullet">
-        /// <item><description>JVS Computer: Specify OpenClaw.</description></item>
-        /// <item><description>OpenClaw: Specify OpenClaw.</description></item>
-        /// <item><description>Hermes Agent: Specify HermesAgent.</description></item>
+        /// <item><description>JVS Computer: Enter OpenClaw.</description></item>
+        /// <item><description>OpenClaw: Enter OpenClaw.</description></item>
+        /// <item><description>Hermes Agent: Enter HermesAgent.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AgentProvider { get; set; }
 
         /// <summary>
-        /// <para>The list of channel configurations. A maximum of 200 items are supported. Each configuration item specifies an agent runtime and the third-party channel to be configured for it. Different channel configurations can be delivered to different runtimes. Multiple configuration items for the same runtime are processed sequentially.</para>
+        /// <para>The list of channel configurations. Maximum: 200 items. Each configuration item specifies an agent runtime and the third-party channel to be configured. You can deliver different channel configurations to different runtimes. Multiple configuration items for the same runtime are processed sequentially.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ChannelConfigs")]
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             /// <summary>
             /// <para>The channel name.</para>
-            /// <para>If this parameter is not specified, the system automatically uses the code as the name.</para>
+            /// <para>If you do not specify this parameter, the system automatically uses the code as the name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DingTalk</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The agent runtime type, such as CloudDesktop (Cloud Desktop).</para>
+        /// <para>The agent runtime type, such as CloudDesktop (cloud desktop).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

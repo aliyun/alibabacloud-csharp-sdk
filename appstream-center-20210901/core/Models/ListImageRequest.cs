@@ -33,6 +33,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         [Validation(Required=false)]
         public List<int?> BizTypeList { get; set; }
 
+        /// <summary>
+        /// <para>The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AgenticComputer</para>
+        /// </summary>
         [NameInMap("Distro")]
         [Validation(Required=false)]
         public string Distro { get; set; }
@@ -125,7 +131,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paging query. Maximum value: 100. Default value: 10.</para>
+        /// <para>The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -179,7 +185,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProtocolType { get; set; }
 
         /// <summary>
-        /// <para>Queries images with specific defined specifications.</para>
+        /// <para>The defined specifications of the images to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eds.enterprise_office.2c4g</para>
@@ -189,7 +195,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ResourceInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The image status. Specifies the status of the images to query. By default, all images that are not deleted are queried.</para>
+        /// <para>The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INIT</para>
@@ -199,7 +205,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags used for querying.</para>
+        /// <para>The tags used for the query.</para>
         /// </summary>
         [NameInMap("TagList")]
         [Validation(Required=false)]

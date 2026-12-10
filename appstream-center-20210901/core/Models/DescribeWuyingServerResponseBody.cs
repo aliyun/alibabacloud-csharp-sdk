@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class DescribeWuyingServerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the development host.</para>
+        /// <para>The development host details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ChargeType { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is displayed in the 12-hour US English date and time format.</para>
+            /// <para>The creation time in the US English date and time format, using the 12-hour clock.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sep 2, 2026 1:46:41 PM</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? EniPrivateIpAddressQuantity { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. The time is displayed in the 12-hour US English date and time format.</para>
+            /// <para>The expiration time in the US English date and time format, using the 12-hour clock.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Oct 3, 2026 12:00:00 AM</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<DescribeWuyingServerResponseBodyDataPrivateIpSets> PrivateIpSets { get; set; }
             public class DescribeWuyingServerResponseBodyDataPrivateIpSets : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.</para>
+                /// <para>Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -175,11 +175,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             }
 
+            /// <summary>
+            /// <para>The instance type information.</para>
+            /// </summary>
             [NameInMap("ServerInstanceTypeInfo")]
             [Validation(Required=false)]
             public DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo ServerInstanceTypeInfo { get; set; }
             public class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo : TeaModel {
                 /// <summary>
+                /// <para>The number of CPU cores.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
                 /// </summary>
@@ -188,6 +193,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Cpu { get; set; }
 
                 /// <summary>
+                /// <para>The number of GPUs, represented as a string.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1.00</para>
                 /// </summary>
@@ -196,6 +203,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Gpu { get; set; }
 
                 /// <summary>
+                /// <para>The GPU memory size of the instance type, in MB.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>16384</para>
                 /// </summary>
@@ -204,6 +213,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? GpuMemory { get; set; }
 
                 /// <summary>
+                /// <para>The description of the GPU specifications.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>NVIDIA T4</para>
                 /// </summary>
@@ -212,6 +223,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string GpuSpec { get; set; }
 
                 /// <summary>
+                /// <para>The memory size. Unit: MB.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>8192</para>
                 /// </summary>
@@ -220,6 +233,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? Memory { get; set; }
 
                 /// <summary>
+                /// <para>The instance type.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>appstreaming.general.4c8g</para>
                 /// </summary>
@@ -229,11 +244,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             }
 
+            /// <summary>
+            /// <para>The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.</para>
+            /// </summary>
             [NameInMap("ServerModelInfo")]
             [Validation(Required=false)]
             public DescribeWuyingServerResponseBodyDataServerModelInfo ServerModelInfo { get; set; }
             public class DescribeWuyingServerResponseBodyDataServerModelInfo : TeaModel {
                 /// <summary>
+                /// <para>The default inference engine in the deployment configuration.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>vLLM</para>
                 /// </summary>
@@ -242,6 +262,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string InferenceEngine { get; set; }
 
                 /// <summary>
+                /// <para>The list of input modalities for the model.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;text&quot;]</para>
                 /// </summary>
@@ -250,6 +272,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> InputModalities { get; set; }
 
                 /// <summary>
+                /// <para>The maximum context length in the runtime configuration. Unit: tokens.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>16384</para>
                 /// </summary>
@@ -258,6 +282,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLen { get; set; }
 
                 /// <summary>
+                /// <para>The maximum concurrency in the runtime configuration.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>4</para>
                 /// </summary>
@@ -266,6 +292,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? MaxNumSeqs { get; set; }
 
                 /// <summary>
+                /// <para>The model access method. Valid values: Normal (standard access) and Lan (LAN access).</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>Lan</para>
                 /// </summary>
@@ -274,6 +302,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelAccessMethod { get; set; }
 
                 /// <summary>
+                /// <para>The real model ID associated with the workstation.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>demo-model</para>
                 /// </summary>
@@ -282,14 +312,18 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelId { get; set; }
 
                 /// <summary>
+                /// <para>The display name of the model.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>示例模型</para>
+                /// <para>Sample model</para>
                 /// </summary>
                 [NameInMap("ModelName")]
                 [Validation(Required=false)]
                 public string ModelName { get; set; }
 
                 /// <summary>
+                /// <para>The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>Running</para>
                 /// </summary>
@@ -298,6 +332,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelServiceInferenceStatus { get; set; }
 
                 /// <summary>
+                /// <para>The list of output modalities for the model.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;text&quot;]</para>
                 /// </summary>
@@ -306,6 +342,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> OutputModalities { get; set; }
 
                 /// <summary>
+                /// <para>The custom model ID used when integrating with the model service.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>demo-model</para>
                 /// </summary>
@@ -336,7 +374,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? SupportASP { get; set; }
 
             /// <summary>
-            /// <para>The category of the system cloud disk.</para>
+            /// <para>The type of the system cloud disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_essd</para>

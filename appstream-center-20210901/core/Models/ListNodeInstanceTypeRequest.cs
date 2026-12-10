@@ -20,6 +20,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
+        /// <para>The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -28,7 +30,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? BizType { get; set; }
 
         /// <summary>
-        /// <para>The billing type.</para>
+        /// <para>The billing method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PostPaid</para>
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public float? Gpu { get; set; }
 
         /// <summary>
-        /// <para>The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.</para>
+        /// <para>The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2048</para>
@@ -68,6 +70,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? GpuMemory { get; set; }
 
         /// <summary>
+        /// <para>The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>RTX 5880</para>
         /// </summary>
@@ -76,7 +80,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string GpuSpec { get; set; }
 
         /// <summary>
-        /// <para>The current specification of the instance for specification change.</para>
+        /// <para>The current instance type of the instance to be modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eds.proworkstation_flagship_elite_ne.32c64g.48g1x</para>
@@ -106,6 +110,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? Memory { get; set; }
 
         /// <summary>
+        /// <para>The model ID. Specify this parameter when you configure a Wuying Model Server by model.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>demo-model</para>
         /// </summary>
@@ -114,7 +120,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ModelId { get; set; }
 
         /// <summary>
-        /// <para>The resource specification type to query. If this parameter is not specified, all specification types are returned.</para>
+        /// <para>The resource specification type to query. If you do not specify this parameter, all specification types are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>appstreaming.vgpu.4c8g.2g</para>
@@ -144,7 +150,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The specification change type.</para>
+        /// <para>The modification type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UPGRADE</para>
@@ -164,7 +170,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string OsType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query results to display.</para>
+        /// <para>The page number of the page to return.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -175,7 +181,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of query results per page. Valid values: 1 to 100.</para>
+        /// <para>The number of entries to return on each page. Valid values: 1 to 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

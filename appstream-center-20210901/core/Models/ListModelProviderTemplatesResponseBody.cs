@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<ListModelProviderTemplatesResponseBodyData> Data { get; set; }
         public class ListModelProviderTemplatesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The JSON object for the model provider configuration.</para>
+            /// <para>The JSON object of the model provider configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The model provider template description.</para>
+            /// <para>The description of the model provider template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud Model Studio provider</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the Wuying security gateway proxy is enabled.</para>
+            /// <para>Indicates whether the Wuying security gateway proxy is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -51,7 +51,51 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? EnableWuyingProxy { get; set; }
 
             /// <summary>
-            /// <para>The model provider template name.</para>
+            /// <para>The number of added models visible to the caller under this configuration. If the configuration is empty, 0 is returned.</para>
+            /// <para>This parameter is required.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("ModelCount")]
+            [Validation(Required=false)]
+            public int? ModelCount { get; set; }
+
+            /// <summary>
+            /// <para>The visible model groups that the provider configuration has joined. The groups are sorted by group ID in ascending order. If no groups are joined, an empty array is returned.</para>
+            /// <para>This parameter is required.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;ModelTemplateId&quot;:&quot;mt-123456&quot;,&quot;ModelTemplateName&quot;:&quot;研发组&quot;}]</para>
+            /// </summary>
+            [NameInMap("ModelTemplates")]
+            [Validation(Required=false)]
+            public List<ListModelProviderTemplatesResponseBodyDataModelTemplates> ModelTemplates { get; set; }
+            public class ListModelProviderTemplatesResponseBodyDataModelTemplates : TeaModel {
+                /// <summary>
+                /// <para>The model group ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>mt-123456</para>
+                /// </summary>
+                [NameInMap("ModelTemplateId")]
+                [Validation(Required=false)]
+                public string ModelTemplateId { get; set; }
+
+                /// <summary>
+                /// <para>The current name of the model group.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>R&amp;D group</para>
+                /// </summary>
+                [NameInMap("ModelTemplateName")]
+                [Validation(Required=false)]
+                public string ModelTemplateName { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The name of the model provider template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud Model Studio</para>
@@ -61,7 +105,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The model provider name.</para>
+            /// <para>The name of the model provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bailian</para>
@@ -91,6 +135,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ProviderType { get; set; }
 
             /// <summary>
+            /// <para>Indicates whether the platform supports connection tests for the provider configuration. A value of true indicates that connection tests are supported. A value of false indicates that connection tests are not supported. This field does not indicate whether the current credentials are valid.</para>
+            /// <para>This parameter is required.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("SupportConnectionTest")]
+            [Validation(Required=false)]
+            public bool? SupportConnectionTest { get; set; }
+
+            /// <summary>
             /// <para>The ProviderKey of the Wuying security gateway proxy.</para>
             /// 
             /// <b>Example:</b>
@@ -103,7 +158,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current returned page.</para>
+        /// <para>The current page number of the query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -133,7 +188,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned entries.</para>
+        /// <para>The total number of query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

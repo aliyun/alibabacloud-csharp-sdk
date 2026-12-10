@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? BizType { get; set; }
 
         /// <summary>
-        /// <para>The image boot mode. Valid values:</para>
+        /// <para>The boot mode of the image. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>BIOS: Legacy BIOS boot.</description></item>
         /// <item><description>UEFI: UEFI boot.</description></item>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <para>The description of the image.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Custom Cloud Desktop image</para>
+        /// <para>Custom image for Cloud Desktop</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -127,14 +127,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string OsType { get; set; }
 
         /// <summary>
-        /// <para>The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: <a href="https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath">https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath</a>.</para>
+        /// <para>The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.</para>
         /// </summary>
         [NameInMap("OssObjectPath")]
         [Validation(Required=false)]
         public string OssObjectPath { get; set; }
 
         /// <summary>
-        /// <para>The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.</para>
+        /// <para>The product type. Currently, only CloudDesktop is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CloudDesktop</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The image connection protocol. Valid values: ASP and HDX. Default value: ASP.</para>
+        /// <para>The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ASP</para>

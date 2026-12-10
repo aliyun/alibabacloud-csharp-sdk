@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ConnectionStatus { get; set; }
 
         /// <summary>
-        /// <para>The end time of the statistics. <b>This parameter is required. You must specify both <c>StartDate</c> and <c>EndDate</c></b>. Format: <c>yyyy-MM-dd HH:mm:ss</c>. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending <c>Z</c> or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.</para>
-        /// <para>The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that <c>EndDate</c> is not earlier than <c>StartDate</c>. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</para>
+        /// <para>The end time of the statistics. <b>This parameter is required. You must specify both <c>StartDate</c> and <c>EndDate</c></b>. Format: <c>yyyy-MM-dd HH:mm:ss</c>. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending <c>Z</c> or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.</para>
+        /// <para>The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure <c>EndDate</c> is not earlier than <c>StartDate</c>. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</para>
         /// <para>If either time parameter is missing, the format is incorrect, or the range exceeds the limit, <c>InvalidParameter.StartDate/EndDate</c> (HTTP status code: 400) is returned.</para>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The page number to query. Specify a value starting from <c>1</c>. If you do not specify this parameter, the service processes the request as the first page, but the response may echo <c>0</c>.</para>
+        /// <para>The page number to query. We recommend that you explicitly specify a value starting from <c>1</c>. If you do not specify this parameter, the service processes the request as the first page, but the response may echo <c>0</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Default value: <c>200</c>. If the value is greater than <c>1500</c>, the actual query processes it as <c>1500</c>. Specify a value from 1 to 1,500. The <c>PageSize</c> field in the response returns the echo request value, which does not necessarily mean that this value is adopted or that this number of records is actually returned.</para>
+        /// <para>The number of records per page. Default value: <c>200</c>. If the value is greater than <c>1500</c>, the actual query processes it as <c>1500</c>. We recommend that you specify a value from 1 to 1,500. The <c>PageSize</c> field in the response returns the echo request value, which does not necessarily mean that this value was adopted or that this exact number of records was returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -95,11 +95,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <item><description><c>GpuCache</c>: GPU remote rendering cache.</description></item>
         /// <item><description><c>AIAgent</c>: AI agent service.</description></item>
         /// <item><description><c>HostedDesktop</c>: Hosted computer.</description></item>
-        /// <item><description><c>WuyingWorkstation</c>: Personal Edition container workstation.</description></item>
-        /// <item><description><c>WuyingWorkstationBusiness</c>: Business Edition container workstation.</description></item>
-        /// <item><description><c>WuyingWorkstationTeam</c>: Team Edition container workstation.</description></item>
+        /// <item><description><c>WuyingWorkstation</c>: Personal container workstation.</description></item>
+        /// <item><description><c>WuyingWorkstationBusiness</c>: Business container workstation.</description></item>
+        /// <item><description><c>WuyingWorkstationTeam</c>: Team container workstation.</description></item>
         /// </list>
-        /// <para>The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not necessarily mean that report data is available.</para>
+        /// <para>The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not guarantee that report data is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CloudApp</para>
@@ -109,8 +109,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the statistics. <b>This parameter is required. You must specify both <c>StartDate</c> and <c>EndDate</c></b>. Format: <c>yyyy-MM-dd HH:mm:ss</c>. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending <c>Z</c> or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.</para>
-        /// <para>The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that <c>EndDate</c> is not earlier than <c>StartDate</c>. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</para>
+        /// <para>The start time of the statistics. <b>This parameter is required. You must specify both <c>StartDate</c> and <c>EndDate</c></b>. Format: <c>yyyy-MM-dd HH:mm:ss</c>. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending <c>Z</c> or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.</para>
+        /// <para>The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure <c>EndDate</c> is not earlier than <c>StartDate</c>. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</para>
         /// <para>If either time parameter is missing, the format is incorrect, or the range exceeds the limit, <c>InvalidParameter.StartDate/EndDate</c> (HTTP status code: 400) is returned.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ListCommandInvocationResultsRequest : TeaModel {
         /// <summary>
-        /// <para>The delivery group ID. Queries the command execution results under this delivery group. This parameter is required when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.</para>
+        /// <para>The app instance group ID used to query the command execution results under the group. You must specify this parameter when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ws-0bxls9m9arax6****</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string AppInstanceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of delivery group IDs. You can specify up to 200 IDs, and all delivery groups must be in the same region. When specified, this parameter takes precedence over AppInstanceGroupId and queries the command execution results of all persistent sessions under these delivery groups. The list cannot contain null values.</para>
+        /// <para>The list of app instance group IDs. A maximum of 200 IDs can be specified, and all app instance groups must reside in the same region. If specified, this parameter takes precedence over AppInstanceGroupId and is used to query the command execution results of all persistent sessions under these app instance groups. The list cannot contain null values.</para>
         /// </summary>
         [NameInMap("AppInstanceGroupIds")]
         [Validation(Required=false)]
         public List<string> AppInstanceGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The list of persistent session IDs. You can specify up to 100 IDs to query the command execution results of only the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned.</para>
+        /// <para>The list of persistent session IDs. A maximum of 100 IDs can be specified to query the command execution results of only the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned.</para>
         /// </summary>
         [NameInMap("AppInstancePersistentIds")]
         [Validation(Required=false)]
         public List<string> AppInstancePersistentIds { get; set; }
 
         /// <summary>
-        /// <para>The command execution ID, which is the InvocationId returned when RunAppInstanceCommand is called to deliver a command.</para>
+        /// <para>The command execution ID, which is the InvocationId returned when you call RunAppInstanceCommand to deliver a command.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query results to return. This parameter is used together with PageSize for paging. If this parameter is not passed, the default value is 0, which indicates the first page.</para>
+        /// <para>The page number of the query results to return. This parameter is used together with PageSize for a paged query. If this parameter is not passed, the default value is 0, which indicates the first page of the paging results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel ModifyWuyingServerSpecModel { get; set; }
         public class ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel : TeaModel {
             /// <summary>
-            /// <para>The ID of the order generated for this specification change. Returning an order ID does not indicate that the specification change is complete.</para>
+            /// <para>The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23429322113****</para>
