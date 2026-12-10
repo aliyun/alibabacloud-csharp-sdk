@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The business source. This parameter is optional. Valid values include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例值</para>
+        /// <para>Example value</para>
         /// </summary>
         [NameInMap("bizSource")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The content template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>实例 {{instance}} CPU 使用率超过 {{threshold}}%</para>
+        /// <para>The CPU usage of instance {{instance}} exceeds {{threshold}}%</para>
         /// </summary>
         [NameInMap("contentTemplate")]
         [Validation(Required=false)]
