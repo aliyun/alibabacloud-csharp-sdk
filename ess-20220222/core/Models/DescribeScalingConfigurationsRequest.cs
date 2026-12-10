@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the scaling configuration list. The starting value is 1.</para>
+        /// <para>The page number of the scaling configuration list. Pages start from 1.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page set in the paging Settings for a paged query. Maximum value: 50.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: 50.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -59,16 +59,16 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the scaling configuration to be queried.</para>
-        /// <para>The query results include both active and inactive scaling configurations. The response parameter LifecycleState identifies the state.</para>
+        /// <para>The IDs of the scaling configurations that you want to query.</para>
+        /// <para>The query results include both active and inactive scaling configurations, which are identified by the <c>LifecycleState</c> response parameter.</para>
         /// </summary>
         [NameInMap("ScalingConfigurationIds")]
         [Validation(Required=false)]
         public List<string> ScalingConfigurationIds { get; set; }
 
         /// <summary>
-        /// <para>The name of the scaling configuration to be queried.</para>
-        /// <para>The query results ignore invalid scaling configuration names and do not return an error.</para>
+        /// <para>The names of the scaling configurations that you want to query.</para>
+        /// <para>Invalid scaling configuration names are ignored in the query results, and no error is returned.</para>
         /// </summary>
         [NameInMap("ScalingConfigurationNames")]
         [Validation(Required=false)]

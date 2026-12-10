@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 {
     public class RemoveInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies whether to modify the expected number of instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased by the number of removed instances.</description></item>
+        /// <item><description>true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased accordingly.</description></item>
         /// <item><description>false: After the ECS instances are removed from the scaling group, the expected number of instances remains unchanged.</description></item>
         /// </list>
         /// <para>Default value: true.</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The context information of the lifecycle hook.</para>
+        /// <para>The context information of the lifecycle hooks.</para>
         /// </summary>
         [NameInMap("LifecycleHookContext")]
         [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public List<string> IgnoredLifecycleHookIds { get; set; }
 
             /// <summary>
-            /// <para>The default execution result of the lifecycle hook in this scaling activity. After this parameter is set, it overwrites the original default execution result of the hook.</para>
+            /// <para>The default execution result of the lifecycle hooks in this scaling activity. After this parameter is set, it overwrites the original default execution result of the hooks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CONTINUE</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies the action for the removed ECS instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>recycle: The ECS instances are stopped in economical mode.</para>
+        /// <item><description><para>recycle: The ECS instances trigger the economical mode.</para>
         /// <remarks>
         /// <para>This value takes effect only when <c>ScalingPolicy</c> is set to <c>recycle</c>.</para>
         /// </remarks>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// </list>
         /// <para>The ScalingPolicy parameter of CreateScalingGroup specifies the reclaim mode of the scaling group, but the specific action when an instance is removed is determined by the RemovePolicy parameter of RemoveInstances. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances are stopped in economical mode.</description></item>
+        /// <item><description>If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances trigger the economical mode.</description></item>
         /// <item><description>If ScalingPolicy is set to recycle and RemovePolicy is set to release, the ECS instances are released.</description></item>
         /// <item><description>If ScalingPolicy is set to release and RemovePolicy is set to recycle, the ECS instances are released.</description></item>
         /// <item><description>If ScalingPolicy is set to release and RemovePolicy is set to release, the ECS instances are released.</description></item>

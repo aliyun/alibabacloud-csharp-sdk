@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 {
     public class RemoveInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of ignored invalid instance information in the request.</para>
+        /// <para>The list of information about the ignored invalid instances in the request.</para>
         /// </summary>
         [NameInMap("IgnoredInstances")]
         [Validation(Required=false)]
         public List<RemoveInstancesResponseBodyIgnoredInstances> IgnoredInstances { get; set; }
         public class RemoveInstancesResponseBodyIgnoredInstances : TeaModel {
             /// <summary>
-            /// <para>The code of the reason why the instance is ignored.</para>
+            /// <para>The code for the reason why the instance was ignored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IncorrectInstanceStatus</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The description of the reason why the instance is ignored.</para>
+            /// <para>The description of the reason why the instance was ignored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The current status of instance &quot;i-28wt4****&quot; does not support this action.</para>

@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public CreateScalingConfigurationShrinkRequestPrivatePoolOptions PrivatePoolOptions { get; set; }
         public class CreateScalingConfigurationShrinkRequestPrivatePoolOptions : TeaModel {
             /// <summary>
-            /// <para>The ID of the private pool. It is the ID of the elasticity assurance or capacity reservation.</para>
+            /// <para>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eap-bp67acfmxazb4****</para>
@@ -47,13 +47,13 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The private pool options for instance startup. After an elasticity assurance or a capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:</para>
+            /// <para>The private pool options for starting the instance. After an elasticity assurance or a capacity reservation takes effect, a private pool is generated for you to select when starting an instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses resources from the public pool. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</para>
+            /// <item><description><para>Open: open mode. The system automatically matches an open private pool. If no eligible private pool is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</para>
             /// </description></item>
-            /// <item><description><para>Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by using the PrivatePoolOptions.Id parameter.</para>
+            /// <item><description><para>Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.</para>
             /// </description></item>
-            /// <item><description><para>None: no private pool. The system does not use private pools to start the instance.</para>
+            /// <item><description><para>None: no private pool. The instance is started without using a private pool.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <list type="bullet">
             /// <item><description>true: enables the feature.</description></item>
             /// <item><description>false: disables the feature.<remarks>
-            /// <para>This parameter is supported only when <c>SystemDisk.Category</c> is set to <c>cloud_auto</c>.</para>
+            /// <para>This parameter is supported only when SystemDisk.Category is set to cloud_auto.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -101,25 +101,25 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The category of the system cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>cloud: basic cloud disk.</para>
+            /// <item><description><para>cloud: basic disk.</para>
             /// </description></item>
-            /// <item><description><para>cloud_efficiency: ultra cloud disk.</para>
+            /// <item><description><para>cloud_efficiency: ultra disk.</para>
             /// </description></item>
-            /// <item><description><para>cloud_ssd: standard SSD cloud disk.</para>
+            /// <item><description><para>cloud_ssd: standard SSD.</para>
             /// </description></item>
             /// <item><description><para>ephemeral_ssd: local SSD.</para>
             /// </description></item>
             /// <item><description><para>cloud_essd: ESSD.</para>
             /// </description></item>
-            /// <item><description><para>cloud_auto: ESSD AutoPL.</para>
+            /// <item><description><para>cloud_auto: ESSD AutoPL disk.</para>
             /// </description></item>
             /// </list>
-            /// <para>You cannot specify this parameter together with <c>SystemDiskCategories</c>. If neither this parameter nor <c>SystemDiskCategories</c> is specified, the default value is used:</para>
+            /// <para>You cannot specify this parameter and <c>SystemDiskCategories</c> at the same time. If neither this parameter nor <c>SystemDiskCategories</c> is specified, the default value is used:</para>
             /// <list type="bullet">
             /// <item><description>For I/O optimized instances, the default value is cloud_efficiency.</description></item>
             /// <item><description>For non-I/O optimized instances, the default value is cloud.</description></item>
             /// </list>
-            /// <para>This parameter specifies only one system cloud disk type. If you want the system to automatically try other types when the preferred disk type is unavailable, use <c>SystemDiskCategories</c> and configure multiple disk types in order of priority.</para>
+            /// <para>This parameter specifies only one system disk type. If you want the system to automatically try other disk types when the preferred disk type is unavailable, use <c>SystemDiskCategories</c> and configure multiple disk types in order of priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_ssd</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The name of the system cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The name of the system cloud disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_ssdSystem</para>
@@ -189,15 +189,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string KMSKeyId { get; set; }
 
             /// <summary>
-            /// <para>The settings of the performance level for the system cloud disk when it is an ESSD. Valid values:</para>
+            /// <para>When the system cloud disk is an ESSD cloud disk, this parameter specifies the performance level of the cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</para>
+            /// <item><description><para>PL0: A single ESSD delivers up to 10,000 random read/write IOPS.</para>
             /// </description></item>
-            /// <item><description><para>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</para>
+            /// <item><description><para>PL1: A single ESSD delivers up to 50,000 random read/write IOPS.</para>
             /// </description></item>
-            /// <item><description><para>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</para>
+            /// <item><description><para>PL2: A single ESSD delivers up to 100,000 random read/write IOPS.</para>
             /// </description></item>
-            /// <item><description><para>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</para>
+            /// <item><description><para>PL3: A single ESSD delivers up to 1,000,000 random read/write IOPS.</para>
             /// </description></item>
             /// </list>
             /// <para>Default value: PL1.</para>
@@ -226,14 +226,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>The size of the system cloud disk. Unit: GiB. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Basic cloud disk: 20 to 500.</description></item>
-            /// <item><description>ESSD:<list type="bullet">
+            /// <item><description>ESSD cloud disk:<list type="bullet">
             /// <item><description>PL0: 1 to 2048.</description></item>
             /// <item><description>PL1: 20 to 2048.</description></item>
             /// <item><description>PL2: 461 to 2048.</description></item>
             /// <item><description>PL3: 1261 to 2048.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>ESSD AutoPL: 1 to 2048.</description></item>
+            /// <item><description>ESSD AutoPL cloud disk: 1 to 2048.</description></item>
             /// <item><description>Other cloud disk types: 20 to 2048.</description></item>
             /// </list>
             /// <para>The value of this parameter must be greater than or equal to max{1, ImageSize}.</para>
@@ -251,9 +251,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies whether to associate the instance on a dedicated host with the dedicated host. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>default: The instance is not associated with the dedicated host. If an instance with the economical mode enabled is stopped and then started, and the resources of the original dedicated host are insufficient, the instance is automatically deployed to another dedicated host in the automatic deployment resource pool.</para>
+        /// <item><description><para>default: The instance is not associated with the dedicated host. If an instance with the economical mode enabled is stopped and then restarted, and the original dedicated host has insufficient resources, the instance is deployed on another dedicated host in the automatic deployment resource pool.</para>
         /// </description></item>
-        /// <item><description><para>host: The instance is associated with the dedicated host. If an instance with the economical mode enabled is stopped and then started, it remains on the original dedicated host. If the resources of the original dedicated host are insufficient, the instance fails to start.</para>
+        /// <item><description><para>host: The instance is associated with the dedicated host. If an instance with the economical mode enabled is stopped and then restarted, it is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: default.</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string Affinity { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -277,9 +277,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The number of vCPUs. Unit: cores.</para>
-        /// <para>You can specify both Cpu and Memory to define the range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</para>
+        /// <para>You can specify both Cpu and Memory to define the range of instance types. For example, if Cpu is set to 2 and Memory is set to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</para>
         /// <remarks>
-        /// <para>This configuration takes effect only when the scaling mode is set to cost optimization and no instance type is specified in the scaling configuration.</para>
+        /// <para>This configuration takes effect only when the scaling mode is cost optimization and no instance type is specified in the scaling configuration.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <item><description><para>Unlimited: unlimited pattern.</para>
         /// </description></item>
         /// </list>
-        /// <para>For more information, see the performance schema section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</para>
+        /// <para>For more information, see the &quot;Performance schema&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Standard</para>
@@ -309,9 +309,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>The custom priority of the ECS instance type and vSwitch combination.</para>
         /// <remarks>
-        /// <para>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</para>
+        /// <para>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</notice></para>
         /// </remarks>
-        /// <para>If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next highest priority to create the instance.</para>
+        /// <para>If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next priority to create the instance.</para>
         /// <remarks>
         /// <para>If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The priorities of the unspecified combinations are determined based on the vSwitch sequence in the scaling group and the instance type sequence in the scaling configuration.</para>
         /// <list type="bullet">
@@ -326,7 +326,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The instance type of the ECS instance.</para>
             /// <remarks>
-            /// <para>Notice: The instance type must be included in the instance type list of the scaling configuration.</para>
+            /// <para>Notice: The instance type must be included in the instance type list of the scaling configuration.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The ID of the vSwitch.</para>
             /// <remarks>
-            /// <para>Notice: The vSwitch must be included in the vSwitch list of the scaling group.</para>
+            /// <para>Notice: The vSwitch must be included in the vSwitch list of the scaling group.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -373,11 +373,11 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <list type="bullet">
             /// <item><description>true: enables the feature.</description></item>
             /// <item><description>false: disables the feature. <remarks>
-            /// <para>You can set this parameter only when <c>SystemDisk.Category</c> is set to <c>cloud_auto</c>.</para>
+            /// <para>This parameter can be set only when <c>SystemDisk.Category</c> is set to <c>cloud_auto</c>.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
-            /// <para>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</para>
+            /// <para>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -387,18 +387,18 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public bool? BurstingEnabled { get; set; }
 
             /// <summary>
-            /// <para>The multiple disk types of the data cloud disk. If the disk type with a higher priority is unavailable, Auto Scaling automatically tries the disk type with the next highest priority to create the data cloud disk. Valid values:</para>
+            /// <para>The multiple disk types for the data cloud disk. If the disk type with a higher priority is unavailable, Auto Scaling automatically tries the disk type with the next priority to create the data cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>cloud: basic cloud disk. The DeleteWithInstance property of a basic cloud disk created together with the instance is set to true.</description></item>
-            /// <item><description>cloud_efficiency: ultra cloud disk.</description></item>
+            /// <item><description>cloud: basic disk. The DeleteWithInstance attribute of a basic disk created along with the instance is set to true.</description></item>
+            /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.</description></item>
             /// <item><description>cloud_essd: ESSD.</description></item>
             /// <item><description>ephemeral_ssd: local SSD.</description></item>
-            /// <item><description>cloud_auto: ESSD AutoPL.</description></item>
+            /// <item><description>cloud_auto: ESSD AutoPL disk.</description></item>
             /// <item><description>cloud_regional_disk_auto: regional ESSD.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>If you specify this parameter, you cannot specify <c>DataDisks.Category</c> at the same time.</para>
+            /// <para>When you specify this parameter, you cannot specify <c>DataDisks.Category</c> at the same time.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("Categories")]
@@ -408,15 +408,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The category of the data cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>cloud: basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created together with the instance is set to true.</description></item>
-            /// <item><description>cloud_efficiency: ultra cloud disk.</description></item>
-            /// <item><description>cloud_ssd: standard SSD cloud disk.</description></item>
+            /// <item><description>cloud: basic disk. The DeleteWithInstance attribute of a basic disk created along with the instance is set to true.</description></item>
+            /// <item><description>cloud_efficiency: ultra disk.</description></item>
+            /// <item><description>cloud_ssd: standard SSD.</description></item>
             /// <item><description>cloud_essd: ESSD.</description></item>
             /// <item><description>ephemeral_ssd: local SSD.</description></item>
-            /// <item><description>cloud_auto: ESSD AutoPL.</description></item>
+            /// <item><description>cloud_auto: ESSD AutoPL disk.</description></item>
             /// <item><description>cloud_regional_disk_auto: regional ESSD.</description></item>
             /// </list>
-            /// <para>You cannot specify this parameter together with DataDisk.Categories. If neither this parameter nor DataDisk.Categories is specified, the default value is used:</para>
+            /// <para>You cannot specify this parameter and DataDisk.Categories at the same time. If neither this parameter nor DataDisk.Categories is specified, the default value is used:</para>
             /// <list type="bullet">
             /// <item><description>For I/O optimized instances, the default value is cloud_efficiency.</description></item>
             /// <item><description>For non-I/O optimized instances, the default value is cloud.</description></item>
@@ -432,10 +432,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>Specifies whether to release the data cloud disk when the instance is released. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: releases the data cloud disk when the instance is released.</description></item>
-            /// <item><description>false: retains the data cloud disk when the instance is released.</description></item>
+            /// <item><description>true: releases the disk when the instance is released.</description></item>
+            /// <item><description>false: retains the disk when the instance is released.</description></item>
             /// </list>
-            /// <para>You can set this parameter only for independent cloud disks (when DataDisks.Category is set to cloud, cloud_efficiency, cloud_ssd, or cloud_essd). Otherwise, an error is returned.</para>
+            /// <para>This parameter can be set only for independent cloud disks (when DataDisks.Category is cloud, cloud_efficiency, cloud_ssd, or cloud_essd). Otherwise, an error is returned.</para>
             /// <para>Default value: true.</para>
             /// 
             /// <b>Example:</b>
@@ -456,7 +456,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The mount point of the data cloud disk. If you do not specify this parameter, the system automatically allocates a mount point by default during automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.</para>
+            /// <para>The mount point of the data cloud disk. If you do not specify this parameter, by default, the system automatically allocates a mount point during the automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/dev/xvdb</para>
@@ -466,7 +466,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Device { get; set; }
 
             /// <summary>
-            /// <para>The name of the data cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The name of the system cloud disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_ssdData</para>
@@ -478,8 +478,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>Specifies whether to encrypt the data cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: encrypts the data cloud disk.</description></item>
-            /// <item><description>false: does not encrypt the data cloud disk.</description></item>
+            /// <item><description>true: encrypts the disk.</description></item>
+            /// <item><description>false: does not encrypt the disk.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
             /// 
@@ -491,7 +491,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string Encrypted { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Key Management Service (KMS) key used by the data cloud disk.</para>
+            /// <para>The ID of the KMS key corresponding to the data cloud disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -501,12 +501,12 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string KMSKeyId { get; set; }
 
             /// <summary>
-            /// <para>The settings of the performance level for the data cloud disk when it is an ESSD. Valid values:</para>
+            /// <para>When the data cloud disk is an ESSD cloud disk, this parameter specifies the performance level of the cloud disk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</description></item>
-            /// <item><description>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</description></item>
-            /// <item><description>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</description></item>
-            /// <item><description>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</description></item>
+            /// <item><description>PL0: A single ESSD delivers up to 10,000 random read/write IOPS.</description></item>
+            /// <item><description>PL1: A single ESSD delivers up to 50,000 random read/write IOPS.</description></item>
+            /// <item><description>PL2: A single ESSD delivers up to 100,000 random read/write IOPS.</description></item>
+            /// <item><description>PL3: A single ESSD delivers up to 1,000,000 random read/write IOPS.</description></item>
             /// </list>
             /// <remarks>
             /// <para>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</para>
@@ -522,7 +522,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The provisioned IOPS (Input/Output Operations Per Second) performance metrics of the data cloud disk.</para>
             /// <remarks>
-            /// <para>IOPS indicates the number of I/O operations that can be processed per second. It measures the read and write capabilities of block storage. Unit: operations per second.</para>
+            /// <para>IOPS refers to the number of I/O operations that can be processed per second, indicating the read/write capability of block storage. Unit: operations per second.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -540,7 +540,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <item><description>cloud_essd: 20 to 32768.</description></item>
             /// <item><description>ephemeral_ssd: 5 to 800.</description></item>
             /// </list>
-            /// <para>If you specify this parameter, the disk size must be greater than or equal to the snapshot size specified by SnapshotId.</para>
+            /// <para>After this parameter is specified, the disk size must be greater than or equal to the snapshot size (specified by SnapshotId).</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -550,7 +550,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? Size { get; set; }
 
             /// <summary>
-            /// <para>The snapshot used to create the data cloud disk. If this parameter is specified, DataDisks.Size is ignored, and the actual size of the created disk is the size of the specified snapshot.</para>
+            /// <para>The snapshot used to create the data cloud disk. After this parameter is specified, DataDisks.Size is ignored, and the actual size of the created disk is the size of the specified snapshot.</para>
             /// <para>If the snapshot was created on or before July 15, 2013, the call is rejected and the InvalidSnapshot.TooOld error code is returned.</para>
             /// 
             /// <b>Example:</b>
@@ -573,7 +573,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string DedicatedHostClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, the SpotStrategy and SpotPriceLimit parameters are automatically ignored if DedicatedHostId is specified.</para>
+        /// <para>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, the SpotStrategy and SpotPriceLimit parameters are automatically ignored when DedicatedHostId is specified.</para>
         /// <para>You can call the DescribeDedicatedHosts operation to query the list of dedicated host IDs.</para>
         /// 
         /// <b>Example:</b>
@@ -614,10 +614,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string DeploymentSetId { get; set; }
 
         /// <summary>
-        /// <para>The hostname of the ECS instance. The hostname cannot start or end with a period (.) or a hyphen (-) and cannot contain consecutive periods (.) or hyphens (-). The naming requirements for different instance types are as follows:</para>
+        /// <para>The hostname of the ECS instance. The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-). Naming requirements for different instance types:</para>
         /// <list type="bullet">
         /// <item><description>Windows instances: The hostname must be 2 to 15 characters in length and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or contain only digits.</description></item>
-        /// <item><description>Other instance types such as Linux instances: The hostname must be 2 to 64 characters in length and can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</description></item>
+        /// <item><description>Other instance types such as Linux: The hostname must be 2 to 64 characters in length and can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -656,14 +656,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string HttpEndpoint { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcibly use the security-hardened mode (IMDSv2) to access instance metadata. Valid values:</para>
+        /// <para>Specifies whether to forcibly use the hardened mode (IMDSv2) when you access instance metadata. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>optional: does not forcibly use the security-hardened mode.</description></item>
-        /// <item><description>required: forcibly uses the security-hardened mode. After you set this value, you cannot access instance metadata in normal mode.</description></item>
+        /// <item><description>optional: does not forcibly use the hardened mode.</description></item>
+        /// <item><description>required: forcibly uses the hardened mode. After you set this value, you cannot access instance metadata in normal mode.</description></item>
         /// </list>
         /// <para>Default value: optional.</para>
         /// <remarks>
-        /// <para>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Access modes of instance metadata</a>.</para>
+        /// <para>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Instance metadata access modes</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -684,7 +684,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ImageFamily { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image file. The image resource used during automatic creation of instances.</para>
+        /// <para>The ID of the image file. This image resource is used during the automatic creation of instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>centos6u5_64_20G_aliaegis****.vhd</para>
@@ -715,7 +715,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string InstanceDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the ECS instance during automatic creation by using this scaling configuration.</para>
+        /// <para>The name of the ECS instance upon automatic creation by using this scaling configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>instance****</para>
@@ -762,14 +762,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string BurstablePerformance { get; set; }
 
             /// <summary>
-            /// <para>The number of vCPUs of the instance type in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</para>
+            /// <para>The number of vCPUs for the instance type in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</para>
             /// <para>Take note of the following items:</para>
             /// <list type="bullet">
-            /// <item><description><para>The InstancePatternInfos parameter is applicable only when the network type of the scaling group is VPC.</para>
+            /// <item><description><para>The InstancePatternInfos parameter applies only to scaling groups whose network type is VPC.</para>
             /// </description></item>
             /// <item><description><para>You must configure both InstancePatternInfos.Cores and InstancePatternInfos.Memory when you use the InstancePatternInfos parameter.</para>
             /// </description></item>
-            /// <item><description><para>If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type that has the lowest price among the instance types that meet the requirements specified by the InstancePatternInfos parameter.</para>
+            /// <item><description><para>If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type with the lowest price from the instance types that match the InstancePatternInfos parameter values for scale-out.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -815,7 +815,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <summary>
             /// <para>The instance categorization. Valid values:</para>
             /// <remarks>
-            /// <para>N indicates the Settings for multiple instance categories. Valid values of N: 1 to 10.</para>
+            /// <para>N indicates that you can configure multiple instance categories in the Settings. Valid values of N: 1 to 10.</para>
             /// </remarks>
             /// <list type="bullet">
             /// <item><description>General-purpose: general-purpose.</description></item>
@@ -831,7 +831,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <item><description>Heterogeneous Service: heterogeneous service.</description></item>
             /// <item><description>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</description></item>
             /// <item><description>Compute-optimized with NPU: NPU-accelerated compute-optimized.</description></item>
-            /// <item><description>ECS Bare Metal: ECS Bare Metal Instance.</description></item>
+            /// <item><description>ECS Bare Metal: ECS bare metal server.</description></item>
             /// <item><description>High Performance Compute: high-performance computing (HPC).</description></item>
             /// </list>
             /// </summary>
@@ -840,11 +840,11 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public List<string> InstanceCategories { get; set; }
 
             /// <summary>
-            /// <para>The level of the instance family. This parameter is used to filter instance types that meet your requirements and takes effect when <c>CostOptimization</c> is enabled. Valid values:</para>
+            /// <para>The level of the instance family. This parameter is used to filter instance types that meet your requirements and takes effect when CostOptimization is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>EntryLevel: shared instance types. These instance types are more cost-effective but cannot ensure consistent computing performance. They are suitable for scenarios where the CPU utilization is typically low. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</description></item>
-            /// <item><description>EnterpriseLevel: enterprise-level instance types. These instance types provide consistent performance and dedicated resources. They are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</description></item>
-            /// <item><description>CreditEntryLevel: credit-based entry-level instance types, which are burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios where the CPU utilization is typically low but occasionally bursts. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
+            /// <item><description>EntryLevel: shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</description></item>
+            /// <item><description>EnterpriseLevel: enterprise-level instance types. These instance types provide stable performance and dedicated resources, and are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</description></item>
+            /// <item><description>CreditEntryLevel: burstable instance types. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low baseline CPU utilization and occasional CPU spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -875,7 +875,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public float? MaxPrice { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of vCPUs of the instance type.</para>
+            /// <para>The maximum number of vCPUs for the instance type.</para>
             /// <remarks>
             /// <para>The value of MaximumCpuCoreCount cannot exceed four times the value of MinimumCpuCoreCount.</para>
             /// </remarks>
@@ -908,7 +908,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public float? MaximumMemorySize { get; set; }
 
             /// <summary>
-            /// <para>The memory size of the instance type in intelligent configuration mode. Unit: GiB. This parameter is used to filter instance types that meet your requirements.</para>
+            /// <para>The memory size of the instance type in GiB in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -918,7 +918,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public float? Memory { get; set; }
 
             /// <summary>
-            /// <para>The minimum baseline vCPU computing performance (the sum of all vCPUs) for t5 and t6 burstable instances.</para>
+            /// <para>The minimum baseline vCPU computing performance (sum of all vCPUs) for t5 and t6 burstable instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -928,7 +928,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? MinimumBaselineCredit { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of vCPUs of the instance type.</para>
+            /// <para>The minimum number of vCPUs for the instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -938,7 +938,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? MinimumCpuCoreCount { get; set; }
 
             /// <summary>
-            /// <para>The minimum upper limit on the number of IPv6 addresses per elastic network interfaces (ENIs) or network interface controller (NIC) for the instance.</para>
+            /// <para>The minimum upper limit on the number of IPv6 addresses per elastic network interfaces (ENIs) (network interface controller (NIC)) for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -948,7 +948,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? MinimumEniIpv6AddressQuantity { get; set; }
 
             /// <summary>
-            /// <para>The minimum upper limit on the number of IPv4 addresses per elastic network interfaces (ENIs) or network interface controller (NIC) for the instance.</para>
+            /// <para>The minimum upper limit on the number of IPv4 addresses per elastic network interfaces (ENIs) (network interface controller (NIC)) for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -958,7 +958,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? MinimumEniPrivateIpAddressQuantity { get; set; }
 
             /// <summary>
-            /// <para>The minimum upper limit on the number of network interface controller (NIC) devices that can be mounted to the instance.</para>
+            /// <para>The minimum upper limit on the number of elastic network interfaces (ENIs) that can be attached to the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -978,7 +978,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? MinimumGpuAmount { get; set; }
 
             /// <summary>
-            /// <para>The minimum initial vCPU credit value for t5 and t6 burstable instances.</para>
+            /// <para>The minimum initial vCPU credit for t5 and t6 burstable instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -1024,17 +1024,17 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public CreateScalingConfigurationShrinkRequestInstanceTypeCandidateOptions InstanceTypeCandidateOptions { get; set; }
         public class CreateScalingConfigurationShrinkRequestInstanceTypeCandidateOptions : TeaModel {
             /// <summary>
-            /// <para>Specifies the CIDR blocks of the optional vSwitches when you add vSwitches in other zones.</para>
+            /// <para>The CIDR blocks of the candidate vSwitches to be added when vSwitches in other zones are allowed.</para>
             /// </summary>
             [NameInMap("AllowCidrBlocks")]
             [Validation(Required=false)]
             public List<string> AllowCidrBlocks { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow supplementing vSwitches in other zones.</para>
+            /// <para>Specifies whether vSwitches in other zones can be added as candidates.</para>
             /// <remarks>
-            /// <para>The instance types remain unchanged, and only new zones are used as candidates. If the scaling group cannot scale out in all selected zones due to issues such as insufficient stock, the system automatically adds vSwitches in new zones to the scaling group based on this configuration.
-            /// For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and scale-out fails in both zones, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time stock availability.</para>
+            /// <para>The instance type remains unchanged, and only new zones are added as candidates. If the scaling group cannot scale out in any of the selected zones due to inventory shortages or other issues, vSwitches in new zones are automatically added to the scaling group based on this configuration.
+            /// For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones and cannot scale out in either zone, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time inventory.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -1045,9 +1045,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public bool? AllowCrossAz { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow supplementing instance types of other generations.</para>
+            /// <para>Specifies whether instance types of other generations can be added as candidates.</para>
             /// <list type="bullet">
-            /// <item><description>For example, if the current instance type is ecs.c7.large, instance types such as ecs.c6.large and ecs.c8.large can be used as candidates after this feature is enabled.</description></item>
+            /// <item><description>For example, if the current instance type is ecs.c7.large, enabling this option allows instance types such as ecs.c6.large and ecs.c8.large to be used as candidates.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1087,10 +1087,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<CreateScalingConfigurationShrinkRequestInstanceTypeOverrides> InstanceTypeOverrides { get; set; }
         public class CreateScalingConfigurationShrinkRequestInstanceTypeOverrides : TeaModel {
             /// <summary>
-            /// <para>When you need the scaling group to scale based on the capacity of the instance type, specify both this parameter and WeightedCapacity.</para>
-            /// <para>This parameter specifies the instance type and overrides the instance type in the launch template. You can specify N instance types to extend the launch template to support N instance types. Valid values of N: 1 to 20.</para>
+            /// <para>When you need the scaling group to scale based on the capacity of instance types, specify both this parameter and WeightedCapacity.</para>
+            /// <para>This parameter is used to specify an instance type and overrides the instance type in the launch template. You can specify N instance types to extend the launch template to support N instance types. Valid values of N: 1 to 20.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when LaunchTemplateId is specified.</para>
+            /// <para>This parameter takes effect only when the LaunchTemplateId parameter is specified.</para>
             /// </remarks>
             /// <para>Valid values of InstanceType: available ECS instance types.</para>
             /// 
@@ -1102,10 +1102,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>When you need to specify the capacity of the instance type in the scaling configuration, specify this parameter after you specify InstanceTypeOverrides.InstanceType.</para>
-            /// <para>This parameter specifies the weight of the instance type, which indicates the capacity that a single instance of the instance type provides in the scaling group. A greater weight indicates that fewer instances of this instance type are required to meet the expected capacity.</para>
-            /// <para>Because instance types have different performance metrics such as the number of vCPUs and memory size, you can configure different weights for different instance types based on your business requirements.</para>
-            /// <para>Example:</para>
+            /// <para>When you need to specify the capacity of an instance type in the scaling configuration, specify this parameter after specifying InstanceTypeOverrides.InstanceType.</para>
+            /// <para>This parameter is used to specify the weight of the instance type, which indicates the capacity that a single instance of this instance type represents in the scaling group. A larger weight means fewer instances of this instance type are required to meet the expected capacity.</para>
+            /// <para>Because performance metrics such as the number of vCPUs and memory size vary among instance types, you can configure different weights for different instance types based on your requirements.</para>
+            /// <para> Example:</para>
             /// <list type="bullet">
             /// <item><description>Current capacity: 0.</description></item>
             /// <item><description>Expected capacity: 6.</description></item>
@@ -1113,7 +1113,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// </list>
             /// <para>To meet the expected capacity, the scaling group scales out by adding two ecs.c5.xlarge instances.</para>
             /// <remarks>
-            /// <para>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.</para>
+            /// <para>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance types.</para>
             /// </remarks>
             /// <para>Valid values of WeightedCapacity: 1 to 500.</para>
             /// 
@@ -1127,8 +1127,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The multiple instance types. If InstanceTypes is specified, InstanceType is ignored.</para>
-        /// <para>If an instance cannot be created based on the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next highest priority to create the instance.</para>
+        /// <para>The multiple instance types parameter. If InstanceTypes is specified, InstanceType is ignored.</para>
+        /// <para>If an instance cannot be created based on the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next priority to create the instance.</para>
         /// </summary>
         [NameInMap("InstanceTypes")]
         [Validation(Required=false)]
@@ -1139,7 +1139,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <list type="bullet">
         /// <item><description><para>PayByBandwidth: pay-by-bandwidth. In this case, InternetMaxBandwidthOut specifies the fixed bandwidth value.</para>
         /// </description></item>
-        /// <item><description><para>PayByTraffic: pay-by-traffic. In this case, InternetMaxBandwidthOut specifies only the maximum bandwidth, and you are billed based on the actual network traffic.</para>
+        /// <item><description><para>PayByTraffic: pay-by-traffic. In this case, InternetMaxBandwidthOut specifies only the bandwidth upper limit, and billing is based on the actual network traffic.</para>
         /// </description></item>
         /// </list>
         /// <para>If this parameter is not specified, the default value is PayByBandwidth for the classic network and PayByTraffic for a VPC.</para>
@@ -1155,7 +1155,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <para>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>If the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</description></item>
-        /// <item><description>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <c>InternetMaxBandwidthOut</c>. Default value: the value of <c>InternetMaxBandwidthOut</c>.</description></item>
+        /// <item><description>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -1192,7 +1192,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string IoOptimized { get; set; }
 
         /// <summary>
-        /// <para>The number of IPv6 addresses that are randomly generated for the network interface controller (NIC).</para>
+        /// <para>The number of IPv6 addresses to be randomly generated for the elastic network interface controller (NIC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -1205,7 +1205,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <para>The name of the key pair used to log on to the ECS instance. </para>
         /// <list type="bullet">
         /// <item><description>For Windows instances, this parameter is ignored and left empty by default. </description></item>
-        /// <item><description>For Linux instances, password-based logon is disabled by default.</description></item>
+        /// <item><description>For Linux instances, password logon is disabled by default.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -1216,7 +1216,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string KeyPairName { get; set; }
 
         /// <summary>
-        /// <para>The weight of the ECS instance as a load balancing backend server. Valid values: 1 to 100.</para>
+        /// <para>The weight of the ECS instance when it serves as a backend server for load balancing. Valid values: 1 to 100.</para>
         /// <para>Default value: 50.</para>
         /// 
         /// <b>Example:</b>
@@ -1228,9 +1228,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
 
         /// <summary>
         /// <para>The memory size. Unit: GiB.</para>
-        /// <para>You can specify both Cpu and Memory to define the range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</para>
+        /// <para>You can specify both Cpu and Memory to define the range of instance types. For example, if Cpu is set to 2 and Memory is set to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</para>
         /// <remarks>
-        /// <para>This configuration takes effect only when the scaling mode is set to cost optimization and no instance type is specified in the scaling configuration.</para>
+        /// <para>This configuration takes effect only when the scaling mode is cost optimization and no instance type is specified in the scaling configuration.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -1241,14 +1241,14 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? Memory { get; set; }
 
         /// <summary>
-        /// <para>The list of network interface controller (NIC) devices.</para>
+        /// <para>The list of elastic network interfaces (ENIs) (network interface controller (NIC)).</para>
         /// </summary>
         [NameInMap("NetworkInterfaces")]
         [Validation(Required=false)]
         public List<CreateScalingConfigurationShrinkRequestNetworkInterfaces> NetworkInterfaces { get; set; }
         public class CreateScalingConfigurationShrinkRequestNetworkInterfaces : TeaModel {
             /// <summary>
-            /// <para>The elastic network interfaces (ENIs) type. When you use this parameter, you must use the NetworkInterfaces Settings for the primary network interface controller (NIC), and you cannot set the SecurityGroupId or SecurityGroupIds parameter. Valid values:</para>
+            /// <para>The elastic network interfaces (ENIs) (network interface controller (NIC)) type. When you use this parameter, you must use the NetworkInterfaces Settings to configure the primary elastic network interfaces (ENIs) (network interface controller (NIC)), and you cannot configure the SecurityGroupId or SecurityGroupIds parameter. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>Primary: primary elastic network interface (ENI).</para>
             /// </description></item>
@@ -1265,7 +1265,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The number of randomly generated IPv6 addresses for the primary ENI.
+            /// <para>The number of IPv6 addresses that are randomly generated for the primary ENI.
             /// Take note of the following items:</para>
             /// <list type="bullet">
             /// <item><description><para>This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot configure this parameter.</para>
@@ -1282,7 +1282,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? Ipv6AddressCount { get; set; }
 
             /// <summary>
-            /// <para>The communication pattern of the network interface controller (NIC). Valid values of the parameter:</para>
+            /// <para>The communication pattern of the network interface controller (NIC). parameter Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Standard: uses the TCP communication pattern.</description></item>
             /// <item><description>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.</description></item>
@@ -1316,19 +1316,19 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             public int? SecondaryPrivateIpAddressCount { get; set; }
 
             /// <summary>
-            /// <para>The IDs of one or more security groups to which the elastic network interfaces (ENIs) belong.</para>
+            /// <para>The IDs of one or more security groups to which the elastic network interfaces (ENIs) (network interface controller (NIC)) belongs.</para>
             /// </summary>
             [NameInMap("SecurityGroupIds")]
             [Validation(Required=false)]
             public List<string> SecurityGroupIds { get; set; }
 
             /// <summary>
-            /// <para>The ID of the vSwitch to which the elastic network interfaces (ENIs) belong. N indicates the Settings for multiple vSwitches. Valid values of N: 1 to 10.</para>
+            /// <para>The ID of the vSwitch to which the elastic network interfaces (ENIs) (network interface controller (NIC)) belongs. N indicates that you can configure multiple vSwitches in the Settings. Valid values of N: 1 to 10.</para>
             /// <para>Take note of the following items:</para>
             /// <list type="bullet">
             /// <item><description>If InstanceType is set to Primary, you cannot set this parameter. The default value is the vSwitch to which the instance belongs.</description></item>
             /// <item><description>If InstanceType is set to Secondary or left empty, this parameter is optional.</description></item>
-            /// <item><description>The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most active IP addresses.</description></item>
+            /// <item><description>The system selects a vSwitch that is in the same zone as the primary elastic network interface (ENI) and has the most active IP addresses.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("VSwitchIds")]
@@ -1361,7 +1361,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset in the image. Valid values:</para>
+        /// <para>Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset for the image. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: uses the preset password of the image.</description></item>
         /// <item><description>false: does not use the preset password of the image.</description></item>
@@ -1375,7 +1375,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public bool? PasswordInherit { get; set; }
 
         /// <summary>
-        /// <para>The name of the Resource Access Management (RAM) role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles.</para>
+        /// <para>The name of the RAM role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ramrole****</para>
@@ -1399,7 +1399,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public string ResourceOwnerAccount { get; set; }
 
         /// <summary>
-        /// <para>The resource pool policy used when creating the instance. Take note of the following items when you configure this parameter:</para>
+        /// <para>The resource pool policy used when you create an instance. Take note of the following items when you configure this parameter:</para>
         /// <list type="bullet">
         /// <item><description><para>This parameter takes effect only when you create pay-as-you-go instances.</para>
         /// </description></item>
@@ -1412,7 +1412,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public CreateScalingConfigurationShrinkRequestResourcePoolOptions ResourcePoolOptions { get; set; }
         public class CreateScalingConfigurationShrinkRequestResourcePoolOptions : TeaModel {
             /// <summary>
-            /// <para>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation service. You can only specify the ID of a private pool in Target mode, and you cannot specify this parameter together with PrivatePoolTags.</para>
+            /// <para>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation. You can only specify the ID of a private pool in Target mode for this parameter, and you cannot specify this parameter together with PrivatePoolTags.</para>
             /// </summary>
             [NameInMap("PrivatePoolIds")]
             [Validation(Required=false)]
@@ -1422,7 +1422,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             /// <para>Filters available Target private pools by tag. Valid values of N: 1 to 20.
             /// Note:</para>
             /// <list type="bullet">
-            /// <item><description>When you configure this parameter, the system filters private pools from the Target private pools associated with your account. The filtered private pools must match the tags and meet the scaling group constraints, such as zone and instance type.</description></item>
+            /// <item><description>When you configure this parameter, the system filters private pools that match the tags and meet the scaling group constraints (such as zone and instance type) only from the Target private pools associated with your account.</description></item>
             /// <item><description>Tag matching rule: The private pool must match all specified tags.</description></item>
             /// <item><description>You cannot specify this parameter together with PrivatePoolIds.</description></item>
             /// </list>
@@ -1454,15 +1454,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             }
 
             /// <summary>
-            /// <para>Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools. They are available for selection when the instance starts. Valid values:</para>
+            /// <para>Resource pools include private pools generated after elasticity assurances or capacity reservations take effect, as well as public pools. You can select a resource pool when the instance starts. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>PrivatePoolFirst: private pools take precedence. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the public pool is used to create the instance.</para>
+            /// <item><description><para>PrivatePoolFirst: private pool first. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, an open private pool is automatically matched. If no eligible private pool is available, the public pool is used to create the instance.</para>
             /// </description></item>
-            /// <item><description><para>PrivatePoolOnly: only private pools are used. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</para>
+            /// <item><description><para>PrivatePoolOnly: private pool only. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</para>
             /// </description></item>
-            /// <item><description><para>PublicPoolFirst: public pool resources take precedence. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. The system preferentially and automatically matches an open private pool. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported yet.)</para>
+            /// <item><description><para>PublicPoolFirst: public pool first. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. An open private pool is preferentially and automatically matched. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported.)</para>
             /// </description></item>
-            /// <item><description><para>None: no resource pool policy is used.</para>
+            /// <item><description><para>None: does not use a resource pool policy.</para>
             /// </description></item>
             /// </list>
             /// <para>Default value: None.</para>
@@ -1477,7 +1477,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         }
 
         /// <summary>
-        /// <para>The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter, digit, or Chinese character.</para>
+        /// <para>The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain digits, underscores (_), hyphens (-), and periods (.). It must start with a digit, a letter, or a Chinese character.</para>
         /// <para>The name must be unique within a scaling group in a region. If you do not specify this parameter, the ID of the scaling configuration is used by default.</para>
         /// 
         /// <b>Example:</b>
@@ -1502,17 +1502,17 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <para>The scheduling options.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;testManagedPrivateSpaceId****&quot;]</para>
+        /// <para>{&quot;managedPrivateSpaceId&quot;:&quot;testManagedPrivateSpaceId****&quot;}</para>
         /// </summary>
         [NameInMap("SchedulerOptions")]
         [Validation(Required=false)]
         public string SchedulerOptionsShrink { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether a vSwitch available for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for the secondary ENIs. Valid values:</para>
+        /// <para>Specifies whether a vSwitch that can be used for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for secondary ENIs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Strict: strict mode. If no vSwitch in the VSwitchIds list meets the requirements, instance creation fails.</description></item>
-        /// <item><description>Tolerant: fault-tolerant mode. If no vSwitch in the VSwitchIds list meets the requirements, no secondary ENI is configured, and the instance is still created.</description></item>
+        /// <item><description>Tolerant: tolerant mode. If no vSwitch in the VSwitchIds list meets the requirements, no secondary ENIs are configured, and the instance is still created normally.</description></item>
         /// </list>
         /// <para>Default value: Strict.</para>
         /// 
@@ -1526,8 +1526,8 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies whether to enable security hardening. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Active: enables security hardening. This value applies only to public images.</description></item>
-        /// <item><description>Deactive: disables security hardening. This value applies to all image types.</description></item>
+        /// <item><description>Active: enables security hardening. This value is applicable only to public images.</description></item>
+        /// <item><description>Deactive: disables security hardening. This value is applicable to all image types.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -1578,16 +1578,39 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
             [Validation(Required=false)]
             public string ConfidentialComputingMode { get; set; }
 
+            /// <summary>
+            /// <para>The trusted system pattern. Valid value: vTPM.<br>Currently, the trusted system pattern supports the following instance families: </para>
+            /// <list type="bullet">
+            /// <item><description>g7, c7, and r7.  </description></item>
+            /// <item><description>security-enhanced instance family: g7t, c7t, and r7t.</description></item>
+            /// </list>
+            /// <para>When you create an ECS instance of these instance families, you must configure this parameter in the Settings. Details:  </para>
+            /// <list type="bullet">
+            /// <item><description>If you use the Alibaba Cloud trusted system, set this parameter to vTPM so that the instance can complete trusted verification through the Alibaba Cloud trusted system upon startup.  </description></item>
+            /// <item><description>If you do not use the Alibaba Cloud trusted system, you can leave this parameter unconfigured in the Settings. However, note that if the ECS instance you create uses the Enclave confidential computing pattern (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.</description></item>
+            /// </list>
+            /// <remarks>
+            /// <para>Note: If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system cloud disk.</para>
+            /// </remarks>
+            /// <para>For more information about the trusted system, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-trusted-computing-capabilities">Overview of the trusted feature for security-enhanced instances</a>. &lt;props=&quot;intl&quot;&gt;Published only on the international site.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>vTPM</para>
+            /// </summary>
+            [NameInMap("TrustedSystemMode")]
+            [Validation(Required=false)]
+            public string TrustedSystemMode { get; set; }
+
         }
 
         /// <summary>
         /// <para>The protection period of the spot instance. Unit: hours. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and is not automatically released. After 1 hour, the system automatically compares your bid with the market price and checks resource inventory to determine whether to retain automatic release the instance.</description></item>
-        /// <item><description>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the market price and checks resource inventory to determine whether to retain automatic release the instance.</description></item>
+        /// <item><description>1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and will not undergo automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
+        /// <item><description>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Alibaba Cloud sends you a notification by using ECS system events 5 minutes before the instance is released. Spot instances are billed by the second. Select an appropriate protection period based on the execution duration of your tasks.</para>
+        /// <para>Alibaba Cloud sends you a notification through ECS system events 5 minutes before the instance is revoked. Spot instances use billing by the second. Select an appropriate protection period based on the execution duration of your tasks.</para>
         /// </remarks>
         /// <para>Default value: 1.</para>
         /// 
@@ -1599,7 +1622,7 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? SpotDuration { get; set; }
 
         /// <summary>
-        /// <para>The break mode of the spot instance. Currently, only terminate (default) is supported, which releases the instance directly.</para>
+        /// <para>The interruption pattern of the spot instance. Only the terminate pattern (default) is supported, which means the instance is directly released.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Terminate</para>
@@ -1674,15 +1697,15 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public int? StorageSetPartitionNumber { get; set; }
 
         /// <summary>
-        /// <para>The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next highest priority to create the system cloud disk. Valid values:</para>
+        /// <para>The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next priority to create the system cloud disk. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cloud: basic cloud disk.</description></item>
         /// <item><description>cloud_efficiency: ultra cloud disk.</description></item>
-        /// <item><description>cloud_ssd: standard SSD cloud disk.</description></item>
-        /// <item><description>cloud_essd: ESSD cloud disk.</description></item>
+        /// <item><description>cloud_ssd: standard SSD.</description></item>
+        /// <item><description>cloud_essd: ESSD.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You cannot specify both this parameter and <c>SystemDisk.Category</c> at the same time.</para>
+        /// <para>You cannot specify both this parameter and SystemDisk.Category at the same time.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("SystemDiskCategories")]
@@ -1690,10 +1713,10 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         public List<string> SystemDiskCategories { get; set; }
 
         /// <summary>
-        /// <para>The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. The requirements for keys and values are as follows:</para>
+        /// <para>The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. Requirements for keys and values:</para>
         /// <list type="bullet">
-        /// <item><description>A key can be up to 64 characters in length. It cannot start with aliyun or acs: and cannot contain <c>http://</c> or <c>https://</c>. A key cannot be an empty string.</description></item>
-        /// <item><description>A value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain <c>http://</c> or <c>https://</c>. A value can be an empty string.</description></item>
+        /// <item><description>A key can be up to 64 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>. The key cannot be an empty string.</description></item>
+        /// <item><description>A value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>. The value can be an empty string.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -1706,9 +1729,9 @@ namespace AlibabaCloud.SDK.Ess20220222.Models
         /// <summary>
         /// <para>Specifies whether to create the instance on a dedicated host. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>default: creates the instance on a non-dedicated host.</para>
+        /// <item><description><para>default: creates an instance that is not hosted on a dedicated host.</para>
         /// </description></item>
-        /// <item><description><para>host: creates the instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</para>
+        /// <item><description><para>host: creates an instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: default.</para>

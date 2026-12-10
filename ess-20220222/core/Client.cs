@@ -4418,22 +4418,22 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ECS scaling configuration for a scaling group.</para>
+        /// <para>Creates an ECS scaling configuration for a scaling group by specifying the scaling group ID, instance type, image, and other parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>A scaling configuration specifies the ECS instance template used during scale-out. The following instance configuration methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>InstancePatternInfos: the intelligent configuration mode. You do not need to specify exact network types. You only need to specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters network types that meet the requirements and preferentially selects the network type with the lowest price to create ECS instances. This mode applies only to scaling groups in a VPC and effectively reduces the chance of insufficient network type inventory during scale-out.</description></item>
+        /// <item><description>InstancePatternInfos: The intelligent configuration mode. You do not need to specify specific instance types. Instead, simply specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters instance types that meet the requirements and prioritizes the lowest-priced instance type to create ECS instances. This mode applies only to scaling groups whose network type is VPC and effectively reduces the risk of insufficient instance type inventory during scale-out.</description></item>
         /// <item><description>InstanceType: specifies a single instance type.</description></item>
         /// <item><description>InstanceTypes: specifies multiple instance types.</description></item>
         /// <item><description>InstanceTypeOverrides: specifies multiple instance types and configures weights for different instance types.</description></item>
-        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is set to cost optimization and no instance type is specified in the scaling configuration.</description></item>
-        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods at the same time causes the call to fail and returns an error message.<list type="bullet">
+        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is cost optimization and no instance type is specified in the scaling configuration.</description></item>
+        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods simultaneously causes the call to fail and returns an error message.<list type="bullet">
         /// <item><description>Directly set the configuration information of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Set the configuration information of the primary ENI and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must set the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
-        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstanceType or InstanceTypes is specified together with InstancePatternInfos, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
+        /// <item><description>Set the configuration information of the primary and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
+        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstancePatternInfos is specified along with InstanceType or InstanceTypes, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4734,22 +4734,22 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ECS scaling configuration for a scaling group.</para>
+        /// <para>Creates an ECS scaling configuration for a scaling group by specifying the scaling group ID, instance type, image, and other parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>A scaling configuration specifies the ECS instance template used during scale-out. The following instance configuration methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>InstancePatternInfos: the intelligent configuration mode. You do not need to specify exact network types. You only need to specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters network types that meet the requirements and preferentially selects the network type with the lowest price to create ECS instances. This mode applies only to scaling groups in a VPC and effectively reduces the chance of insufficient network type inventory during scale-out.</description></item>
+        /// <item><description>InstancePatternInfos: The intelligent configuration mode. You do not need to specify specific instance types. Instead, simply specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters instance types that meet the requirements and prioritizes the lowest-priced instance type to create ECS instances. This mode applies only to scaling groups whose network type is VPC and effectively reduces the risk of insufficient instance type inventory during scale-out.</description></item>
         /// <item><description>InstanceType: specifies a single instance type.</description></item>
         /// <item><description>InstanceTypes: specifies multiple instance types.</description></item>
         /// <item><description>InstanceTypeOverrides: specifies multiple instance types and configures weights for different instance types.</description></item>
-        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is set to cost optimization and no instance type is specified in the scaling configuration.</description></item>
-        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods at the same time causes the call to fail and returns an error message.<list type="bullet">
+        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is cost optimization and no instance type is specified in the scaling configuration.</description></item>
+        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods simultaneously causes the call to fail and returns an error message.<list type="bullet">
         /// <item><description>Directly set the configuration information of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Set the configuration information of the primary ENI and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must set the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
-        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstanceType or InstanceTypes is specified together with InstancePatternInfos, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
+        /// <item><description>Set the configuration information of the primary and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
+        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstancePatternInfos is specified along with InstanceType or InstanceTypes, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5050,22 +5050,22 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ECS scaling configuration for a scaling group.</para>
+        /// <para>Creates an ECS scaling configuration for a scaling group by specifying the scaling group ID, instance type, image, and other parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>A scaling configuration specifies the ECS instance template used during scale-out. The following instance configuration methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>InstancePatternInfos: the intelligent configuration mode. You do not need to specify exact network types. You only need to specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters network types that meet the requirements and preferentially selects the network type with the lowest price to create ECS instances. This mode applies only to scaling groups in a VPC and effectively reduces the chance of insufficient network type inventory during scale-out.</description></item>
+        /// <item><description>InstancePatternInfos: The intelligent configuration mode. You do not need to specify specific instance types. Instead, simply specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters instance types that meet the requirements and prioritizes the lowest-priced instance type to create ECS instances. This mode applies only to scaling groups whose network type is VPC and effectively reduces the risk of insufficient instance type inventory during scale-out.</description></item>
         /// <item><description>InstanceType: specifies a single instance type.</description></item>
         /// <item><description>InstanceTypes: specifies multiple instance types.</description></item>
         /// <item><description>InstanceTypeOverrides: specifies multiple instance types and configures weights for different instance types.</description></item>
-        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is set to cost optimization and no instance type is specified in the scaling configuration.</description></item>
-        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods at the same time causes the call to fail and returns an error message.<list type="bullet">
+        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is cost optimization and no instance type is specified in the scaling configuration.</description></item>
+        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods simultaneously causes the call to fail and returns an error message.<list type="bullet">
         /// <item><description>Directly set the configuration information of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Set the configuration information of the primary ENI and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must set the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
-        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstanceType or InstanceTypes is specified together with InstancePatternInfos, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
+        /// <item><description>Set the configuration information of the primary and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
+        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstancePatternInfos is specified along with InstanceType or InstanceTypes, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5088,22 +5088,22 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an ECS scaling configuration for a scaling group.</para>
+        /// <para>Creates an ECS scaling configuration for a scaling group by specifying the scaling group ID, instance type, image, and other parameters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>A scaling configuration specifies the ECS instance template used during scale-out. The following instance configuration methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>InstancePatternInfos: the intelligent configuration mode. You do not need to specify exact network types. You only need to specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters network types that meet the requirements and preferentially selects the network type with the lowest price to create ECS instances. This mode applies only to scaling groups in a VPC and effectively reduces the chance of insufficient network type inventory during scale-out.</description></item>
+        /// <item><description>InstancePatternInfos: The intelligent configuration mode. You do not need to specify specific instance types. Instead, simply specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters instance types that meet the requirements and prioritizes the lowest-priced instance type to create ECS instances. This mode applies only to scaling groups whose network type is VPC and effectively reduces the risk of insufficient instance type inventory during scale-out.</description></item>
         /// <item><description>InstanceType: specifies a single instance type.</description></item>
         /// <item><description>InstanceTypes: specifies multiple instance types.</description></item>
         /// <item><description>InstanceTypeOverrides: specifies multiple instance types and configures weights for different instance types.</description></item>
-        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is set to cost optimization and no instance type is specified in the scaling configuration.</description></item>
-        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods at the same time causes the call to fail and returns an error message.<list type="bullet">
+        /// <item><description>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is cost optimization and no instance type is specified in the scaling configuration.</description></item>
+        /// <item><description>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods simultaneously causes the call to fail and returns an error message.<list type="bullet">
         /// <item><description>Directly set the configuration information of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Set the configuration information of the primary ENI and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must set the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
-        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstanceType or InstanceTypes is specified together with InstancePatternInfos, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
+        /// <item><description>Set the configuration information of the primary and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<remarks>
+        /// <para>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstancePatternInfos is specified along with InstanceType or InstanceTypes, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -8170,7 +8170,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.</para>
+        /// <para>Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8220,7 +8220,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.</para>
+        /// <para>Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8270,7 +8270,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.</para>
+        /// <para>Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8288,7 +8288,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.</para>
+        /// <para>Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11450,7 +11450,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about ECS-type scaling configurations, including instance types and images, to help you understand the details of ECS instance templates used during scale-out.</para>
+        /// <para>Queries the details of ECS scaling configurations, such as instance types and images, to help you understand the ECS instance templates used during scale-out.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11528,7 +11528,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about ECS-type scaling configurations, including instance types and images, to help you understand the details of ECS instance templates used during scale-out.</para>
+        /// <para>Queries the details of ECS scaling configurations, such as instance types and images, to help you understand the ECS instance templates used during scale-out.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11606,7 +11606,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about ECS-type scaling configurations, including instance types and images, to help you understand the details of ECS instance templates used during scale-out.</para>
+        /// <para>Queries the details of ECS scaling configurations, such as instance types and images, to help you understand the ECS instance templates used during scale-out.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11624,7 +11624,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about ECS-type scaling configurations, including instance types and images, to help you understand the details of ECS instance templates used during scale-out.</para>
+        /// <para>Queries the details of ECS scaling configurations, such as instance types and images, to help you understand the ECS instance templates used during scale-out.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12822,7 +12822,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of ECS instances in the warm pool of a scaling group.</para>
+        /// <para>Queries the ECS instances in the warm pool of a scaling group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12876,7 +12876,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of ECS instances in the warm pool of a scaling group.</para>
+        /// <para>Queries the ECS instances in the warm pool of a scaling group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12930,7 +12930,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of ECS instances in the warm pool of a scaling group.</para>
+        /// <para>Queries the ECS instances in the warm pool of a scaling group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12948,7 +12948,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of ECS instances in the warm pool of a scaling group.</para>
+        /// <para>Queries the ECS instances in the warm pool of a scaling group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17726,16 +17726,16 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an ECS-type scaling configuration (the ECS instance template for scale-out) if the current scaling configuration does not meet your business requirements.</para>
+        /// <para>Modifies an ECS scaling configuration, which is the template for ECS instances to be scaled out, if the current scaling configuration does not meet your business requirements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you modify the name of a scaling configuration, ensure that no other scaling configuration in the same scaling group has the same name.</description></item>
-        /// <item><description>You can bind a primary network interface card (NIC) by using one of the following methods. However, you can use only one method in a single request. If you use both methods, the request fails and an error message is returned. When you modify the scaling configuration by using one method, the NIC configuration set by the other method is cleared.<list type="bullet">
-        /// <item><description>Directly configure the primary NIC by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Configure the primary NIC and secondary NICs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must configure the primary NIC. If NetworkInterface.InstanceType is set to Primary, the primary NIC is configured. If NetworkInterface.InstanceType is set to Secondary or left empty, a secondary NIC is configured.</description></item>
+        /// <item><description>If you modify the name of the scaling configuration, make sure that the name is unique within the same scaling group.</description></item>
+        /// <item><description>You can bind the primary elastic network interface (ENI) by using one of the following methods. Note that you can use only one method to configure the primary ENI in a single call. If you use both methods at the same time, the call fails and an error message is returned. When you modify the scaling configuration and use one method to modify the ENI configuration, the ENI configuration set by the other method is cleared.<list type="bullet">
+        /// <item><description>Specify the configuration of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
+        /// <item><description>Specify the configuration of the primary and secondary ENIs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18026,16 +18026,16 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an ECS-type scaling configuration (the ECS instance template for scale-out) if the current scaling configuration does not meet your business requirements.</para>
+        /// <para>Modifies an ECS scaling configuration, which is the template for ECS instances to be scaled out, if the current scaling configuration does not meet your business requirements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you modify the name of a scaling configuration, ensure that no other scaling configuration in the same scaling group has the same name.</description></item>
-        /// <item><description>You can bind a primary network interface card (NIC) by using one of the following methods. However, you can use only one method in a single request. If you use both methods, the request fails and an error message is returned. When you modify the scaling configuration by using one method, the NIC configuration set by the other method is cleared.<list type="bullet">
-        /// <item><description>Directly configure the primary NIC by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Configure the primary NIC and secondary NICs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must configure the primary NIC. If NetworkInterface.InstanceType is set to Primary, the primary NIC is configured. If NetworkInterface.InstanceType is set to Secondary or left empty, a secondary NIC is configured.</description></item>
+        /// <item><description>If you modify the name of the scaling configuration, make sure that the name is unique within the same scaling group.</description></item>
+        /// <item><description>You can bind the primary elastic network interface (ENI) by using one of the following methods. Note that you can use only one method to configure the primary ENI in a single call. If you use both methods at the same time, the call fails and an error message is returned. When you modify the scaling configuration and use one method to modify the ENI configuration, the ENI configuration set by the other method is cleared.<list type="bullet">
+        /// <item><description>Specify the configuration of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
+        /// <item><description>Specify the configuration of the primary and secondary ENIs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18326,16 +18326,16 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an ECS-type scaling configuration (the ECS instance template for scale-out) if the current scaling configuration does not meet your business requirements.</para>
+        /// <para>Modifies an ECS scaling configuration, which is the template for ECS instances to be scaled out, if the current scaling configuration does not meet your business requirements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you modify the name of a scaling configuration, ensure that no other scaling configuration in the same scaling group has the same name.</description></item>
-        /// <item><description>You can bind a primary network interface card (NIC) by using one of the following methods. However, you can use only one method in a single request. If you use both methods, the request fails and an error message is returned. When you modify the scaling configuration by using one method, the NIC configuration set by the other method is cleared.<list type="bullet">
-        /// <item><description>Directly configure the primary NIC by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Configure the primary NIC and secondary NICs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must configure the primary NIC. If NetworkInterface.InstanceType is set to Primary, the primary NIC is configured. If NetworkInterface.InstanceType is set to Secondary or left empty, a secondary NIC is configured.</description></item>
+        /// <item><description>If you modify the name of the scaling configuration, make sure that the name is unique within the same scaling group.</description></item>
+        /// <item><description>You can bind the primary elastic network interface (ENI) by using one of the following methods. Note that you can use only one method to configure the primary ENI in a single call. If you use both methods at the same time, the call fails and an error message is returned. When you modify the scaling configuration and use one method to modify the ENI configuration, the ENI configuration set by the other method is cleared.<list type="bullet">
+        /// <item><description>Specify the configuration of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
+        /// <item><description>Specify the configuration of the primary and secondary ENIs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18356,16 +18356,16 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an ECS-type scaling configuration (the ECS instance template for scale-out) if the current scaling configuration does not meet your business requirements.</para>
+        /// <para>Modifies an ECS scaling configuration, which is the template for ECS instances to be scaled out, if the current scaling configuration does not meet your business requirements.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you modify the name of a scaling configuration, ensure that no other scaling configuration in the same scaling group has the same name.</description></item>
-        /// <item><description>You can bind a primary network interface card (NIC) by using one of the following methods. However, you can use only one method in a single request. If you use both methods, the request fails and an error message is returned. When you modify the scaling configuration by using one method, the NIC configuration set by the other method is cleared.<list type="bullet">
-        /// <item><description>Directly configure the primary NIC by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
-        /// <item><description>Configure the primary NIC and secondary NICs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must configure the primary NIC. If NetworkInterface.InstanceType is set to Primary, the primary NIC is configured. If NetworkInterface.InstanceType is set to Secondary or left empty, a secondary NIC is configured.</description></item>
+        /// <item><description>If you modify the name of the scaling configuration, make sure that the name is unique within the same scaling group.</description></item>
+        /// <item><description>You can bind the primary elastic network interface (ENI) by using one of the following methods. Note that you can use only one method to configure the primary ENI in a single call. If you use both methods at the same time, the call fails and an error message is returned. When you modify the scaling configuration and use one method to modify the ENI configuration, the ENI configuration set by the other method is cleared.<list type="bullet">
+        /// <item><description>Specify the configuration of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</description></item>
+        /// <item><description>Specify the configuration of the primary and secondary ENIs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -19542,7 +19542,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.</para>
+        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates a warm pool. If the scaling group already has a warm pool, this operation modifies the warm pool configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19612,7 +19612,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.</para>
+        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates a warm pool. If the scaling group already has a warm pool, this operation modifies the warm pool configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19682,7 +19682,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.</para>
+        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates a warm pool. If the scaling group already has a warm pool, this operation modifies the warm pool configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19708,7 +19708,7 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.</para>
+        /// <para>Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates a warm pool. If the scaling group already has a warm pool, this operation modifies the warm pool configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -20846,13 +20846,13 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more unnecessary instances from a scaling group. You can invoke the RemoveInstances API to delete instances if the scaling group is enabled and no scaling activity is being executed.</para>
+        /// <para>If the current scaling group is enabled and no scaling activity is being executed in the scaling group, you can invoke the RemoveInstances API to delete one or more unneeded instances from a scaling group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you invoke this operation, ensure that the following conditions are met:<list type="bullet">
+        /// <item><description>Before you invoke this operation, make sure that the following conditions are met:<list type="bullet">
         /// <item><description>The scaling group is enabled (Active).</description></item>
         /// <item><description>No scaling activity is being executed in the scaling group.<remarks>
         /// <para>If no scaling activity is being executed in the scaling group, this operation can bypass the cooldown time (DefaultCooldown) and be executed directly.</para>
@@ -20860,10 +20860,10 @@ namespace AlibabaCloud.SDK.Ess20220222
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If an ECS instance is created through automatic creation by Auto Scaling, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when you delete it from the scaling group.</description></item>
-        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when you delete it from the scaling group.</description></item>
-        /// <item><description>If the number of instances in the scaling group (TotalCapacity) minus the number of instances specified in this operation is less than the minimum number of instances (MinSize) in the scaling group, the request to invoke this operation fails.
-        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must check the execution status of the scaling activity by using the returned ScalingActivityId.</description></item>
+        /// <item><description>If an ECS instance was created by Auto Scaling through automatic creation, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when it is deleted from the scaling group.</description></item>
+        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when it is deleted from the scaling group.</description></item>
+        /// <item><description>When you invoke this operation, if the current number of instances in the scaling group (TotalCapacity) minus the number of specified instances is less than the minimum number of instances (MinSize) in the scaling group, the invocation is marked as failed.
+        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must use the returned ScalingActivityId to check the execution status of the scaling activity.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20960,13 +20960,13 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more unnecessary instances from a scaling group. You can invoke the RemoveInstances API to delete instances if the scaling group is enabled and no scaling activity is being executed.</para>
+        /// <para>If the current scaling group is enabled and no scaling activity is being executed in the scaling group, you can invoke the RemoveInstances API to delete one or more unneeded instances from a scaling group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you invoke this operation, ensure that the following conditions are met:<list type="bullet">
+        /// <item><description>Before you invoke this operation, make sure that the following conditions are met:<list type="bullet">
         /// <item><description>The scaling group is enabled (Active).</description></item>
         /// <item><description>No scaling activity is being executed in the scaling group.<remarks>
         /// <para>If no scaling activity is being executed in the scaling group, this operation can bypass the cooldown time (DefaultCooldown) and be executed directly.</para>
@@ -20974,10 +20974,10 @@ namespace AlibabaCloud.SDK.Ess20220222
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If an ECS instance is created through automatic creation by Auto Scaling, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when you delete it from the scaling group.</description></item>
-        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when you delete it from the scaling group.</description></item>
-        /// <item><description>If the number of instances in the scaling group (TotalCapacity) minus the number of instances specified in this operation is less than the minimum number of instances (MinSize) in the scaling group, the request to invoke this operation fails.
-        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must check the execution status of the scaling activity by using the returned ScalingActivityId.</description></item>
+        /// <item><description>If an ECS instance was created by Auto Scaling through automatic creation, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when it is deleted from the scaling group.</description></item>
+        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when it is deleted from the scaling group.</description></item>
+        /// <item><description>When you invoke this operation, if the current number of instances in the scaling group (TotalCapacity) minus the number of specified instances is less than the minimum number of instances (MinSize) in the scaling group, the invocation is marked as failed.
+        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must use the returned ScalingActivityId to check the execution status of the scaling activity.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21074,13 +21074,13 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more unnecessary instances from a scaling group. You can invoke the RemoveInstances API to delete instances if the scaling group is enabled and no scaling activity is being executed.</para>
+        /// <para>If the current scaling group is enabled and no scaling activity is being executed in the scaling group, you can invoke the RemoveInstances API to delete one or more unneeded instances from a scaling group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you invoke this operation, ensure that the following conditions are met:<list type="bullet">
+        /// <item><description>Before you invoke this operation, make sure that the following conditions are met:<list type="bullet">
         /// <item><description>The scaling group is enabled (Active).</description></item>
         /// <item><description>No scaling activity is being executed in the scaling group.<remarks>
         /// <para>If no scaling activity is being executed in the scaling group, this operation can bypass the cooldown time (DefaultCooldown) and be executed directly.</para>
@@ -21088,10 +21088,10 @@ namespace AlibabaCloud.SDK.Ess20220222
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If an ECS instance is created through automatic creation by Auto Scaling, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when you delete it from the scaling group.</description></item>
-        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when you delete it from the scaling group.</description></item>
-        /// <item><description>If the number of instances in the scaling group (TotalCapacity) minus the number of instances specified in this operation is less than the minimum number of instances (MinSize) in the scaling group, the request to invoke this operation fails.
-        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must check the execution status of the scaling activity by using the returned ScalingActivityId.</description></item>
+        /// <item><description>If an ECS instance was created by Auto Scaling through automatic creation, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when it is deleted from the scaling group.</description></item>
+        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when it is deleted from the scaling group.</description></item>
+        /// <item><description>When you invoke this operation, if the current number of instances in the scaling group (TotalCapacity) minus the number of specified instances is less than the minimum number of instances (MinSize) in the scaling group, the invocation is marked as failed.
+        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must use the returned ScalingActivityId to check the execution status of the scaling activity.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21110,13 +21110,13 @@ namespace AlibabaCloud.SDK.Ess20220222
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more unnecessary instances from a scaling group. You can invoke the RemoveInstances API to delete instances if the scaling group is enabled and no scaling activity is being executed.</para>
+        /// <para>If the current scaling group is enabled and no scaling activity is being executed in the scaling group, you can invoke the RemoveInstances API to delete one or more unneeded instances from a scaling group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you invoke this operation, ensure that the following conditions are met:<list type="bullet">
+        /// <item><description>Before you invoke this operation, make sure that the following conditions are met:<list type="bullet">
         /// <item><description>The scaling group is enabled (Active).</description></item>
         /// <item><description>No scaling activity is being executed in the scaling group.<remarks>
         /// <para>If no scaling activity is being executed in the scaling group, this operation can bypass the cooldown time (DefaultCooldown) and be executed directly.</para>
@@ -21124,10 +21124,10 @@ namespace AlibabaCloud.SDK.Ess20220222
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If an ECS instance is created through automatic creation by Auto Scaling, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when you delete it from the scaling group.</description></item>
-        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when you delete it from the scaling group.</description></item>
-        /// <item><description>If the number of instances in the scaling group (TotalCapacity) minus the number of instances specified in this operation is less than the minimum number of instances (MinSize) in the scaling group, the request to invoke this operation fails.
-        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must check the execution status of the scaling activity by using the returned ScalingActivityId.</description></item>
+        /// <item><description>If an ECS instance was created by Auto Scaling through automatic creation, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when it is deleted from the scaling group.</description></item>
+        /// <item><description>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when it is deleted from the scaling group.</description></item>
+        /// <item><description>When you invoke this operation, if the current number of instances in the scaling group (TotalCapacity) minus the number of specified instances is less than the minimum number of instances (MinSize) in the scaling group, the invocation is marked as failed.
+        /// A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must use the returned ScalingActivityId to check the execution status of the scaling activity.</description></item>
         /// </list>
         /// </description>
         /// 

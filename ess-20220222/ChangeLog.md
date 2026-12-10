@@ -1,3 +1,9 @@
+2026-12-10 Version: 1.14.2
+- Update API CreateScalingConfiguration: add request parameters SecurityOptions.TrustedSystemMode.
+- Update API DescribeScalingConfigurations: add response parameters Body.ScalingConfigurations.$.SecurityOptions.TrustedSystemMode.
+- Update API ModifyScalingConfiguration: add request parameters SecurityOptions.TrustedSystemMode.
+
+
 2026-12-02 Version: 1.14.1
 - Update API CreateScalingGroup: add request parameters InstanceStartFailurePolicy.
 - Update API DescribeScalingGroups: add response parameters Body.ScalingGroups.$.InstanceStartFailurePolicy.
