@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
     public class DeletePasskeyRequest : TeaModel {
         /// <summary>
         /// <para>The ID of the passkey.</para>
-        /// <para>This parameter is actually required. If you do not specify this parameter, the call fails and the error code <c>MissingPasskeyId</c> is returned.</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the call fails and the <c>MissingPasskeyId</c> error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PASSKEY-CuZjEHhWcr7GIQOMGvkS</para>
@@ -22,6 +22,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The logon name of the Resource Access Management (RAM) user.</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the call fails and the <c>MissingUserIdOrUserPrincipalName</c> error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public CreateServiceCredentialResponseBodyServiceCredential ServiceCredential { get; set; }
         public class CreateServiceCredentialResponseBodyServiceCredential : TeaModel {
             /// <summary>
-            /// <para>The time when the service credential was created. The time follows RFC 3339 (UTC). Example: 2026-01-01T10:05:24Z.</para>
+            /// <para>The creation time. The time is displayed in RFC 3339 format in UTC, for example, 2026-01-01T10:05:24Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01T10:05:24Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the service credential. This field is not returned for service credentials that never expire. The time follows RFC 3339 (UTC). Example: 2026-02-01T10:05:24Z.</para>
+            /// <para>The expiration time. This field is not returned for service credentials that never expire. The time is displayed in RFC 3339 format in UTC, for example, 2026-02-01T10:05:24Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-02-01T10:05:24Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string ServiceCredentialSecret { get; set; }
 
             /// <summary>
-            /// <para>The service name of the Alibaba Cloud service.</para>
+            /// <para>The Alibaba Cloud service name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxx.aliyuncs.com</para>
@@ -90,12 +90,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string ServiceName { get; set; }
 
             /// <summary>
-            /// <para>The status of the service credential. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>Active: enabled.</description></item>
-            /// <item><description>Inactive: disabled.</description></item>
-            /// <item><description>Expired: expired.</description></item>
-            /// </list>
+            /// <para>The status of the service credential.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetAccessKeyLastUsedRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AccessKey pair that you want to query.</para>
+        /// <para>The ID of the access key to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,8 +21,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string UserAccessKeyId { get; set; }
 
         /// <summary>
-        /// <para>The logon name of the RAM user.</para>
-        /// <para>If you do not specify this parameter, the AccessKey pair of the current user is queried.</para>
+        /// <para>The logon name of the Resource Access Management (RAM) user. If this parameter is left empty, the access keys of the current user are queried by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

@@ -1,3 +1,16 @@
+2026-12-10 Version: 2.4.4
+- Update API AddClientIdToOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API AddFingerprintToOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API CreateOIDCProvider: add request parameters CustomConditionClaims.
+- Update API CreateOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API GetOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API ListOIDCProviders: add response parameters Body.OIDCProviders.$.CustomConditionClaims.
+- Update API RemoveClientIdFromOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API RemoveFingerprintFromOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API UpdateOIDCProvider: add request parameters CustomConditionClaims.
+- Update API UpdateOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+
+
 2026-10-21 Version: 2.5.0
 - Support API GetAccessKeyPolicyForAccount.
 - Support API SetAccessKeyPolicyForAccount.

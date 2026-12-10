@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
     public class AddClientIdToOIDCProviderRequest : TeaModel {
         /// <summary>
         /// <para>The specified client ID.</para>
-        /// <para>Format: letters, digits, and the special characters <c>.-_:/</c> are allowed. The value cannot start with the special characters <c>.-_:/</c>.</para>
+        /// <para>Format: The value can contain letters, digits, and the following special characters: <c>.-_:/</c>. It cannot start with a special character.</para>
         /// <para>Length: up to 128 characters.</para>
         /// 
         /// <b>Example:</b>

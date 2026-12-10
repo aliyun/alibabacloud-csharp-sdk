@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class CreateAccessKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The logon name of the RAM user.</para>
-        /// <para>If this parameter is empty, an AccessKey pair is created for the current user.</para>
+        /// <para>The logon name of the Resource Access Management (RAM) user. If this parameter is left empty, an access key is created for the current user by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

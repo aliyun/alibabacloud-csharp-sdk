@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Ims";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ims", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,13 +42,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</para>
+        /// <para>Adds a specified client ID to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to add client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <para>This topic provides an example of adding the client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -91,13 +94,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</para>
+        /// <para>Adds a specified client ID to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to add client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <para>This topic provides an example of adding the client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -143,13 +146,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</para>
+        /// <para>Adds a specified client ID to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to add client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <para>This topic provides an example of adding the client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -167,13 +170,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</para>
+        /// <para>Adds a specified client ID to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This topic provides an example on how to add client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <para>This topic provides an example of adding the client ID <c>598469743454717****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -191,13 +194,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Adds a verification fingerprint to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to add the fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of adding a verification fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -243,13 +246,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Adds a verification fingerprint to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to add the fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of adding a verification fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -295,13 +298,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Adds a verification fingerprint to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to add the fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of adding a verification fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -319,13 +322,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Adds a verification fingerprint to an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to add the fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of adding a verification fingerprint <c>902ef2deeb3c5b13ea4c3d5193629309e231****</c> to an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -771,7 +774,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -813,7 +816,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -855,7 +858,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -873,7 +876,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -891,7 +894,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application secret for an application.</para>
+        /// <para>Creates an application secret for a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -933,7 +936,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application secret for an application.</para>
+        /// <para>Creates an application secret for a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -975,7 +978,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application secret for an application.</para>
+        /// <para>Creates an application secret for a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -993,7 +996,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an application secret for an application.</para>
+        /// <para>Creates an application secret for a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1040,6 +1043,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             {
                 query["AppType"] = request.AppType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssignmentType))
+            {
+                query["AssignmentType"] = request.AssignmentType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
             {
                 query["DisplayName"] = request.DisplayName;
@@ -1047,6 +1054,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsMultiTenant))
             {
                 query["IsMultiTenant"] = request.IsMultiTenant;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedPrincipalConsent))
+            {
+                query["NeedPrincipalConsent"] = request.NeedPrincipalConsent;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PredefinedScopes))
             {
@@ -1122,6 +1133,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             {
                 query["AppType"] = request.AppType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssignmentType))
+            {
+                query["AssignmentType"] = request.AssignmentType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
             {
                 query["DisplayName"] = request.DisplayName;
@@ -1129,6 +1144,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsMultiTenant))
             {
                 query["IsMultiTenant"] = request.IsMultiTenant;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedPrincipalConsent))
+            {
+                query["NeedPrincipalConsent"] = request.NeedPrincipalConsent;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PredefinedScopes))
             {
@@ -1211,7 +1230,143 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Resource Access Management (RAM) user group.</para>
+        /// <para>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateApplicationAssignmentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateApplicationAssignmentResponse
+        /// </returns>
+        public CreateApplicationAssignmentResponse CreateApplicationAssignmentWithOptions(CreateApplicationAssignmentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateApplicationAssignment",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateApplicationAssignmentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateApplicationAssignmentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateApplicationAssignmentResponse
+        /// </returns>
+        public async Task<CreateApplicationAssignmentResponse> CreateApplicationAssignmentWithOptionsAsync(CreateApplicationAssignmentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateApplicationAssignment",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateApplicationAssignmentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateApplicationAssignmentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateApplicationAssignmentResponse
+        /// </returns>
+        public CreateApplicationAssignmentResponse CreateApplicationAssignment(CreateApplicationAssignmentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateApplicationAssignmentWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateApplicationAssignmentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateApplicationAssignmentResponse
+        /// </returns>
+        public async Task<CreateApplicationAssignmentResponse> CreateApplicationAssignmentAsync(CreateApplicationAssignmentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateApplicationAssignmentWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1261,7 +1416,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Resource Access Management (RAM) user group.</para>
+        /// <para>Creates a user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1311,7 +1466,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Resource Access Management (RAM) user group.</para>
+        /// <para>Creates a user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1329,7 +1484,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Resource Access Management (RAM) user group.</para>
+        /// <para>Creates a user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1347,7 +1502,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logon configuration for a Resource Access Management (RAM) user.</para>
+        /// <para>Creates a logon profile for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1405,7 +1560,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logon configuration for a Resource Access Management (RAM) user.</para>
+        /// <para>Creates a logon profile for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1463,7 +1618,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logon configuration for a Resource Access Management (RAM) user.</para>
+        /// <para>Creates a logon profile for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1481,7 +1636,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a logon configuration for a Resource Access Management (RAM) user.</para>
+        /// <para>Creates a logon profile for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1499,21 +1654,21 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</para>
+        /// <para>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Prerequisites</h3>
-        /// <para>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</para>
-        /// <h3><a href="#"></a>Limits</h3>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</description></item>
-        /// <item><description>You can add a maximum of 50 client IDs to an OIDC IdP.</description></item>
-        /// <item><description>You can add a maximum of five fingerprints to an OIDC IdP.</description></item>
+        /// <item><description>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</description></item>
+        /// <item><description>Maximum number of client IDs per OIDC identity provider: 50.</description></item>
+        /// <item><description>Maximum number of verification fingerprints per OIDC identity provider: 5.</description></item>
         /// </list>
-        /// <h3><a href="#"></a>Operation description</h3>
-        /// <para>This topic provides an example on how to create an IdP named <c>TestOIDCProvider</c> to configure a trust relationship between the external IdP and Alibaba Cloud.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to create an identity provider named <c>TestOIDCProvider</c> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1533,6 +1688,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientIds))
             {
                 query["ClientIds"] = request.ClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomConditionClaims))
+            {
+                query["CustomConditionClaims"] = request.CustomConditionClaims;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -1575,21 +1734,21 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</para>
+        /// <para>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Prerequisites</h3>
-        /// <para>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</para>
-        /// <h3><a href="#"></a>Limits</h3>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</description></item>
-        /// <item><description>You can add a maximum of 50 client IDs to an OIDC IdP.</description></item>
-        /// <item><description>You can add a maximum of five fingerprints to an OIDC IdP.</description></item>
+        /// <item><description>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</description></item>
+        /// <item><description>Maximum number of client IDs per OIDC identity provider: 50.</description></item>
+        /// <item><description>Maximum number of verification fingerprints per OIDC identity provider: 5.</description></item>
         /// </list>
-        /// <h3><a href="#"></a>Operation description</h3>
-        /// <para>This topic provides an example on how to create an IdP named <c>TestOIDCProvider</c> to configure a trust relationship between the external IdP and Alibaba Cloud.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to create an identity provider named <c>TestOIDCProvider</c> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1609,6 +1768,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientIds))
             {
                 query["ClientIds"] = request.ClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomConditionClaims))
+            {
+                query["CustomConditionClaims"] = request.CustomConditionClaims;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -1651,21 +1814,21 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</para>
+        /// <para>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Prerequisites</h3>
-        /// <para>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</para>
-        /// <h3><a href="#"></a>Limits</h3>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</description></item>
-        /// <item><description>You can add a maximum of 50 client IDs to an OIDC IdP.</description></item>
-        /// <item><description>You can add a maximum of five fingerprints to an OIDC IdP.</description></item>
+        /// <item><description>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</description></item>
+        /// <item><description>Maximum number of client IDs per OIDC identity provider: 50.</description></item>
+        /// <item><description>Maximum number of verification fingerprints per OIDC identity provider: 5.</description></item>
         /// </list>
-        /// <h3><a href="#"></a>Operation description</h3>
-        /// <para>This topic provides an example on how to create an IdP named <c>TestOIDCProvider</c> to configure a trust relationship between the external IdP and Alibaba Cloud.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to create an identity provider named <c>TestOIDCProvider</c> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1683,21 +1846,21 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</para>
+        /// <para>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a>Prerequisites</h3>
-        /// <para>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</para>
-        /// <h3><a href="#"></a>Limits</h3>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</para>
+        /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</description></item>
-        /// <item><description>You can add a maximum of 50 client IDs to an OIDC IdP.</description></item>
-        /// <item><description>You can add a maximum of five fingerprints to an OIDC IdP.</description></item>
+        /// <item><description>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</description></item>
+        /// <item><description>Maximum number of client IDs per OIDC identity provider: 50.</description></item>
+        /// <item><description>Maximum number of verification fingerprints per OIDC identity provider: 5.</description></item>
         /// </list>
-        /// <h3><a href="#"></a>Operation description</h3>
-        /// <para>This topic provides an example on how to create an IdP named <c>TestOIDCProvider</c> to configure a trust relationship between the external IdP and Alibaba Cloud.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to create an identity provider named <c>TestOIDCProvider</c> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2003,13 +2166,8 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a RAM user.</para>
+        /// <para>Creates a Resource Access Management (RAM) user.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This topic provides an example on how to create a RAM user named <c>test</c>.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateUserRequest
@@ -2070,13 +2228,8 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a RAM user.</para>
+        /// <para>Creates a Resource Access Management (RAM) user.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This topic provides an example on how to create a RAM user named <c>test</c>.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateUserRequest
@@ -2137,13 +2290,8 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a RAM user.</para>
+        /// <para>Creates a Resource Access Management (RAM) user.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This topic provides an example on how to create a RAM user named <c>test</c>.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateUserRequest
@@ -2160,13 +2308,8 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a RAM user.</para>
+        /// <para>Creates a Resource Access Management (RAM) user.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>This topic provides an example on how to create a RAM user named <c>test</c>.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// CreateUserRequest
@@ -2803,6 +2946,142 @@ namespace AlibabaCloud.SDK.Ims20190815
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteApplicationWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteApplicationAssignmentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteApplicationAssignmentResponse
+        /// </returns>
+        public DeleteApplicationAssignmentResponse DeleteApplicationAssignmentWithOptions(DeleteApplicationAssignmentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteApplicationAssignment",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteApplicationAssignmentResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteApplicationAssignmentRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteApplicationAssignmentResponse
+        /// </returns>
+        public async Task<DeleteApplicationAssignmentResponse> DeleteApplicationAssignmentWithOptionsAsync(DeleteApplicationAssignmentRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteApplicationAssignment",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteApplicationAssignmentResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteApplicationAssignmentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteApplicationAssignmentResponse
+        /// </returns>
+        public DeleteApplicationAssignmentResponse DeleteApplicationAssignment(DeleteApplicationAssignmentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteApplicationAssignmentWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteApplicationAssignmentRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteApplicationAssignmentResponse
+        /// </returns>
+        public async Task<DeleteApplicationAssignmentResponse> DeleteApplicationAssignmentAsync(DeleteApplicationAssignmentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteApplicationAssignmentWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3464,8 +3743,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>使用说明</h3>
-        /// <para>删除服务凭证前，必须先调用 <c>UpdateServiceCredential</c> 将目标服务凭证的 <c>Status</c> 设置为 <c>Inactive</c>，再调用本接口。<c>Active</c> 状态的服务凭证不能直接删除。</para>
+        /// <h3>Usage notes</h3>
+        /// <para>Before you delete a service credential, you must call <c>UpdateServiceCredential</c> to set the <c>Status</c> of the target service credential to <c>Inactive</c>, and then call this operation. Service credentials in the <c>Active</c> state cannot be directly deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3516,8 +3795,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>使用说明</h3>
-        /// <para>删除服务凭证前，必须先调用 <c>UpdateServiceCredential</c> 将目标服务凭证的 <c>Status</c> 设置为 <c>Inactive</c>，再调用本接口。<c>Active</c> 状态的服务凭证不能直接删除。</para>
+        /// <h3>Usage notes</h3>
+        /// <para>Before you delete a service credential, you must call <c>UpdateServiceCredential</c> to set the <c>Status</c> of the target service credential to <c>Inactive</c>, and then call this operation. Service credentials in the <c>Active</c> state cannot be directly deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3568,8 +3847,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>使用说明</h3>
-        /// <para>删除服务凭证前，必须先调用 <c>UpdateServiceCredential</c> 将目标服务凭证的 <c>Status</c> 设置为 <c>Inactive</c>，再调用本接口。<c>Active</c> 状态的服务凭证不能直接删除。</para>
+        /// <h3>Usage notes</h3>
+        /// <para>Before you delete a service credential, you must call <c>UpdateServiceCredential</c> to set the <c>Status</c> of the target service credential to <c>Inactive</c>, and then call this operation. Service credentials in the <c>Active</c> state cannot be directly deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3592,8 +3871,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>使用说明</h3>
-        /// <para>删除服务凭证前，必须先调用 <c>UpdateServiceCredential</c> 将目标服务凭证的 <c>Status</c> 设置为 <c>Inactive</c>，再调用本接口。<c>Active</c> 状态的服务凭证不能直接删除。</para>
+        /// <h3>Usage notes</h3>
+        /// <para>Before you delete a service credential, you must call <c>UpdateServiceCredential</c> to set the <c>Status</c> of the target service credential to <c>Inactive</c>, and then call this operation. Service credentials in the <c>Active</c> state cannot be directly deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3979,14 +4258,14 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an external application or an internal application of the ServerApp type.</para>
+        /// <para>Uninstalls an installed external application or an internal application of the ServerApp type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to call this operation to uninstall an internal application, the type of the internal application must be <b>ServerApp</b>. Otherwise, an error occurs when you call this operation.</para>
+        /// <para>When you uninstall an internal application, the application must be of the <b>ServerApp</b> type. Otherwise, the call fails.</para>
         /// <remarks>
-        /// <para>For <b>internal applications</b>, only internal applications of the ServerApp type need to be <b>installed or provisioned</b>. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not need to and cannot be uninstalled</b>.</para>
+        /// <para>Among <b>internal applications</b>, only applications of the ServerApp type require the <b>provisioning</b> operation. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not require and cannot be uninstalled</b>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4029,14 +4308,14 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an external application or an internal application of the ServerApp type.</para>
+        /// <para>Uninstalls an installed external application or an internal application of the ServerApp type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to call this operation to uninstall an internal application, the type of the internal application must be <b>ServerApp</b>. Otherwise, an error occurs when you call this operation.</para>
+        /// <para>When you uninstall an internal application, the application must be of the <b>ServerApp</b> type. Otherwise, the call fails.</para>
         /// <remarks>
-        /// <para>For <b>internal applications</b>, only internal applications of the ServerApp type need to be <b>installed or provisioned</b>. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not need to and cannot be uninstalled</b>.</para>
+        /// <para>Among <b>internal applications</b>, only applications of the ServerApp type require the <b>provisioning</b> operation. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not require and cannot be uninstalled</b>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4079,14 +4358,14 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an external application or an internal application of the ServerApp type.</para>
+        /// <para>Uninstalls an installed external application or an internal application of the ServerApp type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to call this operation to uninstall an internal application, the type of the internal application must be <b>ServerApp</b>. Otherwise, an error occurs when you call this operation.</para>
+        /// <para>When you uninstall an internal application, the application must be of the <b>ServerApp</b> type. Otherwise, the call fails.</para>
         /// <remarks>
-        /// <para>For <b>internal applications</b>, only internal applications of the ServerApp type need to be <b>installed or provisioned</b>. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not need to and cannot be uninstalled</b>.</para>
+        /// <para>Among <b>internal applications</b>, only applications of the ServerApp type require the <b>provisioning</b> operation. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not require and cannot be uninstalled</b>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4105,14 +4384,14 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an external application or an internal application of the ServerApp type.</para>
+        /// <para>Uninstalls an installed external application or an internal application of the ServerApp type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to call this operation to uninstall an internal application, the type of the internal application must be <b>ServerApp</b>. Otherwise, an error occurs when you call this operation.</para>
+        /// <para>When you uninstall an internal application, the application must be of the <b>ServerApp</b> type. Otherwise, the call fails.</para>
         /// <remarks>
-        /// <para>For <b>internal applications</b>, only internal applications of the ServerApp type need to be <b>installed or provisioned</b>. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not need to and cannot be uninstalled</b>.</para>
+        /// <para>Among <b>internal applications</b>, only applications of the ServerApp type require the <b>provisioning</b> operation. Therefore, only internal applications of the ServerApp type <b>can be uninstalled</b>. Internal applications of the WebApp and NativeApp types <b>do not require and cannot be uninstalled</b>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4131,7 +4410,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an installed external application.</para>
+        /// <para>Uninstalls an installed external application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4173,7 +4452,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an installed external application.</para>
+        /// <para>Uninstalls an installed external application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4215,7 +4494,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an installed external application.</para>
+        /// <para>Uninstalls an installed external application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4233,7 +4512,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an installed external application.</para>
+        /// <para>Uninstalls an installed external application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4547,7 +4826,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.</para>
+        /// <para>Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4589,7 +4868,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.</para>
+        /// <para>Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4631,7 +4910,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.</para>
+        /// <para>Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4649,7 +4928,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.</para>
+        /// <para>Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4667,7 +4946,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time when an AccessKey pair was used for the last time.</para>
+        /// <para>Queries the last used time of a specified access key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4713,7 +4992,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time when an AccessKey pair was used for the last time.</para>
+        /// <para>Queries the last used time of a specified access key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4759,7 +5038,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time when an AccessKey pair was used for the last time.</para>
+        /// <para>Queries the last used time of a specified access key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4777,7 +5056,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time when an AccessKey pair was used for the last time.</para>
+        /// <para>Queries the last used time of a specified access key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4795,7 +5074,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4841,7 +5120,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4887,7 +5166,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4905,7 +5184,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5291,7 +5570,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an application secret.</para>
+        /// <para>Queries the app secret information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5337,7 +5616,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an application secret.</para>
+        /// <para>Queries the app secret information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5383,7 +5662,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an application secret.</para>
+        /// <para>Queries the app secret information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5401,7 +5680,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an application secret.</para>
+        /// <para>Queries the app secret information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5419,12 +5698,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of an application.</para>
+        /// <para>Queries the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the configurations of an application named <c>472457090344041****</c>.</para>
+        /// <para>This topic provides an example to query the configuration information of the application <c>472457090344041****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5466,12 +5745,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of an application.</para>
+        /// <para>Queries the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the configurations of an application named <c>472457090344041****</c>.</para>
+        /// <para>This topic provides an example to query the configuration information of the application <c>472457090344041****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5513,12 +5792,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of an application.</para>
+        /// <para>Queries the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the configurations of an application named <c>472457090344041****</c>.</para>
+        /// <para>This topic provides an example to query the configuration information of the application <c>472457090344041****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5536,12 +5815,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of an application.</para>
+        /// <para>Queries the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example on how to query the configurations of an application named <c>472457090344041****</c>.</para>
+        /// <para>This topic provides an example to query the configuration information of the application <c>472457090344041****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5699,7 +5978,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the user credential reports of an Alibaba Cloud account.</para>
+        /// <para>Queries the user credential report for an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5745,7 +6024,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the user credential reports of an Alibaba Cloud account.</para>
+        /// <para>Queries the user credential report for an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5791,7 +6070,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the user credential reports of an Alibaba Cloud account.</para>
+        /// <para>Queries the user credential report for an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5809,7 +6088,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the user credential reports of an Alibaba Cloud account.</para>
+        /// <para>Queries the user credential report for an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6279,7 +6558,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a Resource Access Management (RAM) user group.</para>
+        /// <para>Queries the details of a specified user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6321,7 +6600,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a Resource Access Management (RAM) user group.</para>
+        /// <para>Queries the details of a specified user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6363,7 +6642,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a Resource Access Management (RAM) user group.</para>
+        /// <para>Queries the details of a specified user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6381,7 +6660,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a Resource Access Management (RAM) user group.</para>
+        /// <para>Queries the details of a specified user group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6399,12 +6678,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the console logon settings for a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the logon information of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询前，目标 RAM 用户必须已有控制台登录配置（<c>LoginProfile</c>）；如果尚未配置，需先调用 <c>CreateLoginProfile</c> 创建登录配置。</para>
+        /// <para>Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6446,12 +6725,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the console logon settings for a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the logon information of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询前，目标 RAM 用户必须已有控制台登录配置（<c>LoginProfile</c>）；如果尚未配置，需先调用 <c>CreateLoginProfile</c> 创建登录配置。</para>
+        /// <para>Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6493,12 +6772,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the console logon settings for a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the logon information of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询前，目标 RAM 用户必须已有控制台登录配置（<c>LoginProfile</c>）；如果尚未配置，需先调用 <c>CreateLoginProfile</c> 创建登录配置。</para>
+        /// <para>Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6516,12 +6795,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the console logon settings for a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the logon information of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询前，目标 RAM 用户必须已有控制台登录配置（<c>LoginProfile</c>）；如果尚未配置，需先调用 <c>CreateLoginProfile</c> 创建登录配置。</para>
+        /// <para>Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6544,8 +6823,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the information about an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6592,8 +6871,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the information about an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6640,8 +6919,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the information about an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6664,8 +6943,8 @@ namespace AlibabaCloud.SDK.Ims20190815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example of querying the information about an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6979,7 +7258,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific service credential of a Resource Access Management (RAM) user.</para>
+        /// <para>Retrieves a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7025,7 +7304,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific service credential of a Resource Access Management (RAM) user.</para>
+        /// <para>Retrieves a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7071,7 +7350,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific service credential of a Resource Access Management (RAM) user.</para>
+        /// <para>Retrieves a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7089,7 +7368,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a specific service credential of a Resource Access Management (RAM) user.</para>
+        /// <para>Retrieves a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7107,7 +7386,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a RAM user.</para>
+        /// <para>Queries the details of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7157,7 +7436,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a RAM user.</para>
+        /// <para>Queries the details of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7207,7 +7486,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a RAM user.</para>
+        /// <para>Queries the details of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7225,7 +7504,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a RAM user.</para>
+        /// <para>Queries the details of a specified Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8059,6 +8338,286 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists the assignment records of a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsResponse
+        /// </returns>
+        public ListApplicationAssignmentsResponse ListApplicationAssignmentsWithOptions(ListApplicationAssignmentsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListApplicationAssignments",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListApplicationAssignmentsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the assignment records of a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsResponse
+        /// </returns>
+        public async Task<ListApplicationAssignmentsResponse> ListApplicationAssignmentsWithOptionsAsync(ListApplicationAssignmentsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListApplicationAssignments",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListApplicationAssignmentsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the assignment records of a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsResponse
+        /// </returns>
+        public ListApplicationAssignmentsResponse ListApplicationAssignments(ListApplicationAssignmentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListApplicationAssignmentsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the assignment records of a specified application.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsResponse
+        /// </returns>
+        public async Task<ListApplicationAssignmentsResponse> ListApplicationAssignmentsAsync(ListApplicationAssignmentsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListApplicationAssignmentsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the application assignment records for a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsForPrincipalRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsForPrincipalResponse
+        /// </returns>
+        public ListApplicationAssignmentsForPrincipalResponse ListApplicationAssignmentsForPrincipalWithOptions(ListApplicationAssignmentsForPrincipalRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListApplicationAssignmentsForPrincipal",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListApplicationAssignmentsForPrincipalResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the application assignment records for a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsForPrincipalRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsForPrincipalResponse
+        /// </returns>
+        public async Task<ListApplicationAssignmentsForPrincipalResponse> ListApplicationAssignmentsForPrincipalWithOptionsAsync(ListApplicationAssignmentsForPrincipalRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalName))
+            {
+                query["PrincipalName"] = request.PrincipalName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrincipalType))
+            {
+                query["PrincipalType"] = request.PrincipalType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListApplicationAssignmentsForPrincipal",
+                Version = "2019-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListApplicationAssignmentsForPrincipalResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the application assignment records for a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsForPrincipalRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsForPrincipalResponse
+        /// </returns>
+        public ListApplicationAssignmentsForPrincipalResponse ListApplicationAssignmentsForPrincipal(ListApplicationAssignmentsForPrincipalRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListApplicationAssignmentsForPrincipalWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the application assignment records for a specified principal.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListApplicationAssignmentsForPrincipalRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListApplicationAssignmentsForPrincipalResponse
+        /// </returns>
+        public async Task<ListApplicationAssignmentsForPrincipalResponse> ListApplicationAssignmentsForPrincipalAsync(ListApplicationAssignmentsForPrincipalRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListApplicationAssignmentsForPrincipalWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the installation information of all installed applications.</para>
         /// </summary>
         /// 
@@ -8179,12 +8738,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the applications that you have created.</para>
+        /// <para>Lists the applications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named <c>myapp</c>, exists in the account.</para>
+        /// <para>This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named <c>myapp</c>.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -8214,12 +8773,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the applications that you have created.</para>
+        /// <para>Lists the applications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named <c>myapp</c>, exists in the account.</para>
+        /// <para>This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named <c>myapp</c>.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -8249,12 +8808,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the applications that you have created.</para>
+        /// <para>Lists the applications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named <c>myapp</c>, exists in the account.</para>
+        /// <para>This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named <c>myapp</c>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -8268,12 +8827,12 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the applications that you have created.</para>
+        /// <para>Lists the applications.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named <c>myapp</c>, exists in the account.</para>
+        /// <para>This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named <c>myapp</c>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -8623,13 +9182,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries OIDC IdPs.</para>
+        /// <para>Queries the list of OIDC IdPs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8675,13 +9234,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries OIDC IdPs.</para>
+        /// <para>Queries the list of OIDC IdPs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8727,13 +9286,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries OIDC IdPs.</para>
+        /// <para>Queries the list of OIDC IdPs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8751,13 +9310,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries OIDC IdPs.</para>
+        /// <para>Queries the list of OIDC IdPs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8775,7 +9334,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the passkeys bound to a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8817,7 +9376,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the passkeys bound to a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8859,7 +9418,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the passkeys bound to a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8877,7 +9436,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</para>
+        /// <para>Queries the passkeys bound to a user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9231,7 +9790,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
+        /// <para>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9289,7 +9848,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
+        /// <para>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9347,7 +9906,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
+        /// <para>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9365,7 +9924,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
+        /// <para>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10607,7 +11166,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</para>
+        /// <para>Removes a specified client ID from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10659,7 +11218,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</para>
+        /// <para>Removes a specified client ID from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10711,7 +11270,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</para>
+        /// <para>Removes a specified client ID from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10735,7 +11294,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</para>
+        /// <para>Removes a specified client ID from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10759,13 +11318,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to remove the fingerprint <c>6938fd4d98bab03faadb97b34396831e3780****</c> from the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to remove the fingerprint used to authenticate <c>6938fd4d98bab03faadb97b34396831e3780****</c> from an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10811,13 +11370,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to remove the fingerprint <c>6938fd4d98bab03faadb97b34396831e3780****</c> from the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to remove the fingerprint used to authenticate <c>6938fd4d98bab03faadb97b34396831e3780****</c> from an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10863,13 +11422,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to remove the fingerprint <c>6938fd4d98bab03faadb97b34396831e3780****</c> from the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to remove the fingerprint used to authenticate <c>6938fd4d98bab03faadb97b34396831e3780****</c> from an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10887,13 +11446,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to remove the fingerprint <c>6938fd4d98bab03faadb97b34396831e3780****</c> from the OIDC IdP named <c>TestOIDCProvider</c>.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to remove the fingerprint used to authenticate <c>6938fd4d98bab03faadb97b34396831e3780****</c> from an OIDC IdP named <c>TestOIDCProvider</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11287,7 +11846,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11337,7 +11896,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11387,7 +11946,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11405,7 +11964,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
+        /// <para>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12267,7 +12826,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a mobile phone or email to a Resource Access Management (RAM) user.</para>
+        /// <para>Attaches a secure phone or security email address to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12321,7 +12880,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a mobile phone or email to a Resource Access Management (RAM) user.</para>
+        /// <para>Attaches a secure phone or security email address to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12375,7 +12934,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a mobile phone or email to a Resource Access Management (RAM) user.</para>
+        /// <para>Attaches a secure phone or security email address to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12393,7 +12952,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a mobile phone or email to a Resource Access Management (RAM) user.</para>
+        /// <para>Attaches a secure phone or security email address to a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12411,7 +12970,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12465,7 +13024,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12519,7 +13078,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12537,7 +13096,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Tags resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12675,7 +13234,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a mobile phone or email from a Resource Access Management (RAM) user.</para>
+        /// <para>Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12729,7 +13288,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a mobile phone or email from a Resource Access Management (RAM) user.</para>
+        /// <para>Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12783,7 +13342,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a mobile phone or email from a Resource Access Management (RAM) user.</para>
+        /// <para>Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12801,7 +13360,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds a mobile phone or email from a Resource Access Management (RAM) user.</para>
+        /// <para>Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12819,7 +13378,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a resource.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12877,7 +13436,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a resource.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12935,7 +13494,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a resource.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12953,7 +13512,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a resource.</para>
+        /// <para>Removes tags from resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13107,7 +13666,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a specified application.</para>
+        /// <para>Modifies the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13132,6 +13691,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             {
                 query["NewAccessTokenValidity"] = request.NewAccessTokenValidity;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewAssignmentType))
+            {
+                query["NewAssignmentType"] = request.NewAssignmentType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDisplayName))
             {
                 query["NewDisplayName"] = request.NewDisplayName;
@@ -13139,6 +13702,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewIsMultiTenant))
             {
                 query["NewIsMultiTenant"] = request.NewIsMultiTenant;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewNeedPrincipalConsent))
+            {
+                query["NewNeedPrincipalConsent"] = request.NewNeedPrincipalConsent;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewPredefinedScopes))
             {
@@ -13181,7 +13748,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a specified application.</para>
+        /// <para>Modifies the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13206,6 +13773,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             {
                 query["NewAccessTokenValidity"] = request.NewAccessTokenValidity;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewAssignmentType))
+            {
+                query["NewAssignmentType"] = request.NewAssignmentType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDisplayName))
             {
                 query["NewDisplayName"] = request.NewDisplayName;
@@ -13213,6 +13784,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewIsMultiTenant))
             {
                 query["NewIsMultiTenant"] = request.NewIsMultiTenant;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewNeedPrincipalConsent))
+            {
+                query["NewNeedPrincipalConsent"] = request.NewNeedPrincipalConsent;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewPredefinedScopes))
             {
@@ -13255,7 +13830,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a specified application.</para>
+        /// <para>Modifies the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13273,7 +13848,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a specified application.</para>
+        /// <para>Modifies the configuration information of a specified application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13587,13 +14162,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to change the description of the OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c></para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to update the description of an OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13613,6 +14188,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientIds))
             {
                 query["ClientIds"] = request.ClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomConditionClaims))
+            {
+                query["CustomConditionClaims"] = request.CustomConditionClaims;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssuanceLimitTime))
             {
@@ -13647,13 +14226,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to change the description of the OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c></para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to update the description of an OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13673,6 +14252,10 @@ namespace AlibabaCloud.SDK.Ims20190815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientIds))
             {
                 query["ClientIds"] = request.ClientIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomConditionClaims))
+            {
+                query["CustomConditionClaims"] = request.CustomConditionClaims;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IssuanceLimitTime))
             {
@@ -13707,13 +14290,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to change the description of the OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c></para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to update the description of an OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13731,13 +14314,13 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</para>
+        /// <para>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>This topic provides an example on how to change the description of the OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c></para>
+        /// <h3>Usage notes</h3>
+        /// <para>This topic provides an example on how to update the description of an OIDC IdP named <c>TestOIDCProvider</c> to <c>This is a new OIDC Provider.</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14055,7 +14638,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</para>
+        /// <para>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14109,7 +14692,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</para>
+        /// <para>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14163,7 +14746,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</para>
+        /// <para>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14181,7 +14764,7 @@ namespace AlibabaCloud.SDK.Ims20190815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</para>
+        /// <para>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">

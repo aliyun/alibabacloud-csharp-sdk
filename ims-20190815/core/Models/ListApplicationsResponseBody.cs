@@ -37,6 +37,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
                 [Validation(Required=false)]
                 public string AppType { get; set; }
 
+                [NameInMap("AssignmentType")]
+                [Validation(Required=false)]
+                public string AssignmentType { get; set; }
+
                 [NameInMap("CreateDate")]
                 [Validation(Required=false)]
                 public string CreateDate { get; set; }
@@ -78,6 +82,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
                 [NameInMap("IsMultiTenant")]
                 [Validation(Required=false)]
                 public bool? IsMultiTenant { get; set; }
+
+                [NameInMap("NeedPrincipalConsent")]
+                [Validation(Required=false)]
+                public bool? NeedPrincipalConsent { get; set; }
 
                 [NameInMap("ProtocolVersion")]
                 [Validation(Required=false)]

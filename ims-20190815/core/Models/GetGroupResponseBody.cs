@@ -10,24 +10,24 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the RAM user group.</para>
+        /// <para>The user group information.</para>
         /// </summary>
         [NameInMap("Group")]
         [Validation(Required=false)]
         public GetGroupResponseBodyGroup Group { get; set; }
         public class GetGroupResponseBodyGroup : TeaModel {
             /// <summary>
-            /// <para>The description.</para>
+            /// <para>The comments.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>开发团队</para>
+            /// <para>Development team</para>
             /// </summary>
             [NameInMap("Comments")]
             [Validation(Required=false)]
             public string Comments { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. Format: RFC 3339 (UTC). Example: 2020-10-19T16:15:17Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-19T16:15:17Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The display name of the RAM user group.</para>
+            /// <para>The display name of the user group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Dev-Team</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the RAM user group.</para>
+            /// <para>The ID of the user group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>740317625433843****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string GroupId { get; set; }
 
             /// <summary>
-            /// <para>The name of the RAM user group.</para>
+            /// <para>The name of the user group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Dev-Team</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The update time. Format: RFC 3339 (UTC). Example: 2020-10-19T16:15:17Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-19T16:15:17Z</para>

@@ -21,6 +21,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The security email address information.</para>
+        /// <para>This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.</para>
         /// </summary>
         [NameInMap("SecurityEmailDevice")]
         [Validation(Required=false)]
@@ -54,6 +55,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The secure phone information.</para>
+        /// <para>This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.</para>
         /// </summary>
         [NameInMap("SecurityPhoneDevice")]
         [Validation(Required=false)]

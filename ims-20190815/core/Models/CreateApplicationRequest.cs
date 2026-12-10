@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The application name.</para>
-        /// <para>It can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The maximum length is 64 characters. Only letters, digits, periods (.), underscores (_), and hyphens (-) are allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myapp</para>
@@ -33,14 +33,11 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The type of the application. Valid values:</para>
+        /// <para>The application type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>WebApp: a web application that is based on browser interaction.</para>
-        /// </description></item>
-        /// <item><description><para>NativeApp: a native application that runs on an operating system, such as a desktop or mobile operating system.</para>
-        /// </description></item>
-        /// <item><description><para>ServerApp: an application that directly accesses Alibaba Cloud services without user logon. Currently, only applications that use the System for Cross-domain Identity Management (SCIM) protocol for user synchronization are supported.</para>
-        /// </description></item>
+        /// <item><description>WebApp: web applications that interact with users through browsers. </description></item>
+        /// <item><description>NativeApp: native applications that run in operating systems, primarily on desktop or shift operating systems. </description></item>
+        /// <item><description>ServerApp: applications that directly access Alibaba Cloud services without requiring user logons. Currently, only user synchronization applications based on the System for Cross-domain Identity Management protocol are supported.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,8 +49,22 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string AppType { get; set; }
 
         /// <summary>
+        /// <para>The application assignment type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>AllowAll: assigns the application to all RAM users and roles in the account, allowing them to use the application.</description></item>
+        /// <item><description>OnDemand: assigns the application only to specified RAM users and roles in the account, allowing only them to use the application.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AllowAll</para>
+        /// </summary>
+        [NameInMap("AssignmentType")]
+        [Validation(Required=false)]
+        public string AssignmentType { get; set; }
+
+        /// <summary>
         /// <para>The display name of the application.</para>
-        /// <para>It can be up to 24 characters in length.</para>
+        /// <para>Maximum length: 24 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,12 +75,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the application can be installed by other Alibaba Cloud accounts. Valid values:</para>
+        /// <para>Specifies whether the application can be installed by other accounts. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: If not specified, the default value is true for NativeApp and ServerApp applications.</para>
-        /// </description></item>
-        /// <item><description><para>false: If not specified, the default value is false for WebApp applications.</para>
-        /// </description></item>
+        /// <item><description>true: For NativeApp and ServerApp applications, if this value is empty, the default value is true.</description></item>
+        /// <item><description>false: For WebApp applications, if this value is empty, the default value is false.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,9 +89,23 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? IsMultiTenant { get; set; }
 
         /// <summary>
-        /// <para>The scope of application permissions.</para>
-        /// <para>For more information about the application permission scope, see <a href="https://help.aliyun.com/document_detail/93693.html">OAuth overview</a>. You can also call the <a href="https://help.aliyun.com/document_detail/187206.html">ListPredefinedScopes</a> operation to obtain the scopes that are supported by different application types.</para>
-        /// <para>To specify multiple permissions, separate them with semicolons (;).</para>
+        /// <para>Specifies whether user authorization is required. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: In addition to the authorization required during application installation, users must also authorize the application <b>each time</b> they use it for OAuth logon.</description></item>
+        /// <item><description>false: Authorization is required only during application installation. Users do not need additional authorization when they use the application for OAuth logon later.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("NeedPrincipalConsent")]
+        [Validation(Required=false)]
+        public bool? NeedPrincipalConsent { get; set; }
+
+        /// <summary>
+        /// <para>The scopes of the application.</para>
+        /// <para>For the valid values and descriptions of application scopes, see <a href="https://help.aliyun.com/document_detail/93693.html">OAuth scopes</a>. You can also call the <a href="https://help.aliyun.com/document_detail/187206.html">ListPredefinedScopes</a> operation to obtain the scopes supported by different application types.</para>
+        /// <para>Separate multiple scopes with semicolons (;).</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliuid;profile</para>
@@ -94,12 +117,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         /// <summary>
         /// <para>The OAuth protocol version of the application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>2.0</c>: OAuth 2.0</para>
-        /// </description></item>
-        /// <item><description><para><c>2.1</c>: OAuth 2.1</para>
-        /// </description></item>
+        /// <item><description>2.0: OAuth 2.0 protocol.</description></item>
+        /// <item><description>2.1: OAuth 2.1 protocol.</description></item>
         /// </list>
-        /// <para>Default value: <c>2.0</c>.</para>
+        /// <para>Default value: 2.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -109,8 +130,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string ProtocolVersion { get; set; }
 
         /// <summary>
-        /// <para>The redirect URL of the application.</para>
-        /// <para>To specify multiple URLs, separate them with semicolons (;).</para>
+        /// <para>The redirect URIs.</para>
+        /// <para>Separate multiple URIs with semicolons (;).</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.example.com">https://www.example.com</a></para>
@@ -124,10 +145,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         /// <para>Valid values: 7200 to 31536000. Unit: seconds.</para>
         /// <para>Default value:</para>
         /// <list type="bullet">
-        /// <item><description><para>If not specified, the default value is 2,592,000 seconds (30 days) for NativeApp and ServerApp applications.</para>
-        /// </description></item>
-        /// <item><description><para>If not specified, the default value is 7,776,000 seconds (90 days) for WebApp applications.</para>
-        /// </description></item>
+        /// <item><description>For NativeApp and ServerApp applications, if this value is empty, the default value is 2592000 seconds (30 days).</description></item>
+        /// <item><description>For WebApp applications, if this value is empty, the default value is 7776000 seconds (90 days).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -138,11 +157,11 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public int? RefreshTokenValidity { get; set; }
 
         /// <summary>
-        /// <para>The required permission.</para>
-        /// <para>You can specify one or more permissions for the <c>RequiredScopes</c> parameter. When a user grants permissions to the application, the scopes specified in this parameter are pre-selected and cannot be deselected.</para>
-        /// <para>To enter multiple scopes, separate them with semicolons (;).</para>
+        /// <para>The required scopes of the application.</para>
+        /// <para>You can set one or more scopes in RequiredScopes as required. After a scope is set as required, it is selected by default and cannot be deselected when a user authorizes the application.</para>
+        /// <para>Separate multiple scopes with semicolons (;).</para>
         /// <remarks>
-        /// <para>Any scope specified here must also be included in <c>PredefinedScopes</c>. Otherwise, the scope will not be set as required.</para>
+        /// <para>If a scope that you specify in RequiredScopes is not included in PredefinedScopes, the required scope does not take effect.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -153,21 +172,23 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string RequiredScopes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether a secret is required. Valid values:</para>
+        /// <para>Specifies whether an application secret is required. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>For applications of the WebApp and ServerApp types, this parameter is required and is always set to true.</description></item>
+        /// <item><description><list type="bullet">
+        /// <item><description>For WebApp and ServerApp applications, this value is forcibly set to true and cannot be modified.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description><list type="bullet">
+        /// <item><description>For NativeApp applications, you can set this value to true or false. If you do not specify this value, the default value is false. Because such applications often run in untrusted environments and cannot effectively protect application secrets, do not set this value to true unless necessary. For more information, see <a href="https://help.aliyun.com/document_detail/93697.html">Log on to Alibaba Cloud from a native application</a>.</description></item>
+        /// </list>
+        /// </description></item>
         /// </list>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description>For applications of the NativeApp type, you can set this parameter to true or false. If not specified, the default value is false. Since native applications are public clients and cannot reliably protect secrets, we recommend keeping this false unless a secret is strictly required. For more information, see <a href="https://help.aliyun.com/document_detail/93697.html">Access Alibaba Cloud APIs from a native application</a>.</description></item>
-        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

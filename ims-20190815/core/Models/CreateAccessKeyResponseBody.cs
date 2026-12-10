@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class CreateAccessKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the AccessKey pair.</para>
+        /// <para>The access key.</para>
         /// </summary>
         [NameInMap("AccessKey")]
         [Validation(Required=false)]
         public CreateAccessKeyResponseBodyAccessKey AccessKey { get; set; }
         public class CreateAccessKeyResponseBodyAccessKey : TeaModel {
             /// <summary>
-            /// <para>The AccessKey ID.</para>
+            /// <para>The access key ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yourAccessKeyID</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey secret.</para>
+            /// <para>The access key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yourAccessKeySecret</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AccessKeySecret { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey pair was created.</para>
+            /// <para>The creation time of the access key. Format: RFC 3339 (UTC). Example: 2020-10-15T08:08:54Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-15T08:08:54Z</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The status of the AccessKey pair. Valid values:</para>
+            /// <para>The status of the access key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Active</para>
-            /// </description></item>
-            /// <item><description><para>Inactive</para>
-            /// </description></item>
+            /// <item><description>Active: Activated.</description></item>
+            /// <item><description>Inactive: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

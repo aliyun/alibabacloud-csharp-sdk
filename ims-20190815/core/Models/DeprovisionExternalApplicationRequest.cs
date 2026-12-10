@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class DeprovisionExternalApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the application.</para>
+        /// <para>The ID of the external application installed for the current account. You can obtain the ID by calling <c>ListExternalApplications</c> or <c>ListApplicationProvisionInfos</c> (<c>SourceType=external</c>). If the application is not installed, you must call <c>ProvisionExternalApplication</c> to install it before you can call this operation to uninstall it.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

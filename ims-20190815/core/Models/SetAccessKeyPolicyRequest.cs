@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
     public class SetAccessKeyPolicyRequest : TeaModel {
         /// <summary>
         /// <para>The network access restriction policy.</para>
-        /// <para>A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.</para>
+        /// <para>The value is a JSON string. For more information, see the AccessKeyPolicy structure description.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The logon name of the RAM user. </para>
-        /// <para>If this parameter is left empty, the network access restriction policy is set for the specified access key of the current user by default.</para>
+        /// <para>If this parameter is left empty, the network access restriction policy is configured for the specified access key of the current user by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

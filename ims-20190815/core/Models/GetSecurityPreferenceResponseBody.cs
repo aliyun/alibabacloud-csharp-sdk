@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public GetSecurityPreferenceResponseBodySecurityPreferenceMaxIdleDays MaxIdleDays { get; set; }
             public class GetSecurityPreferenceResponseBodySecurityPreferenceMaxIdleDays : TeaModel {
                 /// <summary>
-                /// <para>The maximum idle period, in days, for a RAM user\&quot;s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.</para>
+                /// <para>The maximum idle period, in days, for a RAM user&quot;s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>730</para>

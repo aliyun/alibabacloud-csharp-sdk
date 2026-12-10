@@ -21,8 +21,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string Comments { get; set; }
 
         /// <summary>
-        /// <para>The display name of the RAM user.</para>
-        /// <para>The name must be 1 to 24 characters in length.</para>
+        /// <para>The display name of the Resource Access Management (RAM) user.</para>
+        /// <para>The display name must be 1 to 24 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The email address of the RAM user.</para>
+        /// <para>The electron mailbox of the Resource Access Management (RAM) user.</para>
         /// <remarks>
-        /// <para>This parameter is valid only on the China site (aliyun.com).</para>
+        /// <para>This parameter is applicable only to the China site.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,10 +46,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string Email { get; set; }
 
         /// <summary>
-        /// <para>The mobile number of the RAM user.</para>
-        /// <para>Format: Country code-Mobile phone number.</para>
+        /// <para>The mobile phone number of the Resource Access Management (RAM) user.</para>
+        /// <para>Format: area code-phone number.</para>
         /// <remarks>
-        /// <para>This parameter is valid only on the China site (aliyun.com).</para>
+        /// <para>This parameter is applicable only to the China site.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -60,15 +60,15 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string MobilePhone { get; set; }
 
         /// <summary>
-        /// <para>The tags. You can specify up to 20 tags.</para>
+        /// <para>The list of tags. A maximum of 20 tags can be added.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<CreateUserRequestTag> Tag { get; set; }
         public class CreateUserRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
-            /// <para>The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. The tag key cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key.</para>
+            /// <para>Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>operator</para>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
-            /// <para>The tag value can be an empty string. The tag value can be up to 128 characters in length. The tag value cannot start with <c>acs:</c> or contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value.</para>
+            /// <para>Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alice</para>
@@ -91,9 +91,9 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         }
 
         /// <summary>
-        /// <para>The logon name of the Resource Access Management (RAM) user.</para>
-        /// <para>The name is in the format of <c>&lt;username&gt;@&lt;AccountAlias&gt;.onaliyun.com</c>. <c>&lt;username&gt;</c> indicates the name of the RAM user. <c>&lt;AccountAlias&gt;.onaliyun.com</c> indicates the default domain name. For more information about how to query the default domain name, see <a href="https://help.aliyun.com/document_detail/186720.html">GetDefaultDomain</a>.</para>
-        /// <para>The value of <c>UserPrincipalName</c> must be <c>1 to 128</c> characters in length and can contain letters, digits, periods (.), hyphens (-), and underscores (_). The value of <c>&lt;username&gt;</c> must be <c>1 to 64</c> characters in length.</para>
+        /// <para>The logon Resource Access Management (RAM) user.</para>
+        /// <para>The format is <c>&lt;username&gt;@&lt;AccountAlias&gt;.onaliyun.com</c>, where <c>&lt;username&gt;</c> is the Resource Access Management (RAM) user and <c>&lt;AccountAlias&gt;.onaliyun.com</c> is the default domain name. For more information about how to obtain the default domain name, see <a href="https://help.aliyun.com/document_detail/186720.html">GetDefaultDomain</a>.</para>
+        /// <para>The UserPrincipalName parameter must be 1 to 128 characters in length and can contain letters, digits, periods (.), hyphens (-), and underscores (_). The <c>&lt;username&gt;</c> part must be 1 to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -47,6 +47,18 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
+            /// <para>The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.</para>
+            /// <para>Claim name: The name can contain letters, digits, and the following special characters: <c>._-</c>. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</para>
+            /// <para>Claim format: The format can be a string (string) or a string array (array).</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</para>
+            /// </summary>
+            [NameInMap("CustomConditionClaims")]
+            [Validation(Required=false)]
+            public string CustomConditionClaims { get; set; }
+
+            /// <summary>
             /// <para>The description of the OIDC IdP.</para>
             /// 
             /// <b>Example:</b>
@@ -67,7 +79,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string Fingerprints { get; set; }
 
             /// <summary>
-            /// <para>The creation time as a UNIX timestamp.</para>
+            /// <para>The creation timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1636613763000</para>
@@ -77,7 +89,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The update time as a UNIX timestamp.</para>
+            /// <para>The update timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1636706309000</para>
@@ -87,7 +99,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the <c>iat</c> field in the ID token and the current time is greater than this value, the request is rejected.
+            /// <para>The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the <c>iat</c> field in the ID token and the current time is greater than this value, the request is rejected.
             /// Unit: hours. Valid values: 1 to 168.</para>
             /// 
             /// <b>Example:</b>

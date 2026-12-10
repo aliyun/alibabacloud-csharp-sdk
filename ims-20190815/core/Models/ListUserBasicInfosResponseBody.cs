@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? IsTruncated { get; set; }
 
         /// <summary>
-        /// <para>The <c>marker</c>. This parameter is returned only if the value of <c>IsTruncated</c> is <c>true</c>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\<c>\\</c></para>
+        /// <para>The <c>marker</c>. This parameter is returned only if the value of <c>IsTruncated</c> is <c>true</c>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.``</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXAMPLE</para>

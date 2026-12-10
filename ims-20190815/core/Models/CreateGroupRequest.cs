@@ -10,19 +10,19 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class CreateGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The description.</para>
-        /// <para>The description can be up to 128 characters in length.</para>
+        /// <para>The comments.</para>
+        /// <para>The maximum length is 128 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>开发团队</para>
+        /// <para>Development team</para>
         /// </summary>
         [NameInMap("Comments")]
         [Validation(Required=false)]
         public string Comments { get; set; }
 
         /// <summary>
-        /// <para>The display name of the RAM user group.</para>
-        /// <para>The name can be up to 24 characters in length.</para>
+        /// <para>The display name of the user group.</para>
+        /// <para>The maximum length is 24 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Dev-Team</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the RAM user group. You must specify this parameter.</para>
-        /// <para>The name can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the user group. This parameter is required.</para>
+        /// <para>The maximum length is 64 characters. It can contain letters, digits, periods (.), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Dev-Team</para>

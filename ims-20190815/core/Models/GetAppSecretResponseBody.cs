@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetAppSecretResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the application secret.</para>
+        /// <para>The app secret information.</para>
         /// </summary>
         [NameInMap("AppSecret")]
         [Validation(Required=false)]
         public GetAppSecretResponseBodyAppSecret AppSecret { get; set; }
         public class GetAppSecretResponseBodyAppSecret : TeaModel {
             /// <summary>
-            /// <para>The ID of the application.</para>
+            /// <para>The application ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>472457090344041****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the application secret.</para>
+            /// <para>The app secret ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2efd5004-005c-4f05-83c6-5b1dd176****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AppSecretId { get; set; }
 
             /// <summary>
-            /// <para>The content of the application secret.</para>
+            /// <para>The app secret content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ai78ZmmxnlUG1jXlBZRDFKos9DIjY4m17Q7dCpMwn1rqXsTGb1X1XmrmveMp****</para>
@@ -48,6 +48,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
             /// <summary>
             /// <para>The creation time.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2020-10-26T02:52:31Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-26T02:52:31Z</para>

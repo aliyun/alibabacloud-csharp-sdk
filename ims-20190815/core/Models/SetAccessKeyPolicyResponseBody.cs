@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The network access restriction policy.</para>
-        /// <para>A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.</para>
+        /// <para>The value is a JSON string. For more information, see the AccessKeyPolicy structure description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Status&quot;:&quot;Inactive&quot;,&quot;Statements&quot;:[{&quot;Value&quot;:&quot;AllowAllVPC&quot;,&quot;Type&quot;:&quot;VPCWhiteList&quot;,&quot;IPList&quot;:[&quot;::/0&quot;,&quot;0.0.0.0/0&quot;]}]}</para>

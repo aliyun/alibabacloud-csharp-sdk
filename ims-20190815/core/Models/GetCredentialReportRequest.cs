@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetCredentialReportRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page. If a response is truncated because it reaches the value of <c>MaxItems</c>, the value of <c>IsTruncated</c> will be true.</para>
+        /// <para>The maximum number of items to return. When the response is truncated because the maximum number of items is reached, the IsTruncated parameter is set to true.</para>
         /// <para>Valid values: 1 to 3501. Default value: 3501.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string MaxItems { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to initiate the next request if the response of the current request is truncated. You can use the token to initiate another request and obtain the remaining records.\<c>\\</c></para>
+        /// <para>The token used to retrieve the next set of results when the response is truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXAMPLE</para>

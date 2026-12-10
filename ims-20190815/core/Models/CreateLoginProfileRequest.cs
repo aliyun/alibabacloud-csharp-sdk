@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class CreateLoginProfileRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the RAM user must enable multi-factor authentication (MFA). Valid values:</para>
+        /// <para>Specifies whether the Resource Access Management (RAM) user is required to enable multi-factor authentication (MFA). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: MFA is required. The RAM user must bind an MFA device at the next logon.</para>
-        /// </description></item>
-        /// <item><description><para>false (default): MFA is not required.</para>
-        /// </description></item>
+        /// <item><description>true: Required. The Resource Access Management (RAM) user must attach an MFA device upon the next logon.</description></item>
+        /// <item><description>false (default): Not required.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,8 +24,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? MFABindRequired { get; set; }
 
         /// <summary>
-        /// <para>The logon password for the RAM user.</para>
-        /// <para>The password must meet the password policy.</para>
+        /// <para>The console logon password of the Resource Access Management (RAM) user. The password must meet the password strength requirements.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mypassword</para>
@@ -37,12 +34,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the RAM user must reset the password at the next logon. Valid values:</para>
+        /// <para>Specifies whether the Resource Access Management (RAM) user is required to reset the password upon the next logon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false (default)</para>
-        /// </description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false (default)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,12 +48,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? PasswordResetRequired { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable password-based logon to the console. Valid values:</para>
+        /// <para>The status of console password logon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Active (default): Enable</para>
-        /// </description></item>
-        /// <item><description><para>Inactive: Disable</para>
-        /// </description></item>
+        /// <item><description>Active (default): Enabled.</description></item>
+        /// <item><description>Inactive: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -69,7 +62,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The logon name of the RAM user.</para>
+        /// <para>The logon name of the Resource Access Management (RAM) user.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

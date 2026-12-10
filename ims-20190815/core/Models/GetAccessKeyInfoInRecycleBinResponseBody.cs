@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetAccessKeyInfoInRecycleBinResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the AccessKey pair.</para>
+        /// <para>The access key information.</para>
         /// </summary>
         [NameInMap("AccessKey")]
         [Validation(Required=false)]
         public GetAccessKeyInfoInRecycleBinResponseBodyAccessKey AccessKey { get; set; }
         public class GetAccessKeyInfoInRecycleBinResponseBodyAccessKey : TeaModel {
             /// <summary>
-            /// <para>The AccessKey ID.</para>
+            /// <para>The access key ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LTAI*******************</para>
@@ -27,7 +27,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey pair was created.</para>
+            /// <para>The time when the access key was created.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-12T09:12:00Z</para>
@@ -37,7 +38,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey pair will be permanently deleted from the recycle bin.</para>
+            /// <para>The time when the access key will be permanently deleted from the recycle bin.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2020-11-12T10:12:00Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-11-12T10:12:00Z</para>
@@ -47,7 +49,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string DeleteDate { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey pair was deleted and moved to the recycle bin.</para>
+            /// <para>The time when the access key was deleted and moved to the recycle bin.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2020-10-12T10:12:00Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-12T10:12:00Z</para>
@@ -57,7 +60,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string RecycleDate { get; set; }
 
             /// <summary>
-            /// <para>The ID of the RAM user.</para>
+            /// <para>The ID of the Resource Access Management (RAM) user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20732900249392****</para>
@@ -67,7 +70,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string UserId { get; set; }
 
             /// <summary>
-            /// <para>The logon name of the RAM user.</para>
+            /// <para>The logon name of the Resource Access Management (RAM) user.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>
@@ -77,12 +80,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string UserPrincipalName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the RAM user to which the AccessKey pair belongs is in the recycle bin. Valid values:</para>
+            /// <para>Indicates whether the Resource Access Management (RAM) user to which the access key belongs is revoked. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true</para>
-            /// </description></item>
-            /// <item><description><para>false</para>
-            /// </description></item>
+            /// <item><description>true: The Resource Access Management (RAM) user is revoked.</description></item>
+            /// <item><description>false: The Resource Access Management (RAM) user is not revoked.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

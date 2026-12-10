@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public class GetServiceCredentialResponseBodyServiceCredential : TeaModel {
             /// <summary>
             /// <para>The creation time.</para>
-            /// <para>Format: RFC 3339 (UTC), for example, 2026-03-15T09:20:58Z.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2026-03-15T09:20:58Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-03-15T09:20:58Z</para>
@@ -38,9 +38,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration time.
-            /// This field is not returned for permanent service credentials.</para>
-            /// <para>Format: RFC 3339 (UTC), for example, 2026-04-15T09:20:58Z.</para>
+            /// <para>The expiration time. This field is not returned for permanently valid service credentials.</para>
+            /// <para>Format: RFC 3339 (UTC). Example: 2026-04-15T09:20:58Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-15T09:20:58Z</para>
@@ -50,7 +49,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string ExpirationTime { get; set; }
 
             /// <summary>
-            /// <para>The service credential ID.</para>
+            /// <para>The ID of the service credential.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SC***************</para>
@@ -60,7 +59,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string ServiceCredentialId { get; set; }
 
             /// <summary>
-            /// <para>The service credential name.</para>
+            /// <para>The name of the service credential.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -80,7 +79,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string ServiceName { get; set; }
 
             /// <summary>
-            /// <para>The service credential status.</para>
+            /// <para>The status of the service credential.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>

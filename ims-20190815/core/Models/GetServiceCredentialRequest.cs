@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetServiceCredentialRequest : TeaModel {
         /// <summary>
-        /// <para>The service credential ID.</para>
+        /// <para>The ID of the service credential.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,8 +21,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string ServiceCredentialId { get; set; }
 
         /// <summary>
-        /// <para>The logon name of the Resource Access Management (RAM) user.
-        /// If not specified, the service credential of the current identity that invokes this operation is retrieved.</para>
+        /// <para>The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential for the identity that invokes the API is retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

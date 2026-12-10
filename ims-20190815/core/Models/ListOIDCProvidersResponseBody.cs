@@ -10,12 +10,11 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class ListOIDCProvidersResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the response is truncated. Valid values:</para>
+        /// <para>Specifies whether the response is truncated.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false</para>
-        /// </description></item>
+        /// <item><description>true: The response is truncated.</description></item>
+        /// <item><description>false: The response is not truncated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +25,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? IsTruncated { get; set; }
 
         /// <summary>
-        /// <para>The <c>marker</c>. This parameter is returned only if the value of <c>IsTruncated</c> is <c>true</c>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\<c>\\</c></para>
+        /// <para>The marker for the next page of results. This parameter is returned only when <c>IsTruncated</c> is set to <c>true</c>. If this parameter is returned, you must call this operation again and use the <c>Marker</c> value to retrieve the remaining results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXAMPLE</para>
@@ -54,6 +53,10 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
                 [NameInMap("CreateDate")]
                 [Validation(Required=false)]
                 public string CreateDate { get; set; }
+
+                [NameInMap("CustomConditionClaims")]
+                [Validation(Required=false)]
+                public string CustomConditionClaims { get; set; }
 
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D2148337-B86A-57F0-8B31-EB7BE0125226</para>

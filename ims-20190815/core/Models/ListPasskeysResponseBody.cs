@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class ListPasskeysResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the passkeys.</para>
+        /// <para>The list of passkeys.</para>
         /// </summary>
         [NameInMap("Passkeys")]
         [Validation(Required=false)]
         public List<ListPasskeysResponseBodyPasskeys> Passkeys { get; set; }
         public class ListPasskeysResponseBodyPasskeys : TeaModel {
             /// <summary>
-            /// <para>The time when the passkey was created. The value is a timestamp.</para>
+            /// <para>The creation timestamp of the passkey.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1737450279</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The time when the passkey was last used. The value is a timestamp.</para>
+            /// <para>The timestamp when the passkey was last used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1737450390</para>

@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class ListServiceCredentialsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query service credentials for all Resource Access Management (RAM) users under the Alibaba Cloud account.</para>
-        /// <para>When the value is true, you cannot specify UserPrincipalName at the same time.</para>
+        /// <para>Specifies whether to query the service credentials of all Resource Access Management (RAM) users under the Alibaba Cloud account. If you set this parameter to true, you cannot specify UserPrincipalName.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -37,7 +36,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to retrieve the next page of results. This parameter is not required for the first API call.</para>
+        /// <para>The token used to retrieve the next page of results. You do not need to specify this parameter for the first API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXAMPLE*******</para>
@@ -60,8 +59,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The logon name of the Resource Access Management (RAM) user.</para>
-        /// <para>Queries the service credentials of the specified RAM user.</para>
+        /// <para>The logon name of the Resource Access Management (RAM) user. Specify this parameter to query the service credentials of a specific Resource Access Management (RAM) user.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

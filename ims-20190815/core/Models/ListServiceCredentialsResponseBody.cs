@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class ListServiceCredentialsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether there is a next page.</para>
+        /// <para>Indicates whether more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,8 +57,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public List<ListServiceCredentialsResponseBodyServiceCredentials> ServiceCredentials { get; set; }
         public class ListServiceCredentialsResponseBodyServiceCredentials : TeaModel {
             /// <summary>
-            /// <para>The time when the service credential was created.</para>
-            /// <para>Format: RFC 3339 (UTC). Example: 2026-05-07T05:49:57Z.</para>
+            /// <para>The creation time. The time follows the RFC 3339 standard in UTC, for example, 2026-05-07T05:49:57Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-05-07T05:49:57Z</para>
@@ -68,8 +67,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. This field is not returned for permanent service credentials.</para>
-            /// <para>Format: RFC 3339 (UTC). Example: 2026-06-07T05:49:57Z.</para>
+            /// <para>The expiration time. This field is not returned for service credentials that never expire. The time follows the RFC 3339 standard in UTC, for example, 2026-06-07T05:49:57Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-06-07T05:49:57Z</para>

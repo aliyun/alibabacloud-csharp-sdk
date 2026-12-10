@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class RemoveFingerprintFromOIDCProviderRequest : TeaModel {
         /// <summary>
-        /// <para>The fingerprint that you want to remove.</para>
+        /// <para>The verification fingerprint to remove.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6938fd4d98bab03faadb97b34396831e3780****</para>

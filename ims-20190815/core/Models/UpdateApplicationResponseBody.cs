@@ -67,6 +67,20 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AppType { get; set; }
 
             /// <summary>
+            /// <para>The application assignment type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>AllowAll: Full assignment. All RAM users and roles under the account are allowed to use the application.</description></item>
+            /// <item><description>OnDemand: On-demand assignment. Only specified RAM users and roles under the account are allowed to use the application.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>AlloAll</para>
+            /// </summary>
+            [NameInMap("AssignmentType")]
+            [Validation(Required=false)]
+            public string AssignmentType { get; set; }
+
+            /// <summary>
             /// <para>The creation time.</para>
             /// <para>Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.</para>
             /// 
@@ -78,7 +92,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The permission scope information of the application.</para>
+            /// <para>The application permission scope information.</para>
             /// </summary>
             [NameInMap("DelegatedScope")]
             [Validation(Required=false)]
@@ -121,7 +135,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the application is allowed to be installed by other accounts.</para>
+            /// <para>Indicates whether the application can be installed by other accounts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -129,6 +143,20 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             [NameInMap("IsMultiTenant")]
             [Validation(Required=false)]
             public bool? IsMultiTenant { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether user authorization is required. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>true: User authorization is required.</description></item>
+            /// <item><description>false: User authorization is not required.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("NeedPrincipalConsent")]
+            [Validation(Required=false)]
+            public bool? NeedPrincipalConsent { get; set; }
 
             /// <summary>
             /// <para>The OAuth protocol version of the application. Valid values:</para>

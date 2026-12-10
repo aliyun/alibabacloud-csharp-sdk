@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetAccessKeyLastUsedResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the time when the AccessKey pair was used for the last time.</para>
+        /// <para>The last usage information of the access key.</para>
         /// </summary>
         [NameInMap("AccessKeyLastUsed")]
         [Validation(Required=false)]
         public GetAccessKeyLastUsedResponseBodyAccessKeyLastUsed AccessKeyLastUsed { get; set; }
         public class GetAccessKeyLastUsedResponseBodyAccessKeyLastUsed : TeaModel {
             /// <summary>
-            /// <para>The time when the AccessKey pair was used for the last time.</para>
+            /// <para>The last used time. Format: RFC 3339 (UTC). Example: 2020-10-16T01:37:37Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-16T01:37:37Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string LastUsedDate { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud service that was last accessed by using the AccessKey pair.</para>
+            /// <para>The last used cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ram</para>

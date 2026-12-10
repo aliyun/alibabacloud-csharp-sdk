@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 
         /// <summary>
         /// <para>The logon name of the RAM user. </para>
-        /// <para>If this parameter is left empty, the network access restriction policy of the specified access key for the current user is returned by default.</para>
+        /// <para>If this parameter is left empty, the network access restriction policy of the specified access key for the current user is retrieved by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></para>

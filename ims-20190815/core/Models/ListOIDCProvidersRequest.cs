@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class ListOIDCProvidersRequest : TeaModel {
         /// <summary>
-        /// <para>The <c>marker</c>. If part of a previous response is truncated, you can use this parameter to obtain the truncated part.</para>
+        /// <para>The marker used to retrieve the remaining results when the response is truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXAMPLE</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. If a response is truncated because it reaches the value of <c>MaxItems</c>, the value of <c>IsTruncated</c> will be <c>true</c>.</para>
+        /// <para>The maximum number of entries to return. If the number of entries exceeds this limit, the response is truncated and the <c>IsTruncated</c> parameter is set to <c>true</c>.</para>
         /// <para>Valid values: 1 to 100. Default value: 100.</para>
         /// 
         /// <b>Example:</b>

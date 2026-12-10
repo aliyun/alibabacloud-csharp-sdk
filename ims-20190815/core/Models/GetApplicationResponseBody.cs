@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class GetApplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the application.</para>
+        /// <para>The application information.</para>
         /// </summary>
         [NameInMap("Application")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public int? AccessTokenValidity { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the application belongs.</para>
+            /// <para>The Alibaba Cloud account ID to which the application belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>177242285274****</para>
@@ -59,12 +59,9 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             /// <summary>
             /// <para>The application type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>WebApp: a web application that is based on browser interaction.</para>
-            /// </description></item>
-            /// <item><description><para>NativeApp: a native application that runs on an operating system, such as a desktop or mobile operating system.</para>
-            /// </description></item>
-            /// <item><description><para>ServerApp: an application that directly accesses Alibaba Cloud services without user logon. Currently, only applications that use the System for Cross-domain Identity Management (SCIM) protocol for user synchronization are supported.</para>
-            /// </description></item>
+            /// <item><description>WebApp: web applications that are based on browser interactions.</description></item>
+            /// <item><description>NativeApp: local applications that run in operating systems, such as desktop or shift operating systems.</description></item>
+            /// <item><description>ServerApp: applications that directly access Alibaba Cloud services without requiring user logon. Currently, only user synchronization applications based on the System for Cross-domain Identity Management protocol are supported.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +72,21 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string AppType { get; set; }
 
             /// <summary>
-            /// <para>The time when the application was created.</para>
+            /// <para>The application assignment type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>AllowAll: full assignment. All RAM users and roles within the account are allowed to use the application.</description></item>
+            /// <item><description>OnDemand: on-demand assignment. Only specified RAM users and roles within the account are allowed to use the application.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>AllowAll</para>
+            /// </summary>
+            [NameInMap("AssignmentType")]
+            [Validation(Required=false)]
+            public string AssignmentType { get; set; }
+
+            /// <summary>
+            /// <para>The creation time. Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-23T08:06:57Z</para>
@@ -85,15 +96,12 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string CreateDate { get; set; }
 
             /// <summary>
-            /// <para>The information about the permissions that are granted on the application.</para>
+            /// <para>The delegated scope information of the application.</para>
             /// </summary>
             [NameInMap("DelegatedScope")]
             [Validation(Required=false)]
             public GetApplicationResponseBodyApplicationDelegatedScope DelegatedScope { get; set; }
             public class GetApplicationResponseBodyApplicationDelegatedScope : TeaModel {
-                /// <summary>
-                /// <para>The information about the permissions that are granted on the application.</para>
-                /// </summary>
                 [NameInMap("PredefinedScopes")]
                 [Validation(Required=false)]
                 public GetApplicationResponseBodyApplicationDelegatedScopePredefinedScopes PredefinedScopes { get; set; }
@@ -131,7 +139,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the application can be installed by using other Alibaba Cloud accounts.</para>
+            /// <para>Specifies whether the application can be installed by other accounts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -141,12 +149,24 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public bool? IsMultiTenant { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether user authorization is required. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>true: User authorization is required.</description></item>
+            /// <item><description>false: User authorization is not required.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("NeedPrincipalConsent")]
+            [Validation(Required=false)]
+            public bool? NeedPrincipalConsent { get; set; }
+
+            /// <summary>
             /// <para>The OAuth protocol version of the application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>2.0</c>: OAuth 2.0</para>
-            /// </description></item>
-            /// <item><description><para><c>2.1</c>: OAuth 2.1</para>
-            /// </description></item>
+            /// <item><description><c>2.0</c>: OAuth 2.0 protocol.</description></item>
+            /// <item><description><c>2.1</c>: OAuth 2.1 protocol.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -156,9 +176,6 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             [Validation(Required=false)]
             public string ProtocolVersion { get; set; }
 
-            /// <summary>
-            /// <para>The redirect URLs.</para>
-            /// </summary>
             [NameInMap("RedirectUris")]
             [Validation(Required=false)]
             public GetApplicationResponseBodyApplicationRedirectUris RedirectUris { get; set; }
@@ -180,7 +197,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public int? RefreshTokenValidity { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a secret is required.</para>
+            /// <para>Specifies whether an application secret is required.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -190,7 +207,7 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
             public bool? SecretRequired { get; set; }
 
             /// <summary>
-            /// <para>The time when the application was last updated.</para>
+            /// <para>The update time. Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-10-23T08:06:57Z</para>

@@ -10,15 +10,13 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the resource. Valid values:</para>
+        /// <para>Specifies whether to remove all tags from the resources. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: remove all tags from the resources.</para>
-        /// </description></item>
-        /// <item><description><para>false (default): does not remove all tags from the resources.</para>
-        /// </description></item>
+        /// <item><description>true: removes all tags.</description></item>
+        /// <item><description>false: does not remove all tags. This is the default value.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter takes effect only when TagKey.N is not set in the request.</para>
+        /// <para>This parameter takes effect only when TagKey is not specified in the request.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -29,24 +27,21 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The IDs of resources.</para>
-        /// <para>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.</para>
+        /// <para>The resource ID.</para>
+        /// <para>Valid values of N: 1 to 50. If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.</para>
         /// <remarks>
-        /// <para>You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.</para>
+        /// <para>You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>UntagResources</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The names of resources.</para>
-        /// <para>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.</para>
+        /// <para>The resource name.</para>
+        /// <para>Valid values of N: 1 to 50. If the resource type is user, the resource name is the Resource Access Management (RAM) username.</para>
         /// <remarks>
-        /// <para>You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.</para>
+        /// <para>You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("ResourcePrincipalName")]
@@ -54,9 +49,9 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public List<string> ResourcePrincipalName { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid value:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>user: a RAM user</description></item>
+        /// <item><description>user: Resource Access Management (RAM) user.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,8 +62,8 @@ namespace AlibabaCloud.SDK.Ims20190815.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag keys of resources.</para>
-        /// <para>Valid values of N: 1 to 20. N must be consecutive.</para>
+        /// <para>The tag key of the resources.</para>
+        /// <para>Valid values of N: 1 to 20. The value of N must be consecutive.</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]
