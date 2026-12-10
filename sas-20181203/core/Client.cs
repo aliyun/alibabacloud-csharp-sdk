@@ -50428,14 +50428,14 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50477,14 +50477,14 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50526,14 +50526,14 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50551,14 +50551,14 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <h3>QPS limit</h3>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -55460,7 +55460,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query details of asset fingerprint software collection</para>
+        /// <para>Queries the details of a specific software asset in the software list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55513,6 +55513,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SoftwareVersion))
             {
                 query["SoftwareVersion"] = request.SoftwareVersion;
@@ -55546,7 +55550,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query details of asset fingerprint software collection</para>
+        /// <para>Queries the details of a specific software asset in the software list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55599,6 +55603,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SoftwareVersion))
             {
                 query["SoftwareVersion"] = request.SoftwareVersion;
@@ -55632,7 +55640,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query details of asset fingerprint software collection</para>
+        /// <para>Queries the details of a specific software asset in the software list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55650,7 +55658,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query details of asset fingerprint software collection</para>
+        /// <para>Queries the details of a specific software asset in the software list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55668,7 +55676,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all software assets.</para>
+        /// <para>Retrieves the list of all software.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55701,6 +55709,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -55722,7 +55734,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all software assets.</para>
+        /// <para>Retrieves the list of all software.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55755,6 +55767,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -55776,7 +55792,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all software assets.</para>
+        /// <para>Retrieves the list of all software.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55794,7 +55810,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all software assets.</para>
+        /// <para>Retrieves the list of all software.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77568,7 +77584,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
+        /// <para>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77613,6 +77629,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCriteriaList))
             {
                 query["SearchCriteriaList"] = request.SearchCriteriaList;
@@ -77646,7 +77666,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
+        /// <para>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77691,6 +77711,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCriteriaList))
             {
                 query["SearchCriteriaList"] = request.SearchCriteriaList;
@@ -77724,7 +77748,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
+        /// <para>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77742,7 +77766,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
+        /// <para>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77760,7 +77784,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</para>
+        /// <para>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77797,6 +77821,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchInfo))
             {
                 query["SearchInfo"] = request.SearchInfo;
@@ -77826,7 +77854,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</para>
+        /// <para>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77863,6 +77891,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchInfo))
             {
                 query["SearchInfo"] = request.SearchInfo;
@@ -77892,7 +77924,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</para>
+        /// <para>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77910,7 +77942,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</para>
+        /// <para>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</para>
         /// </summary>
         /// 
         /// <param name="request">

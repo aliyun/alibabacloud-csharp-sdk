@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Add to the allowlist.</description></item>
-        /// <item><description><b>1</b>: Add to the blocklist.</description></item>
+        /// <item><description><b>0</b>: Adds to the whitelist.</description></item>
+        /// <item><description><b>1</b>: Adds to the blacklist.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Cmdline { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.</para>
+        /// <para>The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.</para>
         /// 
         /// <b>Example:</b>
         /// <para>out</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the custom rule.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve this parameter.</para>
+        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule name.</para>
         /// <remarks>
-        /// <para>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The custom rule name is too long.&quot;</para>
+        /// <para>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The name of the custom rule is too long.&quot;</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -142,11 +142,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ParentProcPath { get; set; }
 
         /// <summary>
-        /// <para>The operating system type. Valid values:</para>
+        /// <para>The operating system to which the rule applies. Specify the platform based on the rule type (Type). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows.</description></item>
-        /// <item><description><b>linux</b>: Linux.</description></item>
-        /// <item><description><b>all</b>: All.</description></item>
+        /// <item><description><b>linux</b>: Linux operating system. Supported rule types are 2, 3, 4, 6, 7, 8, and 9.</description></item>
+        /// <item><description><b>windows</b>: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.</description></item>
+        /// <item><description><b>all</b>: All operating systems. Supported rule types are 1 and 10.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -221,9 +221,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>4</b>: File read and write.</description></item>
         /// <item><description><b>5</b>: Registry operation.</description></item>
         /// <item><description><b>6</b>: Dynamic-link library loading.</description></item>
-        /// <item><description><b>7</b>: File rename.</description></item>
+        /// <item><description><b>7</b>: File renaming.</description></item>
         /// </list>
-        /// <para>This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value.&quot;</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

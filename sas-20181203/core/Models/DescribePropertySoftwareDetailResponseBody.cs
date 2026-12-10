@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertySoftwareDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>Information displayed on the query result page.</para>
+        /// <para>The pagination information of the query results.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribePropertySoftwareDetailResponseBodyPageInfo PageInfo { get; set; }
         public class DescribePropertySoftwareDetailResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of fingerprint information of software assets displayed on the current page.</para>
+            /// <para>The number of software asset fingerprint entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during pagination.</para>
+            /// <para>The current page number for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The NextToken value returned using the NextToken method.</para>
+            /// <para>The NextToken value returned when the NextToken method is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>B604532DEF982B875E8360A6EFA3B***</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The number of software asset fingerprint information displayed per page when performing a paginated query. The default value is <b>10</b>, indicating that 10 pieces of software asset fingerprint information are displayed per page.</para>
+            /// <para>The number of Asset Fingerprints entries for software assets to return on each page for paging in a paged query. Default value: <b>10</b>, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of fingerprint information for the queried software assets.</para>
+            /// <para>The total number of software asset fingerprint entries returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -69,14 +69,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Details list of the queried software asset&quot;s fingerprint information.</para>
+        /// <para>The list of software asset fingerprint details.</para>
         /// </summary>
         [NameInMap("Propertys")]
         [Validation(Required=false)]
         public List<DescribePropertySoftwareDetailResponseBodyPropertys> Propertys { get; set; }
         public class DescribePropertySoftwareDetailResponseBodyPropertys : TeaModel {
             /// <summary>
-            /// <para>The timestamp of the latest scan of the asset fingerprint. The unit is milliseconds.</para>
+            /// <para>The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649149566000</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The installation time of the software.</para>
+            /// <para>The installation time of the software. Format: YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-04-07 10:54:49</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstallTime { get; set; }
 
             /// <summary>
-            /// <para>The installation timestamp of the software. The unit is in milliseconds.</para>
+            /// <para>The installation timestamp of the software. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649066826000</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>List of server IPs</para>
+            /// <para>The list of IP addresses of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The installation directory information of the software asset.</para>
+            /// <para>The installation directory of the software asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/etc/test</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the current request, generated by Alibaba Cloud as a unique identifier for the request, which can be used for troubleshooting and problem localization.</para>
+        /// <para>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6AEE7412-0065-1135-B790-AE2C38BA68FB</para>

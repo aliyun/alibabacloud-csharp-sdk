@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAssetsPropertyDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paging information displayed during a paging query.</para>
+        /// <para>The information displayed on the page during a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during a paging query.</para>
+            /// <para>The current page number during a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The number of Asset Fingerprints details displayed per page during a paging query.</para>
+            /// <para>The number of Asset Fingerprints details displayed on each page during a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerName { get; set; }
 
             /// <summary>
-            /// <para>The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.</para>
+            /// <para>The UNIX timestamp of the latest scan for Asset Fingerprints. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649149566000</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The endpoint URL of the large language model service.</para>
+            /// <para>The endpoint URL for the large language model service request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dashscope.aliyuncs.com</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EndPoint { get; set; }
 
             /// <summary>
-            /// <para>The file path used to request the large language model service.</para>
+            /// <para>The file path for requesting the large language model service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/root/llm.py</para>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ListenProtocol { get; set; }
 
             /// <summary>
-            /// <para>The name of the MCP.</para>
+            /// <para>The MCP name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>@modelcontextprotocol/server-github</para>
@@ -460,7 +460,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TransportName { get; set; }
 
             /// <summary>
-            /// <para>The number of dependencies for the kernel module.</para>
+            /// <para>The number of dependencies of the kernel module.</para>
             /// <remarks>
             /// <para>This parameter is returned only when <b>Biz</b> is set to <b>lkm</b>.</para>
             /// </remarks>

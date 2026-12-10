@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertySoftwareDetailRequest : TeaModel {
         /// <summary>
-        /// <para>Set which page of the returned results to start displaying the query results. The default value is <b>1</b>, indicating that the display starts from the first page.</para>
+        /// <para>The page number of the returned results. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Whether the software name supports fuzzy search. To enable fuzzy search, set the value of this parameter to 1; other values or an empty value indicate that fuzzy search is not supported.</para>
+        /// <para>Specifies whether fuzzy match is supported for the software name. Set the value to 1 to enable fuzzy match. Any other value or an empty value disables fuzzy match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Extend { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the software update ended. Unit: milliseconds.</para>
+        /// <para>The end timestamp of the software update. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1650012695000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? InstallTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the software update started. Unit: milliseconds.</para>
+        /// <para>The start timestamp of the software update. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649321495000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? InstallTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The name of the software to be queried.</para>
+        /// <para>The name of the software to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kernel</para>
@@ -60,9 +60,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Used to mark the starting position for reading. Leave it blank to start from the beginning.</para>
+        /// <para>The token that marks the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</para>
         /// <remarks>
-        /// <para>For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call&quot;s response will contain the NextToken for the next call.</para>
+        /// <para>You do not need to specify this parameter for the first call. The response will include a NextToken for the second call. Subsequent calls will also return a NextToken for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Set the number of software asset fingerprint information items displayed per page during pagination. The default value is <b>10</b>, indicating that 10 items of software asset fingerprint information are displayed per page.</para>
+        /// <para>The Settings for paging in a paged query. The number of Asset Fingerprints entries for software assets to return on each page. Default value: <b>10</b>, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Path { get; set; }
 
         /// <summary>
-        /// <para>The name or IP address of the server to be queried.</para>
+        /// <para>The name or IP address of the server to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -101,6 +101,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the Resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The version information of the software.</para>
@@ -113,10 +126,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SoftwareVersion { get; set; }
 
         /// <summary>
-        /// <para>Whether to use the NextToken method to pull asset list data. If this parameter is used, TotalCount will no longer be returned. Values:</para>
+        /// <para>Specifies whether to use the NextToken method to retrieve the asset list. If this parameter is used, TotalCount is not returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Use the NextToken method.</description></item>
-        /// <item><description><b>false</b>: Do not use the NextToken method.</description></item>
+        /// <item><description><b>true</b>: uses the NextToken method.</description></item>
+        /// <item><description><b>false</b>: does not use the NextToken method.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

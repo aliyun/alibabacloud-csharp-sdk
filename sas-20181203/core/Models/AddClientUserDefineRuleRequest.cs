@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The action type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: allowlist</description></item>
-        /// <item><description><b>1</b>: blocklist</description></item>
+        /// <item><description><b>0</b>: Whitelist</description></item>
+        /// <item><description><b>1</b>: Blacklist</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The new file path for file renaming.</para>
+        /// <para>The new file path after the file is renamed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/etc/pam****</para>
@@ -126,11 +126,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ParentProcPath { get; set; }
 
         /// <summary>
-        /// <para>The operating system type. Valid values:</para>
+        /// <para>The operating system to which the rule applies. Specify the platform based on the rule type (Type). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows</description></item>
-        /// <item><description><b>linux</b>: Linux</description></item>
-        /// <item><description><b>all</b>: all</description></item>
+        /// <item><description><b>linux</b>: Linux operating system. Supported rule types are 2, 3, 4, 6, 7, 8, and 9.</description></item>
+        /// <item><description><b>windows</b>: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.</description></item>
+        /// <item><description><b>all</b>: All operating systems. Supported rule types are 1 and 10.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The port number. This parameter is deprecated.</para>
+        /// <para>The port number. <b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>22</para>
@@ -196,8 +196,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>add</b>: add by default</description></item>
-        /// <item><description><b>del</b>: do not add by default</description></item>
+        /// <item><description><b>add</b>: Added by default.</description></item>
+        /// <item><description><b>del</b>: Not added by default.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -208,18 +208,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetDefault { get; set; }
 
         /// <summary>
-        /// <para>The rule type. Valid values:</para>
+        /// <para>The type of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: process hash</description></item>
-        /// <item><description><b>2</b>: command line</description></item>
-        /// <item><description><b>3</b>: process network</description></item>
-        /// <item><description><b>4</b>: file read and write</description></item>
-        /// <item><description><b>5</b>: registry operation</description></item>
-        /// <item><description><b>6</b>: dynamic-link library loading</description></item>
-        /// <item><description><b>7</b>: file renaming</description></item>
-        /// <item><description><b>8</b>: network domain name</description></item>
-        /// <item><description><b>9</b>: network IP address</description></item>
-        /// <item><description><b>10</b>: file path</description></item>
+        /// <item><description><b>1</b>: Process hash</description></item>
+        /// <item><description><b>2</b>: Command line</description></item>
+        /// <item><description><b>3</b>: Process network</description></item>
+        /// <item><description><b>4</b>: File read and write</description></item>
+        /// <item><description><b>5</b>: Registry operation</description></item>
+        /// <item><description><b>6</b>: Dynamic-link library loading</description></item>
+        /// <item><description><b>7</b>: File renaming</description></item>
+        /// <item><description><b>8</b>: Network domain name</description></item>
+        /// <item><description><b>9</b>: Network IP address</description></item>
+        /// <item><description><b>10</b>: File path</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
