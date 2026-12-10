@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class CancelAiCallDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial.</para>
+        /// <para>The detailed reason for access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public CancelAiCallDetailsResponseBodyData Data { get; set; }
         public class CancelAiCallDetailsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of unsuccessful cancellations.</para>
+            /// <para>The number of records that failed to be canceled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>75</para>
@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public long? FailedCount { get; set; }
 
             /// <summary>
-            /// <para>The details of failed cancellations. This parameter is a map where the key is the ID or phone number of the failed detail record, and the value is the reason for the failure.</para>
+            /// <para>The details of failed records. This is a map where the key is the ID or phone number of the failed record, and the value is the reason for the failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
-            ///   &quot;176********&quot;: &quot;The detail record cannot be canceled in its current state&quot;
+            ///   &quot;176********&quot;: &quot;The detail record cannot be canceled in its current status.&quot;
             /// }</para>
             /// </summary>
             [NameInMap("FailedDetails")]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string ResultCode { get; set; }
 
             /// <summary>
-            /// <para>The number of successful cancellations.</para>
+            /// <para>The number of records that were successfully canceled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>81</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -116,10 +116,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was called successfully. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The request succeeded.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Hotline numbers are used only for inbound and outbound calls.</para>
+        /// <para>Hotline numbers are for inbound and outbound calls only.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Hotline numbers are used only for inbound and outbound calls.</para>
+        /// <para>Hotline numbers are for inbound and outbound calls only.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Hotline numbers are used only for inbound and outbound calls.</para>
+        /// <para>Hotline numbers are for inbound and outbound calls only.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Hotline numbers are used only for inbound and outbound calls.</para>
+        /// <para>Hotline numbers are for inbound and outbound calls only.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -462,7 +462,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a large model gateway.</para>
+        /// <para>Adds a large language model gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -546,7 +546,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a large model gateway.</para>
+        /// <para>Adds a large language model gateway.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -630,7 +630,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a large model gateway.</para>
+        /// <para>Adds a large language model gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -648,7 +648,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a large model gateway.</para>
+        /// <para>Adds a large language model gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2274,16 +2274,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
+        /// <para>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to cancel a call task, or manually cancel a call task on the <b>Call task management</b> &gt; <b>Manage</b> &gt; <b>Execution records</b> &gt; <b>Pending</b> page.</description></item>
-        /// <item><description>Before calling this operation, make sure that you have created a call task and imported the callee data.</description></item>
-        /// <item><description>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</description></item>
-        /// <item><description>Canceling a call task may affect your business. Proceed with caution.</description></item>
+        /// <item><description>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <b>Voice Call Task Management</b> &gt; <b>Manage</b> &gt; <b>Execution Records</b> &gt; <b>Pending</b> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</description></item>
+        /// <item><description>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</description></item>
+        /// <item><description>Canceling a voice call task may affect your business. Proceed with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2364,16 +2364,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
+        /// <para>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to cancel a call task, or manually cancel a call task on the <b>Call task management</b> &gt; <b>Manage</b> &gt; <b>Execution records</b> &gt; <b>Pending</b> page.</description></item>
-        /// <item><description>Before calling this operation, make sure that you have created a call task and imported the callee data.</description></item>
-        /// <item><description>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</description></item>
-        /// <item><description>Canceling a call task may affect your business. Proceed with caution.</description></item>
+        /// <item><description>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <b>Voice Call Task Management</b> &gt; <b>Manage</b> &gt; <b>Execution Records</b> &gt; <b>Pending</b> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</description></item>
+        /// <item><description>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</description></item>
+        /// <item><description>Canceling a voice call task may affect your business. Proceed with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2454,16 +2454,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
+        /// <para>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to cancel a call task, or manually cancel a call task on the <b>Call task management</b> &gt; <b>Manage</b> &gt; <b>Execution records</b> &gt; <b>Pending</b> page.</description></item>
-        /// <item><description>Before calling this operation, make sure that you have created a call task and imported the callee data.</description></item>
-        /// <item><description>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</description></item>
-        /// <item><description>Canceling a call task may affect your business. Proceed with caution.</description></item>
+        /// <item><description>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <b>Voice Call Task Management</b> &gt; <b>Manage</b> &gt; <b>Execution Records</b> &gt; <b>Pending</b> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</description></item>
+        /// <item><description>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</description></item>
+        /// <item><description>Canceling a voice call task may affect your business. Proceed with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2482,16 +2482,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
+        /// <para>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to cancel a call task, or manually cancel a call task on the <b>Call task management</b> &gt; <b>Manage</b> &gt; <b>Execution records</b> &gt; <b>Pending</b> page.</description></item>
-        /// <item><description>Before calling this operation, make sure that you have created a call task and imported the callee data.</description></item>
-        /// <item><description>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</description></item>
-        /// <item><description>Canceling a call task may affect your business. Proceed with caution.</description></item>
+        /// <item><description>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <b>Voice Call Task Management</b> &gt; <b>Manage</b> &gt; <b>Execution Records</b> &gt; <b>Pending</b> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</description></item>
+        /// <item><description>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</description></item>
+        /// <item><description>Canceling a voice call task may affect your business. Proceed with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3022,15 +3022,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</para>
+        /// <para>Creates an agent account in Cloud Customer Service System and returns the agent ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</description></item>
-        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</description></item>
+        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
@@ -3107,15 +3107,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</para>
+        /// <para>Creates an agent account in Cloud Customer Service System and returns the agent ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</description></item>
-        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</description></item>
+        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
@@ -3192,15 +3192,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</para>
+        /// <para>Creates an agent account in Cloud Customer Service System and returns the agent ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</description></item>
-        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</description></item>
+        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
@@ -3227,15 +3227,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</para>
+        /// <para>Creates an agent account in Cloud Customer Service System and returns the agent ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</description></item>
-        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</description></item>
+        /// <item><description>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
@@ -3622,20 +3622,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</para>
+        /// <para>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>Data</b> parameter in the response is the task ID.</description></item>
-        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</description></item>
+        /// <item><description>The <b>Data</b> parameter in the response of this operation is the task ID.</description></item>
+        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>Rate limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -3730,20 +3730,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</para>
+        /// <para>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>Data</b> parameter in the response is the task ID.</description></item>
-        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</description></item>
+        /// <item><description>The <b>Data</b> parameter in the response of this operation is the task ID.</description></item>
+        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>Rate limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -3838,20 +3838,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</para>
+        /// <para>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>Data</b> parameter in the response is the task ID.</description></item>
-        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</description></item>
+        /// <item><description>The <b>Data</b> parameter in the response of this operation is the task ID.</description></item>
+        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>Rate limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -3872,20 +3872,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</para>
+        /// <para>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>Data</b> parameter in the response is the task ID.</description></item>
-        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</description></item>
+        /// <item><description>The <b>Data</b> parameter in the response of this operation is the task ID.</description></item>
+        /// <item><description>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>Rate limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4086,20 +4086,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</para>
+        /// <para>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</description></item>
-        /// <item><description>After successfully creating department information by invoking this API, the <b>Data</b> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</description></item>
+        /// <item><description>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</description></item>
+        /// <item><description>After you successfully call this operation to create department information, the <b>Data</b> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4148,20 +4148,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</para>
+        /// <para>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</description></item>
-        /// <item><description>After successfully creating department information by invoking this API, the <b>Data</b> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</description></item>
+        /// <item><description>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</description></item>
+        /// <item><description>After you successfully call this operation to create department information, the <b>Data</b> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4210,20 +4210,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</para>
+        /// <para>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</description></item>
-        /// <item><description>After successfully creating department information by invoking this API, the <b>Data</b> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</description></item>
+        /// <item><description>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</description></item>
+        /// <item><description>After you successfully call this operation to create department information, the <b>Data</b> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4244,20 +4244,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</para>
+        /// <para>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</description></item>
-        /// <item><description>After successfully creating department information by invoking this API, the <b>Data</b> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</description></item>
+        /// <item><description>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</description></item>
+        /// <item><description>After you successfully call this operation to create department information, the <b>Data</b> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4878,20 +4878,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a skill group based on the skill group name and channel type.</para>
+        /// <para>Creates a skill group based on the skill group name and channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>The <b>Data</b> parameter returned by this API is the ID of the successfully created skill group.</description></item>
+        /// <item><description>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</description></item>
+        /// <item><description>The <b>Data</b> parameter returned by this operation is the ID of the created skill group.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>Rate limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 1000 queries per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Unlimited.</description></item>
+        /// <item><description>API rate: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4960,20 +4960,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a skill group based on the skill group name and channel type.</para>
+        /// <para>Creates a skill group based on the skill group name and channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>The <b>Data</b> parameter returned by this API is the ID of the successfully created skill group.</description></item>
+        /// <item><description>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</description></item>
+        /// <item><description>The <b>Data</b> parameter returned by this operation is the ID of the created skill group.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>Rate limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 1000 queries per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Unlimited.</description></item>
+        /// <item><description>API rate: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5042,20 +5042,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a skill group based on the skill group name and channel type.</para>
+        /// <para>Creates a skill group based on the skill group name and channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>The <b>Data</b> parameter returned by this API is the ID of the successfully created skill group.</description></item>
+        /// <item><description>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</description></item>
+        /// <item><description>The <b>Data</b> parameter returned by this operation is the ID of the created skill group.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>Rate limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 1000 queries per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Unlimited.</description></item>
+        /// <item><description>API rate: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5076,20 +5076,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a skill group based on the skill group name and channel type.</para>
+        /// <para>Creates a skill group based on the skill group name and channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>The <b>Data</b> parameter returned by this API is the ID of the successfully created skill group.</description></item>
+        /// <item><description>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</description></item>
+        /// <item><description>The <b>Data</b> parameter returned by this operation is the ID of the created skill group.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>Rate limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 1000 queries per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Unlimited.</description></item>
+        /// <item><description>API rate: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5110,20 +5110,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</para>
+        /// <para>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to create a job, or create one in the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Outbound Robot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <b>Create Job</b>.  </description></item>
-        /// <item><description>After invoking this API, the <b>Data</b> field in the response contains the unique job ID of the robot outbound calling task.</description></item>
+        /// <item><description>You can call this operation to create a task, or go to the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Intelligent Outbound Chatbot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <b>Create Task</b>.</description></item>
+        /// <item><description>After you call this operation, the <b>Data</b> response parameter returns the unique task ID of the chatbot outbound call task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5228,20 +5228,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</para>
+        /// <para>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to create a job, or create one in the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Outbound Robot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <b>Create Job</b>.  </description></item>
-        /// <item><description>After invoking this API, the <b>Data</b> field in the response contains the unique job ID of the robot outbound calling task.</description></item>
+        /// <item><description>You can call this operation to create a task, or go to the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Intelligent Outbound Chatbot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <b>Create Task</b>.</description></item>
+        /// <item><description>After you call this operation, the <b>Data</b> response parameter returns the unique task ID of the chatbot outbound call task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5346,20 +5346,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</para>
+        /// <para>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to create a job, or create one in the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Outbound Robot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <b>Create Job</b>.  </description></item>
-        /// <item><description>After invoking this API, the <b>Data</b> field in the response contains the unique job ID of the robot outbound calling task.</description></item>
+        /// <item><description>You can call this operation to create a task, or go to the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Intelligent Outbound Chatbot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <b>Create Task</b>.</description></item>
+        /// <item><description>After you call this operation, the <b>Data</b> response parameter returns the unique task ID of the chatbot outbound call task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -5380,20 +5380,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</para>
+        /// <para>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to create a job, or create one in the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Outbound Robot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <b>Create Job</b>.  </description></item>
-        /// <item><description>After invoking this API, the <b>Data</b> field in the response contains the unique job ID of the robot outbound calling task.</description></item>
+        /// <item><description>You can call this operation to create a task, or go to the <b>Artificial Intelligence Cloud Call Service console</b> &gt; <b>Intelligent Outbound Chatbot (Standard Edition)</b> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <b>Create Task</b>.</description></item>
+        /// <item><description>After you call this operation, the <b>Data</b> response parameter returns the unique task ID of the chatbot outbound call task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -6018,21 +6018,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</para>
+        /// <para>Deletes department information based on the AICCS instance ID and department ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Deletion is a sensitive operation. Proceed with caution.</description></item>
-        /// <item><description>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -6081,21 +6081,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</para>
+        /// <para>Deletes department information based on the AICCS instance ID and department ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Deletion is a sensitive operation. Proceed with caution.</description></item>
-        /// <item><description>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -6144,21 +6144,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</para>
+        /// <para>Deletes department information based on the AICCS instance ID and department ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Deletion is a sensitive operation. Proceed with caution.</description></item>
-        /// <item><description>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -6179,21 +6179,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</para>
+        /// <para>Deletes department information based on the AICCS instance ID and department ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Deletion is a sensitive operation. Proceed with caution.</description></item>
-        /// <item><description>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</description></item>
-        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times/second.</description></item>
-        /// <item><description>API invocation frequency: 100 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -6214,7 +6214,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</para>
+        /// <para>Deletes a configured hotline number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6260,7 +6260,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</para>
+        /// <para>Deletes a configured hotline number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6306,7 +6306,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</para>
+        /// <para>Deletes a configured hotline number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6324,7 +6324,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</para>
+        /// <para>Deletes a configured hotline number.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9406,20 +9406,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</para>
+        /// <para>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
         /// <item><description>Call frequency per user: 100 calls per second.</description></item>
-        /// <item><description>API rate limit: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -9470,20 +9470,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</para>
+        /// <para>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
         /// <item><description>Call frequency per user: 100 calls per second.</description></item>
-        /// <item><description>API rate limit: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -9534,20 +9534,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</para>
+        /// <para>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
         /// <item><description>Call frequency per user: 100 calls per second.</description></item>
-        /// <item><description>API rate limit: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -9568,20 +9568,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</para>
+        /// <para>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
-        /// <item><description>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</description></item>
+        /// <item><description>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
         /// <item><description>Call frequency per user: 100 calls per second.</description></item>
-        /// <item><description>API rate limit: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10096,14 +10096,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
+        /// <item><description>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
         /// <item><description>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Calls per second per user: 100.</description></item>
-        /// <item><description>Calls per second for the API: 100.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10150,14 +10150,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
+        /// <item><description>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
         /// <item><description>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Calls per second per user: 100.</description></item>
-        /// <item><description>Calls per second for the API: 100.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10204,14 +10204,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
+        /// <item><description>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
         /// <item><description>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Calls per second per user: 100.</description></item>
-        /// <item><description>Calls per second for the API: 100.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10238,14 +10238,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
+        /// <item><description>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</description></item>
         /// <item><description>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Calls per second per user: 100.</description></item>
-        /// <item><description>Calls per second for the API: 100.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: 100 calls per second.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10618,7 +10618,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the upload address for a voice memo recording.</para>
+        /// <para>Retrieves the upload URL for voice notes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10664,7 +10664,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the upload address for a voice memo recording.</para>
+        /// <para>Retrieves the upload URL for voice notes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10710,7 +10710,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the upload address for a voice memo recording.</para>
+        /// <para>Retrieves the upload URL for voice notes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10728,7 +10728,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the upload address for a voice memo recording.</para>
+        /// <para>Retrieves the upload URL for voice notes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10898,23 +10898,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</para>
+        /// <para>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Prerequisites</h3>
-        /// <para>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</para>
-        /// <h3>How-To</h3>
-        /// <para>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</para>
         /// <remarks>
-        /// <para>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</para>
+        /// <para>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</para>
         /// </remarks>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Rate limit per user: none.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10975,23 +10975,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</para>
+        /// <para>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Prerequisites</h3>
-        /// <para>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</para>
-        /// <h3>How-To</h3>
-        /// <para>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</para>
         /// <remarks>
-        /// <para>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</para>
+        /// <para>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</para>
         /// </remarks>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Rate limit per user: none.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -11052,23 +11052,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</para>
+        /// <para>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Prerequisites</h3>
-        /// <para>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</para>
-        /// <h3>How-To</h3>
-        /// <para>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</para>
         /// <remarks>
-        /// <para>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</para>
+        /// <para>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</para>
         /// </remarks>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Rate limit per user: none.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -11089,23 +11089,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</para>
+        /// <para>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Prerequisites</h3>
-        /// <para>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</para>
-        /// <h3>How-To</h3>
-        /// <para>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</para>
         /// <remarks>
-        /// <para>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</para>
+        /// <para>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</para>
         /// </remarks>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Rate limit per user: none.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12146,20 +12146,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</para>
+        /// <para>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+        /// To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </description></item>
-        /// <item><description>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</description></item>
-        /// </list>
-        /// <h3>Queries per second (QPS) Limit</h3>
-        /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.  </description></item>
-        /// <item><description>API-wide frequency: 200 queries per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 200 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12208,20 +12206,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</para>
+        /// <para>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+        /// To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </description></item>
-        /// <item><description>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</description></item>
-        /// </list>
-        /// <h3>Queries per second (QPS) Limit</h3>
-        /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.  </description></item>
-        /// <item><description>API-wide frequency: 200 queries per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 200 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12270,20 +12266,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</para>
+        /// <para>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+        /// To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </description></item>
-        /// <item><description>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</description></item>
-        /// </list>
-        /// <h3>Queries per second (QPS) Limit</h3>
-        /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.  </description></item>
-        /// <item><description>API-wide frequency: 200 queries per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 200 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12304,20 +12298,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</para>
+        /// <para>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+        /// To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </description></item>
-        /// <item><description>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</description></item>
-        /// </list>
-        /// <h3>Queries per second (QPS) Limit</h3>
-        /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.  </description></item>
-        /// <item><description>API-wide frequency: 200 queries per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 200 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12554,20 +12546,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No Rate Limiting.  </description></item>
-        /// <item><description>API frequency: 10 queries per second.<remarks>
-        /// <para>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 10 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12636,20 +12628,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No Rate Limiting.  </description></item>
-        /// <item><description>API frequency: 10 queries per second.<remarks>
-        /// <para>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 10 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12718,20 +12710,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No Rate Limiting.  </description></item>
-        /// <item><description>API frequency: 10 queries per second.<remarks>
-        /// <para>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 10 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12752,20 +12744,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No Rate Limiting.  </description></item>
-        /// <item><description>API frequency: 10 queries per second.<remarks>
-        /// <para>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 10 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13010,20 +13002,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
+        /// <para>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13078,20 +13070,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
+        /// <para>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13146,20 +13138,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
+        /// <para>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13180,20 +13172,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
+        /// <para>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13326,28 +13318,28 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</para>
+        /// <para>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</description></item>
-        /// <item><description>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<remarks>
+        /// <item><description>Current data statistical metrics include daily cumulative metrics and current metrics.</description></item>
+        /// <item><description>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<remarks>
         /// <para>Query logic priority:</para>
         /// <list type="bullet">
-        /// <item><description>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</description></item>
-        /// <item><description>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</description></item>
-        /// <item><description>Otherwise, the data metrics for the AICCS instance are queried.</description></item>
+        /// <item><description>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</description></item>
+        /// <item><description>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</description></item>
+        /// <item><description>Otherwise, the data metrics under the AICCS instance are queried.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: No throttling.</description></item>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
         /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13400,28 +13392,28 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</para>
+        /// <para>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</description></item>
-        /// <item><description>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<remarks>
+        /// <item><description>Current data statistical metrics include daily cumulative metrics and current metrics.</description></item>
+        /// <item><description>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<remarks>
         /// <para>Query logic priority:</para>
         /// <list type="bullet">
-        /// <item><description>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</description></item>
-        /// <item><description>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</description></item>
-        /// <item><description>Otherwise, the data metrics for the AICCS instance are queried.</description></item>
+        /// <item><description>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</description></item>
+        /// <item><description>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</description></item>
+        /// <item><description>Otherwise, the data metrics under the AICCS instance are queried.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: No throttling.</description></item>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
         /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13474,28 +13466,28 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</para>
+        /// <para>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</description></item>
-        /// <item><description>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<remarks>
+        /// <item><description>Current data statistical metrics include daily cumulative metrics and current metrics.</description></item>
+        /// <item><description>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<remarks>
         /// <para>Query logic priority:</para>
         /// <list type="bullet">
-        /// <item><description>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</description></item>
-        /// <item><description>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</description></item>
-        /// <item><description>Otherwise, the data metrics for the AICCS instance are queried.</description></item>
+        /// <item><description>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</description></item>
+        /// <item><description>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</description></item>
+        /// <item><description>Otherwise, the data metrics under the AICCS instance are queried.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: No throttling.</description></item>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
         /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13516,28 +13508,28 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</para>
+        /// <para>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</description></item>
-        /// <item><description>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<remarks>
+        /// <item><description>Current data statistical metrics include daily cumulative metrics and current metrics.</description></item>
+        /// <item><description>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<remarks>
         /// <para>Query logic priority:</para>
         /// <list type="bullet">
-        /// <item><description>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</description></item>
-        /// <item><description>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</description></item>
-        /// <item><description>Otherwise, the data metrics for the AICCS instance are queried.</description></item>
+        /// <item><description>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</description></item>
+        /// <item><description>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</description></item>
+        /// <item><description>Otherwise, the data metrics under the AICCS instance are queried.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: No throttling.</description></item>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
         /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13966,20 +13958,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</para>
+        /// <para>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14030,20 +14022,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</para>
+        /// <para>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14094,20 +14086,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</para>
+        /// <para>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14128,20 +14120,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</para>
+        /// <para>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14162,20 +14154,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</para>
+        /// <para>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14230,20 +14222,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</para>
+        /// <para>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14298,20 +14290,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</para>
+        /// <para>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14332,20 +14324,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</para>
+        /// <para>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14366,7 +14358,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the list of external hotline numbers.</para>
+        /// <para>Retrieves a list of external hotline numbers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14416,7 +14408,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the list of external hotline numbers.</para>
+        /// <para>Retrieves a list of external hotline numbers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14466,7 +14458,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the list of external hotline numbers.</para>
+        /// <para>Retrieves a list of external hotline numbers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14484,7 +14476,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the list of external hotline numbers.</para>
+        /// <para>Retrieves a list of external hotline numbers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15502,20 +15494,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -15566,20 +15558,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -15630,20 +15622,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -15664,20 +15656,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
+        /// <para>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16050,20 +16042,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</para>
+        /// <para>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16110,20 +16102,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</para>
+        /// <para>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16170,20 +16162,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</para>
+        /// <para>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16204,20 +16196,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</para>
+        /// <para>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limit</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Calls per second per user: 100.</description></item>
+        /// <item><description>API calls per second: 100.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16238,20 +16230,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</para>
+        /// <para>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Per-user call frequency: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16302,20 +16294,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</para>
+        /// <para>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Per-user call frequency: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16366,20 +16358,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</para>
+        /// <para>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Per-user call frequency: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -16400,20 +16392,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</para>
+        /// <para>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </description></item>
-        /// <item><description>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</description></item>
+        /// <item><description>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 100 times per second.  </description></item>
-        /// <item><description>API-wide invocation frequency: 100 times per second.  <remarks>
-        /// <para>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</para>
+        /// <item><description>Per-user call frequency: 100 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -17702,14 +17694,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Hangs up a call in Communication Intelligence Engine.</para>
+        /// <para>Hangs up a call proactively in the intelligent communication engine.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</description></item>
-        /// <item><description>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</description></item>
+        /// <item><description>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</description></item>
+        /// <item><description>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17756,14 +17748,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Hangs up a call in Communication Intelligence Engine.</para>
+        /// <para>Hangs up a call proactively in the intelligent communication engine.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</description></item>
-        /// <item><description>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</description></item>
+        /// <item><description>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</description></item>
+        /// <item><description>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17810,14 +17802,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Hangs up a call in Communication Intelligence Engine.</para>
+        /// <para>Hangs up a call proactively in the intelligent communication engine.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</description></item>
-        /// <item><description>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</description></item>
+        /// <item><description>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</description></item>
+        /// <item><description>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17836,14 +17828,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Hangs up a call in Communication Intelligence Engine.</para>
+        /// <para>Hangs up a call proactively in the intelligent communication engine.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</description></item>
-        /// <item><description>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</description></item>
+        /// <item><description>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</description></item>
+        /// <item><description>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18758,16 +18750,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports callee data for a call task.</para>
+        /// <para>Imports called party data for a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to import callee data. You can also import callee data by clicking <b>Import Callee Data</b> on the <b>Call Task Management</b> page, downloading the template, and uploading a file.</description></item>
-        /// <item><description>This operation currently supports only the JSON data type for importing callee data.</description></item>
-        /// <item><description>Before calling this operation, make sure that a call task has been created.</description></item>
-        /// <item><description>If you do not have a created call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
+        /// <item><description>You can call this operation to import called party data, or go to the <b>Call Task Management</b> page, click Import Called Party Data, download the template, and upload a file to import the data.</description></item>
+        /// <item><description>This operation currently supports only the JSON data type for importing called party data.</description></item>
+        /// <item><description>Before calling this operation, ensure that a call task has been created.</description></item>
+        /// <item><description>If you do not have a call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18846,16 +18838,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports callee data for a call task.</para>
+        /// <para>Imports called party data for a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to import callee data. You can also import callee data by clicking <b>Import Callee Data</b> on the <b>Call Task Management</b> page, downloading the template, and uploading a file.</description></item>
-        /// <item><description>This operation currently supports only the JSON data type for importing callee data.</description></item>
-        /// <item><description>Before calling this operation, make sure that a call task has been created.</description></item>
-        /// <item><description>If you do not have a created call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
+        /// <item><description>You can call this operation to import called party data, or go to the <b>Call Task Management</b> page, click Import Called Party Data, download the template, and upload a file to import the data.</description></item>
+        /// <item><description>This operation currently supports only the JSON data type for importing called party data.</description></item>
+        /// <item><description>Before calling this operation, ensure that a call task has been created.</description></item>
+        /// <item><description>If you do not have a call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18934,16 +18926,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports callee data for a call task.</para>
+        /// <para>Imports called party data for a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to import callee data. You can also import callee data by clicking <b>Import Callee Data</b> on the <b>Call Task Management</b> page, downloading the template, and uploading a file.</description></item>
-        /// <item><description>This operation currently supports only the JSON data type for importing callee data.</description></item>
-        /// <item><description>Before calling this operation, make sure that a call task has been created.</description></item>
-        /// <item><description>If you do not have a created call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
+        /// <item><description>You can call this operation to import called party data, or go to the <b>Call Task Management</b> page, click Import Called Party Data, download the template, and upload a file to import the data.</description></item>
+        /// <item><description>This operation currently supports only the JSON data type for importing called party data.</description></item>
+        /// <item><description>Before calling this operation, ensure that a call task has been created.</description></item>
+        /// <item><description>If you do not have a call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18962,16 +18954,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports callee data for a call task.</para>
+        /// <para>Imports called party data for a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to import callee data. You can also import callee data by clicking <b>Import Callee Data</b> on the <b>Call Task Management</b> page, downloading the template, and uploading a file.</description></item>
-        /// <item><description>This operation currently supports only the JSON data type for importing callee data.</description></item>
-        /// <item><description>Before calling this operation, make sure that a call task has been created.</description></item>
-        /// <item><description>If you do not have a created call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
+        /// <item><description>You can call this operation to import called party data, or go to the <b>Call Task Management</b> page, click Import Called Party Data, download the template, and upload a file to import the data.</description></item>
+        /// <item><description>This operation currently supports only the JSON data type for importing called party data.</description></item>
+        /// <item><description>Before calling this operation, ensure that a call task has been created.</description></item>
+        /// <item><description>If you do not have a call task, you can create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19898,7 +19890,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
+        /// <para>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19961,7 +19953,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
+        /// <para>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -20024,7 +20016,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
+        /// <para>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -20047,7 +20039,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
+        /// <para>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21098,20 +21090,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of robot node information based on the robot ID, which is the script ID.</para>
+        /// <para>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </description></item>
-        /// <item><description>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Robot node information includes the process name, model name, node name, whether to output, and output ID.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21168,20 +21160,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of robot node information based on the robot ID, which is the script ID.</para>
+        /// <para>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </description></item>
-        /// <item><description>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Robot node information includes the process name, model name, node name, whether to output, and output ID.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21238,20 +21230,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of robot node information based on the robot ID, which is the script ID.</para>
+        /// <para>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </description></item>
-        /// <item><description>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Robot node information includes the process name, model name, node name, whether to output, and output ID.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21272,20 +21264,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of robot node information based on the robot ID, which is the script ID.</para>
+        /// <para>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </description></item>
-        /// <item><description>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</description></item>
+        /// <item><description>Robot node information includes the process name, model name, node name, whether to output, and output ID.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not limited.</description></item>
+        /// <item><description>API frequency: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21630,16 +21622,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</para>
+        /// <para>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21680,16 +21672,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</para>
+        /// <para>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21730,16 +21722,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</para>
+        /// <para>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -21760,16 +21752,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</para>
+        /// <para>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -22480,8 +22472,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</description></item>
-        /// <item><description>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</description></item>
+        /// <item><description>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</description></item>
+        /// <item><description>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22592,8 +22584,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</description></item>
-        /// <item><description>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</description></item>
+        /// <item><description>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</description></item>
+        /// <item><description>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22704,8 +22696,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</description></item>
-        /// <item><description>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</description></item>
+        /// <item><description>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</description></item>
+        /// <item><description>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22730,8 +22722,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</description></item>
-        /// <item><description>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</description></item>
+        /// <item><description>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</description></item>
+        /// <item><description>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23886,7 +23878,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on call task details.</para>
+        /// <para>Performs a paging query to retrieve the details of call tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24018,7 +24010,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on call task details.</para>
+        /// <para>Performs a paging query to retrieve the details of call tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24150,7 +24142,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on call task details.</para>
+        /// <para>Performs a paging query to retrieve the details of call tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24176,7 +24168,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on call task details.</para>
+        /// <para>Performs a paging query to retrieve the details of call tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24690,18 +24682,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified agent, including basic information, branch information, and version information.</para>
+        /// <para>Queries the details of a specified agent, including the basic information, branch information, and version information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation queries the details of a communication agent.</description></item>
-        /// <item><description>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</description></item>
-        /// <item><description>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If only <c>BranchId</c> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are specified, the configuration of the specified version is returned.</description></item>
+        /// <item><description>When <c>BranchDeployStatus = 1</c> (the branch is deployed and online) and <c>VersionPublishStatus = 1</c> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24752,18 +24744,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified agent, including basic information, branch information, and version information.</para>
+        /// <para>Queries the details of a specified agent, including the basic information, branch information, and version information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation queries the details of a communication agent.</description></item>
-        /// <item><description>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</description></item>
-        /// <item><description>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If only <c>BranchId</c> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are specified, the configuration of the specified version is returned.</description></item>
+        /// <item><description>When <c>BranchDeployStatus = 1</c> (the branch is deployed and online) and <c>VersionPublishStatus = 1</c> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24814,18 +24806,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified agent, including basic information, branch information, and version information.</para>
+        /// <para>Queries the details of a specified agent, including the basic information, branch information, and version information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation queries the details of a communication agent.</description></item>
-        /// <item><description>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</description></item>
-        /// <item><description>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If only <c>BranchId</c> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are specified, the configuration of the specified version is returned.</description></item>
+        /// <item><description>When <c>BranchDeployStatus = 1</c> (the branch is deployed and online) and <c>VersionPublishStatus = 1</c> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24844,18 +24836,18 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified agent, including basic information, branch information, and version information.</para>
+        /// <para>Queries the details of a specified agent, including the basic information, branch information, and version information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation queries the details of a communication agent.</description></item>
-        /// <item><description>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
-        /// <item><description>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</description></item>
-        /// <item><description>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If only <c>BranchId</c> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</description></item>
+        /// <item><description>If both <c>BranchId</c> and <c>VersionId</c> are specified, the configuration of the specified version is returned.</description></item>
+        /// <item><description>When <c>BranchDeployStatus = 1</c> (the branch is deployed and online) and <c>VersionPublishStatus = 1</c> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25946,17 +25938,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the skill group list of the Cloud Customer Service System by instance ID.</para>
+        /// <para>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Single-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 1,000 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Calls per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26021,17 +26013,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the skill group list of the Cloud Customer Service System by instance ID.</para>
+        /// <para>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Single-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 1,000 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Calls per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26096,17 +26088,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the skill group list of the Cloud Customer Service System by instance ID.</para>
+        /// <para>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Single-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 1,000 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Calls per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26127,17 +26119,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the skill group list of the Cloud Customer Service System by instance ID.</para>
+        /// <para>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Single-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 1,000 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Calls per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 1,000 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26390,7 +26382,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryTickets API to query ticket information.</para>
+        /// <para>Queries ticket information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -26486,7 +26478,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryTickets API to query ticket information.</para>
+        /// <para>Queries ticket information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -26582,7 +26574,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryTickets API to query ticket information.</para>
+        /// <para>Queries ticket information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26600,7 +26592,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryTickets API to query ticket information.</para>
+        /// <para>Queries ticket information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26618,17 +26610,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</para>
+        /// <para>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 50 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 50 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26745,17 +26737,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</para>
+        /// <para>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 50 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 50 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26872,17 +26864,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</para>
+        /// <para>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 50 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 50 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26903,17 +26895,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</para>
+        /// <para>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 50 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 50 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -26934,7 +26926,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</para>
+        /// <para>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -26946,9 +26938,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Rate limit per user: 50 calls per second.</description></item>
-        /// <item><description>Rate limit per API: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>Call frequency per user: 50 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -27007,7 +26999,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</para>
+        /// <para>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -27019,9 +27011,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Rate limit per user: 50 calls per second.</description></item>
-        /// <item><description>Rate limit per API: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>Call frequency per user: 50 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -27080,7 +27072,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</para>
+        /// <para>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -27092,9 +27084,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Rate limit per user: 50 calls per second.</description></item>
-        /// <item><description>Rate limit per API: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>Call frequency per user: 50 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -27115,7 +27107,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</para>
+        /// <para>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -27127,9 +27119,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Rate limit per user: 50 calls per second.</description></item>
-        /// <item><description>Rate limit per API: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
+        /// <item><description>Call frequency per user: 50 calls per second.</description></item>
+        /// <item><description>API call frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28398,14 +28390,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</para>
+        /// <para>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <b>CallId</b> request parameter to the unique receipt ID of the ongoing call.</description></item>
-        /// <item><description>You can obtain the <b>CallId</b> from the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
+        /// <item><description>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <b>CallId</b> request parameter must be set to the unique receipt ID of the ongoing call.</description></item>
+        /// <item><description><b>CallId</b> is the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28472,14 +28464,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</para>
+        /// <para>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <b>CallId</b> request parameter to the unique receipt ID of the ongoing call.</description></item>
-        /// <item><description>You can obtain the <b>CallId</b> from the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
+        /// <item><description>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <b>CallId</b> request parameter must be set to the unique receipt ID of the ongoing call.</description></item>
+        /// <item><description><b>CallId</b> is the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28546,14 +28538,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</para>
+        /// <para>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <b>CallId</b> request parameter to the unique receipt ID of the ongoing call.</description></item>
-        /// <item><description>You can obtain the <b>CallId</b> from the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
+        /// <item><description>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <b>CallId</b> request parameter must be set to the unique receipt ID of the ongoing call.</description></item>
+        /// <item><description><b>CallId</b> is the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28572,14 +28564,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</para>
+        /// <para>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <b>CallId</b> request parameter to the unique receipt ID of the ongoing call.</description></item>
-        /// <item><description>You can obtain the <b>CallId</b> from the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
+        /// <item><description>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <b>CallId</b> request parameter must be set to the unique receipt ID of the ongoing call.</description></item>
+        /// <item><description><b>CallId</b> is the <b>Data</b> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28598,16 +28590,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
+        /// <para>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28664,16 +28656,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
+        /// <para>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28730,16 +28722,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
+        /// <para>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28760,16 +28752,16 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
+        /// <para>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Queries per second (QPS) limit</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 100 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Call frequency per user: Not throttled.</description></item>
+        /// <item><description>API frequency: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28790,13 +28782,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a call task.</para>
+        /// <para>Starts a voice call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you start a call task, ensure its status is Stopped.</description></item>
+        /// <item><description>Before starting an outbound call task, ensure that the task is in the Stopped state.</description></item>
         /// <item><description>If you do not have a call task, create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -28852,13 +28844,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a call task.</para>
+        /// <para>Starts a voice call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you start a call task, ensure its status is Stopped.</description></item>
+        /// <item><description>Before starting an outbound call task, ensure that the task is in the Stopped state.</description></item>
         /// <item><description>If you do not have a call task, create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -28914,13 +28906,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a call task.</para>
+        /// <para>Starts a voice call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you start a call task, ensure its status is Stopped.</description></item>
+        /// <item><description>Before starting an outbound call task, ensure that the task is in the Stopped state.</description></item>
         /// <item><description>If you do not have a call task, create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -28940,13 +28932,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a call task.</para>
+        /// <para>Starts a voice call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you start a call task, ensure its status is Stopped.</description></item>
+        /// <item><description>Before starting an outbound call task, ensure that the task is in the Stopped state.</description></item>
         /// <item><description>If you do not have a call task, create one on the <b>Call Task Management</b> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -28966,20 +28958,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Start an outbound calling job by instance ID and job ID.</para>
+        /// <para>Starts an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to start an outbound calling job that is in the paused state.  </description></item>
-        /// <item><description>An outbound calling job in the stopped state cannot be started again.</description></item>
+        /// <item><description>You can call this operation to start a paused outbound call task.</description></item>
+        /// <item><description>A stopped outbound call task cannot be started again.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times per second.  </description></item>
-        /// <item><description>API invocation frequency: 20 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 20 calls per second.</description></item>
+        /// <item><description>Rate limit per API: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -29028,20 +29020,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Start an outbound calling job by instance ID and job ID.</para>
+        /// <para>Starts an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to start an outbound calling job that is in the paused state.  </description></item>
-        /// <item><description>An outbound calling job in the stopped state cannot be started again.</description></item>
+        /// <item><description>You can call this operation to start a paused outbound call task.</description></item>
+        /// <item><description>A stopped outbound call task cannot be started again.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times per second.  </description></item>
-        /// <item><description>API invocation frequency: 20 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 20 calls per second.</description></item>
+        /// <item><description>Rate limit per API: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -29090,20 +29082,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Start an outbound calling job by instance ID and job ID.</para>
+        /// <para>Starts an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to start an outbound calling job that is in the paused state.  </description></item>
-        /// <item><description>An outbound calling job in the stopped state cannot be started again.</description></item>
+        /// <item><description>You can call this operation to start a paused outbound call task.</description></item>
+        /// <item><description>A stopped outbound call task cannot be started again.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times per second.  </description></item>
-        /// <item><description>API invocation frequency: 20 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 20 calls per second.</description></item>
+        /// <item><description>Rate limit per API: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -29124,20 +29116,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Start an outbound calling job by instance ID and job ID.</para>
+        /// <para>Starts an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can invoke this API to start an outbound calling job that is in the paused state.  </description></item>
-        /// <item><description>An outbound calling job in the stopped state cannot be started again.</description></item>
+        /// <item><description>You can call this operation to start a paused outbound call task.</description></item>
+        /// <item><description>A stopped outbound call task cannot be started again.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times per second.  </description></item>
-        /// <item><description>API invocation frequency: 20 times per second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: 20 calls per second.</description></item>
+        /// <item><description>Rate limit per API: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -30622,21 +30614,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause an Intelligent Contact Robot calling job that has been successfully started.</para>
+        /// <para>Pauses a successfully started outbound call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</description></item>
-        /// <item><description>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</description></item>
-        /// <item><description>If you do not have a successfully started Intelligent Contact Robot calling job, click <b>Start</b> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</description></item>
+        /// <item><description>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</description></item>
+        /// <item><description>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -30693,21 +30685,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause an Intelligent Contact Robot calling job that has been successfully started.</para>
+        /// <para>Pauses a successfully started outbound call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</description></item>
-        /// <item><description>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</description></item>
-        /// <item><description>If you do not have a successfully started Intelligent Contact Robot calling job, click <b>Start</b> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</description></item>
+        /// <item><description>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</description></item>
+        /// <item><description>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -30764,21 +30756,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause an Intelligent Contact Robot calling job that has been successfully started.</para>
+        /// <para>Pauses a successfully started outbound call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</description></item>
-        /// <item><description>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</description></item>
-        /// <item><description>If you do not have a successfully started Intelligent Contact Robot calling job, click <b>Start</b> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</description></item>
+        /// <item><description>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</description></item>
+        /// <item><description>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -30799,21 +30791,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pause an Intelligent Contact Robot calling job that has been successfully started.</para>
+        /// <para>Pauses a successfully started outbound call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</description></item>
-        /// <item><description>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</description></item>
-        /// <item><description>If you do not have a successfully started Intelligent Contact Robot calling job, click <b>Start</b> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</description></item>
+        /// <item><description>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</description></item>
+        /// <item><description>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</description></item>
+        /// <item><description>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: No rate limiting.</description></item>
-        /// <item><description>API frequency: 500 queries per second (QPS).<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 500 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31302,20 +31294,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminate an outbound call job by instance ID and job ID.</para>
+        /// <para>Terminates an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</description></item>
-        /// <item><description>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</description></item>
+        /// <item><description>This operation terminates an outbound call task. A terminated task cannot be restarted.</description></item>
+        /// <item><description>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times/second.</description></item>
-        /// <item><description>API-wide invocation frequency: 20 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>QPS per user: 20.</description></item>
+        /// <item><description>API QPS: 20.<remarks>
+        /// <para>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31364,20 +31356,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminate an outbound call job by instance ID and job ID.</para>
+        /// <para>Terminates an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</description></item>
-        /// <item><description>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</description></item>
+        /// <item><description>This operation terminates an outbound call task. A terminated task cannot be restarted.</description></item>
+        /// <item><description>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times/second.</description></item>
-        /// <item><description>API-wide invocation frequency: 20 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>QPS per user: 20.</description></item>
+        /// <item><description>API QPS: 20.<remarks>
+        /// <para>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31426,20 +31418,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminate an outbound call job by instance ID and job ID.</para>
+        /// <para>Terminates an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</description></item>
-        /// <item><description>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</description></item>
+        /// <item><description>This operation terminates an outbound call task. A terminated task cannot be restarted.</description></item>
+        /// <item><description>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times/second.</description></item>
-        /// <item><description>API-wide invocation frequency: 20 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>QPS per user: 20.</description></item>
+        /// <item><description>API QPS: 20.<remarks>
+        /// <para>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31460,20 +31452,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminate an outbound call job by instance ID and job ID.</para>
+        /// <para>Terminates an outbound call task based on the instance ID and task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</description></item>
-        /// <item><description>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</description></item>
+        /// <item><description>This operation terminates an outbound call task. A terminated task cannot be restarted.</description></item>
+        /// <item><description>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</description></item>
         /// </list>
-        /// <h3>Queries per second (QPS) limits</h3>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user invocation frequency: 20 times/second.</description></item>
-        /// <item><description>API-wide invocation frequency: 20 times/second.<remarks>
-        /// <para>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</para>
+        /// <item><description>QPS per user: 20.</description></item>
+        /// <item><description>API QPS: 20.<remarks>
+        /// <para>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31494,7 +31486,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests a gateway large language model.</para>
+        /// <para>Tests the gateway large language model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31562,7 +31554,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests a gateway large language model.</para>
+        /// <para>Tests the gateway large language model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31630,7 +31622,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests a gateway large language model.</para>
+        /// <para>Tests the gateway large language model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31648,7 +31640,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tests a gateway large language model.</para>
+        /// <para>Tests the gateway large language model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31858,23 +31850,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</para>
+        /// <para>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</description></item>
         /// <item><description>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<remarks>
-        /// <para>Currently, only the display name and skill groups can be updated.</para>
+        /// <para>Currently, only the display name and skill groups can be modified.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Call frequency per user: not limited.</description></item>
-        /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -31939,23 +31931,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</para>
+        /// <para>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</description></item>
         /// <item><description>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<remarks>
-        /// <para>Currently, only the display name and skill groups can be updated.</para>
+        /// <para>Currently, only the display name and skill groups can be modified.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Call frequency per user: not limited.</description></item>
-        /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32020,23 +32012,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</para>
+        /// <para>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</description></item>
         /// <item><description>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<remarks>
-        /// <para>Currently, only the display name and skill groups can be updated.</para>
+        /// <para>Currently, only the display name and skill groups can be modified.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Call frequency per user: not limited.</description></item>
-        /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32057,23 +32049,23 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</para>
+        /// <para>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</description></item>
+        /// <item><description>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</description></item>
         /// <item><description>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<remarks>
-        /// <para>Currently, only the display name and skill groups can be updated.</para>
+        /// <para>Currently, only the display name and skill groups can be modified.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Call frequency per user: not limited.</description></item>
-        /// <item><description>API frequency: 100 calls per second.<remarks>
-        /// <para>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</para>
+        /// <item><description>Rate limit per user: Unlimited.</description></item>
+        /// <item><description>API rate limit: 100 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32094,12 +32086,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a voice call task.</para>
+        /// <para>Updates the configuration of a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you update the configuration of a voice call task, ensure that the task is stopped.</para>
+        /// <para>Before updating the configuration of a call task, ensure that the call task is stopped.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32247,12 +32239,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a voice call task.</para>
+        /// <para>Updates the configuration of a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you update the configuration of a voice call task, ensure that the task is stopped.</para>
+        /// <para>Before updating the configuration of a call task, ensure that the call task is stopped.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -32400,12 +32392,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a voice call task.</para>
+        /// <para>Updates the configuration of a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you update the configuration of a voice call task, ensure that the task is stopped.</para>
+        /// <para>Before updating the configuration of a call task, ensure that the call task is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32423,12 +32415,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a voice call task.</para>
+        /// <para>Updates the configuration of a call task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you update the configuration of a voice call task, ensure that the task is stopped.</para>
+        /// <para>Before updating the configuration of a call task, ensure that the call task is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32451,12 +32443,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32556,12 +32548,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32661,12 +32653,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32692,12 +32684,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</para>
-        /// <h3>QPS limit</h3>
+        /// <para>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</para>
+        /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>Per-user call frequency: not throttled.</description></item>
-        /// <item><description>API frequency: 20 calls per second.<remarks>
-        /// <para>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</para>
+        /// <item><description>Rate limit per user: None.</description></item>
+        /// <item><description>API rate limit: 20 calls per second.<remarks>
+        /// <para>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

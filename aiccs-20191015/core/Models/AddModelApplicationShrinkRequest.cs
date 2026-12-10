@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? CallConnectedTriggerModel { get; set; }
 
         /// <summary>
-        /// <para>The name of the scenario.</para>
+        /// <para>The scenario name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test scenario</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string DyvmsSceneName { get; set; }
 
         /// <summary>
-        /// <para>The code of the model.</para>
+        /// <para>The model code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ModelCode { get; set; }
 
         /// <summary>
-        /// <para>The version of the model.</para>
+        /// <para>The model version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ModelVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to trigger the model upon the first mute event.</para>
+        /// <para>Specifies whether to invoke the model upon the first mute event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? MuteDuration { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive mute events required to actively hang up the call.</para>
+        /// <para>The number of consecutive mute events required to trigger an automatic hang-up.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>The ID of the qualification.</para>
+        /// <para>The qualification ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>85</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? QualificationId { get; set; }
 
         /// <summary>
-        /// <para>The name of the qualification.</para>
+        /// <para>The qualification name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test qualification</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string QualificationName { get; set; }
 
         /// <summary>
-        /// <para>The URL of the audio recording file for the opening remark. This parameter is required when the opening remark type is set to 1.</para>
+        /// <para>The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://xxxxxxxx.wav">https://xxxxxxxx.wav</a></para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The source. Fixed value: USER.</para>
+        /// <para>The source. Set the value to USER.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER</para>
@@ -165,17 +165,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The content of the speech script.</para>
+        /// <para>The speech content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test speech script</para>
+        /// <para>Test speech</para>
         /// </summary>
         [NameInMap("SpeechContent")]
         [Validation(Required=false)]
         public string SpeechContent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the speech script.</para>
+        /// <para>The speech ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>88</para>

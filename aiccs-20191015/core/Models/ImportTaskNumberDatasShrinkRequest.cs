@@ -38,9 +38,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? EncryptionType { get; set; }
 
         /// <summary>
-        /// <para>The Object Storage Service (OSS) file path. This parameter is optional.</para>
+        /// <para>The OSS file path. This parameter is not required.</para>
         /// <remarks>
-        /// <para>API calls do not currently support the Excel data type. Therefore, you cannot specify an OSS file path.</para>
+        /// <para>API calls do not currently support the Excel data type. Therefore, the method of uploading an OSS file path is currently unavailable.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>If DataType is set to JSON, you must use this field to upload data. You can upload a maximum of 1,000 entries at a time.</para>
+        /// <para>If DataType is set to JSON, you must use this field to upload data. A maximum of 1,000 entries can be uploaded in a single request.</para>
         /// </summary>
         [NameInMap("PhoneNumberList")]
         [Validation(Required=false)]

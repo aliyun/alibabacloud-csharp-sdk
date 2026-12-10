@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a next page exists. Valid values:</para>
+            /// <para>Specifies whether a next page exists. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes</description></item>
-            /// <item><description><b>false</b>: no</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,12 +143,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <summary>
                 /// <para>The task status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: not started</description></item>
-                /// <item><description><b>1</b>: in progress</description></item>
-                /// <item><description><b>2</b>: paused by the system</description></item>
-                /// <item><description><b>3</b>: paused manually</description></item>
-                /// <item><description><b>4</b>: completed</description></item>
-                /// <item><description><b>5</b>: terminated</description></item>
+                /// <item><description><b>0</b>: not started.</description></item>
+                /// <item><description><b>1</b>: in progress.</description></item>
+                /// <item><description><b>2</b>: paused by the system.</description></item>
+                /// <item><description><b>3</b>: paused manually.</description></item>
+                /// <item><description><b>4</b>: completed.</description></item>
+                /// <item><description><b>5</b>: terminated.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public int? Status { get; set; }
 
                 /// <summary>
-                /// <para>The task status description.</para>
+                /// <para>The description of the task status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Not started</para>
@@ -235,8 +235,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: successful</description></item>
-        /// <item><description><b>false</b>: failed</description></item>
+        /// <item><description><b>true</b>: successful.</description></item>
+        /// <item><description><b>false</b>: failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

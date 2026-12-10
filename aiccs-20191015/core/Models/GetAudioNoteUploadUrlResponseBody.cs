@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class GetAudioNoteUploadUrlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed reason why access is denied.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>The authorization licensing key.</para>
+            /// <para>The authorization key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>text</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string SecurityToken { get; set; }
 
             /// <summary>
-            /// <para>The signature of the temporary upload credential, used to verify legitimacy during upload.</para>
+            /// <para>The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss sig text</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

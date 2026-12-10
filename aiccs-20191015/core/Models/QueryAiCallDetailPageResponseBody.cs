@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryAiCallDetailPageResponseBodyData Data { get; set; }
         public class QueryAiCallDetailPageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of task details.</para>
+            /// <para>The list of task detail data.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
@@ -144,11 +144,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public long? ConversationDuration { get; set; }
 
                 /// <summary>
-                /// <para>The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details:</para>
+                /// <para>The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:</para>
                 /// <pre><code class="language-json">[
                 ///     {
                 ///         &quot;content&quot;:&quot;Chat content&quot;,
-                ///         &quot;role&quot;:&quot;Role&quot;,//Valid values: user (user), assistant (robot)
+                ///         &quot;role&quot;:&quot;Role&quot;,// Valid values: user (user), assistant (bot)
                 ///     }
                 /// ]
                 /// </c></pre>
@@ -156,15 +156,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <b>Example:</b>
                 /// <para>[
                 ///     {
-                ///         &quot;content&quot;: &quot;Hello 111, age 222, gender male. I am the official consultant for ** Motors. We have launched a new model, **. ** is now on the market with a starting price of ** 10,000 yuan. It sold * units in ** minutes. Would you like to learn more?&quot;,
+                ///         &quot;content&quot;: &quot;Hello 111, age 222, male. I am the official consultant for ** Automobile. We have launched a new model called **; ** is now on the market, starting at ** 10,000 CNY, and * units were sold in ** minutes. Would you like to learn more about it?&quot;,
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;<Customer interruption> Hey, who are you?&quot;,
+                ///         &quot;content&quot;: &quot;<Customer interrupts> Hey, who are you?&quot;,
                 ///         &quot;role&quot;: &quot;user&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;<Customer interruption> Say that again.&quot;,
+                ///         &quot;content&quot;: &quot;<Customer interrupts> Say that again.&quot;,
                 ///         &quot;role&quot;: &quot;user&quot;
                 ///     },
                 ///     {
@@ -180,15 +180,15 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;I am a sales service consultant at ** Motors headquarters.&quot;,
+                ///         &quot;content&quot;: &quot;I am the sales service consultant at ** Automobile headquarters.&quot;,
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;We recently launched a new car, **. I would like to know if you are interested in this model.&quot;,
+                ///         &quot;content&quot;: &quot;We recently launched a new car, **. Would you like to know if you are interested in this model?&quot;,
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;<Customer interruption> Hey, then who am I?&quot;,
+                ///         &quot;content&quot;: &quot;<Customer interrupts> Hey, then who am I?&quot;,
                 ///         &quot;role&quot;: &quot;user&quot;
                 ///     },
                 ///     {
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     },
                 ///     {
-                ///         &quot;content&quot;: &quot;Have a great day! Goodbye!&quot;,
+                ///         &quot;content&quot;: &quot;Have a nice day! Goodbye!&quot;,
                 ///         &quot;role&quot;: &quot;assistant&quot;
                 ///     }
                 /// ]</para>
@@ -230,7 +230,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string DetailId { get; set; }
 
                 /// <summary>
-                /// <para>The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.</para>
+                /// <para>The encryption method. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>0: No encryption.</description></item>
+                /// <item><description>1: MD5.</description></item>
+                /// <item><description>2: SHA256.</description></item>
+                /// <item><description>3: SM3.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -238,6 +244,26 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 [NameInMap("EncryptionType")]
                 [Validation(Required=false)]
                 public long? EncryptionType { get; set; }
+
+                /// <summary>
+                /// <para>The experiment group name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Control group</para>
+                /// </summary>
+                [NameInMap("ExperimentGroupName")]
+                [Validation(Required=false)]
+                public string ExperimentGroupName { get; set; }
+
+                /// <summary>
+                /// <para>The experiment name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AB test 1</para>
+                /// </summary>
+                [NameInMap("ExperimentName")]
+                [Validation(Required=false)]
+                public string ExperimentName { get; set; }
 
                 /// <summary>
                 /// <para>The reason for the call failure. This field is returned only when the call fails.</para>
@@ -288,7 +314,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string Options { get; set; }
 
                 /// <summary>
-                /// <para>The custom business transaction ID provided by the caller. You can use a unique ID to associate the business.</para>
+                /// <para>The business transaction ID reserved for external input. You can use a unique ID for business association.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>outId</para>
@@ -369,7 +395,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public long? PageNo { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -391,7 +417,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>The status message.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>

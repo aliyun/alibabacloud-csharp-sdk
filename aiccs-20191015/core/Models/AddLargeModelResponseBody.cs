@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class AddLargeModelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The reason for the authentication failure.</para>
+        /// <para>The cause of authentication failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API operation was called successfully. Valid values:</para>
+        /// <para>Indicates whether the API operation was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>

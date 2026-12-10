@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class QueryTicketsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Ticket ID.</para>
+        /// <para>The ticket ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>223468****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? CaseId { get; set; }
 
         /// <summary>
-        /// <para>Ticket status code.</para>
+        /// <para>The ticket status number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? CaseStatus { get; set; }
 
         /// <summary>
-        /// <para>Ticket type code (assigned by the system).</para>
+        /// <para>The ticket type number, which is automatically assigned by the system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1223</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? CaseType { get; set; }
 
         /// <summary>
-        /// <para>Channel ID.</para>
+        /// <para>The channel ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>02acfefd3fa14049826ac1a89e1xxxxx</para>
@@ -50,11 +50,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>Channel Type. Valid values:</para>
+        /// <para>The channel type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Not filled in</description></item>
-        /// <item><description><b>1</b>: Hotline</description></item>
-        /// <item><description><b>2</b>: Online</description></item>
+        /// <item><description><b>0</b>: unspecified</description></item>
+        /// <item><description><b>1</b>: hotline</description></item>
+        /// <item><description><b>2</b>: online</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? ChannelType { get; set; }
 
         /// <summary>
-        /// <para>Current page. Default Value: <b>1</b>.</para>
+        /// <para>The current page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Assignee ID.</para>
+        /// <para>The handler ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -85,17 +85,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? DealId { get; set; }
 
         /// <summary>
-        /// <para>Additional information.</para>
+        /// <para>The additional information.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</para>
         /// </summary>
         [NameInMap("Extra")]
         [Validation(Required=false)]
         public string ExtraShrink { get; set; }
 
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// <para>Log on to the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a> and view the instance ID in <b>Instance Management</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Page size. Default Value: <b>10</b>.</para>
+        /// <para>The number of entries per page. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Template ID.</para>
+        /// <para>The ticket template ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>29506</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? SrType { get; set; }
 
         /// <summary>
-        /// <para>Job status.</para>
+        /// <para>The task status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? TaskStatus { get; set; }
 
         /// <summary>
-        /// <para>Touch ID.</para>
+        /// <para>The touch ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15030609</para>

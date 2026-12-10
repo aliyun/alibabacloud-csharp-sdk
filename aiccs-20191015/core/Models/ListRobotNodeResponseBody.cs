@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class ListRobotNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>Request status code. A return value of OK indicates that the request succeeded.</para>
+        /// <para>The request status code. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>List of robot nodes.</para>
+        /// <para>The list of robot nodes.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListRobotNodeResponseBodyData> Data { get; set; }
         public class ListRobotNodeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Whether it is an output. Valid values:</para>
+            /// <para>Specifies whether to output. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Yes.</description></item>
             /// <item><description><b>0</b>: No.</description></item>
@@ -41,17 +41,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? IsOutput { get; set; }
 
             /// <summary>
-            /// <para>Model name.</para>
+            /// <para>The model name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>模型一</para>
+            /// <para>Model 1</para>
             /// </summary>
             [NameInMap("ModelName")]
             [Validation(Required=false)]
             public string ModelName { get; set; }
 
             /// <summary>
-            /// <para>Output ID.</para>
+            /// <para>The output ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12****</para>
@@ -61,20 +61,20 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string NodeIdentifier { get; set; }
 
             /// <summary>
-            /// <para>Node name.</para>
+            /// <para>The node name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>理财</para>
+            /// <para>Wealth management</para>
             /// </summary>
             [NameInMap("NodeName")]
             [Validation(Required=false)]
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>Flow name.</para>
+            /// <para>The process name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>开场白</para>
+            /// <para>Opening</para>
             /// </summary>
             [NameInMap("ProcessName")]
             [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>Description of the status code.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D9CB3933-9FE3-4870-BA8E-2BEE91B69D23</para>
@@ -103,9 +103,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Whether the API invocation succeeded. Valid values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 

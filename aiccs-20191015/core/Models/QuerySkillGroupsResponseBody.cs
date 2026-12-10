@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             /// <para>The description of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Automation skill group</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             /// <para>The display name of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Automation skill group</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("DisplayName")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             /// <para>The name of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Automation skill group</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("SkillGroupName")]
             [Validation(Required=false)]
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? OnePageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EE338D98-9BD3-4413-B165</para>

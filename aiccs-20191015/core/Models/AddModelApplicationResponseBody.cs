@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8C93B345-F702-5449-BA7E-7D110D4BF798</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API operation is successfully called.</para>
+        /// <para>Indicates whether the API operation was called successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

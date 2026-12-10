@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class QueryTouchListRequest : TeaModel {
         /// <summary>
-        /// <para>The list of session IDs to query exactly.</para>
+        /// <para>The list of session IDs for exact match.</para>
         /// </summary>
         [NameInMap("ChannelId")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public List<int?> ChannelType { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range for session end time. The value is a timestamp in milliseconds.</para>
+        /// <para>The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614600500000</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? CloseTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range for session end time. The value is a timestamp in milliseconds.</para>
+        /// <para>The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614600400000</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? CloseTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The current page number. The value must be greater than <b>0</b>. Default value: <b>1</b>.</para>
+        /// <para>The current page number. Valid values: any integer greater than <b>0</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public List<int?> EvaluationStatus { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range for session start time. The value is a timestamp in milliseconds.</para>
+        /// <para>The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614599400000</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? FirstTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range for session start time. The value is a timestamp in milliseconds.</para>
+        /// <para>The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614596400000</para>
@@ -95,8 +95,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? FirstTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-        /// You can obtain the instance ID from <b>Instance Management</b> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The AICCS instance ID. You can obtain the ID in the <b>Instances</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -121,7 +120,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public List<string> MemberName { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The value must be greater than <b>0</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries per page. Valid values: any integer greater than <b>0</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -131,35 +130,35 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of inbound skill group IDs.</para>
+        /// <para>The list of routing queue IDs.</para>
         /// </summary>
         [NameInMap("QueueId")]
         [Validation(Required=false)]
         public List<long?> QueueId { get; set; }
 
         /// <summary>
-        /// <para>The list of agent IDs to query.</para>
+        /// <para>The list of customer service representative IDs to query.</para>
         /// </summary>
         [NameInMap("ServicerId")]
         [Validation(Required=false)]
         public List<long?> ServicerId { get; set; }
 
         /// <summary>
-        /// <para>The list of agent names to query.</para>
+        /// <para>The list of customer service representative names to query.</para>
         /// </summary>
         [NameInMap("ServicerName")]
         [Validation(Required=false)]
         public List<string> ServicerName { get; set; }
 
         /// <summary>
-        /// <para>The list of contact IDs to query exactly.</para>
+        /// <para>The list of touch IDs for exact match.</para>
         /// </summary>
         [NameInMap("TouchId")]
         [Validation(Required=false)]
         public List<long?> TouchId { get; set; }
 
         /// <summary>
-        /// <para>The contact type.</para>
+        /// <para>The touch type.</para>
         /// </summary>
         [NameInMap("TouchType")]
         [Validation(Required=false)]

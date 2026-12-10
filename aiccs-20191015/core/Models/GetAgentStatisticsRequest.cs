@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The AICCS instance ID.
-        /// You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// You can obtain the ID in the <b>Instances</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -106,8 +106,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The time dimension type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>minute</b>: minutes</description></item>
-        /// <item><description><b>hour</b>: hours</description></item>
+        /// <item><description><b>minute</b>: Minute.</description></item>
+        /// <item><description><b>hour</b>: Hour.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

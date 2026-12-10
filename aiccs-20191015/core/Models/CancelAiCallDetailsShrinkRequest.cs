@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class CancelAiCallDetailsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The batch ID. This is the batch ID returned when callee data is imported. You can view the batch ID on the <b>Call task management</b> &gt; <b>Details</b> &gt; <b>Execution records</b> page, or use the batch ID returned when you call the <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operation to import callee data. If the DetailIdList parameter is specified, this parameter is invalid.</para>
+        /// <para>The batch ID. This is the batch ID returned when callee data is imported. You can view the batch ID on the <b>Voice Call Task Management</b> &gt; <b>Details</b> &gt; <b>Execution Records</b> page, or obtain the import batch ID returned when you call the <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operation to import callee data. If DetailIdList is specified, this parameter is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4253331213*****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The list of phone numbers. To use this parameter, you must specify the BatchId parameter. Otherwise, this parameter is considered invalid.</para>
+        /// <para>The list of phone numbers. To use this parameter, you must specify BatchId. Otherwise, this parameter is considered invalid.</para>
         /// </summary>
         [NameInMap("PhoneNumbers")]
         [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The task ID. You can view the task ID on the <b>Call task management</b> page or obtain the task ID by calling the <a href="https://help.aliyun.com/document_detail/2926799.html">QueryAiCallTaskPage</a> operation.</para>
+        /// <para>The task ID. You can view the task ID on the <b>Voice Call Task Management</b> page or obtain it by calling the <a href="https://help.aliyun.com/document_detail/2926799.html">QueryAiCallTaskPage</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class UpdateAiCallTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The allowed call days.</para>
+        /// <para>The allowed calling days.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("CallDay")]
@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The validity period type for outbound calls. Valid values:</para>
-        /// <para>0: long-term validity</para>
-        /// <para>1: valid for a specified period after import</para>
-        /// <para>2: valid until a specified time</para>
+        /// <para>0: Long-term validity.</para>
+        /// <para>1: Valid for a specified period after import.</para>
+        /// <para>2: Valid until a specified time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? CallExpireType { get; set; }
 
         /// <summary>
-        /// <para>The retry interval. Unit: minutes. The maximum value is 120.</para>
+        /// <para>The retry interval. Unit: minutes. The value cannot exceed 120.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CallRetryReasonShrink { get; set; }
 
         /// <summary>
-        /// <para>The number of retries. The maximum value is 3.</para>
+        /// <para>The maximum number of retries. The value cannot exceed 3.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? CallRetryTimes { get; set; }
 
         /// <summary>
-        /// <para>The allowed call time.</para>
+        /// <para>The allowed calling periods.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("CallTime")]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CallTimeShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of allowed call time periods. Each element is represented as a JSON string that contains startTime and endTime.</para>
+        /// <para>The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.</para>
         /// </summary>
         [NameInMap("CallableTime")]
         [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string LineEncoding { get; set; }
 
         /// <summary>
-        /// <para>The number of the customer-provided line.</para>
+        /// <para>The phone number of the customer-provided line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>152****3120</para>
@@ -113,11 +113,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string LinePhoneNum { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable retry. Valid values:</para>
+        /// <para>Specifies whether to enable retries. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: enabled.</para>
+        /// <item><description><para>true: Enables retries.</para>
         /// </description></item>
-        /// <item><description><para>false (default): disabled.</para>
+        /// <item><description><para>false: Disables retries. This is the default value.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -134,8 +134,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The number type. This parameter is used when the creation source is engine creation. Valid values:</para>
-        /// <para>0: Alibaba Cloud number</para>
-        /// <para>1: customer-provided line</para>
+        /// <para>0: Alibaba Cloud number.</para>
+        /// <para>1: Customer-provided line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -154,11 +154,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The creation source. Valid values:</para>
-        /// <para>0: created by an agent</para>
-        /// <para>1: created by an engine</para>
+        /// <para>0: Created by an agent.</para>
+        /// <para>1: Created by an engine.</para>
+        /// <para>This parameter cannot be modified and does not need to be specified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Cannot be modified. Leave this parameter empty</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("Source")]
         [Validation(Required=false)]
@@ -167,9 +168,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The start mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>IMMEDIATE: immediate start.</para>
+        /// <item><description><para>IMMEDIATE: Starts the task immediately.</para>
         /// </description></item>
-        /// <item><description><para>SCHEDULE: scheduled start.</para>
+        /// <item><description><para>SCHEDULE: Starts the task at a scheduled time.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -182,7 +183,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string StartType { get; set; }
 
         /// <summary>
-        /// <para>The task concurrency. The maximum value is 500.</para>
+        /// <para>The task concurrency. The value cannot exceed 500.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -208,7 +209,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestTask</para>
+        /// <para>Test task</para>
         /// </summary>
         [NameInMap("TaskName")]
         [Validation(Required=false)]

@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? ConcurrentRate { get; set; }
 
         /// <summary>
-        /// <para>The task description. The description can be up to 100 characters in length.</para>
+        /// <para>The task description. The description must be 0 to 100 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>PropertySales</para>
+        /// <para>Real estate sales</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The task execution time. Use a JSON object to configure time periods by day of the week. The start and end values must be in the HH:mm format. The end time must be later than the start time.</para>
+        /// <para>The task execution time. Use a JSON object to configure time periods by day of the week. The start and end times must be in the HH:mm format. The end time must be later than the start time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ExecutionTime { get; set; }
 
         /// <summary>
-        /// <para>The fixed call ratio for predictive outbound calls. Valid values: <b>≥ 1</b>.</para>
+        /// <para>The fixed outbound call ratio for predictive outbound calls. Valid values: <b>≥1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public float? ForecastCallRate { get; set; }
 
         /// <summary>
-        /// <para>The skill group ID for predictive outbound calls, or the IVR ID for automatic outbound calls.</para>
+        /// <para>The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? HandlerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-        /// You can obtain the instance ID from <b>Instance Management</b> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The AICCS instance ID.
+        /// You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SampleOutboundCall</para>
+        /// <para>xxxx outbound call</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -87,8 +87,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The called number deduplication policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Deduplicate within the task.</description></item>
-        /// <item><description><b>1</b>: Do not deduplicate within the task.</description></item>
+        /// <item><description><b>0</b>: Deduplicates called numbers within the task.</description></item>
+        /// <item><description><b>1</b>: Does not deduplicate called numbers within the task.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? NumRepeated { get; set; }
 
         /// <summary>
-        /// <para>The outbound caller numbers.</para>
+        /// <para>The outbound caller number.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("OutboundNums")]
@@ -108,9 +108,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public List<string> OutboundNums { get; set; }
 
         /// <summary>
-        /// <para>The failed recall policy.</para>
+        /// <para>The recall policy for failed calls.</para>
         /// <remarks>
-        /// <para>If this parameter is left empty, the system does not recall when an outbound call fails.</para>
+        /// <para>If this parameter is left empty, no recall is initiated when an outbound call fails.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RecallRule")]
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public UpdateAiOutboundTaskRequestRecallRule RecallRule { get; set; }
         public class UpdateAiOutboundTaskRequestRecallRule : TeaModel {
             /// <summary>
-            /// <para>The number of failed recall attempts. Valid values: <b>1 to 3</b>.</para>
+            /// <para>The number of recall attempts for failed calls. Valid values: <b>1</b> to <b>3</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The interval between failed recall attempts. Valid values: <b>1 to 60</b>. Unit: minutes.</para>
+            /// <para>The recall interval for failed calls. Valid values: <b>1</b> to <b>60</b>. Unit: minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The task ID.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/312260.html">CreateAiOutboundTask</a> operation and check the <b>Data</b> parameter in the response, or call the <a href="https://help.aliyun.com/document_detail/2718026.html">GetAiOutboundTaskList</a> operation and check the <b>TaskId</b> parameter in the response.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/312260.html">CreateAiOutboundTask</a> operation and view the <b>Data</b> response parameter, or call the <a href="https://help.aliyun.com/document_detail/2718026.html">GetAiOutboundTaskList</a> operation and view the <b>TaskId</b> response parameter to obtain the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class ListSkillGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>Status code. A value of &quot;Success&quot; indicates that the request succeeded.</para>
+        /// <para>The status code. A value of Success indicates that the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Skill group information.</para>
+        /// <para>The skill group information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListSkillGroupResponseBodyData> Data { get; set; }
         public class ListSkillGroupResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Channel type of the skill group.</para>
+            /// <para>The channel type of the skill group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -37,37 +37,37 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? ChannelType { get; set; }
 
             /// <summary>
-            /// <para>Skill group description.</para>
+            /// <para>The description of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>自动化技能组</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Display name of the skill group.</para>
+            /// <para>The display name of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>自动化技能组</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("DisplayName")]
             [Validation(Required=false)]
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Name of the skill group.</para>
+            /// <para>The name of the skill group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>自动化技能组</para>
+            /// <para>Automated skill group</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Skill group ID.</para>
+            /// <para>The ID of the skill group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>Description of the status code.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EE338D98-9BD3-4413-B165</para>
@@ -99,9 +99,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call succeeded. Valid values:</para>
+        /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 

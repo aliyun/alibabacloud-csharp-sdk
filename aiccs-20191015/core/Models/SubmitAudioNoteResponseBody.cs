@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the audio note task returned after a successful submission, which is the CallId in the subsequent asynchronous audio note result callback.</para>
+        /// <para>The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000000000000001_100000000000000002</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API operation was successful.</para>
+        /// <para>Indicates whether the API call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

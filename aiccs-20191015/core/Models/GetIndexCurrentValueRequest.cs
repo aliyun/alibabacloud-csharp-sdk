@@ -11,12 +11,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
     public class GetIndexCurrentValueRequest : TeaModel {
         /// <summary>
         /// <para>The list of department IDs. Separate multiple IDs with commas (,).</para>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation and check the <b>DepartmentId</b> parameter in the response to obtain the department ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation to view the <b>DepartmentId</b> response parameter, which is the department ID.</para>
         /// <remarks>
         /// <para>When this parameter is not empty:</para>
         /// <list type="bullet">
-        /// <item><description>If GroupIds is not empty, the query is performed based on the skill group list corresponding to GroupIds.</description></item>
-        /// <item><description>If GroupIds is empty, the query is performed based on the department list corresponding to this parameter.</description></item>
+        /// <item><description>If GroupIds is not empty, the query prioritizes the skill group list corresponding to the GroupIds parameter.</description></item>
+        /// <item><description>If GroupIds is empty, the query prioritizes the department list corresponding to this parameter.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The list of skill group IDs. Separate multiple IDs with commas (,).</para>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2717970.html">QuerySkillGroups</a> operation and check the <b>SkillGroupId</b> parameter in the response to obtain the skill group ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2717970.html">QuerySkillGroups</a> operation to view the <b>SkillGroupId</b> response parameter, which is the skill group ID.</para>
         /// <remarks>
-        /// <para>When this parameter is not empty, the query is performed based on the skill group list corresponding to this parameter.</para>
+        /// <para>When this parameter is not empty, the query prioritizes the skill group list corresponding to this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string GroupIds { get; set; }
 
         /// <summary>
-        /// <para>The AICCS instance ID. You can obtain the instance ID from <b>Instance Management</b> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The ID of the AICCS instance.
+        /// You can obtain the ID in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a> by choosing <b>Instance management</b>.</para>
         /// <remarks>
         /// <para>The AICCS instance ID is required.</para>
         /// </remarks>

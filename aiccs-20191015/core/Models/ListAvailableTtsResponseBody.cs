@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class ListAvailableTtsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial. This field is returned only when RAM authentication fails.</para>
+        /// <para>The detailed information about access denial. This field is returned only when RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -46,8 +46,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             /// <summary>
             /// <para>The voice platform. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CosyVoice: personalized voice or system preset voice.</description></item>
-            /// <item><description>Volcano: Doubao voice.</description></item>
+            /// <item><description><para>CosyVoice: Personalized voice or system preset voice.</para>
+            /// </description></item>
+            /// <item><description><para>Volcano: Doubao voice.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -88,11 +90,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string TtsVoiceName { get; set; }
 
             /// <summary>
-            /// <para>The enumeration value of the TTS voice type. Valid values:</para>
+            /// <para>The TTS voice type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>SYSTEM</c>: system voice.</description></item>
-            /// <item><description><c>COSYCLONE</c>: cloned voice.</description></item>
-            /// <item><description><c>BL-CUSTOM</c>: custom premium cloned voice.</description></item>
+            /// <item><description><para><c>SYSTEM</c>: System voice.</para>
+            /// </description></item>
+            /// <item><description><para><c>COSYCLONE</c>: Cloned voice.</para>
+            /// </description></item>
+            /// <item><description><para><c>BL-CUSTOM</c>: Custom premium cloned voice.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,8 +132,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: successful.</description></item>
-        /// <item><description><b>false</b>: failed.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

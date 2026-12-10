@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class UpdateModelApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The code of the application.</para>
+        /// <para>The application code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>The name of the model application.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestApplication</para>
+        /// <para>Test application</para>
         /// </summary>
         [NameInMap("ApplicationName")]
         [Validation(Required=false)]
         public string ApplicationName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to hang up when an intelligent answering service is detected.</para>
+        /// <para>Specifies whether to hang up when an intelligent answering machine is detected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? CallAssistantHangup { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable call assistant recognition.</para>
+        /// <para>The call assistant recognition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? CallAssistantRecognize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable call-connected event push. This feature is disabled by default.</para>
+        /// <para>Specifies whether call connected event push is enabled. Default value: disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? CallConnectedTriggerModel { get; set; }
 
         /// <summary>
-        /// <para>The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.</para>
+        /// <para>The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string DtmfAllowedDigits { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic key value validation.</para>
+        /// <para>Specifies whether automatic validation of DTMF digits is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? DtmfAutoValidateEnable { get; set; }
 
         /// <summary>
-        /// <para>The number of DTMF key digits. Valid values: 1 to 12.</para>
+        /// <para>The number of DTMF digits. Valid values: 1 to 12.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -111,11 +111,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? DtmfInputTimeout { get; set; }
 
         /// <summary>
-        /// <para>The action to take when the input is out of range. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>RETURN_MODEL</description></item>
-        /// <item><description>AUTO_RETRY</description></item>
-        /// </list>
+        /// <para>The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RETURN_MODEL</para>
@@ -125,7 +121,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string DtmfOutOfRangeAction { get; set; }
 
         /// <summary>
-        /// <para>The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.</para>
+        /// <para>The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -135,17 +131,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? DtmfRetryPlayTimes { get; set; }
 
         /// <summary>
-        /// <para>The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt &quot;Invalid input. Enter again.&quot; is used.</para>
+        /// <para>The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt &quot;Invalid input. Please try again.&quot; is used.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sample text</para>
+        /// <para>Test text</para>
         /// </summary>
         [NameInMap("DtmfRetryPromptText")]
         [Validation(Required=false)]
         public string DtmfRetryPromptText { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of DTMF key sending attempts.</para>
+        /// <para>The maximum number of times DTMF keys can be sent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90</para>
@@ -155,7 +151,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? DtmfSendMaxCount { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for waiting for DTMF key sending.</para>
+        /// <para>The timeout period for waiting to send DTMF keys.</para>
         /// 
         /// <b>Example:</b>
         /// <para>58</para>
@@ -165,17 +161,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? DtmfSendWaitTimeout { get; set; }
 
         /// <summary>
-        /// <para>The name of the scenario.</para>
+        /// <para>The scenario name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestScenario</para>
+        /// <para>Test scenario</para>
         /// </summary>
         [NameInMap("DyvmsSceneName")]
         [Validation(Required=false)]
         public string DyvmsSceneName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable DTMF key collection. Default value: false.</para>
+        /// <para>Specifies whether DTMF key collection is enabled. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -185,7 +181,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? EnableDtmfReceive { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable DTMF key sending.</para>
+        /// <para>Specifies whether DTMF key sending is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -195,7 +191,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? EnableDtmfSend { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Morse code configuration. This feature is disabled by default.</para>
+        /// <para>Specifies whether to enable Morse code configuration. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -212,7 +208,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public UpdateModelApplicationRequestInterruptConfig InterruptConfig { get; set; }
         public class UpdateModelApplicationRequestInterruptConfig : TeaModel {
             /// <summary>
-            /// <para>The continuous interruption prevention configuration.</para>
+            /// <para>The configuration for the continuous barge-in prevention feature.</para>
             /// </summary>
             [NameInMap("AvoidInterruptDTO")]
             [Validation(Required=false)]
@@ -229,7 +225,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public long? InterruptNum { get; set; }
 
                 /// <summary>
-                /// <para>The interrupt protection duration.</para>
+                /// <para>The interruption protection duration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16.417547</para>
@@ -241,7 +237,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to enable the continuous interruption prevention feature.</para>
+            /// <para>Specifies whether the continuous barge-in prevention feature is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -251,7 +247,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? EnableAvoidInterrupt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the interrupt filler word configuration.</para>
+            /// <para>Specifies whether the configuration for interruption filler words is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -261,7 +257,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? EnableInterruptBackchannel { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to disable interruption during the entire opening statement.</para>
+            /// <para>Specifies whether to disable interruptions during the entire greeting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -271,7 +267,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? EnableStartwordEntireNotInterrupt { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the opening line no-interrupt configuration.</para>
+            /// <para>Specifies whether the non-interruption configuration for the greeting is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -281,7 +277,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? EnableStartwordNotInterrupt { get; set; }
 
             /// <summary>
-            /// <para>The opening line protection duration.</para>
+            /// <para>The protection duration for the greeting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.4699</para>
@@ -293,7 +289,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>The code of the model.</para>
+        /// <para>The model code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1231</para>
@@ -303,7 +299,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ModelCode { get; set; }
 
         /// <summary>
-        /// <para>The version of the model.</para>
+        /// <para>The model version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -313,7 +309,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ModelVersion { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the first mute event triggers the model.</para>
+        /// <para>Specifies whether the first mute event invokes the model.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -333,7 +329,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? MuteDuration { get; set; }
 
         /// <summary>
-        /// <para>The number of consecutive mute events before the system proactively hangs up.</para>
+        /// <para>The number of consecutive mute events that trigger an active hang-up.</para>
         /// 
         /// <b>Example:</b>
         /// <para>70</para>
@@ -357,7 +353,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ASR recognition pause duration.</para>
+        /// <para>The pause duration for automatic speech recognition (ASR).</para>
         /// 
         /// <b>Example:</b>
         /// <para>350</para>
@@ -370,14 +366,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>The prompt.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestPrompt</para>
+        /// <para>Test prompt</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>The ID of the qualification.</para>
+        /// <para>The qualification ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>61</para>
@@ -387,17 +383,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? QualificationId { get; set; }
 
         /// <summary>
-        /// <para>The name of the qualification.</para>
+        /// <para>The qualification name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestQualification</para>
+        /// <para>Test qualification</para>
         /// </summary>
         [NameInMap("QualificationName")]
         [Validation(Required=false)]
         public string QualificationName { get; set; }
 
         /// <summary>
-        /// <para>The URL of the recording audio file.</para>
+        /// <para>The URL of the recorded audio file.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://xxxxxxxxxxxxxxx.wav">https://xxxxxxxxxxxxxxx.wav</a></para>
@@ -425,7 +421,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? SessionTimeout { get; set; }
 
         /// <summary>
-        /// <para>The source. Fixed value: USER.</para>
+        /// <para>The source. Set the value to USER.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER</para>
@@ -435,17 +431,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The content of the speech script.</para>
+        /// <para>The speech content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestSpeechScript</para>
+        /// <para>Test speech</para>
         /// </summary>
         [NameInMap("SpeechContent")]
         [Validation(Required=false)]
         public string SpeechContent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the speech script.</para>
+        /// <para>The speech ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>
@@ -455,17 +451,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? SpeechId { get; set; }
 
         /// <summary>
-        /// <para>The opening statement.</para>
+        /// <para>The greeting.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Hello, this is a test opening statement</para>
+        /// <para>Hello, this is a test greeting</para>
         /// </summary>
         [NameInMap("StartWord")]
         [Validation(Required=false)]
         public string StartWord { get; set; }
 
         /// <summary>
-        /// <para>The type of the opening statement.</para>
+        /// <para>The greeting type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -482,7 +478,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public UpdateModelApplicationRequestTtsConfig TtsConfig { get; set; }
         public class UpdateModelApplicationRequestTtsConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable background sound.</para>
+            /// <para>Specifies whether to enable background audio.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -492,7 +488,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? BackgroundEnabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the background sound.</para>
+            /// <para>The background audio ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111</para>
@@ -502,12 +498,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public long? BackgroundSound { get; set; }
 
             /// <summary>
-            /// <para>The background sound volume (ID). Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>0: low.</description></item>
-            /// <item><description>1: medium.</description></item>
-            /// <item><description>2: high.</description></item>
-            /// </list>
+            /// <para>The background audio volume. Valid values: 0 (low), 1 (medium), and 2 (high).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -537,7 +528,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public bool? MixingEnabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the mixing template.</para>
+            /// <para>The audio mixing template ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111</para>
@@ -557,7 +548,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.</para>
+            /// <para>The voice speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -587,7 +578,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public long? TtsVolume { get; set; }
 
             /// <summary>
-            /// <para>The code of the voice.</para>
+            /// <para>The voice code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12123213123</para>
@@ -599,9 +590,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             /// <summary>
             /// <para>The voice type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SYSTEM: system voice.</description></item>
-            /// <item><description>COSYCLONE: cloned voice.</description></item>
-            /// <item><description>BL-CUSTOM: custom premium cloned voice.</description></item>
+            /// <item><description>SYSTEM: System voice.</description></item>
+            /// <item><description>COSYCLONE: Cloned voice.</description></item>
+            /// <item><description>BL-CUSTOM: Custom premium cloned voice.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -614,10 +605,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>The usage description.</para>
+        /// <para>The purpose.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestUsage</para>
+        /// <para>Test purpose</para>
         /// </summary>
         [NameInMap("UsageDesc")]
         [Validation(Required=false)]

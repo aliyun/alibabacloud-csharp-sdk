@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class AddInboundNumberShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The code of the large language model application.</para>
+        /// <para>The large language model application code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,11 +29,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string InboundNumbersShrink { get; set; }
 
         /// <summary>
-        /// <para>The line type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>1: Cloud communication resource.</description></item>
-        /// <item><description>2: Customer-provided line.</description></item>
-        /// </list>
+        /// <para>The line type. Valid values: 1: Cloud communication resource. 2: Customer-provided line.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

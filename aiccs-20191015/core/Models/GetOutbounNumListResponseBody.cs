@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class GetOutbounNumListResponseBody : TeaModel {
         /// <summary>
-        /// <para>Status code.</para>
+        /// <para>The status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,34 +20,34 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Information about the number list.</para>
+        /// <para>The information about the number list.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetOutbounNumListResponseBodyData Data { get; set; }
         public class GetOutbounNumListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Caller number information.</para>
+            /// <para>The information about the caller numbers.</para>
             /// </summary>
             [NameInMap("Num")]
             [Validation(Required=false)]
             public List<GetOutbounNumListResponseBodyDataNum> Num { get; set; }
             public class GetOutbounNumListResponseBodyDataNum : TeaModel {
                 /// <summary>
-                /// <para>Description of the caller number (geographic location information).</para>
+                /// <para>The description of the caller number, which indicates the location information.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>浙江省杭州市</para>
+                /// <para>Hangzhou, Zhejiang</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Caller number type. Valid values:  </para>
+                /// <para>The type of the caller number. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Number.  </description></item>
-                /// <item><description><b>2</b>: Number group.</description></item>
+                /// <item><description><b>1</b>: number.</description></item>
+                /// <item><description><b>2</b>: number group.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public int? Type { get; set; }
 
                 /// <summary>
-                /// <para>Caller number.</para>
+                /// <para>The caller number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>07512234****</para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             }
 
             /// <summary>
-            /// <para>Number group information.</para>
+            /// <para>The information about the number groups.</para>
             /// </summary>
             [NameInMap("NumGroup")]
             [Validation(Required=false)]
             public List<GetOutbounNumListResponseBodyDataNumGroup> NumGroup { get; set; }
             public class GetOutbounNumListResponseBodyDataNumGroup : TeaModel {
                 /// <summary>
-                /// <para>Number group description (number group name).</para>
+                /// <para>The description of the number group, which indicates the name of the number group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Jella</para>
@@ -87,10 +87,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Number group type. Valid values:  </para>
+                /// <para>The type of the number group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Number.  </description></item>
-                /// <item><description><b>2</b>: Number group.</description></item>
+                /// <item><description><b>1</b>: number.</description></item>
+                /// <item><description><b>2</b>: number group.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public int? Type { get; set; }
 
                 /// <summary>
-                /// <para>Number group ID.</para>
+                /// <para>The ID of the number group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7688****</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>HTTP status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Description of the status code.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EE338D98-9BD3-4413-B165</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call succeeded.</para>
+        /// <para>Indicates whether the API call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

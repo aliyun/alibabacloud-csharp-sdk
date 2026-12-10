@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data result.</para>
+        /// <para>The result data.</para>
         /// </summary>
         [NameInMap("ResultData")]
         [Validation(Required=false)]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string ChannelId { get; set; }
 
                 /// <summary>
-                /// <para>The touch channel.</para>
+                /// <para>The contact channel.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <para>The skill group name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test1</para>
+                /// <para>Test 1</para>
                 /// </summary>
                 [NameInMap("CommonQueueName")]
                 [Validation(Required=false)]
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public long? DepId { get; set; }
 
                 /// <summary>
-                /// <para>The extended fields.</para>
+                /// <para>The extended attributes.</para>
                 /// </summary>
                 [NameInMap("ExtAttrs")]
                 [Validation(Required=false)]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public string Ani { get; set; }
 
                     /// <summary>
-                    /// <para>The called number for both outbound and inbound calls.</para>
+                    /// <para>The called number for outbound and inbound calls.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>05712688****</para>
@@ -153,10 +153,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <summary>
                     /// <para>The satisfaction level. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>2</b>: 2-level satisfaction.</description></item>
-                    /// <item><description><b>3</b>: 3-level satisfaction.</description></item>
-                    /// <item><description><b>4</b>: 4-level satisfaction.</description></item>
-                    /// <item><description><b>5</b>: 5-level satisfaction.</description></item>
+                    /// <item><description><b>2</b>: Level 2 satisfaction.</description></item>
+                    /// <item><description><b>3</b>: Level 3 satisfaction.</description></item>
+                    /// <item><description><b>4</b>: Level 4 satisfaction.</description></item>
+                    /// <item><description><b>5</b>: Level 5 satisfaction.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public int? EvaluationScore { get; set; }
 
                     /// <summary>
-                    /// <para>The evaluation Solutions.</para>
+                    /// <para>The evaluation solutions.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public int? EvaluationStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The first response duration, in seconds.</para>
+                    /// <para>The first response duration in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -254,14 +254,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <para>The feedback.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxxx</para>
+                /// <para>Great service</para>
                 /// </summary>
                 [NameInMap("Feedback")]
                 [Validation(Required=false)]
                 public string Feedback { get; set; }
 
                 /// <summary>
-                /// <para>The session pickup time. The value is a timestamp in milliseconds.</para>
+                /// <para>The session answer time. The value is a timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1611209971000</para>
@@ -341,7 +341,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public long? QueueId { get; set; }
 
                 /// <summary>
-                /// <para>The agent ID.</para>
+                /// <para>The customer service representative ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>67****</para>
@@ -351,7 +351,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public long? ServicerId { get; set; }
 
                 /// <summary>
-                /// <para>The agent name.</para>
+                /// <para>The customer service representative name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1390000****</para>
@@ -363,9 +363,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <summary>
                 /// <para>The touch status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Queued.</description></item>
+                /// <item><description><b>1</b>: Entered the queue.</description></item>
                 /// <item><description><b>2</b>: Agent connected.</description></item>
-                /// <item><description><b>3</b>: In call.</description></item>
+                /// <item><description><b>3</b>: In progress.</description></item>
                 /// <item><description><b>4</b>: Ended.</description></item>
                 /// </list>
                 /// 
@@ -387,7 +387,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string SwitchUser { get; set; }
 
                 /// <summary>
-                /// <para>The session receiver.</para>
+                /// <para>The session recipient.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>67****</para>
@@ -400,12 +400,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <para>The session end reason. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Unknown.</description></item>
-                /// <item><description><b>1</b>: Touch unsuccessful.</description></item>
-                /// <item><description><b>2</b>: Customer terminated.</description></item>
-                /// <item><description><b>3</b>: Agent terminated.</description></item>
+                /// <item><description><b>1</b>: Touch failed.</description></item>
+                /// <item><description><b>2</b>: Terminated by customer.</description></item>
+                /// <item><description><b>3</b>: Terminated by agent.</description></item>
                 /// <item><description><b>4</b>: Call abnormally interrupted.</description></item>
-                /// <item><description><b>5</b>: Transfer terminated.</description></item>
-                /// <item><description><b>6</b>: System terminated.</description></item>
+                /// <item><description><b>5</b>: Terminated during transfer.</description></item>
+                /// <item><description><b>6</b>: Terminated by system.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -426,7 +426,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public int? TouchEndReason { get; set; }
 
                 /// <summary>
-                /// <para>The contact ID.</para>
+                /// <para>The touch ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1386****</para>
@@ -436,7 +436,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string TouchId { get; set; }
 
                 /// <summary>
-                /// <para>The session duration, in seconds.</para>
+                /// <para>The session duration in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>111</para>
@@ -448,8 +448,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <summary>
                 /// <para>The touch type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Active touch.</description></item>
-                /// <item><description><b>2</b>: Passive touch.</description></item>
+                /// <item><description><b>1</b>: Outbound touch.</description></item>
+                /// <item><description><b>2</b>: Inbound touch.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -536,8 +536,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Successful.</description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

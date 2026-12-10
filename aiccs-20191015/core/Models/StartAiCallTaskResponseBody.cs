@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class StartAiCallTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed reason why access is denied.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The status code. OK indicates that the request was successful.</para>
+        /// <para>The request status code. A value of OK indicates that the request succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,12 +30,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the task was successfully started. Valid values:</para>
+        /// <para>The start result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Success.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Failure.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,10 +44,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public bool? Data { get; set; }
 
         /// <summary>
-        /// <para>The status message.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>成功</para>
+        /// <para>Success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -68,10 +66,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Success.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Failure.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class QueryAiVoiceAgentDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The agent ID.</para>
+        /// <para>The ID of the agent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123123********</para>

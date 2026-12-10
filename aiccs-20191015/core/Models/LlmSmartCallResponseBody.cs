@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class LlmSmartCallResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique receipt ID of the call.</para>
+        /// <para>The unique receipt ID for the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>125165515<em><b>^11195613</b></em>*</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class GetHotlineAgentStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>Status code. A value of &quot;Success&quot; indicates that the request succeeded.</para>
+        /// <para>The status code. A value of Success indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,28 +20,28 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Agent status. Valid values:  </para>
+        /// <para>The agent status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Offline</b>  </description></item>
-        /// <item><description><b>Idle</b>  </description></item>
-        /// <item><description><b>Post-processing</b>  </description></item>
-        /// <item><description><b>In Call</b>  </description></item>
-        /// <item><description><b>Break - Rest</b>  </description></item>
-        /// <item><description><b>Break - Meal</b>  </description></item>
-        /// <item><description><b>Break - Meeting</b>  </description></item>
-        /// <item><description><b>Break - Training</b>  </description></item>
+        /// <item><description><b>Offline</b></description></item>
+        /// <item><description><b>Idle</b></description></item>
+        /// <item><description><b>Wrap-up</b></description></item>
+        /// <item><description><b>Talking</b></description></item>
+        /// <item><description><b>Break - Rest</b></description></item>
+        /// <item><description><b>Break - Meal</b></description></item>
+        /// <item><description><b>Break - Meeting</b></description></item>
+        /// <item><description><b>Break - Training</b></description></item>
         /// <item><description><b>Break - Coaching</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>通话中</para>
+        /// <para>Talking</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>HTTP status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Description of the status code.</para>
+        /// <para>The status code description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EE338D98-9BD3-4413-B165</para>
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call succeeded. Valid values:  </para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Succeeded.  </description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

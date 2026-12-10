@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The custom task ID defined by your business system, used to associate external business records for callbacks or troubleshooting.</para>
+        /// <para>The custom task ID defined by the caller. This ID is used to associate external business records during callbacks or troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>biz-001</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The storage path of the audio file in OSS. You must use the FilePath returned by the operation for obtaining the upload URL.</para>
+        /// <para>The storage path of the audio file in OSS. You must use the FilePath returned by the API operation for obtaining the upload URL.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

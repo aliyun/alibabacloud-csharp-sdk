@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class HangupOperateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of &quot;OK&quot; indicates that the request was successful.</para>
+        /// <para>The status code of the request. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The status message.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result of the operation. Valid values:</para>
+        /// <para>The return result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The hang-up was successful.</para>
+        /// <item><description><para><b>true</b>: The call is hung up successfully.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The hang-up operation failed.</para>
+        /// <item><description><para><b>false</b>: The call fails to be hung up.</para>
         /// </description></item>
         /// </list>
         /// 

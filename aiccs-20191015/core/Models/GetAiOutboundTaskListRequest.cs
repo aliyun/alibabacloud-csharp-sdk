@@ -41,7 +41,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The AICCS instance ID. You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The AICCS instance ID.
+        /// You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,12 +79,12 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: not started</description></item>
-        /// <item><description><b>1</b>: in progress</description></item>
-        /// <item><description><b>2</b>: paused by the system</description></item>
-        /// <item><description><b>3</b>: paused manually</description></item>
-        /// <item><description><b>4</b>: completed</description></item>
-        /// <item><description><b>5</b>: terminated</description></item>
+        /// <item><description><b>0</b>: not started.</description></item>
+        /// <item><description><b>1</b>: in progress.</description></item>
+        /// <item><description><b>2</b>: paused by the system.</description></item>
+        /// <item><description><b>3</b>: paused manually.</description></item>
+        /// <item><description><b>4</b>: completed.</description></item>
+        /// <item><description><b>5</b>: terminated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,8 +97,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>2</b>: predictive outbound call</description></item>
-        /// <item><description><b>3</b>: automatic outbound call</description></item>
+        /// <item><description><b>2</b>: predictive outbound call.</description></item>
+        /// <item><description><b>3</b>: automatic outbound call.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The satisfaction level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>2</b>: Level 2 (Satisfied, Dissatisfied).</description></item>
-        /// <item><description><b>3</b>: Level 3 (Satisfied, Neutral, Dissatisfied).</description></item>
-        /// <item><description><b>4</b>: Level 4 (Very satisfied, Satisfied, Neutral, Dissatisfied).</description></item>
-        /// <item><description><b>5</b>: Level 5 (Very satisfied, Satisfied, Neutral, Dissatisfied, Very dissatisfied).</description></item>
+        /// <item><description><b>2</b>: Level 2 (Satisfied, Unsatisfied).</description></item>
+        /// <item><description><b>3</b>: Level 3 (Satisfied, Neutral, Unsatisfied).</description></item>
+        /// <item><description><b>4</b>: Level 4 (Very satisfied, Satisfied, Neutral, Unsatisfied).</description></item>
+        /// <item><description><b>5</b>: Level 5 (Very satisfied, Satisfied, Neutral, Unsatisfied, Very dissatisfied).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? InboundFlowId { get; set; }
 
         /// <summary>
-        /// <para>The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.</para>
+        /// <para>The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

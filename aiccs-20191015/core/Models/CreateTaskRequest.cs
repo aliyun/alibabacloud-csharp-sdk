@@ -10,31 +10,31 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class CreateTaskRequest : TeaModel {
         /// <summary>
-        /// <para>Call string (callee information and parameter list). Valid values:</para>
+        /// <para>The call string, which includes the callee information and parameter list. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>LIST</b>: <c>05715678****,05715679****</c></description></item>
-        /// <item><description><b>JSON</b>: <c>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</c>. In this example, ParamNames represents the List of Parameter Names; Params represents the List of parameter values.</description></item>
+        /// <item><description><b>JSON</b>: <c>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</c>. ParamNames represents the list of parameter names, and Params represents the list of parameter values.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The order of the Parameter Name List and the parameter value List must correspond.</description></item>
+        /// <item><description>The order of the parameter name list and the parameter value list must match.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A maximum of 1 000 callee numbers is allowed.</description></item>
+        /// <item><description>A maximum of 1,000 callee numbers are supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;张三&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;李四&quot;,&quot;21&quot;]}]}</para>
+        /// <para>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</para>
         /// </summary>
         [NameInMap("CallString")]
         [Validation(Required=false)]
         public string CallString { get; set; }
 
         /// <summary>
-        /// <para>Call string type. Valid values:  </para>
+        /// <para>The type of the call string. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>LIST</b>  </description></item>
+        /// <item><description><b>LIST</b></description></item>
         /// <item><description><b>JSON</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CallStringType { get; set; }
 
         /// <summary>
-        /// <para>Outbound caller number.</para>
+        /// <para>The caller ID for outbound calls.</para>
         /// <remarks>
-        /// <para>The number must be a purchased number. Separate multiple numbers with commas (,).</para>
+        /// <para>The number must be purchased. Separate multiple numbers with commas (,).</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Retry Count.</para>
+        /// <para>The number of redial attempts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -83,10 +83,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? RetryCount { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable automatic retry. Valid values:</para>
+        /// <para>Specifies whether to automatically redial. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Retry.</description></item>
-        /// <item><description><b>0</b>: No retry.</description></item>
+        /// <item><description><b>1</b>: Redial.</description></item>
+        /// <item><description><b>0</b>: Do not redial.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? RetryFlag { get; set; }
 
         /// <summary>
-        /// <para>Retry interval. Unit: minute. Must be greater than 1.</para>
+        /// <para>The redial interval. Unit: minutes. The value must be greater than 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -107,14 +107,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? RetryInterval { get; set; }
 
         /// <summary>
-        /// <para>Call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:  </para>
+        /// <para>The call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>200010</b>: Power off  </description></item>
-        /// <item><description><b>200011</b>: Service suspended  </description></item>
-        /// <item><description><b>200002</b>: Busy  </description></item>
-        /// <item><description><b>200012</b>: Call failed  </description></item>
-        /// <item><description><b>200005</b>: Unable to connect  </description></item>
-        /// <item><description><b>200003</b>: No acknowledgement</description></item>
+        /// <item><description><b>200010</b>: Power off.</description></item>
+        /// <item><description><b>200011</b>: Service suspended.</description></item>
+        /// <item><description><b>200002</b>: Busy.</description></item>
+        /// <item><description><b>200012</b>: Call failure.</description></item>
+        /// <item><description><b>200005</b>: Unreachable.</description></item>
+        /// <item><description><b>200003</b>: No answer.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RetryStatusCode { get; set; }
 
         /// <summary>
-        /// <para>ID of the specified robot (script ID), indicating which robot script to use for initiating calls.  </para>
+        /// <para>The ID of the chatbot (script ID). This parameter specifies the chatbot script used to initiate the call.</para>
         /// <para>You can obtain the script ID on the <a href="https://aiccs.console.aliyun.com/patter/list">Script Management</a> page in the console.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RobotId { get; set; }
 
         /// <summary>
-        /// <para>Concurrency (number of agents).</para>
+        /// <para>The number of concurrent calls (number of agents).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -148,21 +148,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string SeatCount { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to start immediately.  </para>
+        /// <para>Specifies whether to start the task immediately. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.  </description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>是</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("StartNow")]
         [Validation(Required=false)]
         public bool? StartNow { get; set; }
 
         /// <summary>
-        /// <para>Task Name. Supports Chinese and English characters. Length: 0 to 30 characters.</para>
+        /// <para>The task name. The name supports Chinese and English characters and must be 0 to 30 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>Work day. Valid values:</para>
+        /// <para>The working days. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Monday.</description></item>
         /// <item><description><b>2</b>: Tuesday.</description></item>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string WorkDay { get; set; }
 
         /// <summary>
-        /// <para>List of working hours (accurate to the minute).</para>
+        /// <para>The list of working hours, accurate to the minute.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

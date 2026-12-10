@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The user dialog content.</para>
+        /// <para>The user conversation content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hello</para>

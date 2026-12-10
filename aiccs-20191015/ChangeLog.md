@@ -1,3 +1,10 @@
+2026-12-10 Version: 5.4.6
+- Update API QueryAiCallDetailPage: add response parameters Body.Data.List.$.ExperimentGroupName.
+- Update API QueryAiCallDetailPage: add response parameters Body.Data.List.$.ExperimentName.
+- Update API QueryAiVoiceAgentDetail: add response parameters Body.Data.AiVoiceAgentCallConfig.HangupConfig.
+- Update API QueryAiVoiceAgentDetailNew: add response parameters Body.Data.AgentCallConfig.HangupConfig.
+
+
 2026-11-27 Version: 5.4.5
 - Generated csharp 2019-10-15 for aiccs.
 

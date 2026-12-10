@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>The call result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>CALL_FORWARDING: Call forwarded.</description></item>
-        /// <item><description>INCOMING_CALL_BARRED: Incoming calls barred.</description></item>
+        /// <item><description>INCOMING_CALL_BARRED: Incoming call barred.</description></item>
         /// <item><description>CALL_REJECTED: Call rejected.</description></item>
         /// <item><description>ANSWERED: Answered.</description></item>
         /// <item><description>USER_BUSY: User busy.</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <item><description>NO_USER_RESPONSE: Out of service area.</description></item>
         /// <item><description>OPERATOR_BLOCK: Blocked by operator.</description></item>
         /// <item><description>OTHERS: Other statuses.</description></item>
-        /// <item><description>SUSPEND: Suspended.</description></item>
+        /// <item><description>SUSPEND: Service suspended.</description></item>
         /// <item><description>CANCEL: Canceled by caller.</description></item>
         /// <item><description>INVALID_NUMBER: Invalid number.</description></item>
         /// <item><description>UNAVAILABLE: Temporarily unavailable.</description></item>
@@ -64,7 +64,13 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public List<long?> DetailIds { get; set; }
 
         /// <summary>
-        /// <para>The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.</para>
+        /// <para>The encryption method. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: No encryption.</description></item>
+        /// <item><description>1: MD5.</description></item>
+        /// <item><description>2: SHA256.</description></item>
+        /// <item><description>3: SM3.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +80,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? EncryptionType { get; set; }
 
         /// <summary>
-        /// <para>The end call time. The value is a timestamp in milliseconds.</para>
+        /// <para>The end time of the call. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1748948749000</para>
@@ -84,7 +90,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? EndCallingTime { get; set; }
 
         /// <summary>
-        /// <para>The end import time. The value is a timestamp in milliseconds.</para>
+        /// <para>The end time of the import. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1748948749000</para>
@@ -124,7 +130,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? MinConversationDuration { get; set; }
 
         /// <summary>
-        /// <para>The custom ID provided by the caller. This ID is returned to the caller in the receipt message.</para>
+        /// <para>The ID reserved for the caller. This ID is returned to the caller in the receipt message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>94ba739b-c01a-ef91-335d-4be006c34899</para>
@@ -138,7 +144,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be greater than <b>0</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number. Valid values: greater than <b>0</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -166,7 +172,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start call time. The value is a timestamp in milliseconds.</para>
+        /// <para>The start time of the call. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1748948749000</para>
@@ -176,7 +182,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? StartCallingTime { get; set; }
 
         /// <summary>
-        /// <para>The start import time. The value is a timestamp in milliseconds.</para>
+        /// <para>The start time of the import. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1748948749000</para>

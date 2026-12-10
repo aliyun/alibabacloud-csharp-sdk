@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? ConcurrentRate { get; set; }
 
         /// <summary>
-        /// <para>The task description. The description can be up to 100 characters in length.</para>
+        /// <para>The task description. The description must be 0 to 100 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>RealEstateSales</para>
+        /// <para>Real estate sales</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ExecutionTime { get; set; }
 
         /// <summary>
-        /// <para>The fixed call ratio for predictive outbound calls. Valid values: <b>≥ 1</b>.</para>
+        /// <para>The fixed outbound call ratio for predictive outbound calls. Valid values: <b>≥1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.5</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public float? ForecastCallRate { get; set; }
 
         /// <summary>
-        /// <para>The skill group ID (for predictive outbound calls) or IVR ID (for automatic outbound calls). You can obtain this information from the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The ID of the corresponding skill group (for predictive outbound calls) or the IVR ID (for automatic outbound calls). You can obtain the information in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -65,8 +65,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? HandlerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-        /// You can obtain the instance ID from <b>Instance Management</b> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
+        /// <para>The AICCS instance ID.
+        /// You can obtain the ID in the <b>Instance management</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestTask</para>
+        /// <para>Test task</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>The callee number deduplication policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: deduplicate within the task.</description></item>
-        /// <item><description><b>1</b>: no deduplication.</description></item>
+        /// <item><description><b>1</b>: do not deduplicate.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? NumRepeated { get; set; }
 
         /// <summary>
-        /// <para>The outbound caller numbers.</para>
+        /// <para>The caller numbers for outbound calls.</para>
         /// <remarks>
         /// <para>The numbers must be purchased numbers. Separate multiple numbers with commas (,).</para>
         /// </remarks>
@@ -114,9 +114,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string OutboundNumsShrink { get; set; }
 
         /// <summary>
-        /// <para>The failed call retry policy.</para>
+        /// <para>The recall policy for failed calls.</para>
         /// <remarks>
-        /// <para>If the value is empty, no retry is performed.</para>
+        /// <para>If this parameter is left empty, no recall is performed.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RecallRule")]

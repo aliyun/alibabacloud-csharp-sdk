@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The update result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The update succeeded.</para>
+        /// <item><description><para><b>true</b>: The update is successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The update failed.</para>
+        /// <item><description><para><b>false</b>: The update fails.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>The error message. This parameter is returned only when an exception occurs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Invalid parameter</para>
+        /// <para>The parameter is invalid</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -68,8 +68,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call succeeded.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

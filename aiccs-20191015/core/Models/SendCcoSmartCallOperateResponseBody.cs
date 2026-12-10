@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <summary>
         /// <para>The result of the command execution.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The command execution succeeded.</description></item>
-        /// <item><description><b>false</b>: The command execution failed.</description></item>
+        /// <item><description><b>true</b>: The command is executed successfully.</description></item>
+        /// <item><description><b>false</b>: The command execution fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

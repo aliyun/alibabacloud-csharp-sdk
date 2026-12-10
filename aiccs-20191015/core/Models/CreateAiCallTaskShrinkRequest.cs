@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The application code. This parameter is used when the creation source is engine creation.</para>
+        /// <para>The application code. This parameter is used when the creation source is engine.</para>
         /// 
         /// <b>Example:</b>
         /// <para>025****C98</para>
@@ -59,11 +59,9 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 
         /// <summary>
         /// <para>The validity period type for outbound calls. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>0: Permanently valid.</description></item>
-        /// <item><description>1: Valid for a specified period after import.</description></item>
-        /// <item><description>2: Valid until a specified time.</description></item>
-        /// </list>
+        /// <para>0: Long-term valid.
+        /// 1: Valid for a period of time after import.
+        /// 2: Valid until a specified time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -139,7 +137,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <list type="bullet">
         /// <item><description><para>true: Yes.</para>
         /// </description></item>
-        /// <item><description><para>false (default): No.</para>
+        /// <item><description><para>false: No. Default value.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -155,7 +153,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number type. This parameter is used when the creation source is engine creation. Valid values:</para>
+        /// <para>The number type. This parameter is used when the creation source is engine. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>0: Alibaba Cloud number.</para>
         /// </description></item>
@@ -195,7 +193,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public long? Source { get; set; }
 
         /// <summary>
-        /// <para>The start method. Valid values:</para>
+        /// <para>The start mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>IMMEDIATE: Starts immediately.</para>
         /// </description></item>
@@ -226,14 +224,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test task</para>
+        /// <para>TestTask</para>
         /// </summary>
         [NameInMap("TaskName")]
         [Validation(Required=false)]
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the time specified by this parameter.</para>
+        /// <para>The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12313123133</para>

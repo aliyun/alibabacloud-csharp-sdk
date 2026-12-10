@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class GetQueueInformationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request status code. A return value of 200 indicates that the request succeeded.</para>
+        /// <para>The request status code. A value of 200 indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Data list.</para>
+        /// <para>The data list.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetQueueInformationResponseBodyData Data { get; set; }
         public class GetQueueInformationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Current page number.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? PageNum { get; set; }
 
             /// <summary>
-            /// <para>Page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The information is a JSON string of the List<Map> type.</para>
+            /// <para>The JSON string of the List<Map> type.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;tenant_id&quot;:&quot;905&quot;,&quot;tenant_name&quot;:&quot;非单元测试化BU&quot;,&quot;group_id&quot;:&quot;-1&quot;,&quot;group_name&quot;:&quot;-1&quot;,&quot;department_id&quot;:&quot;-1&quot;,&quot;department_name&quot;:&quot;-1&quot;,&quot;current_session_wait_cnt&quot;:0,&quot;current_session_service_cnt&quot;:0,&quot;date_id&quot;:&quot;20210327&quot;,&quot;maximum_queuing_time&quot;:-1}</para>
+            /// <para>{&quot;tenant_id&quot;:&quot;905&quot;,&quot;tenant_name&quot;:&quot;Non-Unit Testing BU&quot;,&quot;group_id&quot;:&quot;-1&quot;,&quot;group_name&quot;:&quot;-1&quot;,&quot;department_id&quot;:&quot;-1&quot;,&quot;department_name&quot;:&quot;-1&quot;,&quot;current_session_wait_cnt&quot;:0,&quot;current_session_service_cnt&quot;:0,&quot;date_id&quot;:&quot;20210327&quot;,&quot;maximum_queuing_time&quot;:-1}</para>
             /// </summary>
             [NameInMap("Rows")]
             [Validation(Required=false)]
             public string Rows { get; set; }
 
             /// <summary>
-            /// <para>Total number of records.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         }
 
         /// <summary>
-        /// <para>Description of the status code.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EE338D98-9BD3-4413-B165</para>
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API invocation succeeded. Valid values:</para>
+        /// <para>Indicates whether the operation was called successfully. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Succeeded.</description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

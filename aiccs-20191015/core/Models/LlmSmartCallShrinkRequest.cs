@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
 {
     public class LlmSmartCallShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The code of the large language model application. You can view the code on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page.</para>
+        /// <para>The application code of the large language model. You can view the code on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string ApplicationCode { get; set; }
 
         /// <summary>
-        /// <para>The custom business parameters. When you call this API operation, you can pass custom parameters to the large language model gateway. When the large language model gateway requests the customer model, this parameter is passed to the customer model.</para>
+        /// <para>The custom business parameters. When you call this API, you can pass custom parameters to the large language model gateway. When the large language model gateway requests the customer model, this parameter is passed to the customer model.</para>
         /// <list type="bullet">
         /// <item><description><para><a href="https://www.alibabacloud.com/help/en/model-studio/invoke-workflow-application/#6e644d5a7b3ia">Model Studio workflow application: Parameter passing</a>. Example: <c>biz_params = {&quot;city&quot;: &quot;Hangzhou&quot;}</c></para>
         /// </description></item>
@@ -31,9 +31,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>biz_params = {
-        ///   &quot;user_prompt_params&quot;: &quot;{&quot;city&quot;:&quot;Beijing&quot;}&quot;
-        /// }</para>
+        /// <para>{&quot;user_prompt_params&quot;:&quot;{&quot;city&quot;:&quot;Beijing&quot;}&quot;}</para>
         /// </summary>
         [NameInMap("BizParam")]
         [Validation(Required=false)]
@@ -51,10 +49,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CalledNumber { get; set; }
 
         /// <summary>
-        /// <para>The caller number. This parameter is required and supports only numbers in the Chinese mainland. Go to the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service to view the number.</para>
+        /// <para>The caller number. This parameter is required and supports only numbers in the Chinese mainland. Go to the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging to view the number.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you use a self-managed line, you must pass the number of the self-managed line.</description></item>
+        /// <item><description>If you use a self-owned line, you must pass the number of the self-owned line.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -66,10 +64,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CallerNumber { get; set; }
 
         /// <summary>
-        /// <para>The code of the self-managed line.</para>
+        /// <para>The code of the customer-owned line.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you need to use a self-managed line, contact operations to enable this feature. After the self-managed line is approved, the line code is returned. If no line code is returned, do not specify this parameter.</description></item>
+        /// <item><description>If you need to use a customer-owned line, contact operations to enable this feature. After the customer-owned line is approved, a line code is returned. If no code is returned, do not specify a value.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -81,7 +79,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string CustomerLineCode { get; set; }
 
         /// <summary>
-        /// <para>The extension number of the X number. The extension number cannot exceed 5 digits.</para>
+        /// <para>The extension number of the X number, which cannot exceed 5 digits.</para>
         /// <remarks>
         /// <para>Notice: This parameter is required only in AXN extension number mode. If no extension number exists, do not specify this parameter.</para>
         /// </remarks>
@@ -94,7 +92,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string Extension { get; set; }
 
         /// <summary>
-        /// <para>The ID reserved for the caller. This ID is returned to the caller in the receipt message. When the large language model gateway requests the customer model, this parameter is passed to the customer model. The length is 1 to 15 bytes.</para>
+        /// <para>The ID reserved for the caller. This ID is returned to the caller in the receipt message and passed to the customer model when the large language model gateway requests the customer model. The length ranges from 1 to 15 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>222356****</para>
@@ -104,7 +102,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string OutId { get; set; }
 
         /// <summary>
-        /// <para>The prompt variables. Go to the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and click Details to view the prompt variables of the large language model application that you created.</para>
+        /// <para>The prompt variables. Go to the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and click Details to view the prompt variables that you created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -132,11 +130,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? SessionTimeout { get; set; }
 
         /// <summary>
-        /// <para>The opening remark variables. Go to the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and click Details to view the opening remark variables of the large language model application that you created.</para>
+        /// <para>The greeting variables. Go to the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and click Details to view the greeting variables of the large language model that you created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///   &quot;name&quot;: &quot;Xiaoming&quot;,
+        ///   &quot;name&quot;: &quot;Xiao Ming&quot;,
         ///   &quot;address&quot;: &quot;Hangzhou, Zhejiang&quot;
         /// }</para>
         /// </summary>
@@ -149,7 +147,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>Valid values: -200 to 200. Default value: 0.</description></item>
-        /// <item><description>If you do not specify this parameter, the speech rate configured for the large language model application is used by default.</description></item>
+        /// <item><description>If you do not specify a value, the speech rate configured for the large language model application is used by default.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -161,11 +159,11 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public int? TtsSpeed { get; set; }
 
         /// <summary>
-        /// <para>The voice code for text-to-speech (TTS) playback.</para>
+        /// <para>The voice code for TTS playback.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the voice code configured for the large language model application is used by default.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/2926668.html">ListAvailableTts</a> API operation to query all voice codes.</description></item>
+        /// <item><description>If you do not specify a value, the voice code configured for the large language model application is used by default.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/2926668.html">ListAvailableTts</a> operation to query all voice codes.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -181,7 +179,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>Valid values: 0 to 100. Default value: 0.</description></item>
-        /// <item><description>If you do not specify this parameter, the volume configured for the large language model application is used by default.</description></item>
+        /// <item><description>If you do not specify a value, the volume configured for the large language model application is used by default.</description></item>
         /// </list>
         /// </remarks>
         /// 

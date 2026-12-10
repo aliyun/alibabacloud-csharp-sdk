@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public QueryAiVoiceAgentDetailResponseBodyData Data { get; set; }
         public class QueryAiVoiceAgentDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The agent ID.</para>
+            /// <para>The ID of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12311212******</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public bool? CallAssistantHangup { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the recognition of AI call assistants.</para>
+                    /// <para>Specifies whether to enable AI call assistant detection.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public bool? CallAssistantRecognize { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the first silence invokes the model.</para>
+                    /// <para>Specifies whether the first silence triggers the model.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public long? MuteDuration { get; set; }
 
                     /// <summary>
-                    /// <para>The number of consecutive silence events after which the call is actively disconnected.</para>
+                    /// <para>The number of consecutive silence events that trigger an automatic hang-up.</para>
                     /// <remarks>
                     /// <list type="bullet">
                     /// <item><description>Maximum value: 5.</description></item>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     public long? MuteHangupNum { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum call duration. The call is automatically disconnected after a timeout. Unit: seconds.</para>
+                    /// <para>The maximum call duration. The call is automatically hung up after the timeout. Unit: seconds.</para>
                     /// <remarks>
                     /// <list type="bullet">
                     /// <item><description>Maximum value: 3600.</description></item>
@@ -147,6 +147,62 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     [NameInMap("SessionTimeout")]
                     [Validation(Required=false)]
                     public long? SessionTimeout { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The hang-up configuration.</para>
+                /// </summary>
+                [NameInMap("HangupConfig")]
+                [Validation(Required=false)]
+                public QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig HangupConfig { get; set; }
+                public class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig : TeaModel {
+                    /// <summary>
+                    /// <para>Specifies whether the hang-up can be interrupted and canceled by the user.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
+                    /// </summary>
+                    [NameInMap("AllowInterrupt")]
+                    [Validation(Required=false)]
+                    public bool? AllowInterrupt { get; set; }
+
+                    /// <summary>
+                    /// <para>The editable business judgment rule snippet.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Hang up at an appropriate time</para>
+                    /// </summary>
+                    [NameInMap("CustomJudgePrompt")]
+                    [Validation(Required=false)]
+                    public string CustomJudgePrompt { get; set; }
+
+                    /// <summary>
+                    /// <para>The hang-up judgment mode.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>KEYWORD_ONLY (hangs up immediately upon a keyword match) / KEYWORD_WITH_MODEL (keyword match combined with hang-up model review)</para>
+                    /// </summary>
+                    [NameInMap("JudgeMode")]
+                    [Validation(Required=false)]
+                    public string JudgeMode { get; set; }
+
+                    /// <summary>
+                    /// <para>The hang-up keywords.</para>
+                    /// </summary>
+                    [NameInMap("Keywords")]
+                    [Validation(Required=false)]
+                    public List<string> Keywords { get; set; }
+
+                    /// <summary>
+                    /// <para>The evaluation timing of the hang-up model.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>IMMEDIATE / WAIT_USER_REPLY</para>
+                    /// </summary>
+                    [NameInMap("ModelJudgeTiming")]
+                    [Validation(Required=false)]
+                    public string ModelJudgeTiming { get; set; }
 
                 }
 
@@ -212,7 +268,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <remarks>
                     /// <list type="bullet">
                     /// <item><description>Valid values: -200 to 200. Default value: 0.</description></item>
-                    /// <item><description>If you do not specify a value, the voice speed configured in the large model application is used by default.</description></item>
+                    /// <item><description>If you do not specify a value, the voice speed configured for the large language model application is used by default.</description></item>
                     /// </list>
                     /// </remarks>
                     /// 
@@ -238,7 +294,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <remarks>
                     /// <list type="bullet">
                     /// <item><description>Valid values: 0 to 100. Default value: 0.</description></item>
-                    /// <item><description>If you do not specify a value, the volume configured in the large model application is used by default.</description></item>
+                    /// <item><description>If you do not specify a value, the volume configured for the large language model application is used by default.</description></item>
                     /// </list>
                     /// </remarks>
                     /// 
@@ -321,7 +377,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The child task description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>New user invitation: &quot;Hello, parent! I am Teacher Wang from *****. We currently have 100 trial spots for the ** course and would like to schedule a trial class for your child. When would be a convenient time for you?&quot;\</para>
+                    /// <para>New user invitation: &quot;Hello, parent! I am Teacher Wang from *****. We currently have 100 trial slots for the ** course. I would like to arrange a trial experience for your child. When would be convenient for you?&quot;</para>
                     /// </summary>
                     [NameInMap("ChildTaskDescription")]
                     [Validation(Required=false)]
@@ -380,14 +436,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string CustomExceptionFileName { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This field is deprecated and will be removed in a future release.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and will be removed in the future.</para>
                 /// </summary>
                 [NameInMap("CustomExceptionList")]
                 [Validation(Required=false)]
                 public List<QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigCustomExceptionList> CustomExceptionList { get; set; }
                 public class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigCustomExceptionList : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether it is output as an exception tag.</para>
+                    /// <para>Specifies whether to output as an exception tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -433,7 +489,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This field is deprecated and will be removed in a future release.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and will be removed in the future.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -479,7 +535,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public List<string> KnowledgeDocNameList { get; set; }
 
                 /// <summary>
-                /// <para>The list of original file names of the knowledge base documents.</para>
+                /// <para>The list of original file names for knowledge base documents.</para>
                 /// </summary>
                 [NameInMap("KnowledgeDocOriginalNameList")]
                 [Validation(Required=false)]
@@ -526,7 +582,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The main intent description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Call performance rating: A, B, C, D (A is the best)</para>
+                    /// <para>Call quality rating: A, B, C, D (A is the best)</para>
                     /// </summary>
                     [NameInMap("MainPurposeDescription")]
                     [Validation(Required=false)]
@@ -575,7 +631,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The main intent name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Call performance rating</para>
+                    /// <para>Call quality rating</para>
                     /// </summary>
                     [NameInMap("MainPurposeName")]
                     [Validation(Required=false)]
@@ -663,7 +719,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The tag name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Customer intent level</para>
+                    /// <para>Customer intent</para>
                     /// </summary>
                     [NameInMap("OutputTagName")]
                     [Validation(Required=false)]
@@ -702,21 +758,21 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The variable description.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>The vehicle series that the user is interested in</para>
+                    /// <para>The car series that the user is interested in</para>
                     /// </summary>
                     [NameInMap("PhoneTagDescription")]
                     [Validation(Required=false)]
                     public string PhoneTagDescription { get; set; }
 
                     /// <summary>
-                    /// <para>The list of enumeration values for the variable. This field is available only when the variable value type is ENUM.</para>
+                    /// <para>The list of enumerated values for the variable. This field is available only when the variable value type is ENUM.</para>
                     /// </summary>
                     [NameInMap("PhoneTagEnum")]
                     [Validation(Required=false)]
                     public List<QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum> PhoneTagEnum { get; set; }
                     public class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum : TeaModel {
                         /// <summary>
-                        /// <para>The description of the enumeration value.</para>
+                        /// <para>The description of the enumerated value.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>The customer completely refuses retention</para>
@@ -736,7 +792,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>The enumeration value.</para>
+                        /// <para>The enumerated value.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Completely unacceptable</para>
@@ -761,7 +817,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                     /// <para>The Chinese name of the variable.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Intended vehicle series</para>
+                    /// <para>Preferred car series</para>
                     /// </summary>
                     [NameInMap("PhoneTagName")]
                     [Validation(Required=false)]
@@ -800,7 +856,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 }
 
                 /// <summary>
-                /// <para>The opening speech.</para>
+                /// <para>The opening remark.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Hello, this is ******</para>
@@ -820,7 +876,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 public string RecordingFile { get; set; }
 
                 /// <summary>
-                /// <para>The opening speech type. Valid values: 0: Text. 1: Recording.</para>
+                /// <para>The opening remark type. Valid values: 0: Text. 1: Recording.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -833,7 +889,7 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
                 /// <para>The system role.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Course sales representative</para>
+                /// <para>Course sales</para>
                 /// </summary>
                 [NameInMap("SysRole")]
                 [Validation(Required=false)]
@@ -934,10 +990,10 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Success.</description></item>
-        /// <item><description><b>false</b>: Failure.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

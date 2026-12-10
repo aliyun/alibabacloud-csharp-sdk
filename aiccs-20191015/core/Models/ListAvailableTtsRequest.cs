@@ -32,11 +32,14 @@ namespace AlibabaCloud.SDK.Aiccs20191015.Models
         public string TtsVoiceCode { get; set; }
 
         /// <summary>
-        /// <para>The enumeration value of the TTS voice type. Valid values:</para>
+        /// <para>The TTS voice type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>SYSTEM</c>: system voice.</description></item>
-        /// <item><description><c>COSYCLONE</c>: cloned voice.</description></item>
-        /// <item><description><c>BL-CUSTOM</c>: custom premium cloned voice.</description></item>
+        /// <item><description><para><c>SYSTEM</c>: System voice.</para>
+        /// </description></item>
+        /// <item><description><para><c>COSYCLONE</c>: Cloned voice.</para>
+        /// </description></item>
+        /// <item><description><para><c>BL-CUSTOM</c>: Custom premium cloned voice.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
