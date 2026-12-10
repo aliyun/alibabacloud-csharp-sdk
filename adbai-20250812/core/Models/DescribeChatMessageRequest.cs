@@ -42,6 +42,11 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string SessionId { get; set; }
 
         /// <summary>
+        /// <para>The name of the diagnostic skill used to process the current conversation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>alibabacloud-analyticdb-mysql-copilot</para>
+        /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
         /// </summary>

@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "ADBAI";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("adbai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -200,7 +203,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the actual resource amount corresponding to the backend of the instance ontology count.</para>
+        /// <para>Used to view the actual resource volume corresponding to the backend of the instance device count.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -234,6 +237,14 @@ namespace AlibabaCloud.SDK.ADBAI20250812
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceCount))
             {
                 query["DeviceCount"] = request.DeviceCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableLakeCache))
+            {
+                query["EnableLakeCache"] = request.EnableLakeCache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LakeCacheCapacityTB))
+            {
+                query["LakeCacheCapacityTB"] = request.LakeCacheCapacityTB;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlatformName))
             {
@@ -281,7 +292,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the actual resource amount corresponding to the backend of the instance ontology count.</para>
+        /// <para>Used to view the actual resource volume corresponding to the backend of the instance device count.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -315,6 +326,14 @@ namespace AlibabaCloud.SDK.ADBAI20250812
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceCount))
             {
                 query["DeviceCount"] = request.DeviceCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableLakeCache))
+            {
+                query["EnableLakeCache"] = request.EnableLakeCache;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LakeCacheCapacityTB))
+            {
+                query["LakeCacheCapacityTB"] = request.LakeCacheCapacityTB;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlatformName))
             {
@@ -362,7 +381,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the actual resource amount corresponding to the backend of the instance ontology count.</para>
+        /// <para>Used to view the actual resource volume corresponding to the backend of the instance device count.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -385,7 +404,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the actual resource amount corresponding to the backend of the instance ontology count.</para>
+        /// <para>Used to view the actual resource volume corresponding to the backend of the instance device count.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -895,12 +914,12 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -950,12 +969,12 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1005,12 +1024,12 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1028,12 +1047,12 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an ADB multimodal knowledge base.</para>
+        /// <para>Deletes an AnalyticDB for MySQL multimodal knowledge base.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1379,7 +1398,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries embodied intelligence multimodal data platforms.</para>
+        /// <para>Queries the embodied AI multimodal data platform.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1457,7 +1476,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries embodied intelligence multimodal data platforms.</para>
+        /// <para>Queries the embodied AI multimodal data platform.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1535,7 +1554,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries embodied intelligence multimodal data platforms.</para>
+        /// <para>Queries the embodied AI multimodal data platform.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1553,7 +1572,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries embodied intelligence multimodal data platforms.</para>
+        /// <para>Queries the embodied AI multimodal data platform.</para>
         /// </summary>
         /// 
         /// <param name="request">

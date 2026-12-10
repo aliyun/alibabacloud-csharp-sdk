@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
 {
     public class DescribeEmbodiedAIPlatformsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.</para>
+        /// <para>For paging query parameters, use PageSize, PageNumber, and TotalCount.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.</para>
+        /// <para>For paging query parameters, use PageSize, PageNumber, and TotalCount.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9c3158c2e8acf616501bd5ee05******</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of embodied intelligence multimodal data platforms.</para>
+        /// <para>The list of embodied AI multimodal data platforms.</para>
         /// </summary>
         [NameInMap("Platforms")]
         [Validation(Required=false)]
@@ -60,21 +60,21 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
             /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-12-01 14:55:36</para>
+            /// <para>1793702212000</para>
             /// </summary>
             [NameInMap("CreateTime")]
             [Validation(Required=false)]
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The webserver configuration of the platform.</para>
+            /// <para>The web server configuration of the platform.</para>
             /// </summary>
             [NameInMap("EapConfig")]
             [Validation(Required=false)]
             public DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig EapConfig { get; set; }
             public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig : TeaModel {
                 /// <summary>
-                /// <para>The public network access address of the platform webserver.</para>
+                /// <para>The public network access address of the web server of the platform.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://amv-2z******-***-roboto.ads.example.com:80">http://amv-2z******-***-roboto.ads.example.com:80</a></para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string WebserverAddress { get; set; }
 
                 /// <summary>
-                /// <para>The webserver specification of the platform.</para>
+                /// <para>The specification of the web server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>large</para>
@@ -96,7 +96,17 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
             }
 
             /// <summary>
-            /// <para>The lake storage name.</para>
+            /// <para>The name of the bound LakeCache cluster.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>lc-xxx</para>
+            /// </summary>
+            [NameInMap("LakeCacheClusterName")]
+            [Validation(Required=false)]
+            public string LakeCacheClusterName { get; set; }
+
+            /// <summary>
+            /// <para>The name of the lake storage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>adb-lake-cn-beijing-5q1w******</para>
@@ -106,7 +116,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
             public string OssBucketName { get; set; }
 
             /// <summary>
-            /// <para>The platform name.</para>
+            /// <para>The name of the platform.</para>
             /// 
             /// <b>Example:</b>
             /// <para>platform1</para>
@@ -123,21 +133,21 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
             public DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig RayConfig { get; set; }
             public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig : TeaModel {
                 /// <summary>
-                /// <para>The Ray cluster type. Valid values:</para>
+                /// <para>The type of the Ray cluster. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>BASIC: basic type without high availability.</description></item>
-                /// <item><description>HIGH_AVAILABILITY: high-availability type.</description></item>
+                /// <item><description>BASIC: Basic type, not highly available.</description></item>
+                /// <item><description>HIGH_AVAILABILITY: High-availability type.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>BASIC</para>
+                /// <para>Basic</para>
                 /// </summary>
                 [NameInMap("Category")]
                 [Validation(Required=false)]
                 public string Category { get; set; }
 
                 /// <summary>
-                /// <para>The disk size of the head node.</para>
+                /// <para>The disk capacity of the head node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100G</para>
@@ -147,7 +157,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string HeadDiskCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications of the head node.</para>
+                /// <para>The head node specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>large</para>
@@ -167,7 +177,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string HeadSpecType { get; set; }
 
                 /// <summary>
-                /// <para>The Ray cluster address.</para>
+                /// <para>The address of the Ray cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://ray-cluster-address.example.com">http://ray-cluster-address.example.com</a></para>
@@ -177,7 +187,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string RayClusterAddress { get; set; }
 
                 /// <summary>
-                /// <para>The Ray Dashboard address.</para>
+                /// <para>The address of the Ray dashboard.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://ray-dashboard-address.example.com">http://ray-dashboard-address.example.com</a></para>
@@ -187,7 +197,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string RayDashboardAddress { get; set; }
 
                 /// <summary>
-                /// <para>The Ray Grafana address.</para>
+                /// <para>The address of Ray Grafana.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://ray-grafana-address.example.com">http://ray-grafana-address.example.com</a></para>
@@ -244,7 +254,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public int? MinWorkerQuantity { get; set; }
 
                     /// <summary>
-                    /// <para>The disk size of each worker.</para>
+                    /// <para>The disk capacity per worker.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100G</para>
@@ -254,7 +264,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public string WorkerDiskCapacity { get; set; }
 
                     /// <summary>
-                    /// <para>The worker resource model.</para>
+                    /// <para>The resource specification of the worker.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>large</para>
@@ -264,7 +274,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public string WorkerSpecName { get; set; }
 
                     /// <summary>
-                    /// <para>The Ray worker resource type.</para>
+                    /// <para>The resource type of the Ray worker.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CPU</para>
@@ -277,19 +287,33 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
 
             }
 
+            /// <summary>
+            /// <para>The development and training resource configuration.</para>
+            /// </summary>
             [NameInMap("RayTrainConfig")]
             [Validation(Required=false)]
             public DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig RayTrainConfig { get; set; }
             public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig : TeaModel {
+                /// <summary>
+                /// <para>The number of CPU ACUs.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("CpuAcu")]
                 [Validation(Required=false)]
                 public long? CpuAcu { get; set; }
 
+                /// <summary>
+                /// <para>The list of purchased GPU types.</para>
+                /// </summary>
                 [NameInMap("GpuSpecs")]
                 [Validation(Required=false)]
                 public List<DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs> GpuSpecs { get; set; }
                 public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs : TeaModel {
                     /// <summary>
+                    /// <para>The allocation unit.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>&quot;1&quot;</para>
                     /// </summary>
@@ -298,6 +322,8 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public string AllocateUnit { get; set; }
 
                     /// <summary>
+                    /// <para>The number of GPUs.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
                     /// </summary>
@@ -306,6 +332,8 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public long? Count { get; set; }
 
                     /// <summary>
+                    /// <para>The GPU model.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>ADB.MLTensor.2</para>
                     /// </summary>
@@ -315,15 +343,23 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
 
                 }
 
+                /// <summary>
+                /// <para>The development machine configuration.</para>
+                /// </summary>
                 [NameInMap("TerminalConfig")]
                 [Validation(Required=false)]
                 public DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig TerminalConfig { get; set; }
                 public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig : TeaModel {
+                    /// <summary>
+                    /// <para>The image repository configuration.</para>
+                    /// </summary>
                     [NameInMap("AcrConfig")]
                     [Validation(Required=false)]
                     public DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig AcrConfig { get; set; }
                     public class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig : TeaModel {
                         /// <summary>
+                        /// <para>The instance ID of the image repository.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>cri-***</para>
                         /// </summary>
@@ -331,11 +367,16 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                         [Validation(Required=false)]
                         public string InstanceId { get; set; }
 
+                        /// <summary>
+                        /// <para>The address of the image repository instance.</para>
+                        /// </summary>
                         [NameInMap("Namespaces")]
                         [Validation(Required=false)]
                         public List<string> Namespaces { get; set; }
 
                         /// <summary>
+                        /// <para>The namespace.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>example-vpc.example-region.cr.aliyuncs.com</para>
                         /// </summary>

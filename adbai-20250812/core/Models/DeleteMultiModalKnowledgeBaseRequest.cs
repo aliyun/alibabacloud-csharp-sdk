@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         [Validation(Required=false)]
         public string DBClusterId { get; set; }
 
+        /// <summary>
+        /// <para>The name of the AnalyticDB for MySQL multimodal knowledge base to delete.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>crxe_lk21uonr9wvc5r8z</para>
+        /// </summary>
         [NameInMap("MmkbName")]
         [Validation(Required=false)]
         public string MmkbName { get; set; }

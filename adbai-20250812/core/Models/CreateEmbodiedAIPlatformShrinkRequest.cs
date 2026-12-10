@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
 {
     public class CreateEmbodiedAIPlatformShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The instance cluster ID.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The device count.</para>
+        /// <para>The number of embodied devices.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -31,9 +31,29 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? DeviceCount { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable LakeCache acceleration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("EnableLakeCache")]
+        [Validation(Required=false)]
+        public bool? EnableLakeCache { get; set; }
+
+        /// <summary>
+        /// <para>The cluster capacity when LakeCache acceleration is enabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>8</para>
+        /// </summary>
+        [NameInMap("LakeCacheCapacityTB")]
+        [Validation(Required=false)]
+        public long? LakeCacheCapacityTB { get; set; }
+
+        /// <summary>
         /// <para>The name of the embodied intelligence multimodal data platform.</para>
         /// <remarks>
-        /// <para>The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.</para>
+        /// <para>It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

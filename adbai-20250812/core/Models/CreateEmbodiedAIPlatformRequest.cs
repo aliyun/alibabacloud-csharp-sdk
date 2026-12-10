@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
 {
     public class CreateEmbodiedAIPlatformRequest : TeaModel {
         /// <summary>
-        /// <para>The instance cluster ID.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The device count.</para>
+        /// <para>The number of embodied devices.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -31,9 +31,29 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? DeviceCount { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable LakeCache acceleration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("EnableLakeCache")]
+        [Validation(Required=false)]
+        public bool? EnableLakeCache { get; set; }
+
+        /// <summary>
+        /// <para>The cluster capacity when LakeCache acceleration is enabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>8</para>
+        /// </summary>
+        [NameInMap("LakeCacheCapacityTB")]
+        [Validation(Required=false)]
+        public long? LakeCacheCapacityTB { get; set; }
+
+        /// <summary>
         /// <para>The name of the embodied intelligence multimodal data platform.</para>
         /// <remarks>
-        /// <para>The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.</para>
+        /// <para>It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,11 +72,11 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public CreateEmbodiedAIPlatformRequestRayConfig RayConfig { get; set; }
         public class CreateEmbodiedAIPlatformRequestRayConfig : TeaModel {
             /// <summary>
-            /// <para>The Ray cluster type. Valid values:</para>
+            /// <para>The type of the Ray cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>BASIC: basic type, non-high-availability.</para>
+            /// <item><description><para>BASIC: Basic type, non-high-availability.</para>
             /// </description></item>
-            /// <item><description><para>HIGH_AVAILABILITY: high-availability type.</para>
+            /// <item><description><para>HIGH_AVAILABILITY: High-availability type.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -78,7 +98,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
             public string HeadSpec { get; set; }
 
             /// <summary>
-            /// <para>The list of Ray worker group configurations.</para>
+            /// <para>The list of Ray worker group configuration information.</para>
             /// </summary>
             [NameInMap("WorkerGroups")]
             [Validation(Required=false)]
@@ -95,7 +115,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string AllocateUnit { get; set; }
 
                 /// <summary>
-                /// <para>The worker group name.</para>
+                /// <para>The name of the worker group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -145,7 +165,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string WorkerSpecName { get; set; }
 
                 /// <summary>
-                /// <para>The worker node resource type.</para>
+                /// <para>The resource type of the worker node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CPU</para>
@@ -167,13 +187,16 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public class CreateEmbodiedAIPlatformRequestRayTrainConfig : TeaModel {
             /// <summary>
             /// <para>The number of CPU ACUs to purchase.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("CpuAcu")]
             [Validation(Required=false)]
             public long? CpuAcu { get; set; }
 
             /// <summary>
-            /// <para>The list of GPU model types to purchase.</para>
+            /// <para>The list of GPU models to purchase.</para>
             /// </summary>
             [NameInMap("GpuSpecs")]
             [Validation(Required=false)]
@@ -190,7 +213,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public string AllocateUnit { get; set; }
 
                 /// <summary>
-                /// <para>The number of GPU cards.</para>
+                /// <para>The number of GPUs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -226,7 +249,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                 public CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig AcrConfig { get; set; }
                 public class CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig : TeaModel {
                     /// <summary>
-                    /// <para>The image repository instance ID.</para>
+                    /// <para>The instance ID of the image repository.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cri-***</para>
@@ -236,14 +259,14 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The namespace list.</para>
+                    /// <para>The list of namespaces.</para>
                     /// </summary>
                     [NameInMap("Namespaces")]
                     [Validation(Required=false)]
                     public List<string> Namespaces { get; set; }
 
                     /// <summary>
-                    /// <para>The image repository instance address.</para>
+                    /// <para>The address of the image repository instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example-vpc.example-region.cr.aliyuncs.com</para>

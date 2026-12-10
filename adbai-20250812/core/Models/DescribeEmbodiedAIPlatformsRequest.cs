@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The end time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</para>
+        /// <para>The end time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Use PageSize and PageNumber for pagination.</para>
+        /// <para>For pagination, use the PageSize and PageNumber parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Use PageSize and PageNumber for pagination.</para>
+        /// <para>For pagination, use the PageSize and PageNumber parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>298a7d5473b128dfe0b5e8707e******</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Default value: 30.</para>
+        /// <para>The number of entries per page in a paging query. Default value: 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the embodied intelligence multimodal data platform.</para>
+        /// <para>The name of the embodied AI multimodal data platform.</para>
         /// 
         /// <b>Example:</b>
         /// <para>platform1</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.ADBAI20250812.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The start time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</para>
+        /// <para>The start time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
