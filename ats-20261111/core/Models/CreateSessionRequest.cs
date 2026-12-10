@@ -21,6 +21,26 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
         public string ClientToken { get; set; }
 
         /// <summary>
+        /// <para>会话的新任务使用的模型档位。省略时采用当前部署的默认档位。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>fast</para>
+        /// </summary>
+        [NameInMap("ModelTier")]
+        [Validation(Required=false)]
+        public string ModelTier { get; set; }
+
+        /// <summary>
+        /// <para>模型档位下的思考选项。省略时采用该档默认值，可用组合由当前部署决定。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>high</para>
+        /// </summary>
+        [NameInMap("ThinkingOption")]
+        [Validation(Required=false)]
+        public string ThinkingOption { get; set; }
+
+        /// <summary>
         /// <para>用户输入的非空白会话标题。创建时省略则采用默认标题。</para>
         /// 
         /// <b>Example:</b>

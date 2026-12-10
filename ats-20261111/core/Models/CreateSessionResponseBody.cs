@@ -58,6 +58,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             public string LifecycleETag { get; set; }
 
             /// <summary>
+            /// <para>会话的新任务使用的模型档位。无法确定时省略。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>fast</para>
+            /// </summary>
+            [NameInMap("ModelTier")]
+            [Validation(Required=false)]
+            public string ModelTier { get; set; }
+
+            /// <summary>
             /// <para>修订版本。</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -78,6 +88,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             [NameInMap("SessionId")]
             [Validation(Required=false)]
             public string SessionId { get; set; }
+
+            /// <summary>
+            /// <para>会话的新任务使用的思考选项。无法确定时省略。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>default</para>
+            /// </summary>
+            [NameInMap("ThinkingOption")]
+            [Validation(Required=false)]
+            public string ThinkingOption { get; set; }
 
             /// <summary>
             /// <para>标题。</para>

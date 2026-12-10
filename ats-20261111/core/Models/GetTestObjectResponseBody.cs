@@ -36,6 +36,17 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 public string AuthType { get; set; }
 
                 /// <summary>
+                /// <para>接入配置 ID。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                /// </summary>
+                [NameInMap("ConfigId")]
+                [Validation(Required=false)]
+                public string ConfigId { get; set; }
+
+                /// <summary>
                 /// <para>环境。</para>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -87,6 +98,50 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
+                /// <summary>
+                /// <para>该接入配置的修订号。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("Revision")]
+                [Validation(Required=false)]
+                public long? Revision { get; set; }
+
+                /// <summary>
+                /// <para>接入配置所关联的目标 ID。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                /// </summary>
+                [NameInMap("TargetId")]
+                [Validation(Required=false)]
+                public string TargetId { get; set; }
+
+                /// <summary>
+                /// <para>接入目标的显示名称。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>订单查询服务</para>
+                /// </summary>
+                [NameInMap("TargetName")]
+                [Validation(Required=false)]
+                public string TargetName { get; set; }
+
+                /// <summary>
+                /// <para>接入目标的类型。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>service</para>
+                /// </summary>
+                [NameInMap("TargetType")]
+                [Validation(Required=false)]
+                public string TargetType { get; set; }
+
             }
 
             /// <summary>
@@ -131,6 +186,37 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 [NameInMap("SupportsStructuredTesting")]
                 [Validation(Required=false)]
                 public bool? SupportsStructuredTesting { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>所选目标有有效功能点时返回覆盖计数。</para>
+            /// </summary>
+            [NameInMap("Coverage")]
+            [Validation(Required=false)]
+            public GetTestObjectResponseBodyDataCoverage Coverage { get; set; }
+            public class GetTestObjectResponseBodyDataCoverage : TeaModel {
+                /// <summary>
+                /// <para>有可见的当前版本用例覆盖的有效功能点数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>8</para>
+                /// </summary>
+                [NameInMap("Covered")]
+                [Validation(Required=false)]
+                public long? Covered { get; set; }
+
+                /// <summary>
+                /// <para>所选目标的有效功能点总数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>12</para>
+                /// </summary>
+                [NameInMap("Total")]
+                [Validation(Required=false)]
+                public long? Total { get; set; }
 
             }
 
@@ -218,6 +304,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             }
 
             /// <summary>
+            /// <para>对象功能目录的修订号。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("FeatureCatalogRevision")]
+            [Validation(Required=false)]
+            public long? FeatureCatalogRevision { get; set; }
+
+            /// <summary>
             /// <para>关联知识库中的文件或目录引用。</para>
             /// </summary>
             [NameInMap("KnowledgeRefs")]
@@ -254,6 +350,135 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 [NameInMap("KnowledgeBaseId")]
                 [Validation(Required=false)]
                 public string KnowledgeBaseId { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>所选目标最近一份调用者可见的终态报告。</para>
+            /// </summary>
+            [NameInMap("LatestTest")]
+            [Validation(Required=false)]
+            public GetTestObjectResponseBodyDataLatestTest LatestTest { get; set; }
+            public class GetTestObjectResponseBodyDataLatestTest : TeaModel {
+                /// <summary>
+                /// <para>报告中的用例总数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>12</para>
+                /// </summary>
+                [NameInMap("CaseCount")]
+                [Validation(Required=false)]
+                public long? CaseCount { get; set; }
+
+                /// <summary>
+                /// <para>报告所属的会话标识。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>b2a5b118-684c-513f-80c0-5265081790a8</para>
+                /// </summary>
+                [NameInMap("ConversationId")]
+                [Validation(Required=false)]
+                public string ConversationId { get; set; }
+
+                /// <summary>
+                /// <para>执行异常的用例数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("ExecutionFailed")]
+                [Validation(Required=false)]
+                public long? ExecutionFailed { get; set; }
+
+                /// <summary>
+                /// <para>生成该报告的执行标识。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>83a60031-6fc3-4e6e-90f1-742ef5231e16</para>
+                /// </summary>
+                [NameInMap("ExecutionId")]
+                [Validation(Required=false)]
+                public string ExecutionId { get; set; }
+
+                /// <summary>
+                /// <para>断言失败的用例数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("Failed")]
+                [Validation(Required=false)]
+                public long? Failed { get; set; }
+
+                /// <summary>
+                /// <para>报告记录的 UTC 结束时间，有值时返回。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-11-11T06:30:00Z</para>
+                /// </summary>
+                [NameInMap("FinishedAt")]
+                [Validation(Required=false)]
+                public string FinishedAt { get; set; }
+
+                /// <summary>
+                /// <para>未评估的用例数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("NotEvaluated")]
+                [Validation(Required=false)]
+                public long? NotEvaluated { get; set; }
+
+                /// <summary>
+                /// <para>通过的用例数。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>8</para>
+                /// </summary>
+                [NameInMap("Passed")]
+                [Validation(Required=false)]
+                public long? Passed { get; set; }
+
+                /// <summary>
+                /// <para>报告修订号。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>3</para>
+                /// </summary>
+                [NameInMap("Revision")]
+                [Validation(Required=false)]
+                public long? Revision { get; set; }
+
+                /// <summary>
+                /// <para>报告所属的会话任务标识。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>5c8715e2-bc3d-46c8-bd08-c5028f32c77e</para>
+                /// </summary>
+                [NameInMap("TaskId")]
+                [Validation(Required=false)]
+                public string TaskId { get; set; }
+
+                /// <summary>
+                /// <para>报告标题。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>订单查询接口回归</para>
+                /// </summary>
+                [NameInMap("Title")]
+                [Validation(Required=false)]
+                public string Title { get; set; }
 
             }
 
@@ -341,13 +566,6 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 public long? Revision { get; set; }
 
             }
-
-            /// <summary>
-            /// <para>本次测试覆盖的功能或对象范围。</para>
-            /// </summary>
-            [NameInMap("TestScope")]
-            [Validation(Required=false)]
-            public Dictionary<string, object> TestScope { get; set; }
 
         }
 

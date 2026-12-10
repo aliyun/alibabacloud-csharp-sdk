@@ -309,6 +309,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             }
 
             /// <summary>
+            /// <para>会话的新任务使用的模型档位。无法确定时省略。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>fast</para>
+            /// </summary>
+            [NameInMap("ModelTier")]
+            [Validation(Required=false)]
+            public string ModelTier { get; set; }
+
+            /// <summary>
             /// <para>HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。</para>
             /// 
             /// <b>Example:</b>
@@ -667,6 +677,350 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 [NameInMap("Outcome")]
                 [Validation(Required=false)]
                 public string Outcome { get; set; }
+
+                /// <summary>
+                /// <para>此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。</para>
+                /// </summary>
+                [NameInMap("ResolvedScopes")]
+                [Validation(Required=false)]
+                public List<GetSessionResponseBodyDataRequestedRunResolvedScopes> ResolvedScopes { get; set; }
+                public class GetSessionResponseBodyDataRequestedRunResolvedScopes : TeaModel {
+                    /// <summary>
+                    /// <para>本轮受理时的对象功能目录修订号。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>12</para>
+                    /// </summary>
+                    [NameInMap("CatalogRevision")]
+                    [Validation(Required=false)]
+                    public long? CatalogRevision { get; set; }
+
+                    /// <summary>
+                    /// <para>This parameter is required.</para>
+                    /// </summary>
+                    [NameInMap("Features")]
+                    [Validation(Required=false)]
+                    public List<GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures> Features { get; set; }
+                    public class GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures : TeaModel {
+                        /// <summary>
+                        /// <para>本轮固定的功能点 ID。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>124f1851-aa33-5046-9089-7cbf1149338e</para>
+                        /// </summary>
+                        [NameInMap("FeatureId")]
+                        [Validation(Required=false)]
+                        public string FeatureId { get; set; }
+
+                        /// <summary>
+                        /// <para>该功能点所属的模块 ID。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                        /// </summary>
+                        [NameInMap("ModuleId")]
+                        [Validation(Required=false)]
+                        public string ModuleId { get; set; }
+
+                        /// <summary>
+                        /// <para>本轮受理时记录的模块名称。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>订单查询</para>
+                        /// </summary>
+                        [NameInMap("ModuleName")]
+                        [Validation(Required=false)]
+                        public string ModuleName { get; set; }
+
+                        /// <summary>
+                        /// <para>本轮受理时记录的功能点名称。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>按订单号查询</para>
+                        /// </summary>
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>本轮受理时固定的功能点修订号。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>3</para>
+                        /// </summary>
+                        [NameInMap("Revision")]
+                        [Validation(Required=false)]
+                        public long? Revision { get; set; }
+
+                        /// <summary>
+                        /// <para>This parameter is required.</para>
+                        /// </summary>
+                        [NameInMap("TargetScope")]
+                        [Validation(Required=false)]
+                        public GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope TargetScope { get; set; }
+                        public class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope : TeaModel {
+                            [NameInMap("Apis")]
+                            [Validation(Required=false)]
+                            public List<GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis> Apis { get; set; }
+                            public class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis : TeaModel {
+                                /// <summary>
+                                /// <para>该接口操作绑定的接入配置键，有值时返回。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>daily</para>
+                                /// </summary>
+                                [NameInMap("AccessConfigKey")]
+                                [Validation(Required=false)]
+                                public string AccessConfigKey { get; set; }
+
+                                /// <summary>
+                                /// <para>该接口操作绑定的接入配置 ID，有值时返回。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>de608ced-5ecb-4bd9-94b4-6eb1f7613d10</para>
+                                /// </summary>
+                                [NameInMap("ConfigId")]
+                                [Validation(Required=false)]
+                                public string ConfigId { get; set; }
+
+                                [NameInMap("DocumentedOnly")]
+                                [Validation(Required=false)]
+                                public bool? DocumentedOnly { get; set; }
+
+                                /// <summary>
+                                /// <para>该接口操作的 HTTP 方法。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>GET</para>
+                                /// </summary>
+                                [NameInMap("Method")]
+                                [Validation(Required=false)]
+                                public string Method { get; set; }
+
+                                /// <summary>
+                                /// <para>关联接口操作的标识，有值时返回。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>GetOrder</para>
+                                /// </summary>
+                                [NameInMap("OperationId")]
+                                [Validation(Required=false)]
+                                public string OperationId { get; set; }
+
+                                /// <summary>
+                                /// <para>该接口操作的相对路径，可以包含路径参数。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>/orders/{orderId}</para>
+                                /// </summary>
+                                [NameInMap("Path")]
+                                [Validation(Required=false)]
+                                public string Path { get; set; }
+
+                                /// <summary>
+                                /// <para>该接口操作绑定的目标 ID，有值时返回。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>de608ced-5ecb-4b9b-94b4-6eb1f7613d09</para>
+                                /// </summary>
+                                [NameInMap("TargetId")]
+                                [Validation(Required=false)]
+                                public string TargetId { get; set; }
+
+                            }
+
+                            /// <summary>
+                            /// <para>固定范围引用的接入配置 ID 列表。</para>
+                            /// </summary>
+                            [NameInMap("ConfigIds")]
+                            [Validation(Required=false)]
+                            public List<string> ConfigIds { get; set; }
+
+                            [NameInMap("Scenarios")]
+                            [Validation(Required=false)]
+                            public List<GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios> Scenarios { get; set; }
+                            public class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios : TeaModel {
+                                /// <summary>
+                                /// <para>该业务场景的执行约束列表。</para>
+                                /// </summary>
+                                [NameInMap("Constraints")]
+                                [Validation(Required=false)]
+                                public List<string> Constraints { get; set; }
+
+                                /// <summary>
+                                /// <para>业务场景的预期结果，有值时返回。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>返回指定订单的详情</para>
+                                /// </summary>
+                                [NameInMap("Expected")]
+                                [Validation(Required=false)]
+                                public string Expected { get; set; }
+
+                                /// <summary>
+                                /// <para>本轮固定的业务场景 ID。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>order-query-by-id</para>
+                                /// </summary>
+                                [NameInMap("Id")]
+                                [Validation(Required=false)]
+                                public string Id { get; set; }
+
+                                /// <summary>
+                                /// <para>本轮固定的业务场景名称。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>查询已存在的订单</para>
+                                /// </summary>
+                                [NameInMap("Name")]
+                                [Validation(Required=false)]
+                                public string Name { get; set; }
+
+                                [NameInMap("Operations")]
+                                [Validation(Required=false)]
+                                public List<GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations> Operations { get; set; }
+                                public class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations : TeaModel {
+                                    /// <summary>
+                                    /// <para>该接口操作绑定的接入配置键，有值时返回。</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>daily</para>
+                                    /// </summary>
+                                    [NameInMap("AccessConfigKey")]
+                                    [Validation(Required=false)]
+                                    public string AccessConfigKey { get; set; }
+
+                                    /// <summary>
+                                    /// <para>该接口操作绑定的接入配置 ID，有值时返回。</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>de608ced-5ecb-4bd9-94b4-6eb1f7613d10</para>
+                                    /// </summary>
+                                    [NameInMap("ConfigId")]
+                                    [Validation(Required=false)]
+                                    public string ConfigId { get; set; }
+
+                                    [NameInMap("DocumentedOnly")]
+                                    [Validation(Required=false)]
+                                    public bool? DocumentedOnly { get; set; }
+
+                                    /// <summary>
+                                    /// <para>该接口操作的 HTTP 方法。</para>
+                                    /// <para>This parameter is required.</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>GET</para>
+                                    /// </summary>
+                                    [NameInMap("Method")]
+                                    [Validation(Required=false)]
+                                    public string Method { get; set; }
+
+                                    /// <summary>
+                                    /// <para>关联接口操作的标识，有值时返回。</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>GetOrder</para>
+                                    /// </summary>
+                                    [NameInMap("OperationId")]
+                                    [Validation(Required=false)]
+                                    public string OperationId { get; set; }
+
+                                    /// <summary>
+                                    /// <para>该接口操作的相对路径，可以包含路径参数。</para>
+                                    /// <para>This parameter is required.</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>/orders/{orderId}</para>
+                                    /// </summary>
+                                    [NameInMap("Path")]
+                                    [Validation(Required=false)]
+                                    public string Path { get; set; }
+
+                                    /// <summary>
+                                    /// <para>该接口操作绑定的目标 ID，有值时返回。</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>de608ced-5ecb-4b9b-94b4-6eb1f7613d09</para>
+                                    /// </summary>
+                                    [NameInMap("TargetId")]
+                                    [Validation(Required=false)]
+                                    public string TargetId { get; set; }
+
+                                }
+
+                                /// <summary>
+                                /// <para>该业务场景必须验证的断言列表。</para>
+                                /// </summary>
+                                [NameInMap("RequiredAssertions")]
+                                [Validation(Required=false)]
+                                public List<string> RequiredAssertions { get; set; }
+
+                            }
+
+                            /// <summary>
+                            /// <para>固定范围引用的目标 ID 列表。</para>
+                            /// </summary>
+                            [NameInMap("TargetIds")]
+                            [Validation(Required=false)]
+                            public List<string> TargetIds { get; set; }
+
+                        }
+
+                    }
+
+                    /// <summary>
+                    /// <para>提交轮次时选用的范围模式，取值为 modules 或 features。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>modules</para>
+                    /// </summary>
+                    [NameInMap("Mode")]
+                    [Validation(Required=false)]
+                    public string Mode { get; set; }
+
+                    /// <summary>
+                    /// <para>固定范围包含的模块 ID 列表。</para>
+                    /// <para>This parameter is required.</para>
+                    /// </summary>
+                    [NameInMap("ModuleIds")]
+                    [Validation(Required=false)]
+                    public List<string> ModuleIds { get; set; }
+
+                    /// <summary>
+                    /// <para>本轮固定范围所关联的测试对象 ID。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>de608ced-5ecb-48d9-94b4-6eb1f7613d12</para>
+                    /// </summary>
+                    [NameInMap("ObjectId")]
+                    [Validation(Required=false)]
+                    public string ObjectId { get; set; }
+
+                    /// <summary>
+                    /// <para>本轮固定范围所关联的对象类型。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>service</para>
+                    /// </summary>
+                    [NameInMap("ObjectType")]
+                    [Validation(Required=false)]
+                    public string ObjectType { get; set; }
+
+                }
 
                 /// <summary>
                 /// <para>运行 ID。</para>
@@ -1053,6 +1407,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 }
 
             }
+
+            /// <summary>
+            /// <para>会话的新任务使用的思考选项。无法确定时省略。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>default</para>
+            /// </summary>
+            [NameInMap("ThinkingOption")]
+            [Validation(Required=false)]
+            public string ThinkingOption { get; set; }
 
             /// <summary>
             /// <para>标题。</para>

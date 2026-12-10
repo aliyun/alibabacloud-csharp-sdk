@@ -237,6 +237,769 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             }
 
             /// <summary>
+            /// <para>当前运行环境的准备进度和云端状态。</para>
+            /// </summary>
+            [NameInMap("Provisioning")]
+            [Validation(Required=false)]
+            public GetWorkspaceResponseBodyDataProvisioning Provisioning { get; set; }
+            public class GetWorkspaceResponseBodyDataProvisioning : TeaModel {
+                /// <summary>
+                /// <para>是否仍有准备步骤在执行或等待执行。</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("Active")]
+                [Validation(Required=false)]
+                public bool? Active { get; set; }
+
+                /// <summary>
+                /// <para>这条准备记录是否已归档。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("Archived")]
+                [Validation(Required=false)]
+                public bool? Archived { get; set; }
+
+                /// <summary>
+                /// <para>VPC 对等连接的准备进度。</para>
+                /// </summary>
+                [NameInMap("Peering")]
+                [Validation(Required=false)]
+                public GetWorkspaceResponseBodyDataProvisioningPeering Peering { get; set; }
+                public class GetWorkspaceResponseBodyDataProvisioningPeering : TeaModel {
+                    /// <summary>
+                    /// <para>阻塞当前步骤的前置步骤标识。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>VPC</para>
+                    /// </summary>
+                    [NameInMap("BlockedBy")]
+                    [Validation(Required=false)]
+                    public string BlockedBy { get; set; }
+
+                    /// <summary>
+                    /// <para>补充说明当前进度的状态码。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>NAMESPACE_READY</para>
+                    /// </summary>
+                    [NameInMap("Detail")]
+                    [Validation(Required=false)]
+                    public string Detail { get; set; }
+
+                    /// <summary>
+                    /// <para>步骤或子项失败时的诊断信息。</para>
+                    /// </summary>
+                    [NameInMap("Issue")]
+                    [Validation(Required=false)]
+                    public GetWorkspaceResponseBodyDataProvisioningPeeringIssue Issue { get; set; }
+                    public class GetWorkspaceResponseBodyDataProvisioningPeeringIssue : TeaModel {
+                        /// <summary>
+                        /// <para>发生错误时执行的操作。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>ALLOCATE_CIDR</para>
+                        /// </summary>
+                        [NameInMap("Action")]
+                        [Validation(Required=false)]
+                        public string Action { get; set; }
+
+                        /// <summary>
+                        /// <para>本次操作的诊断错误码。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>CIDR_CONFLICT</para>
+                        /// </summary>
+                        [NameInMap("Code")]
+                        [Validation(Required=false)]
+                        public string Code { get; set; }
+
+                        /// <summary>
+                        /// <para>与候选网段重叠的地址段及其来源。</para>
+                        /// </summary>
+                        [NameInMap("Conflicts")]
+                        [Validation(Required=false)]
+                        public List<GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts> Conflicts { get; set; }
+                        public class GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts : TeaModel {
+                            /// <summary>
+                            /// <para>发生重叠的 IPv4 网段。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>10.0.0.0/8</para>
+                            /// </summary>
+                            [NameInMap("Cidr")]
+                            [Validation(Required=false)]
+                            public string Cidr { get; set; }
+
+                            /// <summary>
+                            /// <para>冲突网段的来源：VPC、路由或已占用的地址段。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>ROUTE</para>
+                            /// </summary>
+                            [NameInMap("Source")]
+                            [Validation(Required=false)]
+                            public string Source { get; set; }
+
+                            /// <summary>
+                            /// <para>产生该路由的路由表 ID。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>vtb-bp1example00000000001</para>
+                            /// </summary>
+                            [NameInMap("TableId")]
+                            [Validation(Required=false)]
+                            public string TableId { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>用于查询本次故障的诊断编号。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                        /// </summary>
+                        [NameInMap("DiagnosticId")]
+                        [Validation(Required=false)]
+                        public string DiagnosticId { get; set; }
+
+                        /// <summary>
+                        /// <para>操作失败的时间。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>2026-12-01T08:15:00Z</para>
+                        /// </summary>
+                        [NameInMap("FailedAt")]
+                        [Validation(Required=false)]
+                        public string FailedAt { get; set; }
+
+                        /// <summary>
+                        /// <para>发生错误的操作子项标识。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>MODEL_CONNECTION</para>
+                        /// </summary>
+                        [NameInMap("Item")]
+                        [Validation(Required=false)]
+                        public string Item { get; set; }
+
+                        /// <summary>
+                        /// <para>分配中转网段所需的 IPv4 CIDR 前缀长度。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>24</para>
+                        /// </summary>
+                        [NameInMap("RequiredPrefix")]
+                        [Validation(Required=false)]
+                        public long? RequiredPrefix { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>该步骤下各个子项的执行进度。</para>
+                    /// </summary>
+                    [NameInMap("Items")]
+                    [Validation(Required=false)]
+                    public List<GetWorkspaceResponseBodyDataProvisioningPeeringItems> Items { get; set; }
+                    public class GetWorkspaceResponseBodyDataProvisioningPeeringItems : TeaModel {
+                        /// <summary>
+                        /// <para>步骤或子项失败时的诊断信息。</para>
+                        /// </summary>
+                        [NameInMap("Issue")]
+                        [Validation(Required=false)]
+                        public GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue Issue { get; set; }
+                        public class GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue : TeaModel {
+                            /// <summary>
+                            /// <para>发生错误时执行的操作。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>ALLOCATE_CIDR</para>
+                            /// </summary>
+                            [NameInMap("Action")]
+                            [Validation(Required=false)]
+                            public string Action { get; set; }
+
+                            /// <summary>
+                            /// <para>本次操作的诊断错误码。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>CIDR_CONFLICT</para>
+                            /// </summary>
+                            [NameInMap("Code")]
+                            [Validation(Required=false)]
+                            public string Code { get; set; }
+
+                            /// <summary>
+                            /// <para>与候选网段重叠的地址段及其来源。</para>
+                            /// </summary>
+                            [NameInMap("Conflicts")]
+                            [Validation(Required=false)]
+                            public List<GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts> Conflicts { get; set; }
+                            public class GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts : TeaModel {
+                                /// <summary>
+                                /// <para>发生重叠的 IPv4 网段。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>10.0.0.0/8</para>
+                                /// </summary>
+                                [NameInMap("Cidr")]
+                                [Validation(Required=false)]
+                                public string Cidr { get; set; }
+
+                                /// <summary>
+                                /// <para>冲突网段的来源：VPC、路由或已占用的地址段。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>ROUTE</para>
+                                /// </summary>
+                                [NameInMap("Source")]
+                                [Validation(Required=false)]
+                                public string Source { get; set; }
+
+                                /// <summary>
+                                /// <para>产生该路由的路由表 ID。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>vtb-bp1example00000000001</para>
+                                /// </summary>
+                                [NameInMap("TableId")]
+                                [Validation(Required=false)]
+                                public string TableId { get; set; }
+
+                            }
+
+                            /// <summary>
+                            /// <para>用于查询本次故障的诊断编号。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                            /// </summary>
+                            [NameInMap("DiagnosticId")]
+                            [Validation(Required=false)]
+                            public string DiagnosticId { get; set; }
+
+                            /// <summary>
+                            /// <para>操作失败的时间。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>2026-12-01T08:15:00Z</para>
+                            /// </summary>
+                            [NameInMap("FailedAt")]
+                            [Validation(Required=false)]
+                            public string FailedAt { get; set; }
+
+                            /// <summary>
+                            /// <para>发生错误的操作子项标识。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>MODEL_CONNECTION</para>
+                            /// </summary>
+                            [NameInMap("Item")]
+                            [Validation(Required=false)]
+                            public string Item { get; set; }
+
+                            /// <summary>
+                            /// <para>分配中转网段所需的 IPv4 CIDR 前缀长度。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>24</para>
+                            /// </summary>
+                            [NameInMap("RequiredPrefix")]
+                            [Validation(Required=false)]
+                            public long? RequiredPrefix { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>执行子项的名称。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>MODEL_CONNECTION</para>
+                        /// </summary>
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>当前步骤或子项的状态。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>READY</para>
+                        /// </summary>
+                        [NameInMap("State")]
+                        [Validation(Required=false)]
+                        public string State { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>准备步骤的标识。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>WORKSPACE</para>
+                    /// </summary>
+                    [NameInMap("Kind")]
+                    [Validation(Required=false)]
+                    public string Kind { get; set; }
+
+                    /// <summary>
+                    /// <para>当前步骤或子项的状态。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>READY</para>
+                    /// </summary>
+                    [NameInMap("State")]
+                    [Validation(Required=false)]
+                    public string State { get; set; }
+
+                    /// <summary>
+                    /// <para>ATS 是否正在核验该步骤的云端状态。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("Verifying")]
+                    [Validation(Required=false)]
+                    public bool? Verifying { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>运行环境最近一次核验的结果。</para>
+                /// </summary>
+                [NameInMap("Runtime")]
+                [Validation(Required=false)]
+                public GetWorkspaceResponseBodyDataProvisioningRuntime Runtime { get; set; }
+                public class GetWorkspaceResponseBodyDataProvisioningRuntime : TeaModel {
+                    /// <summary>
+                    /// <para>当前是否允许重新准备运行环境。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("CanPrepare")]
+                    [Validation(Required=false)]
+                    public bool? CanPrepare { get; set; }
+
+                    /// <summary>
+                    /// <para>最后一次确认云端运行环境状态的时间。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>2026-12-01T08:15:00Z</para>
+                    /// </summary>
+                    [NameInMap("ConfirmedAt")]
+                    [Validation(Required=false)]
+                    public string ConfirmedAt { get; set; }
+
+                    /// <summary>
+                    /// <para>用于查询本次故障的诊断编号。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                    /// </summary>
+                    [NameInMap("DiagnosticId")]
+                    [Validation(Required=false)]
+                    public string DiagnosticId { get; set; }
+
+                    /// <summary>
+                    /// <para>运行环境操作的错误码。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>NETWORK_DISABLED</para>
+                    /// </summary>
+                    [NameInMap("ErrorCode")]
+                    [Validation(Required=false)]
+                    public string ErrorCode { get; set; }
+
+                    /// <summary>
+                    /// <para>失败的运行环境操作 ID。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                    /// </summary>
+                    [NameInMap("FailedOperationId")]
+                    [Validation(Required=false)]
+                    public string FailedOperationId { get; set; }
+
+                    /// <summary>
+                    /// <para>运行环境的代次。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1</para>
+                    /// </summary>
+                    [NameInMap("Generation")]
+                    [Validation(Required=false)]
+                    public long? Generation { get; set; }
+
+                    /// <summary>
+                    /// <para>最近一次记录的云端状态。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Initialized</para>
+                    /// </summary>
+                    [NameInMap("LastStatus")]
+                    [Validation(Required=false)]
+                    public string LastStatus { get; set; }
+
+                    /// <summary>
+                    /// <para>当前公网工作空间的沙箱公网出口 IPv4，可用于配置被测服务的访问白名单。仅在当前运行环境的地址可核验时返回，重建后需核对地址。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>203.0.113.24</para>
+                    /// </summary>
+                    [NameInMap("PublicEgressIp")]
+                    [Validation(Required=false)]
+                    public string PublicEgressIp { get; set; }
+
+                    /// <summary>
+                    /// <para>当前步骤或子项的状态。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>READY</para>
+                    /// </summary>
+                    [NameInMap("State")]
+                    [Validation(Required=false)]
+                    public string State { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>本次创建过程的主要步骤。</para>
+                /// <para>This parameter is required.</para>
+                /// </summary>
+                [NameInMap("Steps")]
+                [Validation(Required=false)]
+                public List<GetWorkspaceResponseBodyDataProvisioningSteps> Steps { get; set; }
+                public class GetWorkspaceResponseBodyDataProvisioningSteps : TeaModel {
+                    /// <summary>
+                    /// <para>阻塞当前步骤的前置步骤标识。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>VPC</para>
+                    /// </summary>
+                    [NameInMap("BlockedBy")]
+                    [Validation(Required=false)]
+                    public string BlockedBy { get; set; }
+
+                    /// <summary>
+                    /// <para>补充说明当前进度的状态码。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>NAMESPACE_READY</para>
+                    /// </summary>
+                    [NameInMap("Detail")]
+                    [Validation(Required=false)]
+                    public string Detail { get; set; }
+
+                    /// <summary>
+                    /// <para>步骤或子项失败时的诊断信息。</para>
+                    /// </summary>
+                    [NameInMap("Issue")]
+                    [Validation(Required=false)]
+                    public GetWorkspaceResponseBodyDataProvisioningStepsIssue Issue { get; set; }
+                    public class GetWorkspaceResponseBodyDataProvisioningStepsIssue : TeaModel {
+                        /// <summary>
+                        /// <para>发生错误时执行的操作。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>ALLOCATE_CIDR</para>
+                        /// </summary>
+                        [NameInMap("Action")]
+                        [Validation(Required=false)]
+                        public string Action { get; set; }
+
+                        /// <summary>
+                        /// <para>本次操作的诊断错误码。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>CIDR_CONFLICT</para>
+                        /// </summary>
+                        [NameInMap("Code")]
+                        [Validation(Required=false)]
+                        public string Code { get; set; }
+
+                        /// <summary>
+                        /// <para>与候选网段重叠的地址段及其来源。</para>
+                        /// </summary>
+                        [NameInMap("Conflicts")]
+                        [Validation(Required=false)]
+                        public List<GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts> Conflicts { get; set; }
+                        public class GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts : TeaModel {
+                            /// <summary>
+                            /// <para>发生重叠的 IPv4 网段。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>10.0.0.0/8</para>
+                            /// </summary>
+                            [NameInMap("Cidr")]
+                            [Validation(Required=false)]
+                            public string Cidr { get; set; }
+
+                            /// <summary>
+                            /// <para>冲突网段的来源：VPC、路由或已占用的地址段。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>ROUTE</para>
+                            /// </summary>
+                            [NameInMap("Source")]
+                            [Validation(Required=false)]
+                            public string Source { get; set; }
+
+                            /// <summary>
+                            /// <para>产生该路由的路由表 ID。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>vtb-bp1example00000000001</para>
+                            /// </summary>
+                            [NameInMap("TableId")]
+                            [Validation(Required=false)]
+                            public string TableId { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>用于查询本次故障的诊断编号。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                        /// </summary>
+                        [NameInMap("DiagnosticId")]
+                        [Validation(Required=false)]
+                        public string DiagnosticId { get; set; }
+
+                        /// <summary>
+                        /// <para>操作失败的时间。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>2026-12-01T08:15:00Z</para>
+                        /// </summary>
+                        [NameInMap("FailedAt")]
+                        [Validation(Required=false)]
+                        public string FailedAt { get; set; }
+
+                        /// <summary>
+                        /// <para>发生错误的操作子项标识。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>MODEL_CONNECTION</para>
+                        /// </summary>
+                        [NameInMap("Item")]
+                        [Validation(Required=false)]
+                        public string Item { get; set; }
+
+                        /// <summary>
+                        /// <para>分配中转网段所需的 IPv4 CIDR 前缀长度。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>24</para>
+                        /// </summary>
+                        [NameInMap("RequiredPrefix")]
+                        [Validation(Required=false)]
+                        public long? RequiredPrefix { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>该步骤下各个子项的执行进度。</para>
+                    /// </summary>
+                    [NameInMap("Items")]
+                    [Validation(Required=false)]
+                    public List<GetWorkspaceResponseBodyDataProvisioningStepsItems> Items { get; set; }
+                    public class GetWorkspaceResponseBodyDataProvisioningStepsItems : TeaModel {
+                        /// <summary>
+                        /// <para>步骤或子项失败时的诊断信息。</para>
+                        /// </summary>
+                        [NameInMap("Issue")]
+                        [Validation(Required=false)]
+                        public GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue Issue { get; set; }
+                        public class GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue : TeaModel {
+                            /// <summary>
+                            /// <para>发生错误时执行的操作。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>ALLOCATE_CIDR</para>
+                            /// </summary>
+                            [NameInMap("Action")]
+                            [Validation(Required=false)]
+                            public string Action { get; set; }
+
+                            /// <summary>
+                            /// <para>本次操作的诊断错误码。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>CIDR_CONFLICT</para>
+                            /// </summary>
+                            [NameInMap("Code")]
+                            [Validation(Required=false)]
+                            public string Code { get; set; }
+
+                            /// <summary>
+                            /// <para>与候选网段重叠的地址段及其来源。</para>
+                            /// </summary>
+                            [NameInMap("Conflicts")]
+                            [Validation(Required=false)]
+                            public List<GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts> Conflicts { get; set; }
+                            public class GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts : TeaModel {
+                                /// <summary>
+                                /// <para>发生重叠的 IPv4 网段。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>10.0.0.0/8</para>
+                                /// </summary>
+                                [NameInMap("Cidr")]
+                                [Validation(Required=false)]
+                                public string Cidr { get; set; }
+
+                                /// <summary>
+                                /// <para>冲突网段的来源：VPC、路由或已占用的地址段。</para>
+                                /// <para>This parameter is required.</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>ROUTE</para>
+                                /// </summary>
+                                [NameInMap("Source")]
+                                [Validation(Required=false)]
+                                public string Source { get; set; }
+
+                                /// <summary>
+                                /// <para>产生该路由的路由表 ID。</para>
+                                /// 
+                                /// <b>Example:</b>
+                                /// <para>vtb-bp1example00000000001</para>
+                                /// </summary>
+                                [NameInMap("TableId")]
+                                [Validation(Required=false)]
+                                public string TableId { get; set; }
+
+                            }
+
+                            /// <summary>
+                            /// <para>用于查询本次故障的诊断编号。</para>
+                            /// <para>This parameter is required.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>9a8f246e-2767-4c38-bf44-b20b617a51c6</para>
+                            /// </summary>
+                            [NameInMap("DiagnosticId")]
+                            [Validation(Required=false)]
+                            public string DiagnosticId { get; set; }
+
+                            /// <summary>
+                            /// <para>操作失败的时间。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>2026-12-01T08:15:00Z</para>
+                            /// </summary>
+                            [NameInMap("FailedAt")]
+                            [Validation(Required=false)]
+                            public string FailedAt { get; set; }
+
+                            /// <summary>
+                            /// <para>发生错误的操作子项标识。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>MODEL_CONNECTION</para>
+                            /// </summary>
+                            [NameInMap("Item")]
+                            [Validation(Required=false)]
+                            public string Item { get; set; }
+
+                            /// <summary>
+                            /// <para>分配中转网段所需的 IPv4 CIDR 前缀长度。</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>24</para>
+                            /// </summary>
+                            [NameInMap("RequiredPrefix")]
+                            [Validation(Required=false)]
+                            public long? RequiredPrefix { get; set; }
+
+                        }
+
+                        /// <summary>
+                        /// <para>执行子项的名称。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>MODEL_CONNECTION</para>
+                        /// </summary>
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>当前步骤或子项的状态。</para>
+                        /// <para>This parameter is required.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>READY</para>
+                        /// </summary>
+                        [NameInMap("State")]
+                        [Validation(Required=false)]
+                        public string State { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>准备步骤的标识。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>WORKSPACE</para>
+                    /// </summary>
+                    [NameInMap("Kind")]
+                    [Validation(Required=false)]
+                    public string Kind { get; set; }
+
+                    /// <summary>
+                    /// <para>当前步骤或子项的状态。</para>
+                    /// <para>This parameter is required.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>READY</para>
+                    /// </summary>
+                    [NameInMap("State")]
+                    [Validation(Required=false)]
+                    public string State { get; set; }
+
+                    /// <summary>
+                    /// <para>ATS 是否正在核验该步骤的云端状态。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("Verifying")]
+                    [Validation(Required=false)]
+                    public bool? Verifying { get; set; }
+
+                }
+
+            }
+
+            /// <summary>
             /// <para>地域 ID。</para>
             /// <para>This parameter is required.</para>
             /// 
@@ -257,6 +1020,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             [NameInMap("Revision")]
             [Validation(Required=false)]
             public string Revision { get; set; }
+
+            /// <summary>
+            /// <para>工作空间运行环境的汇总状态。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>READY</para>
+            /// </summary>
+            [NameInMap("RuntimeStatus")]
+            [Validation(Required=false)]
+            public string RuntimeStatus { get; set; }
 
             /// <summary>
             /// <para>测试网络。</para>

@@ -552,6 +552,14 @@ namespace AlibabaCloud.SDK.ATS20261111
             {
                 query["ClientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTier))
+            {
+                query["ModelTier"] = request.ModelTier;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingOption))
+            {
+                query["ThinkingOption"] = request.ThinkingOption;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 query["Title"] = request.Title;
@@ -606,6 +614,14 @@ namespace AlibabaCloud.SDK.ATS20261111
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelTier))
+            {
+                query["ModelTier"] = request.ModelTier;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThinkingOption))
+            {
+                query["ThinkingOption"] = request.ThinkingOption;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
@@ -1950,6 +1966,10 @@ namespace AlibabaCloud.SDK.ATS20261111
                 request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeOverviewMetrics))
+            {
+                query["IncludeOverviewMetrics"] = request.IncludeOverviewMetrics;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
             {
                 query["TestObjectRef"] = request.TestObjectRefShrink;
@@ -2007,6 +2027,10 @@ namespace AlibabaCloud.SDK.ATS20261111
                 request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeOverviewMetrics))
+            {
+                query["IncludeOverviewMetrics"] = request.IncludeOverviewMetrics;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
             {
                 query["TestObjectRef"] = request.TestObjectRefShrink;
@@ -2078,6 +2102,190 @@ namespace AlibabaCloud.SDK.ATS20261111
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetTestObjectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>读取测试对象的固定版本用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GetTestObjectCaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTestObjectCaseResponse
+        /// </returns>
+        public GetTestObjectCaseResponse GetTestObjectCaseWithOptions(GetTestObjectCaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetTestObjectCaseShrinkRequest request = new GetTestObjectCaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseId))
+            {
+                query["CaseId"] = request.CaseId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseVersion))
+            {
+                query["CaseVersion"] = request.CaseVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentDigest))
+            {
+                query["ContentDigest"] = request.ContentDigest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTestObjectCase",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTestObjectCaseResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>读取测试对象的固定版本用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GetTestObjectCaseRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTestObjectCaseResponse
+        /// </returns>
+        public async Task<GetTestObjectCaseResponse> GetTestObjectCaseWithOptionsAsync(GetTestObjectCaseRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetTestObjectCaseShrinkRequest request = new GetTestObjectCaseShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseId))
+            {
+                query["CaseId"] = request.CaseId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseVersion))
+            {
+                query["CaseVersion"] = request.CaseVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentDigest))
+            {
+                query["ContentDigest"] = request.ContentDigest;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetTestObjectCase",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetTestObjectCaseResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>读取测试对象的固定版本用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTestObjectCaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTestObjectCaseResponse
+        /// </returns>
+        public GetTestObjectCaseResponse GetTestObjectCase(GetTestObjectCaseRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetTestObjectCaseWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>读取测试对象的固定版本用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetTestObjectCaseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetTestObjectCaseResponse
+        /// </returns>
+        public async Task<GetTestObjectCaseResponse> GetTestObjectCaseAsync(GetTestObjectCaseRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetTestObjectCaseWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2252,6 +2460,10 @@ namespace AlibabaCloud.SDK.ATS20261111
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshRuntime))
+            {
+                query["RefreshRuntime"] = request.RefreshRuntime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
             {
                 query["WorkspaceId"] = request.WorkspaceId;
@@ -2299,6 +2511,10 @@ namespace AlibabaCloud.SDK.ATS20261111
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshRuntime))
+            {
+                query["RefreshRuntime"] = request.RefreshRuntime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
             {
                 query["WorkspaceId"] = request.WorkspaceId;
@@ -2366,6 +2582,382 @@ namespace AlibabaCloud.SDK.ATS20261111
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetWorkspaceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的设计用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListFeatureDesignCasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureDesignCasesResponse
+        /// </returns>
+        public ListFeatureDesignCasesResponse ListFeatureDesignCasesWithOptions(ListFeatureDesignCasesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListFeatureDesignCasesShrinkRequest request = new ListFeatureDesignCasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeatureId))
+            {
+                query["FeatureId"] = request.FeatureId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListFeatureDesignCases",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListFeatureDesignCasesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的设计用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListFeatureDesignCasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureDesignCasesResponse
+        /// </returns>
+        public async Task<ListFeatureDesignCasesResponse> ListFeatureDesignCasesWithOptionsAsync(ListFeatureDesignCasesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListFeatureDesignCasesShrinkRequest request = new ListFeatureDesignCasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeatureId))
+            {
+                query["FeatureId"] = request.FeatureId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListFeatureDesignCases",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListFeatureDesignCasesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的设计用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListFeatureDesignCasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureDesignCasesResponse
+        /// </returns>
+        public ListFeatureDesignCasesResponse ListFeatureDesignCases(ListFeatureDesignCasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListFeatureDesignCasesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的设计用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListFeatureDesignCasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureDesignCasesResponse
+        /// </returns>
+        public async Task<ListFeatureDesignCasesResponse> ListFeatureDesignCasesAsync(ListFeatureDesignCasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListFeatureDesignCasesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的测试引用</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListFeatureTestingReferencesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureTestingReferencesResponse
+        /// </returns>
+        public ListFeatureTestingReferencesResponse ListFeatureTestingReferencesWithOptions(ListFeatureTestingReferencesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListFeatureTestingReferencesShrinkRequest request = new ListFeatureTestingReferencesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeatureId))
+            {
+                query["FeatureId"] = request.FeatureId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReferenceType))
+            {
+                query["ReferenceType"] = request.ReferenceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListFeatureTestingReferences",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListFeatureTestingReferencesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的测试引用</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListFeatureTestingReferencesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureTestingReferencesResponse
+        /// </returns>
+        public async Task<ListFeatureTestingReferencesResponse> ListFeatureTestingReferencesWithOptionsAsync(ListFeatureTestingReferencesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListFeatureTestingReferencesShrinkRequest request = new ListFeatureTestingReferencesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeatureId))
+            {
+                query["FeatureId"] = request.FeatureId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReferenceType))
+            {
+                query["ReferenceType"] = request.ReferenceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListFeatureTestingReferences",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListFeatureTestingReferencesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的测试引用</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListFeatureTestingReferencesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureTestingReferencesResponse
+        /// </returns>
+        public ListFeatureTestingReferencesResponse ListFeatureTestingReferences(ListFeatureTestingReferencesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListFeatureTestingReferencesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询功能点关联的测试引用</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListFeatureTestingReferencesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListFeatureTestingReferencesResponse
+        /// </returns>
+        public async Task<ListFeatureTestingReferencesResponse> ListFeatureTestingReferencesAsync(ListFeatureTestingReferencesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListFeatureTestingReferencesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -3050,6 +3642,558 @@ namespace AlibabaCloud.SDK.ATS20261111
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>分页查询测试对象的用例集</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectCaseSetsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCaseSetsResponse
+        /// </returns>
+        public ListTestObjectCaseSetsResponse ListTestObjectCaseSetsWithOptions(ListTestObjectCaseSetsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectCaseSetsShrinkRequest request = new ListTestObjectCaseSetsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectCaseSets",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectCaseSetsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例集</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectCaseSetsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCaseSetsResponse
+        /// </returns>
+        public async Task<ListTestObjectCaseSetsResponse> ListTestObjectCaseSetsWithOptionsAsync(ListTestObjectCaseSetsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectCaseSetsShrinkRequest request = new ListTestObjectCaseSetsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectCaseSets",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectCaseSetsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例集</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectCaseSetsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCaseSetsResponse
+        /// </returns>
+        public ListTestObjectCaseSetsResponse ListTestObjectCaseSets(ListTestObjectCaseSetsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListTestObjectCaseSetsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例集</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectCaseSetsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCaseSetsResponse
+        /// </returns>
+        public async Task<ListTestObjectCaseSetsResponse> ListTestObjectCaseSetsAsync(ListTestObjectCaseSetsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListTestObjectCaseSetsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectCasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCasesResponse
+        /// </returns>
+        public ListTestObjectCasesResponse ListTestObjectCasesWithOptions(ListTestObjectCasesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectCasesShrinkRequest request = new ListTestObjectCasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseSetId))
+            {
+                query["CaseSetId"] = request.CaseSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectCases",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectCasesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectCasesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCasesResponse
+        /// </returns>
+        public async Task<ListTestObjectCasesResponse> ListTestObjectCasesWithOptionsAsync(ListTestObjectCasesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectCasesShrinkRequest request = new ListTestObjectCasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaseSetId))
+            {
+                query["CaseSetId"] = request.CaseSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectCases",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectCasesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectCasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCasesResponse
+        /// </returns>
+        public ListTestObjectCasesResponse ListTestObjectCases(ListTestObjectCasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListTestObjectCasesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的用例</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectCasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectCasesResponse
+        /// </returns>
+        public async Task<ListTestObjectCasesResponse> ListTestObjectCasesAsync(ListTestObjectCasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListTestObjectCasesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的功能目录</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectFeaturesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectFeaturesResponse
+        /// </returns>
+        public ListTestObjectFeaturesResponse ListTestObjectFeaturesWithOptions(ListTestObjectFeaturesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectFeaturesShrinkRequest request = new ListTestObjectFeaturesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModuleId))
+            {
+                query["ModuleId"] = request.ModuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetId))
+            {
+                query["TargetId"] = request.TargetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectFeatures",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectFeaturesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的功能目录</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListTestObjectFeaturesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectFeaturesResponse
+        /// </returns>
+        public async Task<ListTestObjectFeaturesResponse> ListTestObjectFeaturesWithOptionsAsync(ListTestObjectFeaturesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListTestObjectFeaturesShrinkRequest request = new ListTestObjectFeaturesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TestObjectRef))
+            {
+                request.TestObjectRefShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, "TestObjectRef", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModuleId))
+            {
+                query["ModuleId"] = request.ModuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetId))
+            {
+                query["TargetId"] = request.TargetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestObjectRefShrink))
+            {
+                query["TestObjectRef"] = request.TestObjectRefShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTestObjectFeatures",
+                Version = "2026-11-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTestObjectFeaturesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的功能目录</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectFeaturesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectFeaturesResponse
+        /// </returns>
+        public ListTestObjectFeaturesResponse ListTestObjectFeatures(ListTestObjectFeaturesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListTestObjectFeaturesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询测试对象的功能目录</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTestObjectFeaturesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTestObjectFeaturesResponse
+        /// </returns>
+        public async Task<ListTestObjectFeaturesResponse> ListTestObjectFeaturesAsync(ListTestObjectFeaturesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListTestObjectFeaturesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>查询工作空间中的测试对象及智能体快照。</para>
         /// </summary>
         /// 
@@ -3233,6 +4377,11 @@ namespace AlibabaCloud.SDK.ATS20261111
         /// <para>查询当前阿里云主账号可用的 ATS 工作空间</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWorkspacesRequest
         /// </param>
@@ -3278,6 +4427,11 @@ namespace AlibabaCloud.SDK.ATS20261111
         /// <summary>
         /// <para>查询当前阿里云主账号可用的 ATS 工作空间</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspacesRequest
@@ -3325,6 +4479,11 @@ namespace AlibabaCloud.SDK.ATS20261111
         /// <para>查询当前阿里云主账号可用的 ATS 工作空间</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ListWorkspacesRequest
         /// </param>
@@ -3342,6 +4501,11 @@ namespace AlibabaCloud.SDK.ATS20261111
         /// <summary>
         /// <para>查询当前阿里云主账号可用的 ATS 工作空间</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspacesRequest
@@ -3394,10 +4558,6 @@ namespace AlibabaCloud.SDK.ATS20261111
                 request.ResumeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Resume, "Resume", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageShrink))
-            {
-                query["Message"] = request.MessageShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourcesShrink))
             {
                 query["Resources"] = request.ResourcesShrink;
@@ -3418,9 +4578,15 @@ namespace AlibabaCloud.SDK.ATS20261111
             {
                 query["WorkspaceId"] = request.WorkspaceId;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageShrink))
+            {
+                body["Message"] = request.MessageShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -3475,10 +4641,6 @@ namespace AlibabaCloud.SDK.ATS20261111
                 request.ResumeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Resume, "Resume", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageShrink))
-            {
-                query["Message"] = request.MessageShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourcesShrink))
             {
                 query["Resources"] = request.ResourcesShrink;
@@ -3499,9 +4661,15 @@ namespace AlibabaCloud.SDK.ATS20261111
             {
                 query["WorkspaceId"] = request.WorkspaceId;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MessageShrink))
+            {
+                body["Message"] = request.MessageShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {

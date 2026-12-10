@@ -70,6 +70,16 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             public string RegionId { get; set; }
 
             /// <summary>
+            /// <para>工作空间运行环境的汇总状态。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>READY</para>
+            /// </summary>
+            [NameInMap("RuntimeStatus")]
+            [Validation(Required=false)]
+            public string RuntimeStatus { get; set; }
+
+            /// <summary>
             /// <para>测试网络。</para>
             /// </summary>
             [NameInMap("TestNetwork")]

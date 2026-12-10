@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
             public string MessageId { get; set; }
 
             /// <summary>
-            /// <para>用户的非空白问题，1–200000 个字符。</para>
+            /// <para>用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -176,6 +176,65 @@ namespace AlibabaCloud.SDK.ATS20261111.Models
                 [NameInMap("Revision")]
                 [Validation(Required=false)]
                 public long? Revision { get; set; }
+
+                /// <summary>
+                /// <para>为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。</para>
+                /// </summary>
+                [NameInMap("Selection")]
+                [Validation(Required=false)]
+                public StartSessionRunRequestResourcesTestObjectRefsSelection Selection { get; set; }
+                public class StartSessionRunRequestResourcesTestObjectRefsSelection : TeaModel {
+                    /// <summary>
+                    /// <para>Mode 为 features 时使用。传入所选功能点的 ID 列表。</para>
+                    /// </summary>
+                    [NameInMap("FeatureIds")]
+                    [Validation(Required=false)]
+                    public List<string> FeatureIds { get; set; }
+
+                    [NameInMap("FeatureRevisions")]
+                    [Validation(Required=false)]
+                    public List<StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions> FeatureRevisions { get; set; }
+                    public class StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions : TeaModel {
+                        /// <summary>
+                        /// <para>每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>124f1851-aa33-5046-9089-7cbf1149338e</para>
+                        /// </summary>
+                        [NameInMap("FeatureId")]
+                        [Validation(Required=false)]
+                        public string FeatureId { get; set; }
+
+                        /// <summary>
+                        /// <para>每个 FeatureRevisions 条目必填。填写预期的功能点修订号。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>3</para>
+                        /// </summary>
+                        [NameInMap("Revision")]
+                        [Validation(Required=false)]
+                        public long? Revision { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>提交 Selection 时必填。modules 按模块选择，features 按功能点选择。</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>modules</para>
+                    /// </summary>
+                    [NameInMap("Mode")]
+                    [Validation(Required=false)]
+                    public string Mode { get; set; }
+
+                    /// <summary>
+                    /// <para>Mode 为 modules 时使用。传入所选模块的 ID 列表。</para>
+                    /// </summary>
+                    [NameInMap("ModuleIds")]
+                    [Validation(Required=false)]
+                    public List<string> ModuleIds { get; set; }
+
+                }
 
             }
 
