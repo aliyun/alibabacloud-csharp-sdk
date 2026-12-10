@@ -31,8 +31,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetFieldKeyName { get; set; }
 
         /// <summary>
+        /// <para>The JSON string array used to create an empty dataset. The array can contain up to 10 unique fields and must include DataSetFieldKeyName. This parameter is required if no file is uploaded.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;key&quot;,&quot;value&quot;]</para>
+        /// </summary>
+        [NameInMap("DataSetFieldNames")]
+        [Validation(Required=false)]
+        public string DataSetFieldNames { get; set; }
+
+        /// <summary>
         /// <para>The name of the uploaded dataset file.</para>
-        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloudsiem-dataset/1358117679873357_17433*****.csv</para>
@@ -88,7 +97,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<CreateDataSetRequestIpWhitelistRecognizers> IpWhitelistRecognizers { get; set; }
         public class CreateDataSetRequestIpWhitelistRecognizers : TeaModel {
             /// <summary>
-            /// <para>The automatic recognition status. Valid values:</para>
+            /// <para>The status of automatic recognition. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -104,15 +113,15 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The type of IP address recognized by the recognizer. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</description></item>
-            /// <item><description>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</description></item>
-            /// <item><description>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</description></item>
-            /// <item><description>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</description></item>
-            /// <item><description>ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.</description></item>
-            /// <item><description>slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.</description></item>
-            /// <item><description>vpc_eip: Elastic IP addresses (EIPs).</description></item>
-            /// <item><description>cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).</description></item>
-            /// <item><description>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</description></item>
+            /// <item><description>sas_vulnerability_scanner_ip: the IP addresses of the Security Center vulnerability web scanner.</description></item>
+            /// <item><description>waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF).</description></item>
+            /// <item><description>ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS.</description></item>
+            /// <item><description>esa_back_source_ip: the back-to-origin IP addresses of Edge Secure Acceleration (ESA) nodes.</description></item>
+            /// <item><description>ecs_public_ip: the public IP addresses of Elastic Compute Service (ECS) instances.</description></item>
+            /// <item><description>slb_public_ip: the public IP addresses of load balancing SLB instances.</description></item>
+            /// <item><description>vpc_eip: the elastic IP addresses (EIPs).</description></item>
+            /// <item><description>cdn_back_source_ip: the back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</description></item>
+            /// <item><description>ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -123,10 +132,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string IpWhitelistRecognizerType { get; set; }
 
             /// <summary>
-            /// <para>The recognition scope. Valid values:</para>
+            /// <para>The scope of recognition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>current_account: Current account only.</description></item>
-            /// <item><description>rd_accounts: Multiple accounts.</description></item>
+            /// <item><description>current_account: Only the current account.</description></item>
+            /// <item><description>rd_accounts: Accounts in the resource directory.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,7 +152,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.
-        /// Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;</description></item>
+        /// Note: This parameter is actually required. If it is omitted, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +163,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
         /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>

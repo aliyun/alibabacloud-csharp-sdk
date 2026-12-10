@@ -1307,6 +1307,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["DataSetFieldKeyName"] = request.DataSetFieldKeyName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetFieldNames))
+            {
+                body["DataSetFieldNames"] = request.DataSetFieldNames;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetFileName))
             {
                 body["DataSetFileName"] = request.DataSetFileName;
@@ -1390,6 +1394,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetFieldKeyName))
             {
                 body["DataSetFieldKeyName"] = request.DataSetFieldKeyName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetFieldNames))
+            {
+                body["DataSetFieldNames"] = request.DataSetFieldNames;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetFileName))
             {
@@ -1482,6 +1490,170 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateDataSetWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataSetRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSetRecordResponse
+        /// </returns>
+        public CreateDataSetRecordResponse CreateDataSetRecordWithOptions(CreateDataSetRecordRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetId))
+            {
+                body["DataSetId"] = request.DataSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetRecordValues))
+            {
+                body["DataSetRecordValues"] = request.DataSetRecordValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataSetRecord",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataSetRecordResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataSetRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSetRecordResponse
+        /// </returns>
+        public async Task<CreateDataSetRecordResponse> CreateDataSetRecordWithOptionsAsync(CreateDataSetRecordRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetId))
+            {
+                body["DataSetId"] = request.DataSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetRecordValues))
+            {
+                body["DataSetRecordValues"] = request.DataSetRecordValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataSetRecord",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataSetRecordResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataSetRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSetRecordResponse
+        /// </returns>
+        public CreateDataSetRecordResponse CreateDataSetRecord(CreateDataSetRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDataSetRecordWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a record in a specified dataset.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataSetRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSetRecordResponse
+        /// </returns>
+        public async Task<CreateDataSetRecordResponse> CreateDataSetRecordAsync(CreateDataSetRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDataSetRecordWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -10979,6 +11151,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["DataSetId"] = request.DataSetId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetRecordId))
+            {
+                body["DataSetRecordId"] = request.DataSetRecordId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
                 body["Filter"] = request.Filter;
@@ -11060,6 +11236,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetId))
             {
                 body["DataSetId"] = request.DataSetId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSetRecordId))
+            {
+                body["DataSetRecordId"] = request.DataSetRecordId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filter))
             {
