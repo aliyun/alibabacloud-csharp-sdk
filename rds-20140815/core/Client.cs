@@ -870,6 +870,370 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Aggregates the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;GroupBy&quot;: [
+        ///     &quot;account&quot;
+        ///   ],
+        ///   &quot;Measures&quot;: [
+        ///     {
+        ///       &quot;Function&quot;: &quot;COUNT&quot;,
+        ///       &quot;Alias&quot;: &quot;execution_count&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// AggregateAuditLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAuditLogsResponse
+        /// </returns>
+        public AggregateAuditLogsResponse AggregateAuditLogsWithOptions(AggregateAuditLogsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AggregateAuditLogsShrinkRequest request = new AggregateAuditLogsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GroupBy))
+            {
+                request.GroupByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, "GroupBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Measures))
+            {
+                request.MeasuresShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Measures, "Measures", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TimeBucket))
+            {
+                request.TimeBucketShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TimeBucket, "TimeBucket", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                query["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MeasuresShrink))
+            {
+                query["Measures"] = request.MeasuresShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequireCommitted))
+            {
+                query["RequireCommitted"] = request.RequireCommitted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeBucketShrink))
+            {
+                query["TimeBucket"] = request.TimeBucketShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AggregateAuditLogs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AggregateAuditLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Aggregates the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;GroupBy&quot;: [
+        ///     &quot;account&quot;
+        ///   ],
+        ///   &quot;Measures&quot;: [
+        ///     {
+        ///       &quot;Function&quot;: &quot;COUNT&quot;,
+        ///       &quot;Alias&quot;: &quot;execution_count&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// AggregateAuditLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAuditLogsResponse
+        /// </returns>
+        public async Task<AggregateAuditLogsResponse> AggregateAuditLogsWithOptionsAsync(AggregateAuditLogsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AggregateAuditLogsShrinkRequest request = new AggregateAuditLogsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GroupBy))
+            {
+                request.GroupByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, "GroupBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Measures))
+            {
+                request.MeasuresShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Measures, "Measures", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TimeBucket))
+            {
+                request.TimeBucketShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TimeBucket, "TimeBucket", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                query["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MeasuresShrink))
+            {
+                query["Measures"] = request.MeasuresShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RequireCommitted))
+            {
+                query["RequireCommitted"] = request.RequireCommitted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeBucketShrink))
+            {
+                query["TimeBucket"] = request.TimeBucketShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AggregateAuditLogs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AggregateAuditLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Aggregates the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;GroupBy&quot;: [
+        ///     &quot;account&quot;
+        ///   ],
+        ///   &quot;Measures&quot;: [
+        ///     {
+        ///       &quot;Function&quot;: &quot;COUNT&quot;,
+        ///       &quot;Alias&quot;: &quot;execution_count&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AggregateAuditLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAuditLogsResponse
+        /// </returns>
+        public AggregateAuditLogsResponse AggregateAuditLogs(AggregateAuditLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AggregateAuditLogsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Aggregates the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;GroupBy&quot;: [
+        ///     &quot;account&quot;
+        ///   ],
+        ///   &quot;Measures&quot;: [
+        ///     {
+        ///       &quot;Function&quot;: &quot;COUNT&quot;,
+        ///       &quot;Alias&quot;: &quot;execution_count&quot;
+        ///     }
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AggregateAuditLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAuditLogsResponse
+        /// </returns>
+        public async Task<AggregateAuditLogsResponse> AggregateAuditLogsAsync(AggregateAuditLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AggregateAuditLogsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Allocates a public endpoint for an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
@@ -6358,6 +6722,286 @@ namespace AlibabaCloud.SDK.Rds20140815
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateAccountWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an export task for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+        ///   &quot;ExportFormat&quot;: &quot;CSV&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAuditLogExportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAuditLogExportResponse
+        /// </returns>
+        public CreateAuditLogExportResponse CreateAuditLogExportWithOptions(CreateAuditLogExportRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAuditLogExportShrinkRequest request = new CreateAuditLogExportShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "Fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportFormat))
+            {
+                query["ExportFormat"] = request.ExportFormat;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                query["Fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAuditLogExport",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAuditLogExportResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an export task for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+        ///   &quot;ExportFormat&quot;: &quot;CSV&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAuditLogExportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAuditLogExportResponse
+        /// </returns>
+        public async Task<CreateAuditLogExportResponse> CreateAuditLogExportWithOptionsAsync(CreateAuditLogExportRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAuditLogExportShrinkRequest request = new CreateAuditLogExportShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "Fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportFormat))
+            {
+                query["ExportFormat"] = request.ExportFormat;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                query["Fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAuditLogExport",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAuditLogExportResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an export task for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+        ///   &quot;ExportFormat&quot;: &quot;CSV&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAuditLogExportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAuditLogExportResponse
+        /// </returns>
+        public CreateAuditLogExportResponse CreateAuditLogExport(CreateAuditLogExportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateAuditLogExportWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an export task for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+        ///   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+        ///   &quot;ExportFormat&quot;: &quot;CSV&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAuditLogExportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAuditLogExportResponse
+        /// </returns>
+        public async Task<CreateAuditLogExportResponse> CreateAuditLogExportAsync(CreateAuditLogExportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateAuditLogExportWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -23298,6 +23942,734 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the data freshness of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditDataFreshnessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditDataFreshnessResponse
+        /// </returns>
+        public DescribeAuditDataFreshnessResponse DescribeAuditDataFreshnessWithOptions(DescribeAuditDataFreshnessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditDataFreshness",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditDataFreshnessResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data freshness of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditDataFreshnessRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditDataFreshnessResponse
+        /// </returns>
+        public async Task<DescribeAuditDataFreshnessResponse> DescribeAuditDataFreshnessWithOptionsAsync(DescribeAuditDataFreshnessRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditDataFreshness",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditDataFreshnessResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data freshness of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditDataFreshnessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditDataFreshnessResponse
+        /// </returns>
+        public DescribeAuditDataFreshnessResponse DescribeAuditDataFreshness(DescribeAuditDataFreshnessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAuditDataFreshnessWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data freshness of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditDataFreshnessRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditDataFreshnessResponse
+        /// </returns>
+        public async Task<DescribeAuditDataFreshnessResponse> DescribeAuditDataFreshnessAsync(DescribeAuditDataFreshnessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAuditDataFreshnessWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export tasks for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;ExportId&quot;: &quot;example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogExportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogExportResponse
+        /// </returns>
+        public DescribeAuditLogExportResponse DescribeAuditLogExportWithOptions(DescribeAuditLogExportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportId))
+            {
+                query["ExportId"] = request.ExportId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditLogExport",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditLogExportResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export tasks for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;ExportId&quot;: &quot;example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogExportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogExportResponse
+        /// </returns>
+        public async Task<DescribeAuditLogExportResponse> DescribeAuditLogExportWithOptionsAsync(DescribeAuditLogExportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportId))
+            {
+                query["ExportId"] = request.ExportId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditLogExport",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditLogExportResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export tasks for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;ExportId&quot;: &quot;example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogExportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogExportResponse
+        /// </returns>
+        public DescribeAuditLogExportResponse DescribeAuditLogExport(DescribeAuditLogExportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAuditLogExportWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export tasks for SQL asset details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;ExportId&quot;: &quot;example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogExportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogExportResponse
+        /// </returns>
+        public async Task<DescribeAuditLogExportResponse> DescribeAuditLogExportAsync(DescribeAuditLogExportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAuditLogExportWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset fields and capability limits.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogSchemaRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogSchemaResponse
+        /// </returns>
+        public DescribeAuditLogSchemaResponse DescribeAuditLogSchemaWithOptions(DescribeAuditLogSchemaRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["SchemaVersion"] = request.SchemaVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditLogSchema",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditLogSchemaResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset fields and capability limits.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogSchemaRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogSchemaResponse
+        /// </returns>
+        public async Task<DescribeAuditLogSchemaResponse> DescribeAuditLogSchemaWithOptionsAsync(DescribeAuditLogSchemaRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["SchemaVersion"] = request.SchemaVersion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditLogSchema",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditLogSchemaResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset fields and capability limits.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogSchemaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogSchemaResponse
+        /// </returns>
+        public DescribeAuditLogSchemaResponse DescribeAuditLogSchema(DescribeAuditLogSchemaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAuditLogSchemaWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset fields and capability limits.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditLogSchemaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditLogSchemaResponse
+        /// </returns>
+        public async Task<DescribeAuditLogSchemaResponse> DescribeAuditLogSchemaAsync(DescribeAuditLogSchemaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAuditLogSchemaWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage usage of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStorageUsageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStorageUsageResponse
+        /// </returns>
+        public DescribeAuditStorageUsageResponse DescribeAuditStorageUsageWithOptions(DescribeAuditStorageUsageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditStorageUsage",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditStorageUsageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage usage of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStorageUsageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStorageUsageResponse
+        /// </returns>
+        public async Task<DescribeAuditStorageUsageResponse> DescribeAuditStorageUsageWithOptionsAsync(DescribeAuditStorageUsageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditStorageUsage",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditStorageUsageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage usage of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStorageUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStorageUsageResponse
+        /// </returns>
+        public DescribeAuditStorageUsageResponse DescribeAuditStorageUsage(DescribeAuditStorageUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAuditStorageUsageWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage usage of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStorageUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStorageUsageResponse
+        /// </returns>
+        public async Task<DescribeAuditStorageUsageResponse> DescribeAuditStorageUsageAsync(DescribeAuditStorageUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAuditStorageUsageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the available specifications and storage space of an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
@@ -39670,6 +41042,202 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the SQL asset configurations of instances.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentAuditConfigsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentAuditConfigsResponse
+        /// </returns>
+        public DescribeIntelligentAuditConfigsResponse DescribeIntelligentAuditConfigsWithOptions(DescribeIntelligentAuditConfigsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditStatus))
+            {
+                query["AuditStatus"] = request.AuditStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceNames))
+            {
+                query["DBInstanceNames"] = request.DBInstanceNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeIntelligentAuditConfigs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeIntelligentAuditConfigsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SQL asset configurations of instances.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentAuditConfigsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentAuditConfigsResponse
+        /// </returns>
+        public async Task<DescribeIntelligentAuditConfigsResponse> DescribeIntelligentAuditConfigsWithOptionsAsync(DescribeIntelligentAuditConfigsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditStatus))
+            {
+                query["AuditStatus"] = request.AuditStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceNames))
+            {
+                query["DBInstanceNames"] = request.DBInstanceNames;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeIntelligentAuditConfigs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeIntelligentAuditConfigsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SQL asset configurations of instances.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentAuditConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentAuditConfigsResponse
+        /// </returns>
+        public DescribeIntelligentAuditConfigsResponse DescribeIntelligentAuditConfigs(DescribeIntelligentAuditConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeIntelligentAuditConfigsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SQL asset configurations of instances.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeIntelligentAuditConfigsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeIntelligentAuditConfigsResponse
+        /// </returns>
+        public async Task<DescribeIntelligentAuditConfigsResponse> DescribeIntelligentAuditConfigsAsync(DescribeIntelligentAuditConfigsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeIntelligentAuditConfigsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries whether a specified Key Management Service (KMS) resource is associated with an ApsaraDB RDS instance.</para>
         /// </summary>
         /// 
@@ -50038,6 +51606,498 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the details of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplateResponse
+        /// </returns>
+        public DescribeSQLCatalogTemplateResponse DescribeSQLCatalogTemplateWithOptions(DescribeSQLCatalogTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeAnomalyEvidence))
+            {
+                query["IncludeAnomalyEvidence"] = request.IncludeAnomalyEvidence;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSQL))
+            {
+                query["IncludeSQL"] = request.IncludeSQL;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSQLCatalogTemplate",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSQLCatalogTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplateResponse
+        /// </returns>
+        public async Task<DescribeSQLCatalogTemplateResponse> DescribeSQLCatalogTemplateWithOptionsAsync(DescribeSQLCatalogTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeAnomalyEvidence))
+            {
+                query["IncludeAnomalyEvidence"] = request.IncludeAnomalyEvidence;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSQL))
+            {
+                query["IncludeSQL"] = request.IncludeSQL;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSQLCatalogTemplate",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSQLCatalogTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplateResponse
+        /// </returns>
+        public DescribeSQLCatalogTemplateResponse DescribeSQLCatalogTemplate(DescribeSQLCatalogTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSQLCatalogTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplateResponse
+        /// </returns>
+        public async Task<DescribeSQLCatalogTemplateResponse> DescribeSQLCatalogTemplateAsync(DescribeSQLCatalogTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSQLCatalogTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset templates.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplatesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplatesResponse
+        /// </returns>
+        public DescribeSQLCatalogTemplatesResponse DescribeSQLCatalogTemplatesWithOptions(DescribeSQLCatalogTemplatesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatabaseName))
+            {
+                query["DatabaseName"] = request.DatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSQL))
+            {
+                query["IncludeSQL"] = request.IncludeSQL;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeTrend))
+            {
+                query["IncludeTrend"] = request.IncludeTrend;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SQLType))
+            {
+                query["SQLType"] = request.SQLType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableKeyword))
+            {
+                query["TableKeyword"] = request.TableKeyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeBucketInterval))
+            {
+                query["TimeBucketInterval"] = request.TimeBucketInterval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WindowAnalysis))
+            {
+                query["WindowAnalysis"] = request.WindowAnalysis;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSQLCatalogTemplates",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSQLCatalogTemplatesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset templates.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplatesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplatesResponse
+        /// </returns>
+        public async Task<DescribeSQLCatalogTemplatesResponse> DescribeSQLCatalogTemplatesWithOptionsAsync(DescribeSQLCatalogTemplatesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatabaseName))
+            {
+                query["DatabaseName"] = request.DatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeSQL))
+            {
+                query["IncludeSQL"] = request.IncludeSQL;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeTrend))
+            {
+                query["IncludeTrend"] = request.IncludeTrend;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SQLType))
+            {
+                query["SQLType"] = request.SQLType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                query["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TableKeyword))
+            {
+                query["TableKeyword"] = request.TableKeyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimeBucketInterval))
+            {
+                query["TimeBucketInterval"] = request.TimeBucketInterval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WindowAnalysis))
+            {
+                query["WindowAnalysis"] = request.WindowAnalysis;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeSQLCatalogTemplates",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeSQLCatalogTemplatesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset templates.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplatesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplatesResponse
+        /// </returns>
+        public DescribeSQLCatalogTemplatesResponse DescribeSQLCatalogTemplates(DescribeSQLCatalogTemplatesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeSQLCatalogTemplatesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries SQL asset templates.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeSQLCatalogTemplatesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeSQLCatalogTemplatesResponse
+        /// </returns>
+        public async Task<DescribeSQLCatalogTemplatesResponse> DescribeSQLCatalogTemplatesAsync(DescribeSQLCatalogTemplatesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeSQLCatalogTemplatesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</para>
         /// </summary>
         /// 
@@ -55686,6 +57746,226 @@ namespace AlibabaCloud.SDK.Rds20140815
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await EvaluateLocalExtendDiskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates SQL asset template profiles.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateIds&quot;: [
+        ///     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GenerateSQLCatalogProfilesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateSQLCatalogProfilesResponse
+        /// </returns>
+        public GenerateSQLCatalogProfilesResponse GenerateSQLCatalogProfilesWithOptions(GenerateSQLCatalogProfilesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GenerateSQLCatalogProfilesShrinkRequest request = new GenerateSQLCatalogProfilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TemplateIds))
+            {
+                request.TemplateIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TemplateIds, "TemplateIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Force))
+            {
+                query["Force"] = request.Force;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateIdsShrink))
+            {
+                query["TemplateIds"] = request.TemplateIdsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateSQLCatalogProfiles",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateSQLCatalogProfilesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates SQL asset template profiles.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateIds&quot;: [
+        ///     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// GenerateSQLCatalogProfilesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateSQLCatalogProfilesResponse
+        /// </returns>
+        public async Task<GenerateSQLCatalogProfilesResponse> GenerateSQLCatalogProfilesWithOptionsAsync(GenerateSQLCatalogProfilesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GenerateSQLCatalogProfilesShrinkRequest request = new GenerateSQLCatalogProfilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TemplateIds))
+            {
+                request.TemplateIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TemplateIds, "TemplateIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Force))
+            {
+                query["Force"] = request.Force;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateIdsShrink))
+            {
+                query["TemplateIds"] = request.TemplateIdsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateSQLCatalogProfiles",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateSQLCatalogProfilesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates SQL asset template profiles.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateIds&quot;: [
+        ///     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GenerateSQLCatalogProfilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateSQLCatalogProfilesResponse
+        /// </returns>
+        public GenerateSQLCatalogProfilesResponse GenerateSQLCatalogProfiles(GenerateSQLCatalogProfilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GenerateSQLCatalogProfilesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates SQL asset template profiles.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateIds&quot;: [
+        ///     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+        ///   ]
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GenerateSQLCatalogProfilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateSQLCatalogProfilesResponse
+        /// </returns>
+        public async Task<GenerateSQLCatalogProfilesResponse> GenerateSQLCatalogProfilesAsync(GenerateSQLCatalogProfilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GenerateSQLCatalogProfilesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -72218,6 +74498,210 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the SQL asset configuration of an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+        ///   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+        ///   &quot;AuditSwitch&quot;: &quot;enable&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyIntelligentAuditRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyIntelligentAuditResponse
+        /// </returns>
+        public ModifyIntelligentAuditResponse ModifyIntelligentAuditWithOptions(ModifyIntelligentAuditRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditRetentionDays))
+            {
+                query["AuditRetentionDays"] = request.AuditRetentionDays;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditSwitch))
+            {
+                query["AuditSwitch"] = request.AuditSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceName))
+            {
+                query["DBInstanceName"] = request.DBInstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeepOldAudit))
+            {
+                query["KeepOldAudit"] = request.KeepOldAudit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyIntelligentAudit",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyIntelligentAuditResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the SQL asset configuration of an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+        ///   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+        ///   &quot;AuditSwitch&quot;: &quot;enable&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyIntelligentAuditRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyIntelligentAuditResponse
+        /// </returns>
+        public async Task<ModifyIntelligentAuditResponse> ModifyIntelligentAuditWithOptionsAsync(ModifyIntelligentAuditRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditRetentionDays))
+            {
+                query["AuditRetentionDays"] = request.AuditRetentionDays;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuditSwitch))
+            {
+                query["AuditSwitch"] = request.AuditSwitch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceName))
+            {
+                query["DBInstanceName"] = request.DBInstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeepOldAudit))
+            {
+                query["KeepOldAudit"] = request.KeepOldAudit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyIntelligentAudit",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyIntelligentAuditResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the SQL asset configuration of an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+        ///   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+        ///   &quot;AuditSwitch&quot;: &quot;enable&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyIntelligentAuditRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyIntelligentAuditResponse
+        /// </returns>
+        public ModifyIntelligentAuditResponse ModifyIntelligentAudit(ModifyIntelligentAuditRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifyIntelligentAuditWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the SQL asset configuration of an instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+        ///   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+        ///   &quot;AuditSwitch&quot;: &quot;enable&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifyIntelligentAuditRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyIntelligentAuditResponse
+        /// </returns>
+        public async Task<ModifyIntelligentAuditResponse> ModifyIntelligentAuditAsync(ModifyIntelligentAuditRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifyIntelligentAuditWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Modifies the encryption or masking rules for a specified instance.</para>
         /// </summary>
         /// 
@@ -76758,6 +79242,254 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the profile and tags of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        ///   &quot;ManualProfile&quot;: {},
+        ///   &quot;Tags&quot;: [],
+        ///   &quot;ExpectedProfileVersion&quot;: 1
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ModifySQLCatalogProfileRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySQLCatalogProfileResponse
+        /// </returns>
+        public ModifySQLCatalogProfileResponse ModifySQLCatalogProfileWithOptions(ModifySQLCatalogProfileRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ModifySQLCatalogProfileShrinkRequest request = new ModifySQLCatalogProfileShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ManualProfile))
+            {
+                request.ManualProfileShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ManualProfile, "ManualProfile", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tags))
+            {
+                request.TagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, "Tags", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedProfileVersion))
+            {
+                query["ExpectedProfileVersion"] = request.ExpectedProfileVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManualProfileShrink))
+            {
+                query["ManualProfile"] = request.ManualProfileShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagsShrink))
+            {
+                query["Tags"] = request.TagsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySQLCatalogProfile",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySQLCatalogProfileResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the profile and tags of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        ///   &quot;ManualProfile&quot;: {},
+        ///   &quot;Tags&quot;: [],
+        ///   &quot;ExpectedProfileVersion&quot;: 1
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ModifySQLCatalogProfileRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySQLCatalogProfileResponse
+        /// </returns>
+        public async Task<ModifySQLCatalogProfileResponse> ModifySQLCatalogProfileWithOptionsAsync(ModifySQLCatalogProfileRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ModifySQLCatalogProfileShrinkRequest request = new ModifySQLCatalogProfileShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ManualProfile))
+            {
+                request.ManualProfileShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ManualProfile, "ManualProfile", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tags))
+            {
+                request.TagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, "Tags", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedProfileVersion))
+            {
+                query["ExpectedProfileVersion"] = request.ExpectedProfileVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManualProfileShrink))
+            {
+                query["ManualProfile"] = request.ManualProfileShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagsShrink))
+            {
+                query["Tags"] = request.TagsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySQLCatalogProfile",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySQLCatalogProfileResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the profile and tags of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        ///   &quot;ManualProfile&quot;: {},
+        ///   &quot;Tags&quot;: [],
+        ///   &quot;ExpectedProfileVersion&quot;: 1
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySQLCatalogProfileRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySQLCatalogProfileResponse
+        /// </returns>
+        public ModifySQLCatalogProfileResponse ModifySQLCatalogProfile(ModifySQLCatalogProfileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifySQLCatalogProfileWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the profile and tags of an SQL asset template.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        ///   &quot;ManualProfile&quot;: {},
+        ///   &quot;Tags&quot;: [],
+        ///   &quot;ExpectedProfileVersion&quot;: 1
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ModifySQLCatalogProfileRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySQLCatalogProfileResponse
+        /// </returns>
+        public async Task<ModifySQLCatalogProfileResponse> ModifySQLCatalogProfileAsync(ModifySQLCatalogProfileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifySQLCatalogProfileWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</para>
         /// </summary>
         /// 
@@ -78694,6 +81426,294 @@ namespace AlibabaCloud.SDK.Rds20140815
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await PurgeDBInstanceLogWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryAuditLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAuditLogsResponse
+        /// </returns>
+        public QueryAuditLogsResponse QueryAuditLogsWithOptions(QueryAuditLogsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryAuditLogsShrinkRequest request = new QueryAuditLogsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "Fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                query["Fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryAuditLogs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryAuditLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryAuditLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAuditLogsResponse
+        /// </returns>
+        public async Task<QueryAuditLogsResponse> QueryAuditLogsWithOptionsAsync(QueryAuditLogsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryAuditLogsShrinkRequest request = new QueryAuditLogsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Fields))
+            {
+                request.FieldsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, "Fields", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filter))
+            {
+                request.FilterShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, "Filter", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldsShrink))
+            {
+                query["Fields"] = request.FieldsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterShrink))
+            {
+                query["Filter"] = request.FilterShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
+            {
+                query["NodeId"] = request.NodeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryAuditLogs",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryAuditLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryAuditLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAuditLogsResponse
+        /// </returns>
+        public QueryAuditLogsResponse QueryAuditLogs(QueryAuditLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryAuditLogsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of SQL assets.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</para>
+        /// <h3>Request example</h3>
+        /// <para>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+        ///   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+        ///   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+        ///   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// QueryAuditLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAuditLogsResponse
+        /// </returns>
+        public async Task<QueryAuditLogsResponse> QueryAuditLogsAsync(QueryAuditLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryAuditLogsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
