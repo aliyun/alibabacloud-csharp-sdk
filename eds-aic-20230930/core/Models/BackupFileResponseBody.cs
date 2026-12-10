@@ -21,9 +21,6 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 
         /// <summary>
         /// <para>The returned result object.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>6C8439B9-7DBF-57F4-92AE-55A9B9D3****</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

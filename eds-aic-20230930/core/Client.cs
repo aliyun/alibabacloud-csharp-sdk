@@ -506,15 +506,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a full backup of a cloud phone instance, including installed applications and properties.</para>
+        /// <para>Backs up an entire cloud phone instance, including installed applications and properties.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup process may cause the backup to fail.</description></item>
-        /// <item><description>Ensure that the backup file can be restored properly. After the restoration is complete, check and verify that all data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, data loss may occur.</description></item>
-        /// <item><description>Backup and restoration across different image versions are not supported. Backup and restoration between custom images and public images are not supported. Backup and restoration across different architectures (cpm.gx7.10xlarge and cpm.gx8.16xlarge) are not supported.</description></item>
+        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup may cause the backup to fail.</description></item>
+        /// <item><description>Ensure that your backup file can be restored properly. After the restoration is complete, check and verify whether all your data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, your data may be lost.</description></item>
+        /// <item><description>Cross-version backup and restoration between different image versions are not supported. Backup and restoration between custom images and public images are not supported. Cross-architecture backup and restoration between cpm.gx7.10xlarge and cpm.gx8.16xlarge are not supported.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -543,6 +543,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupFilePath))
             {
                 query["BackupFilePath"] = request.BackupFilePath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupType))
+            {
+                query["BackupType"] = request.BackupType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -577,15 +581,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a full backup of a cloud phone instance, including installed applications and properties.</para>
+        /// <para>Backs up an entire cloud phone instance, including installed applications and properties.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup process may cause the backup to fail.</description></item>
-        /// <item><description>Ensure that the backup file can be restored properly. After the restoration is complete, check and verify that all data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, data loss may occur.</description></item>
-        /// <item><description>Backup and restoration across different image versions are not supported. Backup and restoration between custom images and public images are not supported. Backup and restoration across different architectures (cpm.gx7.10xlarge and cpm.gx8.16xlarge) are not supported.</description></item>
+        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup may cause the backup to fail.</description></item>
+        /// <item><description>Ensure that your backup file can be restored properly. After the restoration is complete, check and verify whether all your data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, your data may be lost.</description></item>
+        /// <item><description>Cross-version backup and restoration between different image versions are not supported. Backup and restoration between custom images and public images are not supported. Cross-architecture backup and restoration between cpm.gx7.10xlarge and cpm.gx8.16xlarge are not supported.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -614,6 +618,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupFilePath))
             {
                 query["BackupFilePath"] = request.BackupFilePath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupType))
+            {
+                query["BackupType"] = request.BackupType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
@@ -648,15 +656,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a full backup of a cloud phone instance, including installed applications and properties.</para>
+        /// <para>Backs up an entire cloud phone instance, including installed applications and properties.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup process may cause the backup to fail.</description></item>
-        /// <item><description>Ensure that the backup file can be restored properly. After the restoration is complete, check and verify that all data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, data loss may occur.</description></item>
-        /// <item><description>Backup and restoration across different image versions are not supported. Backup and restoration between custom images and public images are not supported. Backup and restoration across different architectures (cpm.gx7.10xlarge and cpm.gx8.16xlarge) are not supported.</description></item>
+        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup may cause the backup to fail.</description></item>
+        /// <item><description>Ensure that your backup file can be restored properly. After the restoration is complete, check and verify whether all your data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, your data may be lost.</description></item>
+        /// <item><description>Cross-version backup and restoration between different image versions are not supported. Backup and restoration between custom images and public images are not supported. Cross-architecture backup and restoration between cpm.gx7.10xlarge and cpm.gx8.16xlarge are not supported.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -675,15 +683,15 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a full backup of a cloud phone instance, including installed applications and properties.</para>
+        /// <para>Backs up an entire cloud phone instance, including installed applications and properties.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup process may cause the backup to fail.</description></item>
-        /// <item><description>Ensure that the backup file can be restored properly. After the restoration is complete, check and verify that all data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, data loss may occur.</description></item>
-        /// <item><description>Backup and restoration across different image versions are not supported. Backup and restoration between custom images and public images are not supported. Backup and restoration across different architectures (cpm.gx7.10xlarge and cpm.gx8.16xlarge) are not supported.</description></item>
+        /// <item><description>To ensure a high success rate, back up data after the instance is shut down. Operating the cloud phone during the backup may cause the backup to fail.</description></item>
+        /// <item><description>Ensure that your backup file can be restored properly. After the restoration is complete, check and verify whether all your data is intact and functions are working properly before deleting the original backup file and resetting the source instance. Otherwise, your data may be lost.</description></item>
+        /// <item><description>Cross-version backup and restoration between different image versions are not supported. Backup and restoration between custom images and public images are not supported. Cross-architecture backup and restoration between cpm.gx7.10xlarge and cpm.gx8.16xlarge are not supported.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -898,12 +906,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and restore them to multiple instances to achieve an effect similar to replication and migration.</para>
+        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and recover them to multiple instances to achieve an effect similar to replication and migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only backup files generated by cloud phones can be saved to Object Storage Service (OSS).</para>
+        /// <para>Currently, only backup files generated by cloud phones can be stored in Object Storage Service (OSS).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -935,6 +943,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupFilePath))
             {
                 query["BackupFilePath"] = request.BackupFilePath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupType))
+            {
+                query["BackupType"] = request.BackupType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomScripts))
             {
@@ -989,12 +1001,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and restore them to multiple instances to achieve an effect similar to replication and migration.</para>
+        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and recover them to multiple instances to achieve an effect similar to replication and migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only backup files generated by cloud phones can be saved to Object Storage Service (OSS).</para>
+        /// <para>Currently, only backup files generated by cloud phones can be stored in Object Storage Service (OSS).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1026,6 +1038,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupFilePath))
             {
                 query["BackupFilePath"] = request.BackupFilePath;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupType))
+            {
+                query["BackupType"] = request.BackupType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomScripts))
             {
@@ -1080,12 +1096,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and restore them to multiple instances to achieve an effect similar to replication and migration.</para>
+        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and recover them to multiple instances to achieve an effect similar to replication and migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only backup files generated by cloud phones can be saved to Object Storage Service (OSS).</para>
+        /// <para>Currently, only backup files generated by cloud phones can be stored in Object Storage Service (OSS).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1103,12 +1119,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and restore them to multiple instances to achieve an effect similar to replication and migration.</para>
+        /// <para>Generates backup files and uploads them to remote storage. Scenarios: You can perform regular backups for data security, or back up files from a single instance and recover them to multiple instances to achieve an effect similar to replication and migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only backup files generated by cloud phones can be saved to Object Storage Service (OSS).</para>
+        /// <para>Currently, only backup files generated by cloud phones can be stored in Object Storage Service (OSS).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1126,7 +1142,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must use the TaskId from the response to call this operation again and poll for the generation result.</para>
+        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must call this operation again to poll the generation status by using the TaskId returned in the response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1134,9 +1150,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <para>&lt;props=&quot;china&quot;&gt;
         /// The behavior of this operation varies based on the Cloud Phone edition and the instance streaming mode:</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <c>Ticket</c> only by using the same <c>EnduserId</c>.</description></item>
-        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different <c>EnduserId</c> values to obtain <c>Ticket</c> values and stream for different users (up to 5) at the same time. You can pass only one <c>EnduserId</c> at a time.<remarks>
-        /// <para>You can define the instance streaming mode by using the <c>StreamMode</c> parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
+        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</description></item>
+        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.<remarks>
+        /// <para>You can define the instance streaming mode by using the StreamMode parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1201,7 +1217,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must use the TaskId from the response to call this operation again and poll for the generation result.</para>
+        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must call this operation again to poll the generation status by using the TaskId returned in the response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1209,9 +1225,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <para>&lt;props=&quot;china&quot;&gt;
         /// The behavior of this operation varies based on the Cloud Phone edition and the instance streaming mode:</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <c>Ticket</c> only by using the same <c>EnduserId</c>.</description></item>
-        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different <c>EnduserId</c> values to obtain <c>Ticket</c> values and stream for different users (up to 5) at the same time. You can pass only one <c>EnduserId</c> at a time.<remarks>
-        /// <para>You can define the instance streaming mode by using the <c>StreamMode</c> parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
+        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</description></item>
+        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.<remarks>
+        /// <para>You can define the instance streaming mode by using the StreamMode parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1276,7 +1292,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must use the TaskId from the response to call this operation again and poll for the generation result.</para>
+        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must call this operation again to poll the generation status by using the TaskId returned in the response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1284,9 +1300,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <para>&lt;props=&quot;china&quot;&gt;
         /// The behavior of this operation varies based on the Cloud Phone edition and the instance streaming mode:</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <c>Ticket</c> only by using the same <c>EnduserId</c>.</description></item>
-        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different <c>EnduserId</c> values to obtain <c>Ticket</c> values and stream for different users (up to 5) at the same time. You can pass only one <c>EnduserId</c> at a time.<remarks>
-        /// <para>You can define the instance streaming mode by using the <c>StreamMode</c> parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
+        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</description></item>
+        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.<remarks>
+        /// <para>You can define the instance streaming mode by using the StreamMode parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1307,7 +1323,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must use the TaskId from the response to call this operation again and poll for the generation result.</para>
+        /// <para>Retrieves connection credentials in batches. This operation asynchronously generates tickets. In most cases, you can obtain the ticket directly from the response on the first call. In some cases, you must call this operation again to poll the generation status by using the TaskId returned in the response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1315,9 +1331,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// <para>&lt;props=&quot;china&quot;&gt;
         /// The behavior of this operation varies based on the Cloud Phone edition and the instance streaming mode:</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <c>Ticket</c> only by using the same <c>EnduserId</c>.</description></item>
-        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different <c>EnduserId</c> values to obtain <c>Ticket</c> values and stream for different users (up to 5) at the same time. You can pass only one <c>EnduserId</c> at a time.<remarks>
-        /// <para>You can define the instance streaming mode by using the <c>StreamMode</c> parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
+        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</description></item>
+        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.<remarks>
+        /// <para>You can define the instance streaming mode by using the StreamMode parameter of the <a href="https://help.aliyun.com/document_detail/2878539.html">ModifyCloudPhoneNode</a> operation.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -3963,7 +3979,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
+        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4092,7 +4108,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
+        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4221,7 +4237,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
+        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4244,7 +4260,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
+        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="request">

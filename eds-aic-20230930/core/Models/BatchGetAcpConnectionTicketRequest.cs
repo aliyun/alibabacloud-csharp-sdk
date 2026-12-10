@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>The connection mode.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>custom</para>
+        /// <para>Empty by default</para>
         /// </summary>
         [NameInMap("ConnectionMode")]
         [Validation(Required=false)]
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>&lt;props=&quot;china&quot;&gt;
         /// The usage of this parameter varies based on the Cloud Phone edition and the instance streaming mode:</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <c>Ticket</c> only by using the same <c>EnduserId</c>.</description></item>
-        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different <c>EnduserId</c> values to obtain <c>Ticket</c> values and stream for different users (up to 5) at the same time. You can pass only one <c>EnduserId</c> at a time.</description></item>
+        /// <item><description>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</description></item>
+        /// <item><description>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You can define the instance streaming mode by using the <c>StreamMode</c> parameter of the <c>ModifyCloudPhoneNode</c> operation.</para>
+        /// <para>You can define the instance streaming mode by using the StreamMode parameter of the ModifyCloudPhoneNode operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The instance connection tasks. This parameter is used to query whether the ticket retrieval task is completed.</para>
+        /// <para>The instance connection tasks. Used to query whether the ticket retrieval task is completed.</para>
         /// </summary>
         [NameInMap("InstanceTasks")]
         [Validation(Required=false)]

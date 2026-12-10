@@ -12,16 +12,13 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The list of instance IDs.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>acp-bhiqzl82zfebta****</para>
         /// </summary>
         [NameInMap("AndroidInstanceIdList")]
         [Validation(Required=false)]
         public List<string> AndroidInstanceIdList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to back up the entire instance.</para>
+        /// <para>Specifies whether to perform a full-device backup.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -41,7 +38,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BackupFileName { get; set; }
 
         /// <summary>
-        /// <para>The upload path for the backup file.</para>
+        /// <para>The upload address of the backup file.</para>
         /// <remarks>
         /// <para>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into <c>oss://${bucketName}/${key}</c>.</para>
         /// </remarks>
@@ -52,7 +49,17 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BackupFilePath { get; set; }
 
         /// <summary>
-        /// <para>The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.</para>
+        /// <para>The full-device backup link mode (optional). Specifies the backup method used for full-device backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects based on the existing policy. FULL_FILE: full-device backup, which requires image version &gt; 26.04 and Android system version 12, 14, or 17. FILE_SYSTEM: block-level file system image backup (fully retains file system data to resolve some app compatibility issues), which requires image version &gt;= 26.09 and Android system version 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full-device backup of VM instances.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PARTIAL_FILE</para>
+        /// </summary>
+        [NameInMap("BackupType")]
+        [Validation(Required=false)]
+        public string BackupType { get; set; }
+
+        /// <summary>
+        /// <para>The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script: if TestInstanceIds is specified, only the instances in the list use this script (which must be a subset of AndroidInstanceIdList); if not specified, the script serves as the full fallback script for this task (a task can have at most one item without TestInstanceIds). The array limit is 11. Contact Wuying technical support to use this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;OssBucket&quot;:&quot;my-bucket&quot;,&quot;OssObjectKey&quot;:&quot;script/backup.sh&quot;,&quot;OssEndpoint&quot;:&quot;oss-cn-hangzhou-internal.aliyuncs.com&quot;,&quot;OssRegion&quot;:&quot;cn-hangzhou&quot;}]</para>
@@ -72,7 +79,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string OssBucket { get; set; }
 
             /// <summary>
-            /// <para>The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.</para>
+            /// <para>The internal endpoint of the user OSS (must end with -internal.aliyuncs.com).</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-cn-hangzhou-internal.aliyuncs.com</para>
@@ -82,7 +89,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string OssEndpoint { get; set; }
 
             /// <summary>
-            /// <para>The objectKey of the user OSS, which is the path of the script in the bucket.</para>
+            /// <para>The objectKey of the user OSS (the path of the script in the bucket).</para>
             /// 
             /// <b>Example:</b>
             /// <para>script/backup.sh</para>
@@ -92,7 +99,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string OssObjectKey { get; set; }
 
             /// <summary>
-            /// <para>The region of the user OSS bucket, which must be the same as the instance region.</para>
+            /// <para>The region of the user OSS bucket (must be the same as the instance region).</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -102,7 +109,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string OssRegion { get; set; }
 
             /// <summary>
-            /// <para>Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.</para>
+            /// <para>Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for this task. Maximum 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;acp-0n4k52uiyon472rq0&quot;]</para>
@@ -124,20 +131,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>com.android.chrome</para>
+        /// <para>The list of application package names excluded from full-device backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</para>
         /// </summary>
         [NameInMap("ExcludeAppList")]
         [Validation(Required=false)]
         public List<string> ExcludeAppList { get; set; }
 
         /// <summary>
-        /// <para>The list of file paths in the Android container to exclude from the backup.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>/data/exclude.txt</para>
+        /// <para>The list of file paths in the Android container to exclude during backup.</para>
         /// </summary>
         [NameInMap("ExcludeSourceFilePathList")]
         [Validation(Required=false)]
@@ -145,9 +146,6 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 
         /// <summary>
         /// <para>The list of application package names to back up.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>com.example.xhs</para>
         /// </summary>
         [NameInMap("SourceAppList")]
         [Validation(Required=false)]
@@ -155,16 +153,13 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 
         /// <summary>
         /// <para>The list of file paths to back up.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>/data</para>
         /// </summary>
         [NameInMap("SourceFilePathList")]
         [Validation(Required=false)]
         public List<string> SourceFilePathList { get; set; }
 
         /// <summary>
-        /// <para>The domain name of the backup endpoint.</para>
+        /// <para>The domain name of the backup address.</para>
         /// <remarks>
         /// <para>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.</para>
         /// </remarks>
