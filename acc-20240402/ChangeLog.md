@@ -1,3 +1,6 @@
+2026-12-11 Version: 2.0.4
+- Generated csharp 2024-04-02 for acc.
+
 2026-11-27 Version: 2.0.3
 - Generated csharp 2024-04-02 for acc.
 
