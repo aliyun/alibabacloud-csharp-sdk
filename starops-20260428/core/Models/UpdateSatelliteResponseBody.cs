@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public UpdateSatelliteResponseBodySatellite Satellite { get; set; }
         public class UpdateSatelliteResponseBodySatellite : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The creation time in ISO 8601 format (UTC), accurate to the second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the environment agent. If not set, it is an empty string.</para>
+            /// <para>The description of the environment agent. If not set, this field is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Environment agent in the production network</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string SatelliteName { get; set; }
 
             /// <summary>
-            /// <para>The binding token. The format is st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Holding this token allows you to bind a machine to this environment agent. Store it securely. After a machine is unbound, you can use the same token to rebind another machine.</para>
+            /// <para>The binding token. The format is st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Possession of this token allows you to bind a machine to this environment agent. Keep it secure. After a machine is unbound, you can use the same token to rebind another machine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>st-0123456789abcdef0123456789abcdef</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Token { get; set; }
 
             /// <summary>
-            /// <para>The last update time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The last update time in ISO 8601 format (UTC), accurate to the second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-14T09:30:00Z</para>

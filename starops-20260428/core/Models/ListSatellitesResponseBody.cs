@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class ListSatellitesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page used for this query.</para>
+        /// <para>The maximum number of entries returned on a single page for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of environment agents. Bound tokens are not included.</para>
+        /// <para>The list of satellites. Bound tokens are not included.</para>
         /// </summary>
         [NameInMap("satellites")]
         [Validation(Required=false)]
         public List<ListSatellitesResponseBodySatellites> Satellites { get; set; }
         public class ListSatellitesResponseBodySatellites : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The creation time in ISO 8601 format (UTC), accurate to the second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>
@@ -57,17 +57,17 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the environment agent. If not set, the value is an empty string.</para>
+            /// <para>The description of the satellite. If no description is set, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Environment agent in the production network</para>
+            /// <para>Satellite in the production network</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The ID of the environment agent.</para>
+            /// <para>The satellite ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sat-0123456789abcdef</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string SatelliteId { get; set; }
 
             /// <summary>
-            /// <para>The name of the environment agent.</para>
+            /// <para>The satellite name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>prod-network</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string SatelliteName { get; set; }
 
             /// <summary>
-            /// <para>The last update time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The last update time in ISO 8601 format (UTC), accurate to the second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The total number of environment agents.</para>
+        /// <para>The total number of satellites.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

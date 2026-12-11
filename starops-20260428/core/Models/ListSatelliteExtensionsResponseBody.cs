@@ -47,7 +47,12 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The mode used by tools not listed in toolPolicies. Valid values: auto, hil, and disabled.</para>
+            /// <para>The mode used for tools not listed in toolPolicies. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>auto: Automatic mode.</description></item>
+            /// <item><description>hil: Human-in-the-loop mode.</description></item>
+            /// <item><description>disabled: Disabled mode.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -121,7 +126,11 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public Dictionary<string, string> KeyInfo { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication method. Valid values: bearer and basic.</para>
+                    /// <para>The authentication method. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>bearer: Bearer authentication.</description></item>
+                    /// <item><description>basic: Basic authentication.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bearer</para>
@@ -133,7 +142,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 }
 
                 /// <summary>
-                /// <para>The additional request headers used when connecting to the MCP server. The key is the header name.</para>
+                /// <para>The additional request headers added when connecting to the MCP server. The key is the request header name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;X-Custom-Header&quot;:&quot;example-value&quot;}</para>
@@ -155,7 +164,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The running status of the extension, which is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.</para>
+            /// <para>The running status of the extension. The status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, refer to appliedConfigRevision. The value is an empty object if the machine has not reported the extension.</para>
             /// </summary>
             [NameInMap("state")]
             [Validation(Required=false)]
@@ -182,7 +191,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message, which is a technical message in English and does not exceed 2 KiB. Credentials in the message are replaced with ***. Callers must not parse the content. The value is an empty string if no error occurs.</para>
+                /// <para>The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>failed to connect to the MCP server: connection refused</para>
@@ -192,7 +201,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The connection information of the MCP server, which is for display purposes only.</para>
+                /// <para>The connection information of the MCP server. This information is for display purposes only.</para>
                 /// </summary>
                 [NameInMap("mcp")]
                 [Validation(Required=false)]
@@ -238,7 +247,11 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     }
 
                     /// <summary>
-                    /// <para>The actual transport method used. Valid values: streamable-http and sse.</para>
+                    /// <para>The actual transport method used. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>streamable-http: Streamable HTTP.</description></item>
+                    /// <item><description>sse: Server-Sent Events.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>streamable-http</para>
@@ -250,7 +263,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 }
 
                 /// <summary>
-                /// <para>The tools that are not provided.</para>
+                /// <para>The skipped tools.</para>
                 /// </summary>
                 [NameInMap("skippedTools")]
                 [Validation(Required=false)]
@@ -267,7 +280,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.</para>
+                    /// <para>The reason why the tool is not provided. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>TASK_REQUIRED: A task is required.</description></item>
+                    /// <item><description>INVALID_X_MCP_HEADER: The X-MCP header is invalid.</description></item>
+                    /// <item><description>DUPLICATE_NAME: The name is duplicated.</description></item>
+                    /// <item><description>INVALID_NAME: The name is invalid.</description></item>
+                    /// <item><description>TOO_LARGE: The tool is too large.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TASK_REQUIRED</para>
@@ -279,7 +299,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 }
 
                 /// <summary>
-                /// <para>The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If the status is STARTING, this field indicates the current stage. If the status is ERROR, this field indicates the failed stage. The value is an empty string in other statuses.</para>
+                /// <para>The current stage. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>CONFIG: The configuration stage.</description></item>
+                /// <item><description>START: The start stage.</description></item>
+                /// <item><description>INITIALIZE: The initialization stage.</description></item>
+                /// <item><description>LIST_TOOLS: The tool listing stage.
+                /// When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the failed stage. For other statuses, the value is an empty string.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>LIST_TOOLS</para>
@@ -289,7 +316,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Stage { get; set; }
 
                 /// <summary>
-                /// <para>The running status. Valid values: STARTING (connecting), READY (ready), ERROR (error occurred), DISABLED (disabled), and UNSUPPORTED_TYPE (the machine does not support the extension type).</para>
+                /// <para>The running status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>STARTING: The extension is connecting.</description></item>
+                /// <item><description>READY: The extension is ready.</description></item>
+                /// <item><description>ERROR: An error occurred.</description></item>
+                /// <item><description>DISABLED: The extension is disabled.</description></item>
+                /// <item><description>UNSUPPORTED_TYPE: The machine does not support the extension type.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>READY</para>
@@ -299,14 +333,19 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The tool catalog that was last successfully read. If the status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.</para>
+                /// <para>The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to catalogAt for the actual time.</para>
                 /// </summary>
                 [NameInMap("tools")]
                 [Validation(Required=false)]
                 public List<ListSatelliteExtensionsResponseBodyExtensionsStateTools> Tools { get; set; }
                 public class ListSatelliteExtensionsResponseBodyExtensionsStateTools : TeaModel {
                     /// <summary>
-                    /// <para>The effective mode of the tool. Valid values: auto, hil, and disabled.</para>
+                    /// <para>The effective mode of the tool. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>auto: Automatic mode.</description></item>
+                    /// <item><description>hil: Human-in-the-loop mode.</description></item>
+                    /// <item><description>disabled: Disabled mode.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hil</para>
@@ -326,7 +365,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.</para>
+                    /// <para>The tool definition, which is the JSON text of the MCP Tool object. Numbers should be preserved as-is during parsing.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;name&quot;:&quot;search_issues&quot;,&quot;description&quot;:&quot;Search issues.&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;}}</para>
@@ -347,7 +386,12 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<ListSatelliteExtensionsResponseBodyExtensionsToolPolicies> ToolPolicies { get; set; }
             public class ListSatelliteExtensionsResponseBodyExtensionsToolPolicies : TeaModel {
                 /// <summary>
-                /// <para>The target mode of the tool. Valid values: auto, hil, and disabled.</para>
+                /// <para>The target mode for the tool. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>auto: Automatic mode.</description></item>
+                /// <item><description>hil: Human-in-the-loop mode.</description></item>
+                /// <item><description>disabled: Disabled mode.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>auto</para>
@@ -369,7 +413,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The extension type. The current valid value is mcp.</para>
+            /// <para>The type of the extension. The current valid value is mcp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp</para>
@@ -401,7 +445,12 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string MachineId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED. Refer to this field for confirmation.</para>
+        /// <para>Indicates whether the currently bound machine is online. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>ONLINE: The machine is online.</description></item>
+        /// <item><description>OFFLINE: The machine is offline.</description></item>
+        /// <item><description>UNKNOWN: The status is unknown. This value is returned when no machine is bound or the online status is temporarily unavailable. The machine may be offline even if the syncStatus is SYNCED. Refer to this field for confirmation.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>ONLINE</para>
@@ -431,7 +480,13 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The configuration synchronization status. Valid values: SYNCED (the machine has applied the current configuration), PENDING (waiting for the machine to apply the configuration), OFFLINE (the machine is offline), and NO_MACHINE (no machine is bound).</para>
+        /// <para>The configuration synchronization status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>SYNCED: The machine has applied the current configuration.</description></item>
+        /// <item><description>PENDING: The configuration is waiting to be applied by the machine.</description></item>
+        /// <item><description>OFFLINE: The machine is offline.</description></item>
+        /// <item><description>NO_MACHINE: No machine is bound.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>PENDING</para>

@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The newly created environment agent, which includes the binding token.</para>
+        /// <para>The newly created environment agent, including the binding token.</para>
         /// </summary>
         [NameInMap("satellite")]
         [Validation(Required=false)]
         public CreateSatelliteResponseBodySatellite Satellite { get; set; }
         public class CreateSatelliteResponseBodySatellite : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format (UTC), accurate to the second.</para>
+            /// <para>The creation time in ISO 8601 format (UTC), accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the environment agent. If not set, this value is an empty string.</para>
+            /// <para>The description of the environment agent. If not set, the value is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Environment agent in the production network</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string SatelliteName { get; set; }
 
             /// <summary>
-            /// <para>The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind a machine to the environment agent. Keep this token secure because anyone with the token can bind a machine to this environment agent. After a machine is unbound, you can use the same token to bind a different machine.</para>
+            /// <para>The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind the environment agent to a machine. Anyone holding this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind another machine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>st-0123456789abcdef0123456789abcdef</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Token { get; set; }
 
             /// <summary>
-            /// <para>The last update time in ISO 8601 format (UTC), accurate to the second.</para>
+            /// <para>The last update time in ISO 8601 format (UTC), accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>

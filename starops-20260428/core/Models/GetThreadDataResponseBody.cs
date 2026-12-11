@@ -17,21 +17,21 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public List<GetThreadDataResponseBodyData> Data { get; set; }
         public class GetThreadDataResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A list of messages in the thread.</para>
+            /// <para>The list of messages in the session.</para>
             /// </summary>
             [NameInMap("messages")]
             [Validation(Required=false)]
             public List<GetThreadDataResponseBodyDataMessages> Messages { get; set; }
             public class GetThreadDataResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>A list of called agents.</para>
+                /// <para>The list of invoked agents.</para>
                 /// </summary>
                 [NameInMap("agents")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> Agents { get; set; }
 
                 /// <summary>
-                /// <para>A list of generated artifacts.</para>
+                /// <para>The artifact output information.</para>
                 /// </summary>
                 [NameInMap("artifacts")]
                 [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string CallId { get; set; }
 
                 /// <summary>
-                /// <para>The contents of the message.</para>
+                /// <para>The content information.</para>
                 /// </summary>
                 [NameInMap("contents")]
                 [Validation(Required=false)]
@@ -65,14 +65,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>A list of events.</para>
+                /// <para>The list of events.</para>
                 /// </summary>
                 [NameInMap("events")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> Events { get; set; }
 
                 /// <summary>
-                /// <para>The parent call ID.</para>
+                /// <para>The call ID of the parent level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3b5287b7176360</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string ParentCallId { get; set; }
 
                 /// <summary>
-                /// <para>The role that initiates the message.</para>
+                /// <para>The role that initiated the message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public int? Seq { get; set; }
 
                 /// <summary>
-                /// <para>The message creation time in nanoseconds since the Unix epoch.</para>
+                /// <para>The timestamp in nanoseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1768702985000000000</para>
@@ -112,14 +112,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Timestamp { get; set; }
 
                 /// <summary>
-                /// <para>A list of tools used to generate the message.</para>
+                /// <para>The list of tools used.</para>
                 /// </summary>
                 [NameInMap("tools")]
                 [Validation(Required=false)]
                 public List<Dictionary<string, object>> Tools { get; set; }
 
                 /// <summary>
-                /// <para>The message type.</para>
+                /// <para>The specific type of the message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>task_finished</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The message data version.</para>
+                /// <para>The version number of the message data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v0.1.0</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The ID of the original request that generated this message.</para>
+            /// <para>The first request ID in the root data of the current message request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8FDE2569-626B-5176-9844-28877A*****</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The unique ID that identifies the entire trace of a request.</para>
+            /// <para>The first trace ID in the root data of the current message request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3b5287b717636040171772050d0095</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The name of the current digital employee.</para>
+        /// <para>The current digital employee information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string DigitalEmployeeName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return.</para>
+        /// <para>The maximum number of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token to retrieve the next page of results. If this parameter is not returned, there are no more results.</para>
+        /// <para>The pagination token for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aKUAyTHGXpEZRpRTd3OQd4HvmpjgPV****uAYTHgXPeZR5RTD32qDQhVMP-GpvJZ</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique ID for this GetThreadData API request.</para>
+        /// <para>The current request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8FDE2569-626B-5176-9844-28877A*****</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the thread.</para>
+        /// <para>The current session ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread_id01</para>

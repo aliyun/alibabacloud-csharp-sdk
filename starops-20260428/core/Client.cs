@@ -1000,12 +1000,234 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a mission and its scheduling and notification configurations.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateMissionResponse
+        /// </returns>
+        public CreateMissionResponse CreateMissionWithOptions(CreateMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Blueprint))
+            {
+                body["blueprint"] = request.Blueprint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Configuration))
+            {
+                body["configuration"] = request.Configuration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Notification))
+            {
+                body["notification"] = request.Notification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NotificationPolicy))
+            {
+                body["notificationPolicy"] = request.NotificationPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateMissionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a mission and its scheduling and notification configurations.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateMissionResponse
+        /// </returns>
+        public async Task<CreateMissionResponse> CreateMissionWithOptionsAsync(CreateMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Blueprint))
+            {
+                body["blueprint"] = request.Blueprint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Configuration))
+            {
+                body["configuration"] = request.Configuration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Notification))
+            {
+                body["notification"] = request.Notification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NotificationPolicy))
+            {
+                body["notificationPolicy"] = request.NotificationPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateMissionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a mission and its scheduling and notification configurations.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateMissionResponse
+        /// </returns>
+        public CreateMissionResponse CreateMission(CreateMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateMissionWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a mission and its scheduling and notification configurations.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateMissionResponse
+        /// </returns>
+        public async Task<CreateMissionResponse> CreateMissionAsync(CreateMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateMissionWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1060,7 +1282,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1115,7 +1337,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1139,7 +1361,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</para>
+        /// <para>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2180,12 +2402,150 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteMissionResponse
+        /// </returns>
+        public DeleteMissionResponse DeleteMissionWithOptions(string name, DeleteMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteMissionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteMissionResponse
+        /// </returns>
+        public async Task<DeleteMissionResponse> DeleteMissionWithOptionsAsync(string name, DeleteMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteMissionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteMissionResponse
+        /// </returns>
+        public DeleteMissionResponse DeleteMission(string name, DeleteMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteMissionWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteMissionResponse
+        /// </returns>
+        public async Task<DeleteMissionResponse> DeleteMissionAsync(string name, DeleteMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteMissionWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// <para>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2230,7 +2590,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// <para>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2275,7 +2635,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// <para>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2299,7 +2659,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</para>
+        /// <para>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2752,12 +3112,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// <para>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// <para>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2807,12 +3167,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// <para>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// <para>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2862,12 +3222,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// <para>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// <para>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2886,12 +3246,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</para>
+        /// <para>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</para>
+        /// <para>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3954,6 +4314,144 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMissionResponse
+        /// </returns>
+        public GetMissionResponse GetMissionWithOptions(string name, GetMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMissionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMissionResponse
+        /// </returns>
+        public async Task<GetMissionResponse> GetMissionWithOptionsAsync(string name, GetMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMissionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMissionResponse
+        /// </returns>
+        public GetMissionResponse GetMission(string name, GetMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetMissionWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMissionResponse
+        /// </returns>
+        public async Task<GetMissionResponse> GetMissionAsync(string name, GetMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetMissionWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the details of a specified environment agent.</para>
         /// </summary>
         /// 
@@ -4092,12 +4590,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// <para>Retrieves the details of an environment agent extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// <para>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4137,12 +4635,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// <para>Retrieves the details of an environment agent extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// <para>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4182,12 +4680,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// <para>Retrieves the details of an environment agent extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// <para>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4206,12 +4704,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a Satellite extension.</para>
+        /// <para>Retrieves the details of an environment agent extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</para>
+        /// <para>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4368,12 +4866,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get session data</para>
+        /// <para>Retrieves session data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets session data.</para>
+        /// <para>Retrieves session data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4423,12 +4921,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get session data</para>
+        /// <para>Retrieves session data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets session data.</para>
+        /// <para>Retrieves session data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4478,12 +4976,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get session data</para>
+        /// <para>Retrieves session data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets session data.</para>
+        /// <para>Retrieves session data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4502,12 +5000,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get session data</para>
+        /// <para>Retrieves session data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets session data.</para>
+        /// <para>Retrieves session data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5372,6 +5870,172 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists missions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListMissionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMissionsResponse
+        /// </returns>
+        public ListMissionsResponse ListMissionsWithOptions(ListMissionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                query["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListMissions",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/missions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListMissionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists missions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListMissionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMissionsResponse
+        /// </returns>
+        public async Task<ListMissionsResponse> ListMissionsWithOptionsAsync(ListMissionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                query["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListMissions",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/missions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListMissionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists missions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListMissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMissionsResponse
+        /// </returns>
+        public ListMissionsResponse ListMissions(ListMissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListMissionsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists missions.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListMissionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListMissionsResponse
+        /// </returns>
+        public async Task<ListMissionsResponse> ListMissionsAsync(ListMissionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListMissionsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists all extensions under the environment agent.</para>
         /// </summary>
         /// 
@@ -5515,7 +6179,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// <para>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5570,7 +6234,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// <para>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5625,7 +6289,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// <para>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5649,7 +6313,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</para>
+        /// <para>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5668,12 +6332,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the environment agents of a digital worker.</para>
+        /// <para>Lists the satellites of a digital employee.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// <para>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5723,12 +6387,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the environment agents of a digital worker.</para>
+        /// <para>Lists the satellites of a digital employee.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// <para>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5778,12 +6442,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the environment agents of a digital worker.</para>
+        /// <para>Lists the satellites of a digital employee.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// <para>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5802,12 +6466,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the environment agents of a digital worker.</para>
+        /// <para>Lists the satellites of a digital employee.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</para>
+        /// <para>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6166,12 +6830,150 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// <para>Runs a Mission blueprint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunMissionTaskRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunMissionTaskResponse
+        /// </returns>
+        public RunMissionTaskResponse RunMissionTaskWithOptions(string name, string blueprintId, RunMissionTaskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RunMissionTask",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/blueprint/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(blueprintId) + "/run",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RunMissionTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Runs a Mission blueprint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunMissionTaskRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunMissionTaskResponse
+        /// </returns>
+        public async Task<RunMissionTaskResponse> RunMissionTaskWithOptionsAsync(string name, string blueprintId, RunMissionTaskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RunMissionTask",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/blueprint/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(blueprintId) + "/run",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RunMissionTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Runs a Mission blueprint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunMissionTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunMissionTaskResponse
+        /// </returns>
+        public RunMissionTaskResponse RunMissionTask(string name, string blueprintId, RunMissionTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RunMissionTaskWithOptions(name, blueprintId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Runs a Mission blueprint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RunMissionTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RunMissionTaskResponse
+        /// </returns>
+        public async Task<RunMissionTaskResponse> RunMissionTaskAsync(string name, string blueprintId, RunMissionTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RunMissionTaskWithOptionsAsync(name, blueprintId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a machine from an environment agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Dissociates a specified machine from an environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6211,12 +7013,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// <para>Dissociates a machine from an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// <para>Dissociates a specified machine from an environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6256,12 +7058,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// <para>Dissociates a machine from an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// <para>Dissociates a specified machine from an environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6280,12 +7082,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Dissociates a machine from an environment proxy.</para>
+        /// <para>Dissociates a machine from an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Dissociates the specified machine from the environment proxy.</para>
+        /// <para>Dissociates a specified machine from an environment agent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7012,12 +7814,226 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Updates the configuration of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateMissionResponse
+        /// </returns>
+        public UpdateMissionResponse UpdateMissionWithOptions(string name, UpdateMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Blueprint))
+            {
+                body["blueprint"] = request.Blueprint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Configuration))
+            {
+                body["configuration"] = request.Configuration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Notification))
+            {
+                body["notification"] = request.Notification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NotificationPolicy))
+            {
+                body["notificationPolicy"] = request.NotificationPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateMissionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the configuration of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateMissionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateMissionResponse
+        /// </returns>
+        public async Task<UpdateMissionResponse> UpdateMissionWithOptionsAsync(string name, UpdateMissionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Blueprint))
+            {
+                body["blueprint"] = request.Blueprint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Configuration))
+            {
+                body["configuration"] = request.Configuration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DigitalEmployeeName))
+            {
+                body["digitalEmployeeName"] = request.DigitalEmployeeName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Enabled))
+            {
+                body["enabled"] = request.Enabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Notification))
+            {
+                body["notification"] = request.Notification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NotificationPolicy))
+            {
+                body["notificationPolicy"] = request.NotificationPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Variables))
+            {
+                body["variables"] = request.Variables;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateMission",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateMissionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the configuration of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateMissionResponse
+        /// </returns>
+        public UpdateMissionResponse UpdateMission(string name, UpdateMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateMissionWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the configuration of a specified mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateMissionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateMissionResponse
+        /// </returns>
+        public async Task<UpdateMissionResponse> UpdateMissionAsync(string name, UpdateMissionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateMissionWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates the name and description of an environment agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7072,7 +8088,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7127,7 +8143,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7151,7 +8167,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</para>
+        /// <para>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7170,12 +8186,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// <para>Updates the entire configuration of a satellite extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// <para>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7249,12 +8265,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// <para>Updates the entire configuration of a satellite extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// <para>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7328,12 +8344,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// <para>Updates the entire configuration of a satellite extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// <para>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7352,12 +8368,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Fully updates the configuration of an environment agent extension.</para>
+        /// <para>Updates the entire configuration of a satellite extension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</para>
+        /// <para>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</para>
         /// </description>
         /// 
         /// <param name="request">

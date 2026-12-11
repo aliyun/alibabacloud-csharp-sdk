@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class FetchSatelliteExtensionToolsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.</para>
+        /// <para>The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STARTUP_TIMEOUT</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.</para>
+        /// <para>The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>failed to connect to the MCP server: connection refused</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public FetchSatelliteExtensionToolsResponseBodyMcp Mcp { get; set; }
         public class FetchSatelliteExtensionToolsResponseBodyMcp : TeaModel {
             /// <summary>
-            /// <para>The MCP protocol version actually used.</para>
+            /// <para>The actual MCP protocol version used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-18</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string ProtocolVersion { get; set; }
 
             /// <summary>
-            /// <para>The service information self-reported by the MCP server.</para>
+            /// <para>The service information reported by the MCP server.</para>
             /// </summary>
             [NameInMap("serverInfo")]
             [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The transport method actually used. Valid values: streamable-http, sse.</para>
+            /// <para>The actual transport method used: streamable-http or sse.</para>
             /// 
             /// <b>Example:</b>
             /// <para>streamable-http</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.</para>
+            /// <para>The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TASK_REQUIRED</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.</para>
+        /// <para>The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INITIALIZE</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Stage { get; set; }
 
         /// <summary>
-        /// <para>The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.</para>
+        /// <para>The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The retrieved tool catalog. If the retrieval fails, an empty array is returned.</para>
+        /// <para>The retrieved tool catalog. An empty array is returned if the retrieval fails.</para>
         /// </summary>
         [NameInMap("tools")]
         [Validation(Required=false)]
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.</para>
+            /// <para>The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;name&quot;:&quot;search_issues&quot;,&quot;description&quot;:&quot;Search issues.&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;}}</para>

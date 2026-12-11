@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string BoundAt { get; set; }
 
             /// <summary>
-            /// <para>The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.</para>
+            /// <para>The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.</para>
             /// </summary>
             [NameInMap("capabilities")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Capabilities { get; set; }
 
             /// <summary>
-            /// <para>The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.</para>
+            /// <para>The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:05:00Z</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public Dictionary<string, string> MachineInfo { get; set; }
 
             /// <summary>
-            /// <para>The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.</para>
+            /// <para>The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HEARTBEAT_TIMEOUT</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries per page used for this query.</para>
+        /// <para>The maximum number of entries returned on a single page for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

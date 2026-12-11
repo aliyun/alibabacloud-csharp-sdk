@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class GetThreadDataRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of session entries to return. The maximum value is 100.</para>
+        /// <para>The maximum number of session data items to return. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

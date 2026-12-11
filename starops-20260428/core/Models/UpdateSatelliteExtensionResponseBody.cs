@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class UpdateSatelliteExtensionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.</para>
+        /// <para>The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public UpdateSatelliteExtensionResponseBodyExtension Extension { get; set; }
         public class UpdateSatelliteExtensionResponseBodyExtension : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.</para>
+            /// <para>The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string DefaultToolMode { get; set; }
 
             /// <summary>
-            /// <para>The description of the extension. If not set, it is an empty string.</para>
+            /// <para>The description of the extension. If not set, the value is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Internal Jira MCP service</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The display name. If not set, it is an empty string.</para>
+            /// <para>The display name. If not set, the value is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Jira</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public Dictionary<string, string> KeyInfo { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication method: bearer or basic.</para>
+                    /// <para>The authentication method. Valid values: bearer and basic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bearer</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 }
 
                 /// <summary>
-                /// <para>The additional request headers added when connecting to the MCP server. The key is the header name.</para>
+                /// <para>The additional request headers used when connecting to the MCP server. The key is the header name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;X-Custom-Header&quot;:&quot;example-value&quot;}</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<UpdateSatelliteExtensionResponseBodyExtensionToolPolicies> ToolPolicies { get; set; }
             public class UpdateSatelliteExtensionResponseBodyExtensionToolPolicies : TeaModel {
                 /// <summary>
-                /// <para>The target mode of the tool. Valid values: auto, hil, or disabled.</para>
+                /// <para>The target mode of the tool. Valid values: auto, hil, and disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>auto</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The last update time in ISO 8601 format (UTC), accurate to seconds.</para>
+            /// <para>The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-13T08:00:00Z</para>

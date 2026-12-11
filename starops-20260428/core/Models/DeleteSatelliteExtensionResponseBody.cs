@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class DeleteSatelliteExtensionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The extension configuration version after deletion.</para>
+        /// <para>The version of the extension configuration after the deletion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>

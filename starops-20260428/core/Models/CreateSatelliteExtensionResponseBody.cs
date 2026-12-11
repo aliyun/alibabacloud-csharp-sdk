@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class CreateSatelliteExtensionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.</para>
+        /// <para>The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                     public Dictionary<string, string> KeyInfo { get; set; }
 
                     /// <summary>
-                    /// <para>The authentication method. Valid values: bearer and basic.</para>
+                    /// <para>The authentication method: bearer or basic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bearer</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The type of the extension. The current value is mcp.</para>
+            /// <para>The type of the extension. Currently, the value is mcp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp</para>
