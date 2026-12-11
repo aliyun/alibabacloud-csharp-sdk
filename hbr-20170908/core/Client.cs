@@ -10836,7 +10836,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots of full backups.</para>
+        /// <para>Queries instance backup snapshots.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10914,7 +10914,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots of full backups.</para>
+        /// <para>Queries instance backup snapshots.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10992,7 +10992,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots of full backups.</para>
+        /// <para>Queries instance backup snapshots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11010,7 +11010,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots of full backups.</para>
+        /// <para>Queries instance backup snapshots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12796,6 +12796,150 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSnapshotErrorFileDownloadLinkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSnapshotErrorFileDownloadLinkResponse
+        /// </returns>
+        public GetSnapshotErrorFileDownloadLinkResponse GetSnapshotErrorFileDownloadLinkWithOptions(GetSnapshotErrorFileDownloadLinkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientId))
+            {
+                query["ClientId"] = request.ClientId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ErrorFile))
+            {
+                query["ErrorFile"] = request.ErrorFile;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VaultId))
+            {
+                query["VaultId"] = request.VaultId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSnapshotErrorFileDownloadLink",
+                Version = "2017-09-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSnapshotErrorFileDownloadLinkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSnapshotErrorFileDownloadLinkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSnapshotErrorFileDownloadLinkResponse
+        /// </returns>
+        public async Task<GetSnapshotErrorFileDownloadLinkResponse> GetSnapshotErrorFileDownloadLinkWithOptionsAsync(GetSnapshotErrorFileDownloadLinkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientId))
+            {
+                query["ClientId"] = request.ClientId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ErrorFile))
+            {
+                query["ErrorFile"] = request.ErrorFile;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Token))
+            {
+                query["Token"] = request.Token;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VaultId))
+            {
+                query["VaultId"] = request.VaultId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSnapshotErrorFileDownloadLink",
+                Version = "2017-09-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSnapshotErrorFileDownloadLinkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSnapshotErrorFileDownloadLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSnapshotErrorFileDownloadLinkResponse
+        /// </returns>
+        public GetSnapshotErrorFileDownloadLinkResponse GetSnapshotErrorFileDownloadLink(GetSnapshotErrorFileDownloadLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetSnapshotErrorFileDownloadLinkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSnapshotErrorFileDownloadLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSnapshotErrorFileDownloadLinkResponse
+        /// </returns>
+        public async Task<GetSnapshotErrorFileDownloadLinkResponse> GetSnapshotErrorFileDownloadLinkAsync(GetSnapshotErrorFileDownloadLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetSnapshotErrorFileDownloadLinkWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the download links for files such as task reports.</para>
         /// </summary>
         /// 
@@ -13066,8 +13210,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</description></item>
+        /// <item><description>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</description></item>
         /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
@@ -13135,8 +13279,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</description></item>
+        /// <item><description>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</description></item>
         /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
@@ -13204,8 +13348,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</description></item>
+        /// <item><description>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</description></item>
         /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
@@ -13231,8 +13375,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</description></item>
+        /// <item><description>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</description></item>
         /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
@@ -14339,8 +14483,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
-        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
-        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
+        /// <item><description>You can call the DescribeTask operation to query the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14416,8 +14560,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
-        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
-        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
+        /// <item><description>You can call the DescribeTask operation to query the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14493,8 +14637,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
-        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
-        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
+        /// <item><description>You can call the DescribeTask operation to query the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14520,8 +14664,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
-        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
-        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
+        /// <item><description>You can call the DescribeTask operation to query the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16943,7 +17087,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
         /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
@@ -17020,7 +17164,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
         /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
@@ -17097,7 +17241,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
         /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
@@ -17124,7 +17268,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
-        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
         /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance statuses.</para>
+        /// <para>The ECS instance status.</para>
         /// </summary>
         [NameInMap("InstanceStatuses")]
         [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</para>
+        /// <para>The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</para>
+        /// <para>The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>t-*********************</para>

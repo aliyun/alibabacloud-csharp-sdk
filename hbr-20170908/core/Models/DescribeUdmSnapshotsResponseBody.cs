@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeUdmSnapshotsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The message that is returned. If the request was successful, <b>successful</b> is returned. If the request failed, an error message is returned.</para>
+        /// <para>The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The details of the snapshots.</para>
+        /// <para>The collection of snapshot details.</para>
         /// </summary>
         [NameInMap("Snapshots")]
         [Validation(Required=false)]
@@ -57,14 +57,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ActualBytes { get; set; }
 
             /// <summary>
-            /// <para>The special retention type. This parameter is valid only for special retention backups. Valid values:</para>
+            /// <para>The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>WEEKLY</b>: weekly special retention backup</para>
-            /// </description></item>
-            /// <item><description><para><b>MONTHLY</b>: monthly special retention backup</para>
-            /// </description></item>
-            /// <item><description><para><b>YEARLY</b>: yearly special retention backup</para>
-            /// </description></item>
+            /// <item><description><b>WEEKLY</b>: Weekly advanced retention backup.</description></item>
+            /// <item><description><b>MONTHLY</b>: Monthly advanced retention backup.</description></item>
+            /// <item><description><b>YEARLY</b>: Yearly advanced retention backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +72,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string AdvancedRetentionType { get; set; }
 
             /// <summary>
-            /// <para>The error message that is returned if the archiving fails.</para>
+            /// <para>The archive error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InternalError</para>
@@ -85,7 +82,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ArchiveErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The archiving status.</para>
+            /// <para>The archive status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ARCHIVED</para>
@@ -95,7 +92,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ArchiveStatus { get; set; }
 
             /// <summary>
-            /// <para>The time when the archiving was triggered.</para>
+            /// <para>The time when the archive is triggered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1763373304</para>
@@ -105,7 +102,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ArchiveTriggerTime { get; set; }
 
             /// <summary>
-            /// <para>The backup type. The value <b>COMPLETE</b> indicates a full backup.</para>
+            /// <para>The backup type. A value of <b>COMPLETE</b> indicates a full backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETE</para>
@@ -125,7 +122,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? BytesTotal { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the disk backup point can be deleted. This parameter is valid only if <b>SourceType</b> is set to <b>UDM_ECS_DISK</b>.</para>
+            /// <para>Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -138,7 +135,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? CanBeDeleted { get; set; }
 
             /// <summary>
-            /// <para>The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.</para>
+            /// <para>The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1646895666</para>
@@ -158,7 +155,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.</para>
+            /// <para>The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1642496679</para>
@@ -168,7 +165,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The details of the snapshot.</para>
+            /// <para>The snapshot details.</para>
             /// </summary>
             [NameInMap("Detail")]
             [Validation(Required=false)]
@@ -185,7 +182,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string ConsistentLevel { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the system disk is included.</para>
+                /// <para>Indicates whether the system cloud disk is included.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -195,7 +192,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public bool? ContainOsDisk { get; set; }
 
                 /// <summary>
-                /// <para>The type of the source disk.</para>
+                /// <para>The category of the source disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_essd</para>
@@ -205,7 +202,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string DiskCategory { get; set; }
 
                 /// <summary>
-                /// <para>The name of the disk device.</para>
+                /// <para>The name of the disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/dev/xvdb</para>
@@ -215,7 +212,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string DiskDevName { get; set; }
 
                 /// <summary>
-                /// <para>The mapping between devices and backup point IDs.</para>
+                /// <para>The mapping between devices and restore point IDs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{
@@ -228,14 +225,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public Dictionary<string, object> DiskHbrSnapshotIdWithDeviceMap { get; set; }
 
                 /// <summary>
-                /// <para>The list of disk IDs that are included in the backup point.</para>
+                /// <para>The list of cloud disk IDs backed up by the restore point.</para>
                 /// </summary>
                 [NameInMap("DiskIdList")]
                 [Validation(Required=false)]
                 public List<string> DiskIdList { get; set; }
 
                 /// <summary>
-                /// <para>The reason for the downgrade.</para>
+                /// <para>The reason for downgrade.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HBR.NoRamRoleBound</para>
@@ -255,13 +252,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string HostName { get; set; }
 
                 /// <summary>
-                /// <para>The mapping between instance IDs and disk IDs.</para>
+                /// <para>The mapping between instance IDs and cloud disk IDs.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{
-                ///     &quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvs&quot;,					 
-                ///     &quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvd&quot;
-                /// }</para>
+                /// <para>{&quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvs&quot;}</para>
                 /// </summary>
                 [NameInMap("InstanceIdWithDiskIdListMap")]
                 [Validation(Required=false)]
@@ -288,7 +282,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the backup is created for the instant clone feature.</para>
+                /// <para>Indicates whether the backup is created by the instant clone feature.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -298,14 +292,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public bool? InstantAccess { get; set; }
 
                 /// <summary>
-                /// <para>The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.</para>
+                /// <para>The list of snapshot IDs, which correspond one-to-one with DiskIdList.</para>
                 /// </summary>
                 [NameInMap("NativeSnapshotIdList")]
                 [Validation(Required=false)]
                 public List<string> NativeSnapshotIdList { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the system disk.</para>
+                /// <para>The ID of the system cloud disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>d-bp1e6427vhd320hifvc</para>
@@ -335,7 +329,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string OsNameEn { get; set; }
 
                 /// <summary>
-                /// <para>The type of the operating system. Valid values: linux, windows.</para>
+                /// <para>The operating system type, such as Linux or Windows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>windows</para>
@@ -355,7 +349,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The operating system.</para>
+                /// <para>The system platform.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CentOS</para>
@@ -375,7 +369,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string SnapshotGroupId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the disk is a system disk.</para>
+                /// <para>Indicates whether the disk is a system cloud disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -397,7 +391,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             }
 
             /// <summary>
-            /// <para>The ID of the disk. The disk can be a cloud disk or a local disk.</para>
+            /// <para>The ID of the cloud disk or local disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-2ze86h5fga5rfwxxa8ef</para>
@@ -407,7 +401,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DiskId { get; set; }
 
             /// <summary>
-            /// <para>The time when the backup expires.</para>
+            /// <para>The expiration time of the backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1640334062</para>
@@ -417,7 +411,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ECS instance.</para>
+            /// <para>The ECS instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-bp1f0pe78dxizrsdcgxd</para>
@@ -437,7 +431,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the native snapshot.</para>
+            /// <para>The ID of the snapshot.</para>
             /// 
             /// <b>Example:</b>
             /// <para>s-00047mg17p26x*****b</para>
@@ -447,7 +441,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string NativeSnapshotId { get; set; }
 
             /// <summary>
-            /// <para>The information about the native snapshot.</para>
+            /// <para>The snapshot information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -503,7 +497,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Prefix { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the snapshot. This value is a UNIX timestamp in seconds.</para>
+            /// <para>The timestamp of the snapshot. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1642496679</para>
@@ -513,7 +507,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? RealSnapshotTime { get; set; }
 
             /// <summary>
-            /// <para>The retention period of the snapshot in days.</para>
+            /// <para>The retention period of the snapshot. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -543,14 +537,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string SnapshotId { get; set; }
 
             /// <summary>
-            /// <para>The type of the data source. Valid values:</para>
+            /// <para>The data source type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>UDM_ECS</b>: ECS instance backup</para>
-            /// </description></item>
-            /// <item><description><para><b>UDM_ECS_DISK</b>: a disk backup subtask of an ECS instance backup</para>
-            /// </description></item>
-            /// <item><description><para><b>UDM_DISK</b>: disk backup</para>
-            /// </description></item>
+            /// <item><description><b>UDM_ECS</b>: Instance backup.</description></item>
+            /// <item><description><b>UDM_ECS_DISK</b>: Cloud disk subtask for instance backup.</description></item>
+            /// <item><description><b>UDM_DISK</b>: Cloud disk backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -561,7 +552,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>The time when the snapshot was started. This value is a UNIX timestamp in seconds.</para>
+            /// <para>The start time of the snapshot. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1554347313</para>
@@ -571,14 +562,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the backup snapshot. Valid values:</para>
+            /// <para>The status of the backup snapshot job. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>COMPLETE</b>: The backup is successful.</para>
-            /// </description></item>
-            /// <item><description><para><b>PARTIAL_COMPLETE</b>: The backup is partially successful.</para>
-            /// </description></item>
-            /// <item><description><para><b>FAILED</b>: The backup failed.</para>
-            /// </description></item>
+            /// <item><description><b>COMPLETE</b>: Successful.</description></item>
+            /// <item><description><b>PARTIAL_COMPLETE</b>: Partially successful.</description></item>
+            /// <item><description><b>FAILED</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -589,7 +577,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.</para>
+            /// <para>The update time of the backup snapshot. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1642496679</para>
@@ -601,12 +589,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

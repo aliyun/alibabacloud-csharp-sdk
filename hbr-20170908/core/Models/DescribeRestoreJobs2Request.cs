@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <para>The key in the query filter. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>RegionId</b>: The region ID.</description></item>
-            /// <item><description><b>PlanId</b>: Instance ID of the backup plan.</description></item>
-            /// <item><description><b>JobId</b>: Instance ID of the backup job.</description></item>
-            /// <item><description><b>VaultId</b>: Instance ID of the backup vault.</description></item>
-            /// <item><description><b>InstanceId</b>: Instance ID of the ECS instance.</description></item>
-            /// <item><description><b>Bucket</b>: The name of the OSS bucket.</description></item>
-            /// <item><description><b>FileSystemId</b>: Instance ID of the file system.</description></item>
-            /// <item><description><b>Status</b>: The status of the job.</description></item>
-            /// <item><description><b>CompleteTime</b>: The end time of the job.</description></item>
+            /// <item><description><b>PlanId</b>: The backup plan ID.</description></item>
+            /// <item><description><b>JobId</b>: The backup job ID.</description></item>
+            /// <item><description><b>VaultId</b>: The vault ID.</description></item>
+            /// <item><description><b>InstanceId</b>: The ECS instance ID.</description></item>
+            /// <item><description><b>Bucket</b>: The OSS bucket name.</description></item>
+            /// <item><description><b>FileSystemId</b>: The file system ID.</description></item>
+            /// <item><description><b>Status</b>: The job status.</description></item>
+            /// <item><description><b>CompleteTime</b>: The job completion time.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <item><description><b>GREATER_THAN_OR_EQUAL</b>: Greater than or equal to.</description></item>
             /// <item><description><b>LESS_THAN</b>: Less than.</description></item>
             /// <item><description><b>LESS_THAN_OR_EQUAL</b>: Less than or equal to.</description></item>
-            /// <item><description><b>BETWEEN</b>: Between. The value is a JSON array in the format of <c>[lower_bound,upper_bound]</c>.</description></item>
+            /// <item><description><b>BETWEEN</b>: Between. The value is a JSON array in the <c>[lower_bound, upper_bound]</c> format.</description></item>
             /// <item><description><b>IN</b>: In. The value is an array.</description></item>
             /// </list>
             /// <remarks>
@@ -105,10 +105,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <item><description><b>ECS_FILE</b>: Restores data to ECS files.</description></item>
         /// <item><description><b>OSS</b>: Restores data to Alibaba Cloud OSS.</description></item>
         /// <item><description><b>NAS</b>: Restores data to Alibaba Cloud NAS.</description></item>
-        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Restores data to Cloud Paralleled File System (CPFS) with an agent.</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Restores data to CPFS (agent-based).</description></item>
         /// <item><description><b>OTS_TABLE</b>: Restores data to Alibaba Cloud Tablestore.</description></item>
-        /// <item><description><b>UDM_ECS_ROLLBACK</b>: Restores data to an Alibaba Cloud ECS instance.</description></item>
-        /// <item><description><b>CPFS</b>: Restores data to CPFS agentless.</description></item>
+        /// <item><description><b>UDM_ECS_ROLLBACK</b>: Restores an Alibaba Cloud ECS instance.</description></item>
+        /// <item><description><b>CPFS</b>: Restores data to CPFS (agentless).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

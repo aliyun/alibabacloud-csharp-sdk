@@ -29,10 +29,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The returned error code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty: Indicates success.</description></item>
-            /// <item><description><b>InstanceNotExists</b>: Indicates that the ECS instance does not exist.</description></item>
-            /// <item><description><b>InstanceNotRunning</b>: Indicates that the ECS instance is not in the Running state.</description></item>
-            /// <item><description><b>CloudAssistNotRunningOnInstance</b>: Indicates that Cloud Assistant is unavailable.</description></item>
+            /// <item><description>Empty: The operation is successful.</description></item>
+            /// <item><description><b>InstanceNotExists</b>: The ECS instance does not exist.</description></item>
+            /// <item><description><b>InstanceNotRunning</b>: The ECS instance is not in the Running state.</description></item>
+            /// <item><description><b>CloudAssistNotRunningOnInstance</b>: Cloud Assistant is unavailable.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the backup client can be installed on the ECS instance. Valid values:</para>
+            /// <para>Indicates whether the backup client can be installed on the ECS instance.</para>
             /// <list type="bullet">
             /// <item><description>true: The backup client can be installed.</description></item>
             /// <item><description>false: The backup client cannot be installed.</description></item>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.</para>
+        /// <para>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// <list type="bullet">
         /// <item><description>true: The request is successful.</description></item>
         /// <item><description>false: The request fails.</description></item>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asynchronous task. You can call DescribeTask to obtain the task result.</para>
+        /// <para>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>t-*********************</para>

@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The cross-account backup type. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>SELF_ACCOUNT: backup within the current account </description></item>
+        /// <item><description>SELF_ACCOUNT: current account backup </description></item>
         /// <item><description>CROSS_ACCOUNT: cross-account backup</description></item>
         /// </list>
         /// 
@@ -43,8 +43,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         [Validation(Required=false)]
         public long? CrossAccountUserId { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
-        /// <para>The IDs of the ECS instances. Up to 20 instance IDs are supported.</para>
+        /// <para>The list of ECS instance IDs. You can specify up to 20 instance IDs. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as [&quot;i-xxx1&quot;,&quot;i-xxx2&quot;]. If you pass the value in object format, a BadRequest error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,6 +54,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
+        [Obsolete]
         public string InstanceIdsShrink { get; set; }
 
     }

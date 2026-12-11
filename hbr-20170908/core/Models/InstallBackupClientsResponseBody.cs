@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<InstallBackupClientsResponseBodyInstanceStatuses> InstanceStatuses { get; set; }
         public class InstallBackupClientsResponseBodyInstanceStatuses : TeaModel {
             /// <summary>
-            /// <para>The error code returned. Valid values:</para>
+            /// <para>The returned error code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty: The request is successful.</description></item>
+            /// <item><description>Empty: The call is successful.</description></item>
             /// <item><description><b>InstanceNotExists</b>: The ECS instance does not exist.</description></item>
             /// <item><description><b>InstanceNotRunning</b>: The ECS instance is not in the Running state.</description></item>
             /// <item><description><b>CloudAssistNotRunningOnInstance</b>: Cloud Assistant is unavailable.</description></item>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.</para>
+        /// <para>The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
