@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The job name.</para>
+        /// <para>The display name of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tf-mnist-test</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The runtime of the job, in seconds.</para>
+        /// <para>The job runtime in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>243</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The parameters for the elastic job.</para>
+        /// <para>The elastic job parameters.</para>
         /// </summary>
         [NameInMap("ElasticSpec")]
         [Validation(Required=false)]
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job failed (UTC).</para>
+        /// <para>The job failure time (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtFailedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was completed (UTC).</para>
+        /// <para>The job completion time (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:28:20Z</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtFinishTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was modified (UTC).</para>
+        /// <para>The job modification time (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:28:22Z</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job started running, in UTC format.</para>
+        /// <para>The time when the job started to run, in UTC format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:26:41Z</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtRunningTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was stopped (UTC).</para>
+        /// <para>The job stop time (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtSuccessedTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the job is deleted.</para>
+        /// <para>Indicates whether the job is deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The maximum runtime of the job.</para>
+        /// <para>The maximum job runtime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<PodItem> Pods { get; set; }
 
         /// <summary>
-        /// <para>The priority of the job.</para>
+        /// <para>The job priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -435,7 +435,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceName { get; set; }
 
         /// <summary>
-        /// <para>The name of the resource quota.</para>
+        /// <para>The resource quota name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -445,7 +445,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceQuotaName { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values include ECS, Lingjun, and ACS.</para>
+        /// <para>The resource type. Valid values include ECS, Lingjun, and ACS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS</para>
@@ -455,7 +455,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The number of times the job has been restarted.</para>
+        /// <para>The number of job restarts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -465,7 +465,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RestartTimes { get; set; }
 
         /// <summary>
-        /// <para>The configured number of retries for the job.</para>
+        /// <para>The number of retries configured for the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -475,7 +475,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? RetryCount { get; set; }
 
         /// <summary>
-        /// <para>The scheduling strategy of the job.</para>
+        /// <para>The job scheduling strategy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Auto</para>
@@ -485,7 +485,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SchedulingStrategy { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters of the job.</para>
+        /// <para>The additional job parameters.</para>
         /// </summary>
         [NameInMap("Settings")]
         [Validation(Required=false)]
@@ -506,14 +506,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The status transition information of the job.</para>
+        /// <para>The job status transition information.</para>
         /// </summary>
         [NameInMap("StatusHistory")]
         [Validation(Required=false)]
         public List<StatusTransitionItem> StatusHistory { get; set; }
 
         /// <summary>
-        /// <para>The substatus of the job, such as the preemption retry status.</para>
+        /// <para>The job substatus, such as the preemption retry status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Restarting</para>
@@ -523,7 +523,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SubStatus { get; set; }
 
         /// <summary>
-        /// <para>The system environment variables.</para>
+        /// <para>The job success policy.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AllWorkers</para>
+        /// </summary>
+        [NameInMap("SuccessPolicy")]
+        [Validation(Required=false)]
+        public string SuccessPolicy { get; set; }
+
+        /// <summary>
+        /// <para>The system environment variable configurations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ENABLE_DEBUG_MODE&quot;:&quot;true&quot;}</para>
@@ -580,7 +590,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> ThirdpartyLibs { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the job uses oversold resources.</para>
+        /// <para>Specifies whether the job uses idle resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -632,8 +642,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             /// <summary>
             /// <para>The default routing. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</description></item>
-            /// <item><description>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.</description></item>
+            /// <item><description>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.</description></item>
+            /// <item><description>eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -683,7 +693,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The username of the job submitter.</para>
+        /// <para>The username of the user who submitted the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pai-dlc-role</para>

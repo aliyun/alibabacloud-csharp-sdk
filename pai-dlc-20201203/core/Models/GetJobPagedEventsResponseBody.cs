@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The offset of the last event in this query.</para>
+        /// <para>The offset of the last event returned in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>109</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> Pods { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request, which can be used for troubleshooting and support.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to sort events in descending order. Valid values:</para>
+        /// <para>Indicates whether the events are sorted in descending order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Sorts events in descending order.</description></item>
-        /// <item><description><b>false</b>: Sorts events in ascending order.</description></item>
+        /// <item><description><b>true</b>: The events are sorted in descending order.</description></item>
+        /// <item><description><b>false</b>: The events are sorted in ascending order.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Reverse")]

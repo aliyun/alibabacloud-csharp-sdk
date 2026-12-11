@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodPagedEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The end time of this event query. The time is in UTC.</para>
+        /// <para>The end time of the event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T18:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The job events returned in this query.</para>
+        /// <para>The list of job events returned in this query.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the job node to which the events to be queried belong.</para>
+        /// <para>The ID of the job node to which the events belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx-master-0</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodId { get; set; }
 
         /// <summary>
-        /// <para>The UIDs of the requested pods.</para>
+        /// <para>The list of requested pod UIDs.</para>
         /// </summary>
         [NameInMap("PodUids")]
         [Validation(Required=false)]
         public List<string> PodUids { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used for diagnostics and troubleshooting.</para>
+        /// <para>The ID of the request, which is used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Reverse { get; set; }
 
         /// <summary>
-        /// <para>The start time of this event query. The time is in UTC.</para>
+        /// <para>The start time of the event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T16:00:00Z</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total number of events that match this query.</para>
+        /// <para>The total number of events that match the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

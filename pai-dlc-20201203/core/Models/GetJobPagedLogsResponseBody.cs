@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobPagedLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the containers that may be involved in the node.</para>
+        /// <para>The container information associated with the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<LogInfo> Logs { get; set; }
 
         /// <summary>
-        /// <para>The number of log entries returned in the current query.</para>
+        /// <para>The number of logs returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the logs are sorted in descending order. Valid values:</para>
+        /// <para>Indicates whether the logs are sorted in descending order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The logs are sorted in descending order.</description></item>
         /// <item><description><b>false</b>: The logs are sorted in ascending order.</description></item>

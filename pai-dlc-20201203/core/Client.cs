@@ -2386,7 +2386,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the system events of a job by page.</para>
+        /// <para>Retrieves the system events of a task with pagination.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2460,7 +2460,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the system events of a job by page.</para>
+        /// <para>Retrieves the system events of a task with pagination.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2534,7 +2534,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the system events of a job by page.</para>
+        /// <para>Retrieves the system events of a task with pagination.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2553,7 +2553,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the system events of a job by page.</para>
+        /// <para>Retrieves the system events of a task with pagination.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2572,14 +2572,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of task-level aggregated logs.</para>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2666,14 +2666,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of task-level aggregated logs.</para>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2760,14 +2760,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of task-level aggregated logs.</para>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2787,14 +2787,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of task-level aggregated logs.</para>
+        /// <para>Retrieves paginated task-level aggregated logs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3344,7 +3344,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the context of an event.</para>
+        /// <para>Retrieves the context of a specific event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3402,7 +3402,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the context of an event.</para>
+        /// <para>Retrieves the context of a specific event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3460,7 +3460,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the context of an event.</para>
+        /// <para>Retrieves the context of a specific event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3479,7 +3479,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the context of an event.</para>
+        /// <para>Retrieves the context of a specific event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6738,7 +6738,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6934,7 +6934,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7130,7 +7130,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7149,7 +7149,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of jobs with pagination, sorting, and conditional filtering.</para>
+        /// <para>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</para>
         /// </summary>
         /// 
         /// <param name="request">

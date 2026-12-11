@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodContextEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of preceding context events to retrieve.</para>
+        /// <para>The number of context events to retrieve before the event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? BackLines { get; set; }
 
         /// <summary>
-        /// <para>The number of subsequent context events to retrieve.</para>
+        /// <para>The number of context events to retrieve after the event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? ForwardLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the event used to retrieve the related context.</para>
+        /// <para>The ID of the event, which is used to retrieve the related context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>event-example-001</para>
