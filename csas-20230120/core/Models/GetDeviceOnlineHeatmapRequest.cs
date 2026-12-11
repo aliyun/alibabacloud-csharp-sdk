@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class GetDeviceOnlineHeatmapRequest : TeaModel {
         /// <summary>
-        /// <para>The date to query, in the format yyyyMMdd with a fixed length of 8 characters. Online data is retained for only 8 days. Dates beyond the retention period return an empty list.</para>
+        /// <para>The date to query. The format is yyyyMMdd, and the length is fixed at 8 characters. Online data is retained for only 8 days. An empty list is returned for dates beyond the retention period.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Date { get; set; }
 
         /// <summary>
-        /// <para>The terminal device ID.</para>
+        /// <para>The ID of the endpoint device.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string DevTag { get; set; }
 
         /// <summary>
-        /// <para>The user ID. You can obtain this value from the following operations:</para>
+        /// <para>The ID of the user. You can obtain the value from the following API operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~ListUserDevices~~">ListUserDevices</a>: Lists user terminal devices.</description></item>
-        /// <item><description><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</description></item>
+        /// <item><description><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user endpoint devices in batches.</description></item>
+        /// <item><description><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user endpoint device.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

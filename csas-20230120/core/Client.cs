@@ -13579,7 +13579,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</para>
+        /// <para>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13629,7 +13629,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</para>
+        /// <para>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13679,7 +13679,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</para>
+        /// <para>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13697,7 +13697,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</para>
+        /// <para>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
