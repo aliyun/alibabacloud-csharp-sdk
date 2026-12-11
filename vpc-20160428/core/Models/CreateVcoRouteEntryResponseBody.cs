@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CreateVcoRouteEntryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The timestamp when the destination route entry was created. Unit: milliseconds.</para>
-        /// <para>The timestamp follows the UNIX timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC to the time when the destination route entry was created.</para>
+        /// <para>The timestamp when the route was created. Unit: milliseconds.</para>
+        /// <para>The timestamp is in the UNIX format and indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1658387202664</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the destination route entry.</para>
+        /// <para>The description of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desctest</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The next hop of the destination route entry.</para>
+        /// <para>The next hop of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vco-p0w2jpkhi2eeop6q6****</para>
@@ -41,8 +41,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NextHop { get; set; }
 
         /// <summary>
-        /// <para>The tunneling protocol.</para>
-        /// <para>The value is <b>Ipsec</b>, which specifies the IPsec tunneling protocol.</para>
+        /// <para>The tunnel protocol.</para>
+        /// <para>Valid value: <b>Ipsec</b>, which specifies the IPsec tunnel protocol.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ipsec</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The destination CIDR block of the destination route entry.</para>
+        /// <para>The destination CIDR block of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.10.0/24</para>
@@ -72,8 +72,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RouteDest { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the destination route entry.</para>
-        /// <para>The value is <b>published</b>, which indicates that the route entry is published to the transit router instance.</para>
+        /// <para>The publication status of the route.</para>
+        /// <para>Valid value: <b>published</b>, which indicates that the route is published to the transit router instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>published</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string VpnConnectionId { get; set; }
 
         /// <summary>
-        /// <para>The weight of the destination route entry.</para>
+        /// <para>The weight of the route.</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: low priority.</description></item>
         /// <item><description><b>100</b>: high priority.</description></item>

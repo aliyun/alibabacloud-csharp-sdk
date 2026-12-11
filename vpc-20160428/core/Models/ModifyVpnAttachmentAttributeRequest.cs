@@ -27,27 +27,27 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
-        /// <para>BGP configuration:</para>
+        /// <para>The BGP configurations:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>BgpConfig.EnableBgp</b>: specifies whether to enable BGP. Valid values:</para>
+        /// <item><description><para><b>BgpConfig.EnableBgp</b>: Specifies whether to enable the BGP feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enable BGP.</description></item>
-        /// <item><description><b>false</b>: Disable BGP.</description></item>
+        /// <item><description><b>true</b>: enables the BGP feature.</description></item>
+        /// <item><description><b>false</b>: disables the BGP feature.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>BgpConfig.LocalAsn</b>: the autonomous system number (ASN) on the Alibaba Cloud side. Valid values: <b>1</b> to <b>4294967295</b>.</para>
-        /// <para>  You can enter the ASN in the two-segment notation: the first 16 bits.the last 16 bits. Each segment is entered in decimal format.</para>
-        /// <para>  For example, if you enter 123.456, the ASN is 123 × 65536 + 456 = 8061384.</para>
+        /// <item><description><para><b>BgpConfig.LocalAsn</b>: The autonomous system number (ASN) on the Alibaba Cloud side. Valid values: <b>1</b> to <b>4294967295</b>.</para>
+        /// <para>  You can enter the ASN in the asplain or asdot format. In the asdot format, the ASN is represented as two 16-bit decimal numbers separated by a period.</para>
+        /// <para>  For example, if you enter 123.456, the ASN is calculated as follows: 123 × 65536 + 456 = 8061384.</para>
         /// </description></item>
-        /// <item><description><para><b>BgpConfig.TunnelCidr</b>: the CIDR block of the IPsec tunnel. The CIDR block must be a /30 CIDR block within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.</para>
+        /// <item><description><para><b>BgpConfig.TunnelCidr</b>: The CIDR block of the IPsec tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.</para>
         /// </description></item>
-        /// <item><description><para><b>LocalBgpIp</b>: the BGP IP address on the Alibaba Cloud side. This address must be an IP address within the CIDR block of the IPsec tunnel.</para>
+        /// <item><description><para><b>LocalBgpIp</b>: The BGP IP address on the Alibaba Cloud side. This IP address must be within the CIDR block of the IPsec tunnel.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Before you configure BGP, we recommend that you learn about how BGP dynamic routing works and its limits. For more information, see <a href="https://help.aliyun.com/document_detail/445767.html">Configure BGP dynamic routing</a>.</description></item>
-        /// <item><description>We recommend that you use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.</description></item>
+        /// <item><description>Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see <a href="https://help.aliyun.com/document_detail/445767.html">Configure BGP dynamic routing</a>.</description></item>
+        /// <item><description>Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -60,9 +60,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is different.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The customer gateway instance associated with the IPsec-VPN connection.</para>
+        /// <para>The customer gateway associated with the IPsec-VPN connection.</para>
+        /// <remarks>
+        /// <para>This parameter is supported only for IPsec-VPN connections in single-tunnel mode.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>cgw-p0w2jemrcj5u61un8****</para>
@@ -83,10 +86,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string CustomerGatewayId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:</para>
+        /// <para>Specifies whether the configurations of the IPsec-VPN connection take effect immediately. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The system starts IPsec negotiation immediately after the configuration is complete.</description></item>
-        /// <item><description><b>false</b>: The system starts IPsec negotiation only after traffic is detected.</description></item>
+        /// <item><description><b>true</b>: The system immediately initiates IPsec negotiations after the configurations are completed.</description></item>
+        /// <item><description><b>false</b>: The system initiates IPsec negotiations only when traffic is detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -97,12 +100,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? EffectImmediately { get; set; }
 
         /// <summary>
-        /// <para>This parameter is supported when you modify a single-tunnel IPsec-VPN connection.</para>
-        /// <para>Specifies whether to enable the Dead Peer Detection (DPD) feature. Valid values:</para>
+        /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
+        /// <para>Specifies whether to enable the dead peer detection (DPD) feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enables the DPD feature. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. The ISAKMP SA and the corresponding IPsec SA are deleted, and the security tunnel is also deleted.</para>
+        /// <item><description><para><b>true</b>: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Disables the DPD feature. The IPsec initiator does not send DPD probe packets.</para>
+        /// <item><description><para><b>false</b>: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -115,11 +118,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
-        /// <para>Specifies whether to enable NAT traversal. Valid values:</para>
+        /// <para>Specifies whether to enable the NAT traversal feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enable NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices in the VPN tunnel.</para>
+        /// <item><description><para><b>true</b>: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the VPN tunnel.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Disable NAT traversal.</para>
+        /// <item><description><para><b>false</b>: disables the NAT traversal feature.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -132,9 +135,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>This parameter is supported when you modify an IPsec-VPN connection in dual-tunnel mode.</para>
-        /// <para>Specifies whether to enable BGP for the tunnel. Valid values: <b>true</b> or <b>false</b>.</para>
+        /// <para>Specifies whether to enable the BGP feature for the tunnels. Valid values: <b>true</b> and <b>false</b>.</para>
         /// <remarks>
-        /// <para>Before you add BGP configurations, we recommend that you understand the working mechanism and limits of BGP dynamic routing. For more information, see <a href="https://help.aliyun.com/document_detail/445767.html">Configure BGP dynamic routing</a>.</para>
+        /// <para>Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see <a href="https://help.aliyun.com/document_detail/445767.html">Configure BGP dynamic routing</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -148,27 +151,27 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? EnableTunnelsBgp { get; set; }
 
         /// <summary>
-        /// <para>This parameter is supported when you modify a single-tunnel IPsec-VPN connection.</para>
+        /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
         /// <para>The health check configurations:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>HealthCheckConfig.enable</b>: specifies whether to enable the health check feature. Valid values:</para>
+        /// <item><description><para><b>HealthCheckConfig.enable</b>: Specifies whether to enable the health check feature. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: enables the health check feature.</description></item>
         /// <item><description><b>false</b>: disables the health check feature.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>HealthCheckConfig.dip</b>: the destination IP address for health checks. Enter the IP address of the on-premises data center that can be accessed from the VPC through the IPsec-VPN connection.</para>
+        /// <item><description><para><b>HealthCheckConfig.dip</b>: The destination IP address for health checks. Enter the IP address of the data center that is accessible from the VPC side through the IPsec-VPN connection.</para>
         /// </description></item>
-        /// <item><description><para><b>HealthCheckConfig.sip</b>: the source IP address for health checks. Enter the IP address on the VPC side that can be accessed from the on-premises data center through the IPsec-VPN connection.</para>
+        /// <item><description><para><b>HealthCheckConfig.sip</b>: The source IP address for health checks. Enter the IP address on the VPC side that is accessible from the data center through the IPsec-VPN connection.</para>
         /// </description></item>
-        /// <item><description><para><b>HealthCheckConfig.interval</b>: the interval at which health check retries are performed. Unit: seconds.</para>
+        /// <item><description><para><b>HealthCheckConfig.interval</b>: The retry interval for health checks. Unit: seconds.</para>
         /// </description></item>
-        /// <item><description><para><b>HealthCheckConfig.retry</b>: the number of health check retries.</para>
+        /// <item><description><para><b>HealthCheckConfig.retry</b>: The maximum number of health check retries.</para>
         /// </description></item>
-        /// <item><description><para><b>HealthCheckConfig.Policy</b>: specifies whether published routes are withdrawn when the health check fails. Valid values:</para>
+        /// <item><description><para><b>HealthCheckConfig.Policy</b>: Specifies whether to revoke published routes when a health check fails. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>revoke_route</b>: withdraws published routes.</description></item>
-        /// <item><description><b>reserve_route</b>: does not withdraw published routes.</description></item>
+        /// <item><description><b>revoke_route</b>: revokes the published routes.</description></item>
+        /// <item><description><b>reserve_route</b>: does not revoke the published routes.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -181,33 +184,33 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string HealthCheckConfig { get; set; }
 
         /// <summary>
-        /// <para>This parameter is supported when you modify a single-tunnel IPsec-VPN connection.</para>
-        /// <para>The configurations of Phase 1 negotiation:</para>
+        /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
+        /// <para>The configurations for Phase 1 negotiations:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>IkeConfig.Psk</b>: the pre-shared key used for authentication between the Alibaba Cloud-side IPsec-VPN connection and the on-premises data center.</para>
+        /// <item><description><para><b>IkeConfig.Psk</b>: The pre-shared key used for authentication between the Alibaba Cloud IPsec-VPN connection and the data center.</para>
         /// <list type="bullet">
-        /// <item><description>The key can be up to 100 characters in length, and can contain digits, letters, and the following characters. The key cannot contain spaces. <c>~!`@#$%^&amp;*()_-+={}[]|;:\&quot;,.&lt;&gt;/?</c></description></item>
-        /// <item><description>If you do not specify a pre-shared key, the system generates a random 16-character string as the pre-shared key. You can call the <a href="https://help.aliyun.com/document_detail/120374.html">DescribeVpnConnection</a> operation to query the pre-shared key that is automatically generated by the system. <remarks>
-        /// <para>The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the on-premises data center side. Otherwise, a connection cannot be established between the on-premises data center and the VPN gateway.</para>
+        /// <item><description>The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: <c>~!`@#$%^&amp;*()_-+={}[]|;:\&quot;,.&lt;&gt;/?</c> It cannot contain spaces.</description></item>
+        /// <item><description>If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the <a href="https://help.aliyun.com/document_detail/120374.html">DescribeVpnConnection</a> operation to query the automatically generated pre-shared key. <remarks>
+        /// <para>The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the data center side. Otherwise, the connection between the data center and the VPN gateway cannot be established.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkeVersion</b>: the version of the IKE protocol. Valid values: <b>ikev1</b> and <b>ikev2</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkeVersion</b>: The version of the IKE protocol. Valid values: <b>ikev1</b> and <b>ikev2</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkeMode</b>: the negotiation mode. Valid values: <b>main</b> and <b>aggressive</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkeMode</b>: The negotiation mode. Valid values: <b>main</b> and <b>aggressive</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkeEncAlg</b>: the encryption algorithm used in Phase 1 negotiation. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkeEncAlg</b>: The encryption algorithm for Phase 1 negotiations. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkeAuthAlg</b>: the authentication algorithm used in Phase 1 negotiation. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkeAuthAlg</b>: The authentication algorithm for Phase 1 negotiations. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkePfs</b>: the Diffie-Hellman key exchange algorithm used in Phase 1 negotiation. Valid values: <b>group1</b>, <b>group2</b>, <b>group5</b>, and <b>group14</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkePfs</b>: The Diffie-Hellman key exchange algorithm for Phase 1 negotiations. Valid values: <b>group1</b>, <b>group2</b>, <b>group5</b>, and <b>group14</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.IkeLifetime</b>: the lifetime of the SA generated by Phase 1 negotiation. Unit: seconds. Valid values: <b>0</b> to <b>86400</b>.</para>
+        /// <item><description><para><b>IkeConfig.IkeLifetime</b>: The lifetime of the SA negotiated in Phase 1. Unit: seconds. Valid values: <b>0</b> to <b>86400</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.LocalId</b>: the identifier of the Alibaba Cloud side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.</para>
+        /// <item><description><para><b>IkeConfig.LocalId</b>: The identifier of the Alibaba Cloud side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.</para>
         /// </description></item>
-        /// <item><description><para><b>IkeConfig.RemoteId</b>: the identifier of the on-premises data center side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.</para>
+        /// <item><description><para><b>IkeConfig.RemoteId</b>: The identifier of the data center side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -220,13 +223,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.</para>
-        /// <para>The configuration of Phase 2 negotiation:</para>
+        /// <para>The configurations for Phase 2 negotiations: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>IpsecConfig.IpsecEncAlg</b>: The encryption algorithm used in Phase 2 negotiation. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, or <b>3des</b>.</para>
+        /// <item><description><para><b>IpsecConfig.IpsecEncAlg</b>: The encryption algorithm for Phase 2 negotiations. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IpsecConfig.IpsecAuthAlg</b>: The authentication algorithm used in Phase 2 negotiation. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, or <b>sha512</b>.</para>
+        /// <item><description><para><b>IpsecConfig.IpsecAuthAlg</b>: The authentication algorithm for Phase 2 negotiations. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>IpsecConfig.IpsecPfs</b>: The Diffie-Hellman key exchange algorithm used in Phase 2 negotiation. Valid values: <b>disabled</b>, <b>group1</b>, <b>group2</b>, <b>group5</b>, or <b>group14</b>.</para>
+        /// <item><description><para><b>IpsecConfig.IpsecPfs</b>: The Diffie-Hellman key exchange algorithm for Phase 2 negotiations. Valid values: <b>disabled</b>, <b>group1</b>, <b>group2</b>, <b>group5</b>, and <b>group14</b>.</para>
         /// </description></item>
         /// <item><description><para><b>IpsecConfig.IpsecLifetime</b>: The lifetime of the SA negotiated in Phase 2. Unit: seconds. Valid values: <b>0</b> to <b>86400</b>.</para>
         /// </description></item>
@@ -240,12 +243,22 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string IpsecConfig { get; set; }
 
         /// <summary>
-        /// <para>The CIDR block on the VPC side that needs to communicate with the on-premises data center. This is used for Phase 2 negotiation.</para>
+        /// <para>The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2001:db8::/64</para>
+        /// </summary>
+        [NameInMap("LocalIpv6Subnet")]
+        [Validation(Required=false)]
+        public string LocalIpv6Subnet { get; set; }
+
+        /// <summary>
+        /// <para>The CIDR block on the VPC side that needs to communicate with the data center. This parameter is used for Phase 2 negotiations.</para>
         /// <para>Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.</para>
-        /// <para>Description of the IPsec-VPN connection routing mode:</para>
+        /// <para>Routing modes of the IPsec-VPN connection:</para>
         /// <list type="bullet">
         /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to 0.0.0.0/0, the destination routing mode is used.</description></item>
-        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to specific CIDR blocks, the protected data flow mode is used.</description></item>
+        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to specific CIDR blocks, the interesting traffic mode is used.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -269,8 +282,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The network type of the IPsec-VPN connection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>public</b>: The IPsec-VPN connection establishes an encrypted communication channel over the Internet.</description></item>
-        /// <item><description><b>private</b>: The IPsec-VPN connection establishes an encrypted communication channel over a private network.</description></item>
+        /// <item><description><b>public</b>: Internet. The IPsec-VPN connection establishes an encrypted communication tunnel over the Internet.</description></item>
+        /// <item><description><b>private</b>: private network. The IPsec-VPN connection establishes an encrypted communication tunnel over a private network.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -298,6 +311,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The CA certificate of the peer.</para>
+        /// <remarks>
+        /// <para>This parameter does not take effect.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE----- MIIB7zCCAZW**** -----END CERTIFICATE-----</para>
@@ -307,12 +323,22 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RemoteCaCert { get; set; }
 
         /// <summary>
-        /// <para>The CIDR block on the on-premises data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiation.</para>
-        /// <para>Separate multiple CIDR blocks with commas (,), for example, 192.168.3.0/24,192.168.4.0/24.</para>
-        /// <para>Notes about the routing mode of the IPsec-VPN connection:</para>
+        /// <para>The IPv6 CIDR block on the peer IDC side that needs to communicate with the local end in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2001:db8:1::/64</para>
+        /// </summary>
+        [NameInMap("RemoteIpv6Subnet")]
+        [Validation(Required=false)]
+        public string RemoteIpv6Subnet { get; set; }
+
+        /// <summary>
+        /// <para>The CIDR block on the data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiations.</para>
+        /// <para>Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.</para>
+        /// <para>Routing modes of the IPsec-VPN connection:</para>
         /// <list type="bullet">
-        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to 0.0.0.0/0, destination-based routing is used.</description></item>
-        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to specific CIDR blocks, policy-based routing is used.</description></item>
+        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to 0.0.0.0/0, the destination routing mode is used.</description></item>
+        /// <item><description>If both <b>LocalSubnet</b> and <b>RemoteSubnet</b> are set to specific CIDR blocks, the interesting traffic mode is used.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -342,7 +368,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification> TunnelOptionsSpecification { get; set; }
         public class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification : TeaModel {
             /// <summary>
-            /// <para>The ID of the customer gateway associated with the tunnel.&gt; This parameter can be configured only for IPsec-VPN connections in dual-tunnel mode.</para>
+            /// <para>The ID of the customer gateway associated with the tunnel.</para>
+            /// <remarks>
+            /// <para>This parameter is supported only for IPsec-VPN connections in dual-tunnel mode.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>cgw-p0w2jemrcj5u61un8****</para>
@@ -352,11 +381,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CustomerGatewayId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the Dead Peer Detection (DPD) feature for the tunnel. Valid values:</para>
+            /// <para>Specifies whether to enable the dead peer detection (DPD) feature for the tunnel. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: enables DPD. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. In this case, IPsec deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.</para>
+            /// <item><description><para><b>true</b>: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: disables DPD. The IPsec initiator does not send DPD probe packets.</para>
+            /// <item><description><para><b>false</b>: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -368,11 +397,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public bool? EnableDpd { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable NAT traversal for the tunnel. Valid values:</para>
+            /// <para>Specifies whether to enable the NAT traversal feature for the tunnel. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enables NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices along the tunnel.</para>
+            /// <item><description><para><b>true</b>: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the tunnel.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: Disables NAT traversal.</para>
+            /// <item><description><para><b>false</b>: disables the NAT traversal feature.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -384,9 +413,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public bool? EnableNatTraversal { get; set; }
 
             /// <summary>
-            /// <para>Adds BGP configurations for the tunnel.</para>
+            /// <para>The BGP configurations for the tunnel.</para>
             /// <remarks>
-            /// <para>Configure this parameter after you enable BGP for the IPsec-VPN connection (that is, set <b>EnableTunnelsBgp</b> to <b>true</b>).</para>
+            /// <para>You must configure this parameter after you enable the BGP feature for the IPsec-VPN connection (that is, after you set the <b>EnableTunnelsBgp</b> parameter to <b>true</b>).</para>
             /// </remarks>
             /// </summary>
             [NameInMap("TunnelBgpConfig")]
@@ -394,9 +423,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig TunnelBgpConfig { get; set; }
             public class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig : TeaModel {
                 /// <summary>
-                /// <para>The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel. Valid values: <b>1</b> to <b>4294967295</b>. Default value: <b>45104</b>.</para>
+                /// <para>The autonomous system number (ASN) on the local end (Alibaba Cloud side) of the tunnel. Valid values: <b>1</b> to <b>4294967295</b>. Default value: <b>45104</b>.</para>
                 /// <remarks>
-                /// <para>Use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.</para>
+                /// <para>Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -407,7 +436,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public long? LocalAsn { get; set; }
 
                 /// <summary>
-                /// <para>The BGP address on the Alibaba Cloud side. This address is an IP address within the BGP CIDR block.</para>
+                /// <para>The BGP IP address on the local end (Alibaba Cloud side) of the tunnel. This IP address must be within the BGP CIDR block.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>169.254.10.1</para>
@@ -417,7 +446,20 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string LocalBgpIp { get; set; }
 
                 /// <summary>
-                /// <para>The BGP CIDR block of the tunnel. The CIDR block must be a CIDR block with a mask length of 30 within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.</para>
+                /// <para>The local BGP IPv6 address. It must be within the TunnelIpv6Cidr block.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>fd04::1/126</para>
+                /// </summary>
+                [NameInMap("LocalBgpIpv6")]
+                [Validation(Required=false)]
+                public string LocalBgpIpv6 { get; set; }
+
+                /// <summary>
+                /// <para>The BGP CIDR block of the tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.</para>
+                /// <remarks>
+                /// <para>The tunnel CIDR blocks of the two tunnels under the same IPsec-VPN connection cannot be the same.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>169.254.10.0/30</para>
@@ -426,10 +468,20 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [Validation(Required=false)]
                 public string TunnelCidr { get; set; }
 
+                /// <summary>
+                /// <para>The inner IPv6 CIDR block of the BGP tunnel. It must be a /126 subnet within the fd00::/8 range.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>fd04::/126</para>
+                /// </summary>
+                [NameInMap("TunnelIpv6Cidr")]
+                [Validation(Required=false)]
+                public string TunnelIpv6Cidr { get; set; }
+
             }
 
             /// <summary>
-            /// <para>The tunnel ID.</para>
+            /// <para>The ID of the tunnel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tun-0jod7plwf2a0o9lvu****</para>
@@ -439,14 +491,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string TunnelId { get; set; }
 
             /// <summary>
-            /// <para>The Phase 1 negotiation configuration.</para>
+            /// <para>The configurations for Phase 1 negotiations.</para>
             /// </summary>
             [NameInMap("TunnelIkeConfig")]
             [Validation(Required=false)]
             public ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfig TunnelIkeConfig { get; set; }
             public class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfig : TeaModel {
                 /// <summary>
-                /// <para>The authentication algorithm for Phase 1 negotiation. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
+                /// <para>The authentication algorithm for Phase 1 negotiations. Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sha1</para>
@@ -456,7 +508,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IkeAuthAlg { get; set; }
 
                 /// <summary>
-                /// <para>The encryption algorithm for Phase 1 negotiation. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
+                /// <para>The encryption algorithm for Phase 1 negotiations. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aes</para>
@@ -466,7 +518,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IkeEncAlg { get; set; }
 
                 /// <summary>
-                /// <para>The lifetime of the SA generated by Phase 1 negotiation. Unit: seconds.</para>
+                /// <para>The lifetime of the SA negotiated in Phase 1. Unit: seconds.</para>
                 /// <para>Valid values: <b>0</b> to <b>86400</b>.</para>
                 /// 
                 /// <b>Example:</b>
@@ -477,10 +529,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public long? IkeLifetime { get; set; }
 
                 /// <summary>
-                /// <para>The negotiation mode of the IKE version. Valid values: <b>main</b> and <b>aggressive</b>.</para>
+                /// <para>The negotiation mode of the IKE version. Valid values: <b>main</b> and <b>aggressive</b>. </para>
                 /// <list type="bullet">
-                /// <item><description><b>main</b>: Main mode. The negotiation process is highly secure.</description></item>
-                /// <item><description><b>aggressive</b>: Aggressive mode. The negotiation is fast and has a high success rate.</description></item>
+                /// <item><description><b>main</b>: main mode. This mode provides higher security during negotiations.</description></item>
+                /// <item><description><b>aggressive</b>: aggressive mode. This mode features faster negotiations and a higher success rate.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -491,8 +543,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IkeMode { get; set; }
 
                 /// <summary>
-                /// <para>The Diffie-Hellman key exchange algorithm used in the first-phase negotiation.</para>
-                /// <para>Valid values: <b>group1</b>, <b>group2</b>, <b>group5</b>, <b>group14</b>.</para>
+                /// <para>The Diffie-Hellman key exchange algorithm for Phase 1 negotiations.
+                /// Valid values: <b>group1</b>, <b>group2</b>, <b>group5</b>, and <b>group14</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>group2</para>
@@ -503,6 +555,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
                 /// <summary>
                 /// <para>The version of the IKE protocol. Valid values: <b>ikev1</b> and <b>ikev2</b>.</para>
+                /// <para>Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios with multiple CIDR blocks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ikev2</para>
@@ -512,7 +565,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IkeVersion { get; set; }
 
                 /// <summary>
-                /// <para>The identifier on the Alibaba Cloud side for the tunnel, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.</para>
+                /// <para>The identifier of the local end (Alibaba Cloud side) of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.</para>
+                /// <para><b>LocalId</b> supports the FQDN format. If you use the FQDN format, set the negotiation mode to <b>aggressive</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>47.XX.XX.1</para>
@@ -522,15 +576,15 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string LocalId { get; set; }
 
                 /// <summary>
-                /// <para>The pre-shared key, which is used for identity authentication between the tunnel and the tunnel peer.</para>
+                /// <para>The pre-shared key used for authentication between the tunnel and the peer.</para>
                 /// <list type="bullet">
-                /// <item><description><para>The key must be 1 to 100 characters in length and can contain digits, uppercase letters, lowercase letters, and the following characters. It cannot contain spaces. <c>~!\`@#$%^&amp;*()_-+={}[]|;:\&quot;,.&lt;&gt;/?</c></para>
+                /// <item><description><para>The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: <c>~!\`@#$%^&amp;*()_-+={}[]|;:\&quot;,.&lt;&gt;/?</c> It cannot contain spaces.</para>
                 /// </description></item>
-                /// <item><description><para>If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the <a href="https://help.aliyun.com/document_detail/2526939.html">DescribeVpnAttachments</a> operation to query the pre-shared key automatically generated by the system.</para>
+                /// <item><description><para>If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the <a href="https://help.aliyun.com/document_detail/2526939.html">DescribeVpnAttachments</a> operation to query the automatically generated pre-shared key.</para>
                 /// </description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>The pre-shared keys of the tunnel and the tunnel peer must be the same. Otherwise, the tunnel cannot be established.</para>
+                /// <para>The pre-shared key of the tunnel must be the same as that of the peer. Otherwise, the system cannot establish the tunnel.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -541,7 +595,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string Psk { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the tunnel peer, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.</para>
+                /// <para>The identifier of the peer of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.</para>
+                /// <para><b>RemoteId</b> supports the FQDN format. If you use the FQDN format, set the negotiation mode to <b>aggressive</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>47.XX.XX.2</para>
@@ -553,7 +608,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             }
 
             /// <summary>
-            /// <para>The creation order of the tunnel.</para>
+            /// <para>The creation sequence of the tunnel.</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: the first tunnel.</description></item>
             /// <item><description><b>2</b>: the second tunnel.</description></item>
@@ -567,15 +622,15 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? TunnelIndex { get; set; }
 
             /// <summary>
-            /// <para>The Phase 2 negotiation configuration.</para>
+            /// <para>The configurations for Phase 2 negotiations.</para>
             /// </summary>
             [NameInMap("TunnelIpsecConfig")]
             [Validation(Required=false)]
             public ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecConfig TunnelIpsecConfig { get; set; }
             public class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecConfig : TeaModel {
                 /// <summary>
-                /// <para>The authentication algorithm used in Phase 2 negotiations.</para>
-                /// <para>Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, <b>sha512</b>.</para>
+                /// <para>The authentication algorithm for Phase 2 negotiations.</para>
+                /// <para>Valid values: <b>md5</b>, <b>sha1</b>, <b>sha256</b>, <b>sha384</b>, and <b>sha512</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sha1</para>
@@ -585,7 +640,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IpsecAuthAlg { get; set; }
 
                 /// <summary>
-                /// <para>The encryption algorithm for Phase 2 negotiation. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
+                /// <para>The encryption algorithm for Phase 2 negotiations. Valid values: <b>aes</b>, <b>aes192</b>, <b>aes256</b>, <b>des</b>, and <b>3des</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aes</para>
@@ -595,7 +650,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IpsecEncAlg { get; set; }
 
                 /// <summary>
-                /// <para>The lifetime of the SA generated by Phase 2 negotiation. Unit: seconds.</para>
+                /// <para>The lifetime of the SA negotiated in Phase 2. Unit: seconds.</para>
                 /// <para>Valid values: <b>0</b> to <b>86400</b>.</para>
                 /// 
                 /// <b>Example:</b>
@@ -606,8 +661,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public int? IpsecLifetime { get; set; }
 
                 /// <summary>
-                /// <para>The Diffie-Hellman key exchange algorithm used in the second phase of negotiation.</para>
-                /// <para>Valid values: <b>disabled</b>, <b>group1</b>, <b>group2</b>, <b>group5</b>, <b>group14</b>.</para>
+                /// <para>The Diffie-Hellman key exchange algorithm for Phase 2 negotiations.</para>
+                /// <para>Valid values: <b>disabled</b>, <b>group1</b>, <b>group2</b>, <b>group5</b>, and <b>group14</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>group2</para>

@@ -85,6 +85,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [Validation(Required=false)]
                 public string Ipv6CidrBlock { get; set; }
 
+                [NameInMap("Ipv6Only")]
+                [Validation(Required=false)]
+                public bool? Ipv6Only { get; set; }
+
                 [NameInMap("IsDefault")]
                 [Validation(Required=false)]
                 public bool? IsDefault { get; set; }

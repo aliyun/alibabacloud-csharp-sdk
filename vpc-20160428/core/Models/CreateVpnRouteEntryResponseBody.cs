@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateVpnRouteEntryResponseBody : TeaModel {
         /// <summary>
         /// <para>The timestamp when the destination route was created. Unit: milliseconds.</para>
-        /// <para>The timestamp is in the UNIX format, which represents the total duration from 00:00:00 on January 1, 1970 (UTC) to the time when the destination route was created.</para>
+        /// <para>The timestamp follows the UNIX time format. It is the total number of milliseconds that have elapsed since 00:00:00 Thursday, 1 January 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1492747187000</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string OverlayMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5BE01CD7-5A50-472D-AC14-CA181C5C03BE</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RouteDest { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the destination route. Valid values:</para>
+        /// <para>The publish status of the destination route.</para>
         /// <list type="bullet">
         /// <item><description><para><b>published</b>: The destination route is published to the route table of the VPC.</para>
         /// </description></item>
@@ -99,8 +99,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The weight of the destination route. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>100</b>: The destination route has a higher priority.</description></item>
-        /// <item><description><b>0</b>: The destination route has a lower priority.</description></item>
+        /// <item><description><b>100</b>: indicates that the destination route has a higher priority.</description></item>
+        /// <item><description><b>0</b>: indicates that the destination route has a lower priority.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

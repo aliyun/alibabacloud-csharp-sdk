@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The instance ID of the IPAM applicable scope.</para>
-            /// <para>This information is returned if the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled.</para>
+            /// <para>If the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled, this information is included in the response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ipam-scope-glfmcyldpm8lsy****</para>

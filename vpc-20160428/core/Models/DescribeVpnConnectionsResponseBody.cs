@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paging query.</para>
+        /// <para>The number of entries returned per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             [Validation(Required=false)]
             public List<DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection> VpnConnection { get; set; }
             public class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection : TeaModel {
+                /// <summary>
+                /// <para>管理性启停状态。单隧道形态在连接级回吐；双隧道形态在 TunnelOptions[] 内逐隧道回吐。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Enabled</para>
+                /// </summary>
+                [NameInMap("AdminStatus")]
+                [Validation(Required=false)]
+                public string AdminStatus { get; set; }
+
                 [NameInMap("AttachInstanceId")]
                 [Validation(Required=false)]
                 public string AttachInstanceId { get; set; }
@@ -64,6 +74,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [NameInMap("AttachType")]
                 [Validation(Required=false)]
                 public string AttachType { get; set; }
+
+                /// <summary>
+                /// <para>执行 Disable 且指定 AutoRecoverAfter 后的预计自动恢复时刻（Unix 毫秒时间戳）；未设置自动恢复时不返回。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1791540000000</para>
+                /// </summary>
+                [NameInMap("AutoRecoverAfter")]
+                [Validation(Required=false)]
+                public long? AutoRecoverAfter { get; set; }
 
                 [NameInMap("CreateTime")]
                 [Validation(Required=false)]
@@ -92,6 +112,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [NameInMap("EnableTunnelsBgp")]
                 [Validation(Required=false)]
                 public bool? EnableTunnelsBgp { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>{&quot;VpnEnableBgp&quot;:&quot;true&quot;}</para>
+                /// </summary>
+                [NameInMap("FeatureTag")]
+                [Validation(Required=false)]
+                public string FeatureTag { get; set; }
 
                 [NameInMap("IkeConfig")]
                 [Validation(Required=false)]
@@ -161,6 +189,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
                 }
 
+                /// <summary>
+                /// <para>内层IPv6场景下，本端VPC侧需要与对端互通的IPv6网段，多个网段用半角逗号分隔，与LocalSubnet互斥。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2001:db8::/64</para>
+                /// </summary>
+                [NameInMap("LocalIpv6Subnet")]
+                [Validation(Required=false)]
+                public string LocalIpv6Subnet { get; set; }
+
                 [NameInMap("LocalSubnet")]
                 [Validation(Required=false)]
                 public string LocalSubnet { get; set; }
@@ -176,6 +214,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [NameInMap("RemoteCaCertificate")]
                 [Validation(Required=false)]
                 public string RemoteCaCertificate { get; set; }
+
+                /// <summary>
+                /// <para>内层IPv6场景下，对端IDC侧需要与本端互通的IPv6网段，多个网段用半角逗号分隔，与RemoteSubnet互斥。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2001:db8:1::/64</para>
+                /// </summary>
+                [NameInMap("RemoteIpv6Subnet")]
+                [Validation(Required=false)]
+                public string RemoteIpv6Subnet { get; set; }
 
                 [NameInMap("RemoteSubnet")]
                 [Validation(Required=false)]
@@ -229,6 +277,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 [Validation(Required=false)]
                 public string TunnelBandwidth { get; set; }
 
+                /// <summary>
+                /// <para>隧道内层IP协议栈版本，取值 ipv4（默认）或 ipv6。创建后不可变更。</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ipv6</para>
+                /// </summary>
+                [NameInMap("TunnelInsideIpVersion")]
+                [Validation(Required=false)]
+                public string TunnelInsideIpVersion { get; set; }
+
                 [NameInMap("TunnelOptionsSpecification")]
                 [Validation(Required=false)]
                 public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification TunnelOptionsSpecification { get; set; }
@@ -237,6 +295,22 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                     [Validation(Required=false)]
                     public List<DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions> TunnelOptions { get; set; }
                     public class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions : TeaModel {
+                        /// <summary>
+                        /// <b>Example:</b>
+                        /// <para>Enabled</para>
+                        /// </summary>
+                        [NameInMap("AdminStatus")]
+                        [Validation(Required=false)]
+                        public string AdminStatus { get; set; }
+
+                        /// <summary>
+                        /// <b>Example:</b>
+                        /// <para>1791540000000</para>
+                        /// </summary>
+                        [NameInMap("AutoRecoverAfter")]
+                        [Validation(Required=false)]
+                        public long? AutoRecoverAfter { get; set; }
+
                         [NameInMap("CustomerGatewayId")]
                         [Validation(Required=false)]
                         public string CustomerGatewayId { get; set; }
@@ -285,6 +359,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                             [Validation(Required=false)]
                             public string LocalBgpIp { get; set; }
 
+                            /// <summary>
+                            /// <b>Example:</b>
+                            /// <para>fd04::1/126</para>
+                            /// </summary>
+                            [NameInMap("LocalBgpIpv6")]
+                            [Validation(Required=false)]
+                            public string LocalBgpIpv6 { get; set; }
+
                             [NameInMap("PeerAsn")]
                             [Validation(Required=false)]
                             public string PeerAsn { get; set; }
@@ -293,9 +375,25 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                             [Validation(Required=false)]
                             public string PeerBgpIp { get; set; }
 
+                            /// <summary>
+                            /// <b>Example:</b>
+                            /// <para>fd04::2/126</para>
+                            /// </summary>
+                            [NameInMap("PeerBgpIpv6")]
+                            [Validation(Required=false)]
+                            public string PeerBgpIpv6 { get; set; }
+
                             [NameInMap("TunnelCidr")]
                             [Validation(Required=false)]
                             public string TunnelCidr { get; set; }
+
+                            /// <summary>
+                            /// <b>Example:</b>
+                            /// <para>fd04::/126</para>
+                            /// </summary>
+                            [NameInMap("TunnelIpv6Cidr")]
+                            [Validation(Required=false)]
+                            public string TunnelIpv6Cidr { get; set; }
 
                         }
 

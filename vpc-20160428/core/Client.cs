@@ -15729,17 +15729,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, take note of the following items:</para>
+        /// <para>Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</description></item>
+        /// <item><description><b>CreateNatGateway</b> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> Creating a NAT gateway typically takes 1 to 3 minutes.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -15904,17 +15904,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, take note of the following items:</para>
+        /// <para>Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</description></item>
+        /// <item><description><b>CreateNatGateway</b> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> Creating a NAT gateway typically takes 1 to 3 minutes.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16079,17 +16079,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, take note of the following items:</para>
+        /// <para>Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</description></item>
+        /// <item><description><b>CreateNatGateway</b> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> Creating a NAT gateway typically takes 1 to 3 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16112,17 +16112,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, take note of the following items:</para>
+        /// <para>Note the following when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</description></item>
+        /// <item><description><b>CreateNatGateway</b> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> Creating a NAT gateway typically takes 1 to 3 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21712,22 +21712,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</para>
+        /// <para>Creates a reserved CIDR block for a vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</description></item>
+        /// <item><description>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</description></item>
         /// <item><description>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<list type="bullet">
-        /// <item><description>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
-        /// <item><description>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block for a vSwitch is being allocated.</description></item>
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block for a vSwitch has been allocated.</description></item>
+        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block is being allocated.</description></item>
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block is allocated.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -21832,22 +21832,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</para>
+        /// <para>Creates a reserved CIDR block for a vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</description></item>
+        /// <item><description>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</description></item>
         /// <item><description>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<list type="bullet">
-        /// <item><description>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
-        /// <item><description>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block for a vSwitch is being allocated.</description></item>
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block for a vSwitch has been allocated.</description></item>
+        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block is being allocated.</description></item>
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block is allocated.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -21952,22 +21952,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</para>
+        /// <para>Creates a reserved CIDR block for a vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</description></item>
+        /// <item><description>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</description></item>
         /// <item><description>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<list type="bullet">
-        /// <item><description>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
-        /// <item><description>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block for a vSwitch is being allocated.</description></item>
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block for a vSwitch has been allocated.</description></item>
+        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block is being allocated.</description></item>
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block is allocated.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -21988,22 +21988,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</para>
+        /// <para>Creates a reserved CIDR block for a vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</description></item>
+        /// <item><description>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</description></item>
         /// <item><description>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<list type="bullet">
-        /// <item><description>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
-        /// <item><description>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</description></item>
+        /// <item><description>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block for a vSwitch is being allocated.</description></item>
-        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block for a vSwitch has been allocated.</description></item>
+        /// <item><description>The <b>CreateVSwitchCidrReservation</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<list type="bullet">
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigning</b> state, the reserved CIDR block is being allocated.</description></item>
+        /// <item><description>If the reserved CIDR block for a vSwitch is in the <b>Assigned</b> state, the reserved CIDR block is allocated.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -22224,21 +22224,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</para>
+        /// <para>Adds a destination route to an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</description></item>
-        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</description></item>
-        /// <item><description><b>CreateVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being created.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is created.</description></item>
+        /// <item><description>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</description></item>
+        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22325,21 +22325,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</para>
+        /// <para>Adds a destination route to an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</description></item>
-        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</description></item>
-        /// <item><description><b>CreateVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being created.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is created.</description></item>
+        /// <item><description>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</description></item>
+        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22426,21 +22426,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</para>
+        /// <para>Adds a destination route to an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</description></item>
-        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</description></item>
-        /// <item><description><b>CreateVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being created.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is created.</description></item>
+        /// <item><description>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</description></item>
+        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22459,21 +22459,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</para>
+        /// <para>Adds a destination route to an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</description></item>
-        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</description></item>
-        /// <item><description><b>CreateVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being created.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is created.</description></item>
+        /// <item><description>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</description></item>
+        /// <item><description>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>CreateVcoRouteEntry</b> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23988,18 +23988,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</para>
+        /// <para>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-        /// Before you execute the transform procedure:
-        /// The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-        /// After the transform procedure is complete:</para>
+        /// <para>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+        /// Before you execute the transform operation:
+        /// Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+        /// After the transform operation is executed:</para>
         /// <ol>
-        /// <item><description>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
-        /// <item><description>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</description></item>
+        /// <item><description>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
+        /// <item><description>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -24058,18 +24058,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</para>
+        /// <para>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-        /// Before you execute the transform procedure:
-        /// The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-        /// After the transform procedure is complete:</para>
+        /// <para>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+        /// Before you execute the transform operation:
+        /// Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+        /// After the transform operation is executed:</para>
         /// <ol>
-        /// <item><description>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
-        /// <item><description>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</description></item>
+        /// <item><description>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
+        /// <item><description>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -24128,18 +24128,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</para>
+        /// <para>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-        /// Before you execute the transform procedure:
-        /// The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-        /// After the transform procedure is complete:</para>
+        /// <para>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+        /// Before you execute the transform operation:
+        /// Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+        /// After the transform operation is executed:</para>
         /// <ol>
-        /// <item><description>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
-        /// <item><description>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</description></item>
+        /// <item><description>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
+        /// <item><description>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -24158,18 +24158,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</para>
+        /// <para>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-        /// Before you execute the transform procedure:
-        /// The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-        /// After the transform procedure is complete:</para>
+        /// <para>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+        /// Before you execute the transform operation:
+        /// Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+        /// After the transform operation is executed:</para>
         /// <ol>
-        /// <item><description>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
-        /// <item><description>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</description></item>
+        /// <item><description>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</description></item>
+        /// <item><description>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -24188,7 +24188,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</para>
+        /// <para>Creates an IPsec-VPN connection to associate with a transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24197,12 +24197,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, <b>Tags</b> array, <b>ResourceGroupId</b>, <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</description></item>
-        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</description></item>
+        /// <item><description>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, the <b>Tags</b> array, <b>ResourceGroupId</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</description></item>
+        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-        /// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</para>
+        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</para>
+        /// <para>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24267,6 +24267,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["IpsecConfig"] = request.IpsecConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalIpv6Subnet))
+            {
+                query["LocalIpv6Subnet"] = request.LocalIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalSubnet))
             {
                 query["LocalSubnet"] = request.LocalSubnet;
@@ -24291,6 +24295,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["RemoteCaCert"] = request.RemoteCaCert;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteIpv6Subnet))
+            {
+                query["RemoteIpv6Subnet"] = request.RemoteIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteSubnet))
             {
                 query["RemoteSubnet"] = request.RemoteSubnet;
@@ -24314,6 +24322,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelBandwidth))
             {
                 query["TunnelBandwidth"] = request.TunnelBandwidth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelInsideIpVersion))
+            {
+                query["TunnelInsideIpVersion"] = request.TunnelInsideIpVersion;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
@@ -24348,7 +24360,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</para>
+        /// <para>Creates an IPsec-VPN connection to associate with a transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24357,12 +24369,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, <b>Tags</b> array, <b>ResourceGroupId</b>, <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</description></item>
-        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</description></item>
+        /// <item><description>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, the <b>Tags</b> array, <b>ResourceGroupId</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</description></item>
+        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-        /// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</para>
+        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</para>
+        /// <para>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24427,6 +24439,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["IpsecConfig"] = request.IpsecConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalIpv6Subnet))
+            {
+                query["LocalIpv6Subnet"] = request.LocalIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalSubnet))
             {
                 query["LocalSubnet"] = request.LocalSubnet;
@@ -24451,6 +24467,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["RemoteCaCert"] = request.RemoteCaCert;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteIpv6Subnet))
+            {
+                query["RemoteIpv6Subnet"] = request.RemoteIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteSubnet))
             {
                 query["RemoteSubnet"] = request.RemoteSubnet;
@@ -24474,6 +24494,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelBandwidth))
             {
                 query["TunnelBandwidth"] = request.TunnelBandwidth;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelInsideIpVersion))
+            {
+                query["TunnelInsideIpVersion"] = request.TunnelInsideIpVersion;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
@@ -24508,7 +24532,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</para>
+        /// <para>Creates an IPsec-VPN connection to associate with a transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24517,12 +24541,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, <b>Tags</b> array, <b>ResourceGroupId</b>, <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</description></item>
-        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</description></item>
+        /// <item><description>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, the <b>Tags</b> array, <b>ResourceGroupId</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</description></item>
+        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-        /// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</para>
+        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</para>
+        /// <para>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24540,7 +24564,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</para>
+        /// <para>Creates an IPsec-VPN connection to associate with a transit router.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -24549,12 +24573,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, <b>Tags</b> array, <b>ResourceGroupId</b>, <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</description></item>
-        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</description></item>
+        /// <item><description>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <b>ClientToken</b>, <b>Name</b>, <b>NetworkType</b>, <b>EffectImmediately</b>, the <b>Tags</b> array, <b>ResourceGroupId</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</description></item>
+        /// <item><description>An IPsec-VPN connection created by calling the <c>CreateVpnAttachment</c> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-        /// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</para>
+        /// <para>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</para>
+        /// <para>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25628,7 +25652,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</para>
+        /// <para>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -25641,10 +25665,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</description></item>
-        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</description></item>
+        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the destination route is being created.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the destination route is created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation does not support concurrent creation of destination routes under the same VPN gateway.</description></item>
@@ -25742,7 +25766,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</para>
+        /// <para>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -25755,10 +25779,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</description></item>
-        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</description></item>
+        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the destination route is being created.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the destination route is created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation does not support concurrent creation of destination routes under the same VPN gateway.</description></item>
@@ -25856,7 +25880,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</para>
+        /// <para>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -25869,10 +25893,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</description></item>
-        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</description></item>
+        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the destination route is being created.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the destination route is created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation does not support concurrent creation of destination routes under the same VPN gateway.</description></item>
@@ -25894,7 +25918,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</para>
+        /// <para>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -25907,10 +25931,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</description></item>
-        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</description></item>
+        /// <item><description>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the destination route is being created.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the destination route is created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the destination route is being created.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the destination route is created.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The <b>CreateVpnRouteEntry</b> operation does not support concurrent creation of destination routes under the same VPN gateway.</description></item>
@@ -36084,18 +36108,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a destination route entry from an IPsec-VPN connection.</para>
+        /// <para>Deletes a destination route entry of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DeleteVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<list type="bullet">
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being deleted.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>DeleteVcoRouteEntry</b> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -36174,18 +36198,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a destination route entry from an IPsec-VPN connection.</para>
+        /// <para>Deletes a destination route entry of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DeleteVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<list type="bullet">
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being deleted.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>DeleteVcoRouteEntry</b> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -36264,18 +36288,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a destination route entry from an IPsec-VPN connection.</para>
+        /// <para>Deletes a destination route entry of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DeleteVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<list type="bullet">
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being deleted.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>DeleteVcoRouteEntry</b> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -36294,18 +36318,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a destination route entry from an IPsec-VPN connection.</para>
+        /// <para>Deletes a destination route entry of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>DeleteVcoRouteEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<list type="bullet">
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the destination route entry is being deleted.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the destination route entry is deleted.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>DeleteVcoRouteEntry</b> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>DeleteVcoRouteEntry</b> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -49152,7 +49176,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL servers that have been created.</para>
+        /// <para>Queries created SSL-VPN servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49234,7 +49258,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL servers that have been created.</para>
+        /// <para>Queries created SSL-VPN servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49316,7 +49340,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL servers that have been created.</para>
+        /// <para>Queries created SSL-VPN servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49334,7 +49358,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL servers that have been created.</para>
+        /// <para>Queries created SSL-VPN servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50312,12 +50336,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</para>
+        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50431,12 +50455,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</para>
+        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50550,12 +50574,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</para>
+        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50573,12 +50597,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</para>
+        /// <para>The <b>DescribeVSwitches</b> operation may return the <b>Throttling.DeepPageSkip</b> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51984,7 +52008,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</para>
+        /// <para>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52033,6 +52057,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelInsideIpVersion))
+            {
+                query["TunnelInsideIpVersion"] = request.TunnelInsideIpVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpnConnectionId))
             {
                 query["VpnConnectionId"] = request.VpnConnectionId;
@@ -52058,7 +52086,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</para>
+        /// <para>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52107,6 +52135,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TunnelInsideIpVersion))
+            {
+                query["TunnelInsideIpVersion"] = request.TunnelInsideIpVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpnConnectionId))
             {
                 query["VpnConnectionId"] = request.VpnConnectionId;
@@ -52132,7 +52164,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</para>
+        /// <para>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52150,7 +52182,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</para>
+        /// <para>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52536,7 +52568,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about IPsec-VPN connections.</para>
+        /// <para>Queries the details of IPsec-VPN connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52622,7 +52654,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about IPsec-VPN connections.</para>
+        /// <para>Queries the details of IPsec-VPN connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52708,7 +52740,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about IPsec-VPN connections.</para>
+        /// <para>Queries the details of IPsec-VPN connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52726,7 +52758,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about IPsec-VPN connections.</para>
+        /// <para>Queries the details of IPsec-VPN connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -59000,12 +59032,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the one-click diagnosis result of a VPN gateway instance.</para>
+        /// <para>Queries the one-click diagnosis results of a VPN gateway instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, in addition to the required parameters, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters.</para>
+        /// <remarks>
+        /// <para>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+        /// When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters in addition to the required parameters.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -59059,12 +59094,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the one-click diagnosis result of a VPN gateway instance.</para>
+        /// <para>Queries the one-click diagnosis results of a VPN gateway instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, in addition to the required parameters, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters.</para>
+        /// <remarks>
+        /// <para>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+        /// When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters in addition to the required parameters.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -59118,12 +59156,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the one-click diagnosis result of a VPN gateway instance.</para>
+        /// <para>Queries the one-click diagnosis results of a VPN gateway instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, in addition to the required parameters, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters.</para>
+        /// <remarks>
+        /// <para>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+        /// When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters in addition to the required parameters.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -59141,12 +59182,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the one-click diagnosis result of a VPN gateway instance.</para>
+        /// <para>Queries the one-click diagnosis results of a VPN gateway instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, in addition to the required parameters, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters.</para>
+        /// <remarks>
+        /// <para>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+        /// When you call the <b>GetVpnGatewayDiagnoseResult</b> operation, you must specify at least one of the <b>DiagnoseId</b> and <b>VpnGatewayId</b> parameters in addition to the required parameters.</para>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -75544,18 +75588,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a destination route entry for an IPsec-VPN connection.</para>
+        /// <para>Modifies the weight of a destination route entry under an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</para>
         /// <list type="bullet">
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<list type="bullet">
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the weight of the destination route entry is being modified.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the weight of the destination route entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -75638,18 +75683,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a destination route entry for an IPsec-VPN connection.</para>
+        /// <para>Modifies the weight of a destination route entry under an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</para>
         /// <list type="bullet">
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<list type="bullet">
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the weight of the destination route entry is being modified.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the weight of the destination route entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -75732,18 +75778,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a destination route entry for an IPsec-VPN connection.</para>
+        /// <para>Modifies the weight of a destination route entry under an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</para>
         /// <list type="bullet">
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<list type="bullet">
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the weight of the destination route entry is being modified.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the weight of the destination route entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -75762,18 +75809,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the weight of a destination route entry for an IPsec-VPN connection.</para>
+        /// <para>Modifies the weight of a destination route entry under an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</para>
         /// <list type="bullet">
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<list type="bullet">
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<list type="bullet">
         /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the weight of the destination route entry is being modified.</description></item>
         /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the weight of the destination route entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyVcoRouteEntryWeight</b> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</description></item>
+        /// <item><description>The <b>ModifyVcoRouteEntryWeight</b> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -76828,20 +76876,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an IPsec-VPN connection.</para>
+        /// <para>Modifies the configurations of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
-        /// <item><description>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configuration is being modified.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configuration has been modified.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configurations of the IPsec-VPN connection are being modified.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configurations of the IPsec-VPN connection are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</description></item>
         /// <item><description>When you call the <b>ModifyVpnAttachmentAttribute</b> operation, you cannot modify the gateway type of the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
@@ -76904,6 +76952,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["IpsecConfig"] = request.IpsecConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalIpv6Subnet))
+            {
+                query["LocalIpv6Subnet"] = request.LocalIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalSubnet))
             {
                 query["LocalSubnet"] = request.LocalSubnet;
@@ -76927,6 +76979,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteCaCert))
             {
                 query["RemoteCaCert"] = request.RemoteCaCert;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteIpv6Subnet))
+            {
+                query["RemoteIpv6Subnet"] = request.RemoteIpv6Subnet;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteSubnet))
             {
@@ -76977,20 +77033,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an IPsec-VPN connection.</para>
+        /// <para>Modifies the configurations of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
-        /// <item><description>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configuration is being modified.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configuration has been modified.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configurations of the IPsec-VPN connection are being modified.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configurations of the IPsec-VPN connection are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</description></item>
         /// <item><description>When you call the <b>ModifyVpnAttachmentAttribute</b> operation, you cannot modify the gateway type of the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
@@ -77053,6 +77109,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             {
                 query["IpsecConfig"] = request.IpsecConfig;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalIpv6Subnet))
+            {
+                query["LocalIpv6Subnet"] = request.LocalIpv6Subnet;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LocalSubnet))
             {
                 query["LocalSubnet"] = request.LocalSubnet;
@@ -77076,6 +77136,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteCaCert))
             {
                 query["RemoteCaCert"] = request.RemoteCaCert;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteIpv6Subnet))
+            {
+                query["RemoteIpv6Subnet"] = request.RemoteIpv6Subnet;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RemoteSubnet))
             {
@@ -77126,20 +77190,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an IPsec-VPN connection.</para>
+        /// <para>Modifies the configurations of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
-        /// <item><description>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configuration is being modified.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configuration has been modified.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configurations of the IPsec-VPN connection are being modified.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configurations of the IPsec-VPN connection are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</description></item>
         /// <item><description>When you call the <b>ModifyVpnAttachmentAttribute</b> operation, you cannot modify the gateway type of the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
@@ -77159,20 +77223,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an IPsec-VPN connection.</para>
+        /// <para>Modifies the configurations of an IPsec-VPN connection.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
-        /// <item><description>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configuration is being modified.</description></item>
-        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configuration has been modified.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, the <b>TunnelOptionsSpecification</b> array, and <b>EnableTunnelsBgp</b>.</description></item>
+        /// <item><description>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <b>ClientToken</b>, <b>Name</b>, <b>LocalSubnet</b>, <b>RemoteSubnet</b>, <b>EffectImmediately</b>, <b>IkeConfig</b>, <b>IpsecConfig</b>, <b>HealthCheckConfig</b>, <b>EnableDpd</b>, <b>EnableNatTraversal</b>, <b>BgpConfig</b>, and <b>CustomerGatewayId</b>.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<list type="bullet">
+        /// <item><description>If the IPsec-VPN connection is in the <b>updating</b> state, the configurations of the IPsec-VPN connection are being modified.</description></item>
+        /// <item><description>If the IPsec-VPN connection is in the <b>attached</b> state, the configurations of the IPsec-VPN connection are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</description></item>
+        /// <item><description>The <b>ModifyVpnAttachmentAttribute</b> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</description></item>
         /// <item><description>When you call the <b>ModifyVpnAttachmentAttribute</b> operation, you cannot modify the gateway type of the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>

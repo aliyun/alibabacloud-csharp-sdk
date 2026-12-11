@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page when using paging.</para>
+        /// <para>The number of entries per page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The list of IPsec-VPN connections that are associated with transit router instances.</para>
+        /// <para>The list of IPsec-VPN connections attached to transit router instances.</para>
         /// </summary>
         [NameInMap("VpnAttachments")]
         [Validation(Required=false)]
         public List<DescribeVpnAttachmentsResponseBodyVpnAttachments> VpnAttachments { get; set; }
         public class DescribeVpnAttachmentsResponseBodyVpnAttachments : TeaModel {
             /// <summary>
-            /// <para>The type of resource to which the IPsec-VPN connection is attached. The value is <b>CEN</b>, which indicates that the IPsec-VPN connection is associated with a transit router instance.</para>
+            /// <para>The type of resource to which the IPsec-VPN connection is attached. Valid value: <b>CEN</b>, which indicates that the IPsec-VPN connection is attached to a transit router instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CEN</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string AttachType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the IPsec-VPN connection is associated with a transit router instance that belongs to a different Alibaba Cloud account.</para>
+            /// <para>Specifies whether the IPsec-VPN connection is attached to a cross-account transit router instance.</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The IPsec-VPN connection is associated with a cross-account transit router instance.</description></item>
-            /// <item><description><b>false</b>: The IPsec-VPN connection is not associated with a cross-account transit router instance.</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -112,15 +112,15 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The system tags of the IPsec-VPN connection.</para>
-            /// <para>You can use the system tags to check whether the IPsec-VPN connection supports BGP. You can ignore the other properties.</para>
-            /// <para><b>BGPSupport</b>: indicates whether the IPsec-VPN connection supports BGP.</para>
+            /// <para>You can use system tags to check whether the IPsec-VPN connection supports Border Gateway Protocol (BGP). You can ignore other attributes.</para>
+            /// <para><b>BGPSupport</b>: specifies whether the IPsec-VPN connection supports BGP.</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Supported.</description></item>
-            /// <item><description><b>false</b>: Not supported.</description></item>
+            /// <item><description><b>true</b>: supported.</description></item>
+            /// <item><description><b>false</b>: not supported.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;description&quot;:&quot;forwarding1.7.22&quot;,&quot;VisuallySsl&quot;:&quot;true&quot;,&quot;PbrPriority&quot;:&quot;true&quot;,&quot;BGPSupport&quot;:&quot;true&quot;,&quot;IDaaSNewVersion&quot;:&quot;true&quot;}</para>
+            /// <para>{&quot;description&quot;:&quot;Forwarding 1.7.22&quot;,&quot;VisuallySsl&quot;:&quot;true&quot;,&quot;PbrPriority&quot;:&quot;true&quot;,&quot;BGPSupport&quot;:&quot;true&quot;,&quot;IDaaSNewVersion&quot;:&quot;true&quot;}</para>
             /// </summary>
             [NameInMap("Tag")]
             [Validation(Required=false)]
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             }
 
             /// <summary>
-            /// <para>The instance ID of the forward routing vRouter to which the IPsec-VPN connection is attached.</para>
+            /// <para>The instance ID of the transit router (a vRouter used to forward traffic and manage routing) to which the IPsec-VPN connection is attached.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tr-p0wkh4yryb1dnanqw****</para>
@@ -176,9 +176,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string TransitRouterName { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth specification of a single VPN tunnel. Valid values:
-            /// Standard (default): Standard. The default bandwidth is 1 Gbit/s.
-            /// Large: Large. The default bandwidth is 3 Gbit/s.</para>
+            /// <para>The bandwidth specification of a single VPN tunnel. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>Standard</b> (default): standard. The default bandwidth is 1 Gbps.</description></item>
+            /// <item><description><b>Large</b>: large. The default bandwidth is 3 Gbps.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Standard</para>
@@ -186,6 +188,16 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             [NameInMap("TunnelBandwidth")]
             [Validation(Required=false)]
             public string TunnelBandwidth { get; set; }
+
+            /// <summary>
+            /// <para>The inner IP protocol stack version of the tunnel. Valid values: <b>ipv4</b> (default) and <b>ipv6</b>. This parameter cannot be modified after the connection is created.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ipv6</para>
+            /// </summary>
+            [NameInMap("TunnelInsideIpVersion")]
+            [Validation(Required=false)]
+            public string TunnelInsideIpVersion { get; set; }
 
         }
 

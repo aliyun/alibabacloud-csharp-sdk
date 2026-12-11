@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class GetVpnGatewayDiagnoseResultResponseBody : TeaModel {
         /// <summary>
         /// <para>The time when the diagnosis started.</para>
-        /// <para>The time is displayed in UTC in the <c>YYYY-MM-DDThh:mm:ssZ</c> format.</para>
+        /// <para>The time follows the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-12-15T05:28:57Z</para>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The diagnosis item.</para>
             /// <list type="bullet">
             /// <item><description><b>RouteEntryConflict</b>: route conflict.</description></item>
-            /// <item><description><b>VpnRouteQuota</b>: VPN gateway destination route quota.</description></item>
-            /// <item><description><b>VpnIPsecQuota</b>: VPN gateway IPsec-VPN connection quota.</description></item>
-            /// <item><description><b>VpnPbrRouteQuota</b>: VPN gateway policy-based route quota.</description></item>
-            /// <item><description><b>VcoConfigConsistency</b>: IPsec configuration consistency.</description></item>
+            /// <item><description><b>VpnRouteQuota</b>: destination route quota of the VPN gateway.</description></item>
+            /// <item><description><b>VpnIPsecQuota</b>: IPsec-VPN connection quota of the VPN gateway.</description></item>
+            /// <item><description><b>VpnPbrRouteQuota</b>: policy-based route quota of the VPN gateway.</description></item>
+            /// <item><description><b>VcoConfigConsistency</b>: IPsec-VPN connection configuration consistency.</description></item>
             /// <item><description><b>VcoUserInternetIpConnectivity</b>: public network connectivity of the customer gateway.</description></item>
             /// <item><description><b>VcoPrivateConnectivity</b>: private network connectivity.</description></item>
             /// </list>
@@ -59,32 +59,32 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The diagnosis result of the diagnosis item.</para>
-            /// <para>The operation returns different information for each diagnosis item:</para>
+            /// <para>The operation returns different information for each diagnosis item. Details:</para>
             /// <list type="bullet">
-            /// <item><description><b>RouteEntryConflict</b>: The system returns information about the route conflict.</description></item>
+            /// <item><description><b>RouteEntryConflict</b>: The system returns information about the corresponding route conflict.</description></item>
             /// <item><description><b>VpnRouteQuota</b>:<list type="bullet">
-            /// <item><description><b>quotaName</b>: The destination route quota ID.</description></item>
-            /// <item><description><b>quantity</b>: The number of destination routes that the current VPN gateway instance supports.</description></item>
-            /// <item><description><b>used</b>: The number of destination routes that have been created for the current VPN gateway instance.</description></item>
+            /// <item><description><b>quotaName</b>: The ID of the destination route quota.</description></item>
+            /// <item><description><b>quantity</b>: The number of destination route entries that the current VPN gateway instance supports.</description></item>
+            /// <item><description><b>used</b>: The number of destination route entries that are created for the current VPN gateway instance.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><b>VpnIPsecQuota</b>:<list type="bullet">
-            /// <item><description><b>quotaName</b>: The IPsec-VPN connection quota ID.</description></item>
+            /// <item><description><b>quotaName</b>: The ID of the IPsec-VPN connection quota.</description></item>
             /// <item><description><b>quantity</b>: The number of IPsec-VPN connections that the current VPN gateway instance supports.</description></item>
-            /// <item><description><b>used</b>: The number of IPsec-VPN connections that have been created for the current VPN gateway instance.</description></item>
+            /// <item><description><b>used</b>: The number of IPsec-VPN connections that are created for the current VPN gateway instance.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><b>VpnPbrRouteQuota</b>:<list type="bullet">
-            /// <item><description><b>quotaName</b>: The policy-based route quota ID.</description></item>
-            /// <item><description><b>quantity</b>: The number of policy-based routes that the current VPN gateway instance supports.</description></item>
-            /// <item><description><b>used</b>: The number of policy-based routes that have been created for the current VPN gateway instance.</description></item>
+            /// <item><description><b>quotaName</b>: The ID of the policy-based route quota.</description></item>
+            /// <item><description><b>quantity</b>: The number of policy-based route entries that the current VPN gateway instance supports.</description></item>
+            /// <item><description><b>used</b>: The number of policy-based route entries that are created for the current VPN gateway instance.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><b>VcoConfigConsistency</b>:<list type="bullet">
-            /// <item><description><b>vcoLackConf</b>: The system cannot obtain the configuration of the peer end of the IPsec-VPN connection.</description></item>
-            /// <item><description><b>vcoRunningConf</b>: The configuration that has been added to the peer end of the IPsec-VPN connection.</description></item>
-            /// <item><description><b>vcoDiffConf</b>: The list of configurations that are inconsistent between the local end and the peer end of the IPsec-VPN connection.</description></item>
-            /// <item><description><b>vcoConf</b>: The configuration that has been added to the local end of the IPsec-VPN connection.</description></item>
+            /// <item><description><b>vcoLackConf</b>: The system cannot obtain the configuration of the peer of the IPsec-VPN connection.</description></item>
+            /// <item><description><b>vcoRunningConf</b>: The configuration added to the peer of the IPsec-VPN connection.</description></item>
+            /// <item><description><b>vcoDiffConf</b>: The list of inconsistent configurations between the local end and the peer end of the IPsec-VPN connection.</description></item>
+            /// <item><description><b>vcoConf</b>: The configuration added to the local end of the IPsec-VPN connection.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><b>VcoUserInternetIpConnectivity</b>:<list type="bullet">
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <item><description><b>warning</b>: Warning.</description></item>
             /// <item><description><b>error</b>: Error.</description></item>
             /// </list>
-            /// <para>For more information about the diagnosis result levels of each diagnosis item, see <a href="https://help.aliyun.com/document_detail/190330.html">Background information about one-click diagnosis</a>.</para>
+            /// <para>For more information about the diagnosis result level of each diagnosis item, see <a href="https://help.aliyun.com/document_detail/190330.html">Background information about one-click diagnosis</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normal</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The time when the diagnosis ended.</para>
-        /// <para>The time is displayed in UTC in the <c>YYYY-MM-DDThh:mm:ssZ</c> format.</para>
+        /// <para>The time follows the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time is displayed in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-12-15T05:29:08Z</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string FinishTime { get; set; }
 
         /// <summary>
-        /// <para>The number of diagnosis items that have been completed.</para>
+        /// <para>The number of diagnosis items that have been diagnosed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>

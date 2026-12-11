@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateNatGatewayShrinkRequest : TeaModel {
         /// <summary>
         /// <para>The access mode for reverse access to the VPC NAT gateway.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>MULTI_BINDED</para>
         /// </summary>
         [NameInMap("AccessMode")]
         [Validation(Required=false)]
@@ -48,7 +45,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, and you must ensure that the value is unique among different requests.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
@@ -62,7 +59,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The description of the NAT gateway.</para>
-        /// <para>The description can be left empty or be 2 to 256 characters in length. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description can be empty or 2 to 256 characters in length. It cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testnat</para>
@@ -82,11 +79,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Duration { get; set; }
 
         /// <summary>
-        /// <para>The EIP attach pattern of the NAT gateway. Valid values:</para>
+        /// <para>The EIP binding mode of the NAT gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>MULTI_BINDED</b> (default): multi-EIP to network interface controller (NIC) pattern.</description></item>
-        /// <item><description><b>NAT</b>: standard EIP pattern, which is compatible with IPv4 gateways.<remarks>
-        /// <para>When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the NAT gateway supports a maximum of 50 EIPs to be attached.</para>
+        /// <item><description><b>MULTI_BINDED</b> (default): multi-EIP to network interface controller (NIC) mode.</description></item>
+        /// <item><description><b>NAT</b>: EIP standard mode, which is compatible with IPv4 gateways.<remarks>
+        /// <para>If the EIP binding mode of the NAT gateway is the EIP standard mode, the EIP occupies a private IP of the vSwitch to which the NAT gateway is attached. Make sure that the vSwitch has sufficient private IPs. If the vSwitch does not have available idle private IPs, you cannot associate new EIPs with the NAT gateway. In the EIP standard mode, a NAT gateway supports up to 50 EIPs.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -115,7 +112,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The billing method of the NAT gateway. Valid values:</para>
         /// <para><b>PostPaid</b> (default): pay-as-you-go.</para>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/48126.html">Billing of Internet NAT gateways</a> and <a href="https://help.aliyun.com/document_detail/270913.html">Billing of VPC NAT gateways</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/48126.html">Internet NAT gateway billing</a> and <a href="https://help.aliyun.com/document_detail/270913.html">VPC NAT gateway billing</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PostPaid</para>
@@ -125,7 +122,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string InstanceChargeType { get; set; }
 
         /// <summary>
-        /// <para>The metering method of the NAT gateway. Valid values: <b>PayByLcu</b>: pay-by-LCU.</para>
+        /// <para>The metering method of the NAT gateway. Set the value to <b>PayByLcu</b>, which specifies pay-by-LCU.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PayByLcu</para>
@@ -135,7 +132,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string InternetChargeType { get; set; }
 
         /// <summary>
-        /// <para>The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unassigned reserved CIDR block in the vSwitch to which the NAT gateway belongs.</para>
+        /// <para>The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unallocated reserved CIDR block in the vSwitch to which the NAT gateway is attached.</para>
         /// <remarks>
         /// <para>This parameter takes effect only for VPC NAT gateways.</para>
         /// </remarks>
@@ -148,7 +145,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv4Prefix { get; set; }
 
         /// <summary>
-        /// <para>The IPv6 configuration information.</para>
+        /// <para>The IPv6 configuration.</para>
         /// </summary>
         [NameInMap("Ipv6Config")]
         [Validation(Required=false)]
@@ -156,7 +153,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The name of the NAT gateway.</para>
-        /// <para>The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-).</para>
+        /// <para>The name must be 2 to 128 characters in length, and can contain digits, underscores (_), and hyphens (-). It must start with a letter or Chinese character.</para>
         /// <para>If you do not specify this parameter, the system creates a default name for the NAT gateway.</para>
         /// 
         /// <b>Example:</b>
@@ -167,7 +164,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, an IP address is randomly allocated.</para>
+        /// <para>The private IP that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway is attached. If this parameter is left empty, an IP address is randomly allocated.</para>
         /// <remarks>
         /// <para>This parameter takes effect only for VPC NAT gateways.</para>
         /// </remarks>
@@ -180,7 +177,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatIp { get; set; }
 
         /// <summary>
-        /// <para>The type of the NAT gateway. Valid values: <b>Enhanced</b>: enhanced NAT gateway.</para>
+        /// <para>The type of the NAT gateway. Set the value to <b>Enhanced</b>, which specifies an enhanced NAT gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enhanced</para>
@@ -241,7 +238,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the NAT gateway.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -299,7 +296,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<CreateNatGatewayShrinkRequestTag> Tag { get; set; }
         public class CreateNatGatewayShrinkRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -309,7 +306,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -321,12 +318,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The ID of the vSwitch to which the NAT gateway belongs.</para>
-        /// <para>When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway belongs. The system allocates an idle private IP address from the vSwitch to the NAT gateway.</para>
+        /// <para>The ID of the vSwitch to which the NAT gateway is attached.</para>
+        /// <para>When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway is attached. The system allocates an idle private IP from the vSwitch to the NAT gateway.</para>
         /// <list type="bullet">
         /// <item><description><para>If you want to create a NAT gateway in an existing vSwitch, make sure that the zone to which the vSwitch belongs supports NAT gateways and the vSwitch has available IP addresses.</para>
         /// </description></item>
-        /// <item><description><para>If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch to which the NAT gateway belongs.</para>
+        /// <item><description><para>If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch for the NAT gateway.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
