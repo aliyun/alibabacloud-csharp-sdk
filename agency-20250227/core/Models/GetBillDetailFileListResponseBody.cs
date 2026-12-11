@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string FileUrl { get; set; }
 
             /// <summary>
-            /// <para>The OSS file push status. Valid values:</para>
+            /// <para>The push status of the OSS file. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>1: Pending.</description></item>
             /// <item><description>2: Processing.</description></item>
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The type. Valid values: Customer Acquisition, Channel Expansion.</para>
+            /// <para>The type, such as customer acquisition or channel expansion.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Channel Expansion</para>
+            /// <para>Channel expansion</para>
             /// </summary>
             [NameInMap("Type")]
             [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Same as Message.</para>
+        /// <para>The message. This parameter is the same as the Message parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

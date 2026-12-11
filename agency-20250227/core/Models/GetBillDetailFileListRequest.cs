@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string OssAccessKeySecret { get; set; }
 
         /// <summary>
-        /// <para>The OSS bucket.</para>
+        /// <para>The name of the OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yourBucketName</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string OssEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The region where the OSS bucket is located.</para>
+        /// <para>The region to which the current OSS bucket belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>

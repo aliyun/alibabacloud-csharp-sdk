@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string ContactInformation { get; set; }
 
         /// <summary>
-        /// <para>The contact name.</para>
+        /// <para>The name of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Zhang San</para>
@@ -50,17 +50,17 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string CustomerUid { get; set; }
 
         /// <summary>
-        /// <para>The note content.</para>
+        /// <para>The content of the note.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Routine customer visit to discuss the agent implementation plan for the customer</para>
+        /// <para>Routine customer visit to discuss the agent development plan for the customer</para>
         /// </summary>
         [NameInMap("NoteContent")]
         [Validation(Required=false)]
         public string NoteContent { get; set; }
 
         /// <summary>
-        /// <para>The contact time (timestamp, in milliseconds).</para>
+        /// <para>The contact time. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1784266662000</para>

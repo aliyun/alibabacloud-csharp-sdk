@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class CustomerNoteCreateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details returned by the POP API when RAM permissions are missing.</para>
+        /// <para>The details about the access denial returned by the POP API when the RAM user does not have the required permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The ID of the created note.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>123456</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Same as Message.</para>
+        /// <para>The message. Same as Message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>

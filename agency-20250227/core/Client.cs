@@ -669,8 +669,19 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</para>
+        /// <para>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</description></item>
+        /// <item><description>The caller must be a valid ecosystem distribution partner.</description></item>
+        /// <item><description>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</description></item>
+        /// <item><description>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</description></item>
+        /// <item><description>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetBillDetailFileListRequest
@@ -735,8 +746,19 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</para>
+        /// <para>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</description></item>
+        /// <item><description>The caller must be a valid ecosystem distribution partner.</description></item>
+        /// <item><description>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</description></item>
+        /// <item><description>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</description></item>
+        /// <item><description>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetBillDetailFileListRequest
@@ -801,8 +823,19 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</para>
+        /// <para>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</description></item>
+        /// <item><description>The caller must be a valid ecosystem distribution partner.</description></item>
+        /// <item><description>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</description></item>
+        /// <item><description>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</description></item>
+        /// <item><description>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetBillDetailFileListRequest
@@ -819,8 +852,19 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</para>
+        /// <para>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <ol>
+        /// <item><description>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</description></item>
+        /// <item><description>The caller must be a valid ecosystem distribution partner.</description></item>
+        /// <item><description>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</description></item>
+        /// <item><description>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</description></item>
+        /// <item><description>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetBillDetailFileListRequest
@@ -1993,6 +2037,314 @@ namespace AlibabaCloud.SDK.Agency20250227
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetSubPartnerOrderListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a visit.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitDetailResponse
+        /// </returns>
+        public VisitDetailResponse VisitDetailWithOptions(VisitDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitId))
+            {
+                body["VisitId"] = request.VisitId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VisitDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VisitDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a visit.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitDetailResponse
+        /// </returns>
+        public async Task<VisitDetailResponse> VisitDetailWithOptionsAsync(VisitDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitId))
+            {
+                body["VisitId"] = request.VisitId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VisitDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VisitDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a visit.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitDetailResponse
+        /// </returns>
+        public VisitDetailResponse VisitDetail(VisitDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return VisitDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a visit.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitDetailResponse
+        /// </returns>
+        public async Task<VisitDetailResponse> VisitDetailAsync(VisitDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await VisitDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the visit list with paging support.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitListResponse
+        /// </returns>
+        public VisitListResponse VisitListWithOptions(VisitListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreatorName))
+            {
+                query["CreatorName"] = request.CreatorName;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUid))
+            {
+                body["CustomerUid"] = request.CustomerUid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                body["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitBeginDate))
+            {
+                body["VisitBeginDate"] = request.VisitBeginDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitEndDate))
+            {
+                body["VisitEndDate"] = request.VisitEndDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitId))
+            {
+                body["VisitId"] = request.VisitId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VisitList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VisitListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the visit list with paging support.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitListResponse
+        /// </returns>
+        public async Task<VisitListResponse> VisitListWithOptionsAsync(VisitListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreatorName))
+            {
+                query["CreatorName"] = request.CreatorName;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerUid))
+            {
+                body["CustomerUid"] = request.CustomerUid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                body["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitBeginDate))
+            {
+                body["VisitBeginDate"] = request.VisitBeginDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitEndDate))
+            {
+                body["VisitEndDate"] = request.VisitEndDate;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VisitId))
+            {
+                body["VisitId"] = request.VisitId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VisitList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VisitListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the visit list with paging support.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitListResponse
+        /// </returns>
+        public VisitListResponse VisitList(VisitListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return VisitListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on the visit list with paging support.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// VisitListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VisitListResponse
+        /// </returns>
+        public async Task<VisitListResponse> VisitListAsync(VisitListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await VisitListWithOptionsAsync(request, runtime);
         }
 
     }
