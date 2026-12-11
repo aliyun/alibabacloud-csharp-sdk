@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
 {
     public class ListNodeGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The node group information in the cluster.</para>
+        /// <para>The node group information of the cluster.</para>
         /// </summary>
         [NameInMap("Groups")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The creation time in the ISO 8601 format.</para>
+            /// <para>The creation time in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-02-27T13:16:31.599</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether file system mounting is supported.</para>
+            /// <para>Indicates whether file storage mounting is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string ImageName { get; set; }
 
             /// <summary>
-            /// <para>The machine type.</para>
+            /// <para>The instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>efg1.nvga1n</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public long? NodeCount { get; set; }
 
             /// <summary>
-            /// <para>The update time in the ISO 8601 format.</para>
+            /// <para>The update time in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-22T00:03:05.114</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether GPU virtualization splitting is supported.</para>
+            /// <para>Indicates whether vGPU splitting is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         }
 
         /// <summary>
-        /// <para>The token for the next page. Include this token in the request to retrieve the next page.</para>
+        /// <para>The pagination token for the next page. Include this value in the request to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>563d42ae0b17572449ec8c97f7f66069</para>

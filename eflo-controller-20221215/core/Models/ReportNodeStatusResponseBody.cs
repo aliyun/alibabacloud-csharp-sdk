@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The fault report ID.</para>
+        /// <para>The fault report ID. When multiple nodes are reported at a time, multiple fault report IDs are returned and separated by commas. The order of the IDs is consistent with the order of the nodes in the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>156837191934</para>
+        /// <para>156837191934,156837191935</para>
         /// </summary>
         [NameInMap("ReportId")]
         [Validation(Required=false)]

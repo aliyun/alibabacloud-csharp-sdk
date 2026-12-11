@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the node group of a node.</para>
+        /// <para>Modifies the node group of nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the node group of a node.</para>
+        /// <para>Modifies the node group of nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the node group of a node.</para>
+        /// <para>Modifies the node group of nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the node group of a node.</para>
+        /// <para>Modifies the node group of nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2786,12 +2786,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a fault report after a user submits one.</para>
+        /// <para>Queries the details of a fault report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
+        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2833,12 +2833,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a fault report after a user submits one.</para>
+        /// <para>Queries the details of a fault report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
+        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2880,12 +2880,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a fault report after a user submits one.</para>
+        /// <para>Queries the details of a fault report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
+        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2903,12 +2903,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a fault report after a user submits one.</para>
+        /// <para>Queries the details of a fault report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
+        /// <para>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5370,7 +5370,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical fault reports.</para>
+        /// <para>Queries historical fault reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5435,7 +5435,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical fault reports.</para>
+        /// <para>Queries historical fault reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5500,7 +5500,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical fault reports.</para>
+        /// <para>Queries historical fault reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5523,7 +5523,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical fault reports.</para>
+        /// <para>Queries historical fault reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8118,7 +8118,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstalls the operating system on a machine.</para>
+        /// <para>Reinstalls machines.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8178,7 +8178,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstalls the operating system on a machine.</para>
+        /// <para>Reinstalls machines.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8238,7 +8238,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstalls the operating system on a machine.</para>
+        /// <para>Reinstalls machines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8256,7 +8256,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstalls the operating system on a machine.</para>
+        /// <para>Reinstalls machines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8274,12 +8274,15 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports a fault for an abnormal node.</para>
+        /// <para>Reports faults for abnormal nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</para>
+        /// <ol>
+        /// <item><description>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</description></item>
+        /// <item><description>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -8329,12 +8332,15 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports a fault for an abnormal node.</para>
+        /// <para>Reports faults for abnormal nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</para>
+        /// <ol>
+        /// <item><description>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</description></item>
+        /// <item><description>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -8384,12 +8390,15 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports a fault for an abnormal node.</para>
+        /// <para>Reports faults for abnormal nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</para>
+        /// <ol>
+        /// <item><description>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</description></item>
+        /// <item><description>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -8407,12 +8416,15 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reports a fault for an abnormal node.</para>
+        /// <para>Reports faults for abnormal nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</para>
+        /// <ol>
+        /// <item><description>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</description></item>
+        /// <item><description>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">

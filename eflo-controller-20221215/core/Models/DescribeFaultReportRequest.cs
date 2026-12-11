@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
 {
     public class DescribeFaultReportRequest : TeaModel {
         /// <summary>
-        /// <para>The report ID.</para>
+        /// <para>The ID of the fault report.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

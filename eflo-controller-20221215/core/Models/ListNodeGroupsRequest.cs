@@ -20,12 +20,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page during paging in a paged query. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return per page in a paged query. This parameter is used for paging. Maximum value: 100.</para>
         /// <para>Default value:</para>
         /// <list type="bullet">
-        /// <item><description><para>If no Settings are specified or the Settings value is less than 20, the default value is 20.</para>
+        /// <item><description><para>If no value is specified in the Settings or the specified value is less than 20, the default value is 20.</para>
         /// </description></item>
-        /// <item><description><para>If the Settings value is greater than 100, the default value is 100.</para>
+        /// <item><description><para>If the specified value is greater than 100, the default value is 100.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. Include this token in the request to retrieve the next page.</para>
+        /// <para>The pagination token for the next page. Include this value in the request to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a3f2224a5ec7224116c4f5246120abe4</para>

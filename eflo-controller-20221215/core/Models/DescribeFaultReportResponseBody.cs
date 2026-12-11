@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
 {
     public class DescribeFaultReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The access denial details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The fault type in the diagnosis result. The value is displayed in Chinese on the China site and in English on the international site.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Motherboard failure</para>
+        /// </summary>
+        [NameInMap("DiagnosisResult")]
+        [Validation(Required=false)]
+        public string DiagnosisResult { get; set; }
+
+        /// <summary>
         /// <para>The diagnosis type.</para>
         /// 
         /// <b>Example:</b>
@@ -60,7 +70,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The time when the fault report was processed. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The time when the fault report was completed. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-11-07 17:41:33</para>
@@ -70,7 +80,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string FinishTime { get; set; }
 
         /// <summary>
-        /// <para>The report ID.</para>
+        /// <para>The ID of the fault report.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100184932123</para>
@@ -80,7 +90,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ReportId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DA4F08D4-DA54-5407-84B9-108C71D75B17</para>

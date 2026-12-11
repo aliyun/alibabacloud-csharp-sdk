@@ -1,3 +1,8 @@
+2026-12-11 Version: 3.2.2
+- Update API DescribeFaultReport: add response parameters Body.DiagnosisResult.
+- Update API ListFaultReports: add response parameters Body.Reports.$.DiagnosisResult.
+
+
 2026-11-27 Version: 3.2.1
 - Generated csharp 2022-12-15 for eflo-controller.
 
