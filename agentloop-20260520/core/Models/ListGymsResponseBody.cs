@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListGymsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.</para>
+        /// <para>The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.</para>
         /// </summary>
         [NameInMap("gyms")]
         [Validation(Required=false)]
         public List<Gym> Gyms { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of items per page used in the current query.</para>
+        /// <para>The maximum number of items per page used in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. A valid value is returned only when more matching results exist.</para>
+        /// <para>The token for the next page. A valid value is returned only when more matching results exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTIzNDU2Nzg5MA==</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of training gyms that meet all filter conditions.</para>
+        /// <para>The total number of gyms that meet all filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

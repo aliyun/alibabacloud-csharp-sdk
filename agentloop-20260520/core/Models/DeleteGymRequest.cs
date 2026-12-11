@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class DeleteGymRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to skip the occupation check before deletion. Default value: false. If there are in-flight tasks or unrestored baselines, a 409 GymInUse error is returned.</para>
+        /// <para>Specifies whether to skip the occupancy check before deletion. Default value: false. If there are in-progress tasks or unrestored baselines, a 409 GymInUse error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

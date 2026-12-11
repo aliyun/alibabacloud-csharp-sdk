@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetExperimentPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.</para>
+        /// <para>The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Compare the checkout Agent baseline with the optimized version</para>
+        /// <para>Compare the checkout agent baseline with the optimized version</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, object> Input { get; set; }
 
         /// <summary>
-        /// <para>The name of the associated data processing pipeline. This field is empty if no pipeline is associated.</para>
+        /// <para>The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dify-log</para>

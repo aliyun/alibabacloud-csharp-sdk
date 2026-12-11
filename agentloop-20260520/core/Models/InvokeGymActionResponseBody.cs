@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The trigger ID for the action. You can use this ID to query the execution results in the gym.actions list of the GetGym response.</para>
+        /// <para>The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>smoke-001</para>

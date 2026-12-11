@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class DeleteGymResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the gym is deleted. true is returned if the deletion succeeds or the gym does not exist.</para>
+        /// <para>Indicates whether the deletion was successful or the target no longer exists. A value of true is returned in both cases.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

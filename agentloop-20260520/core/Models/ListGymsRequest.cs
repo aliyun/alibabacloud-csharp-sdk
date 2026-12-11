@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListGymsRequest : TeaModel {
         /// <summary>
-        /// <para>The desired O&amp;M state used for filtering. Valid values: active, draining, and disabled.</para>
+        /// <para>Filters gyms by desired O&amp;M state. Valid values: active, draining, and disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>active</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of training gyms to return per page. Valid values: 1 to 100. Default value: 50.</para>
+        /// <para>The maximum number of gyms to return per page. Valid values: 1 to 100. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The running status used for filtering. The value is case-insensitive. Valid values: pending, online, degraded, and offline.</para>
+        /// <para>Filters gyms by running status. The value is case-insensitive. Valid values: pending, online, degraded, and offline.</para>
         /// 
         /// <b>Example:</b>
         /// <para>online</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The type of the training gym used for filtering. Currently, only local_gym is supported.</para>
+        /// <para>Filters gyms by type. Currently, only local_gym is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>local_gym</para>

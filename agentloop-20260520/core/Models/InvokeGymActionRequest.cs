@@ -21,17 +21,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The extended parameters for the action. When the action is set to smoke, the following parameters are supported: sampleInput (a JSON object or string) and force (a Boolean value, default value: false).</para>
+        /// <para>The extended parameters related to the action. When the action is smoke, sampleInput (a JSON object or string) and force (a Boolean value, default value: false) are supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return the connectivity self-check response&quot;},&quot;force&quot;:false}</para>
+        /// <para>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return a connectivity self-check response&quot;},&quot;force&quot;:false}</para>
         /// </summary>
         [NameInMap("params")]
         [Validation(Required=false)]
         public Dictionary<string, object> Params { get; set; }
 
         /// <summary>
-        /// <para>The optional trigger ID for the action. The ID must be 1 to 64 characters in length and is deduplicated within 24 hours. If you omit this parameter, the server generates the ID.</para>
+        /// <para>The optional trigger ID for the action. It must be 1 to 64 characters in length and is deduplicated within 24 hours. If you do not specify this parameter, the server generates a trigger ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>smoke-001</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TriggerId { get; set; }
 
         /// <summary>
-        /// <para>The optional client token for idempotency. The token can contain up to 64 ASCII characters.</para>
+        /// <para>The optional idempotency token, which can contain up to 64 ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gym-action-001</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetGymResponseBody : TeaModel {
         /// <summary>
-        /// <para>The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.</para>
+        /// <para>The gym details. The asset snapshot body is returned based on the value of includeAssets.</para>
         /// </summary>
         [NameInMap("gym")]
         [Validation(Required=false)]

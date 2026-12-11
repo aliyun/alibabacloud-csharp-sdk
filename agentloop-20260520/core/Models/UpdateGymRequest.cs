@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class UpdateGymRequest : TeaModel {
         /// <summary>
-        /// <para>The type-specific extended configuration. Explicit subfields are merged.</para>
+        /// <para>The type-specific extended configuration. The configuration is merged by explicit subfields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, object> Config { get; set; }
 
         /// <summary>
-        /// <para>The description of the gym. It can contain up to 512 characters.</para>
+        /// <para>The description of the gym. The description can be up to 512 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Linux gym for the Q&amp;A bot</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DesiredState { get; set; }
 
         /// <summary>
-        /// <para>The display name of the gym. It must be 1 to 128 characters in length.</para>
+        /// <para>The display name of the gym. The name must be 1 to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Q&amp;A bot gym</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The optional idempotency token. It can contain up to 64 ASCII characters.</para>
+        /// <para>The optional idempotency token. The token can contain up to 64 ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gym-request-001</para>

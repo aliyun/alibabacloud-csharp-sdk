@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListExperimentRunsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters the results by exact dataset ID.</para>
+        /// <para>Filters records by exact dataset ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>arms_customer_agent_level1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DatasetId { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by fuzzy match of the name in the experiment configuration.</para>
+        /// <para>Filters records by fuzzy match on the name in the experiment configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>experimentA</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 0. Default value: 0.</para>
+        /// <para>The page number, starting from 0. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by fuzzy match of the experiment plan name.</para>
+        /// <para>Filters records by fuzzy match on the experiment plan name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>arms_agent_experiment</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string PlanName { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by status.</para>
+        /// <para>Filters records by status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>evaluating</para>
