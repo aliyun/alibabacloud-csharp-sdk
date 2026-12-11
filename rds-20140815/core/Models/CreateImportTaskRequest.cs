@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DbInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The estimated data size. Unit: GB.</para>
+        /// <para>The estimated data space. Unit: GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? Port { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/610399.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/610399.html">DescribeRegions</a> to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SourcePlatform { get; set; }
 
         /// <summary>
-        /// <para>The streaming port used to transfer backups.</para>
+        /// <para>The streaming port used to transmit backups.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? StreamPort { get; set; }
 
         /// <summary>
-        /// <para>The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:</para>
+        /// <para>The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:</para>
         /// <pre><c>-- MySQL 5.7
         /// mysql&gt; CREATE USER \&quot;myadmin\&quot;@\&quot;%\&quot; IDENTIFIED BY \&quot;s3cret\&quot;;
         /// mysql&gt; GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO

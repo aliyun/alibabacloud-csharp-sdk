@@ -11535,7 +11535,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</para>
+        /// <para>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11626,7 +11626,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</para>
+        /// <para>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11717,7 +11717,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</para>
+        /// <para>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11740,7 +11740,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</para>
+        /// <para>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24502,6 +24502,142 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStoragePriceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStoragePriceResponse
+        /// </returns>
+        public DescribeAuditStoragePriceResponse DescribeAuditStoragePriceWithOptions(DescribeAuditStoragePriceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssumedStorageGB))
+            {
+                query["AssumedStorageGB"] = request.AssumedStorageGB;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EstimateHours))
+            {
+                query["EstimateHours"] = request.EstimateHours;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditStoragePrice",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditStoragePriceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStoragePriceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStoragePriceResponse
+        /// </returns>
+        public async Task<DescribeAuditStoragePriceResponse> DescribeAuditStoragePriceWithOptionsAsync(DescribeAuditStoragePriceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssumedStorageGB))
+            {
+                query["AssumedStorageGB"] = request.AssumedStorageGB;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EstimateHours))
+            {
+                query["EstimateHours"] = request.EstimateHours;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeAuditStoragePrice",
+                Version = "2014-08-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeAuditStoragePriceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStoragePriceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStoragePriceResponse
+        /// </returns>
+        public DescribeAuditStoragePriceResponse DescribeAuditStoragePrice(DescribeAuditStoragePriceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeAuditStoragePriceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAuditStoragePriceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeAuditStoragePriceResponse
+        /// </returns>
+        public async Task<DescribeAuditStoragePriceResponse> DescribeAuditStoragePriceAsync(DescribeAuditStoragePriceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeAuditStoragePriceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the storage usage of SQL assets.</para>
         /// </summary>
         /// 
@@ -33925,10 +34061,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34110,10 +34246,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34295,10 +34431,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34324,10 +34460,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -58770,19 +58906,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</para>
+        /// <para>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// </list>
         /// <h3>Feature description</h3>
-        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</para>
+        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</para>
         /// <h3>Precautions</h3>
-        /// <para><b>To call this operation, you must meet the following requirements:</b></para>
+        /// <para><b>To call this operation, you must meet the following conditions:</b></para>
         /// <list type="bullet">
         /// <item><description>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <c>_qp.xb</c>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
         /// <item><description>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
@@ -58892,19 +59028,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</para>
+        /// <para>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// </list>
         /// <h3>Feature description</h3>
-        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</para>
+        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</para>
         /// <h3>Precautions</h3>
-        /// <para><b>To call this operation, you must meet the following requirements:</b></para>
+        /// <para><b>To call this operation, you must meet the following conditions:</b></para>
         /// <list type="bullet">
         /// <item><description>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <c>_qp.xb</c>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
         /// <item><description>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
@@ -59014,19 +59150,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</para>
+        /// <para>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// </list>
         /// <h3>Feature description</h3>
-        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</para>
+        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</para>
         /// <h3>Precautions</h3>
-        /// <para><b>To call this operation, you must meet the following requirements:</b></para>
+        /// <para><b>To call this operation, you must meet the following conditions:</b></para>
         /// <list type="bullet">
         /// <item><description>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <c>_qp.xb</c>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
         /// <item><description>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
@@ -59048,19 +59184,19 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</para>
+        /// <para>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported database engines</h3>
+        /// <h3>Supported engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// </list>
         /// <h3>Feature description</h3>
-        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</para>
+        /// <para>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</para>
         /// <h3>Precautions</h3>
-        /// <para><b>To call this operation, you must meet the following requirements:</b></para>
+        /// <para><b>To call this operation, you must meet the following conditions:</b></para>
         /// <list type="bullet">
         /// <item><description>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <c>_qp.xb</c>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
         /// <item><description>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</description></item>
@@ -74229,13 +74365,16 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported database engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL instances with local SSDs</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server<remarks>
+        /// <para>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></description></item>
@@ -74330,13 +74469,16 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported database engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL instances with local SSDs</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server<remarks>
+        /// <para>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></description></item>
@@ -74431,13 +74573,16 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported database engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL instances with local SSDs</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server<remarks>
+        /// <para>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></description></item>
@@ -74468,13 +74613,16 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <description>
         /// <h3>Supported database engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL instances with local SSDs</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server<remarks>
+        /// <para>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></para>
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></description></item>

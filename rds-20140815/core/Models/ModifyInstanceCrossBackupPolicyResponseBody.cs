@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class ModifyInstanceCrossBackupPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status of the overall cross-region backup switch. Valid values:</para>
+        /// <para>The status of the global cross-region backup switch. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Disable</b>: disabled.</description></item>
         /// <item><description><b>Enable</b>: enabled.</description></item>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50A6059D-6DBB-46C6-A851-1EE93C9013CF</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? RetentType { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain cross-region backups. Valid values: <b>7 to 1825</b>.</para>
+        /// <para>The retention period of cross-region backups. Valid values: <b>7</b> to <b>1825</b>. Unit: days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

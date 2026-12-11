@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description><b>Standard</b>: standard access mode</description></item>
         /// <item><description><b>Safe</b>: database proxy mode</description></item>
         /// </list>
-        /// <para>By default, instances of all access modes are returned.</para>
+        /// <para>By default, instances with all access modes are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Standard</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The instance specifications. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance specifications</a>.</para>
+        /// <para>The instance class. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance classes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rds.mys2.small</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. The value is the <b>NextToken</b> parameter value returned from the previous call to the <b>DescribeDBInstances</b> operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.</para>
+        /// <para>The pagination token. The value is the <b>NextToken</b> parameter value returned from the previous call to the <b>DescribeDBInstances</b> operation. If the results are displayed on multiple pages, you can pass this value in the next call to display the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>o7PORW5o2TJg****</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The search key. You can perform a fuzzy search based on the instance ID or description.</para>
+        /// <para>The search keyword. You can perform a fuzzy search based on the instance ID or description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-uf6w</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SearchKey { get; set; }
 
         /// <summary>
-        /// <para>The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</para>
+        /// <para>The tags that are bound to the instances you want to query, including tag keys and tag values. You can specify up to 5 tag key-value pairs at a time in the following format: {&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}. If an instance matches any of the specified tags, the instance information is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key1&quot;:&quot;value1&quot;}</para>

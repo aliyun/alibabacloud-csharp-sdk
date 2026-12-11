@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The pagination token. If the response is paginated, you can pass this value to the <b>NextToken</b> parameter in the next call to retrieve the next page of results.</para>
+        /// <para>The pagination token. If the response is paginated, you can pass this value to the <b>NextToken</b> parameter in the next call to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>o7PORW5o2TJg****</para>

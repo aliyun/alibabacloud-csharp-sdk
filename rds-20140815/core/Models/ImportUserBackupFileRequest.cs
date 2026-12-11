@@ -12,13 +12,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The JSON array that describes the information about the backup file in the OSS bucket. Example:
         /// <c>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</c></para>
-        /// <para>The following list describes the parameters in the array:</para>
+        /// <para>Parameters in the array:</para>
         /// <list type="bullet">
         /// <item><description><b>Bucket</b>: the name of the OSS bucket where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31965.html">GetBucket</a> operation to query the bucket name.</description></item>
         /// <item><description><b>Object</b>: the detailed path of the directory where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31980.html">GetObject</a> operation to query the object path.</description></item>
-        /// <item><description><b>Location</b>: the region ID of the OSS bucket. You can call the <a href="https://help.aliyun.com/document_detail/31967.html">GetBucketLocation</a> operation to query the region ID.</description></item>
+        /// <item><description><b>Location</b>: the ID of the region where the OSS bucket is located. You can call the <a href="https://help.aliyun.com/document_detail/31967.html">GetBucketLocation</a> operation to query the region ID.</description></item>
         /// </list>
-        /// <para>This parameter is required when <b>Mode</b> is set to <b>oss</b>. For <b>Location</b>, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.</para>
+        /// <para>This parameter is required when <b>Mode</b> is set to <b>oss</b>. Set <b>Location</b> to the ID of the region where the OSS bucket is located. You can call the GetBucketLocation operation to query the region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description>false: No.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call the operation.</para>
+        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -85,10 +85,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:</para>
+        /// <para>The case-sensitive JSON array that provides the primary node information for setting up MySQL replication. Example:</para>
         /// <pre><c>{&quot;masterIp&quot;:&quot;172.20.xx.xx&quot;,&quot;masterPort&quot;:&quot;3306&quot;,&quot;masterUser&quot;:&quot;replica&quot;,&quot;masterPassword&quot;:&quot;W33uopkehBQ=&quot;}
         /// </c></pre>
-        /// <para>The following list describes the parameters in the array:</para>
+        /// <para>Parameters in the array:</para>
         /// <list type="bullet">
         /// <item><description><c>masterIp</c>: the IP address of the primary node.</description></item>
         /// <item><description><c>masterPort</c>: the port of the primary node.</description></item>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description><c>masterPassword</c>: the password of the replication account of the primary node. The password must be Base64-encoded.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call the operation.</para>
+        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -128,8 +128,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The region ID of the ApsaraDB RDS instance. You can call the DescribeRegions operation to query the most recent region list.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The value of this parameter is the region ID where you want to create the ApsaraDB RDS instance.</description></item>
-        /// <item><description>The value must be the same as the value of the <b>BucketRegion</b> parameter.</description></item>
+        /// <item><description>Set this parameter to the ID of the region where you want to create the ApsaraDB RDS instance.</description></item>
+        /// <item><description>The value of this parameter must be the same as the value of the <b>BucketRegion</b> parameter.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -187,18 +187,17 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 
         /// <summary>
         /// <para>The case-sensitive JSON array that provides the source information of the full backup. Example:</para>
-        /// <pre><c>{&quot;sourceIp&quot;:&quot;172.20.xx
-        /// .xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
+        /// <pre><c>{&quot;sourceIp&quot;:&quot;172.20.xx.xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
         /// </c></pre>
-        /// <para>The following list describes the parameters in the array:</para>
+        /// <para>Parameters in the array:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>sourceIp</c>: the source IP address.</para>
+        /// <item><description><para><c>sourceIp</c>: the IP address of the source.</para>
         /// </description></item>
         /// <item><description><para><c>sourcePort</c>: the port listened by Netcat on the source.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call the operation.</para>
+        /// <para>This parameter takes effect only for native replication instances. You must specify the <c>DBInstanceId</c> parameter when you call this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -213,7 +212,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>After you specify a zone, the system creates a snapshot within seconds in the zone, which significantly reduces the time required to import the backup.</description></item>
-        /// <item><description>When you call the CreateDBInstance operation to create an instance by using the user backup, the instance is created in this zone.</description></item>
+        /// <item><description>When you call the CreateDBInstance operation to create an instance by using the user backup, the new instance is created in this zone.</description></item>
         /// </list>
         /// </remarks>
         /// 
