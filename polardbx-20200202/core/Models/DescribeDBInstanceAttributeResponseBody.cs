@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DescribeDBInstanceAttributeResponseBodyDBInstance DBInstance { get; set; }
         public class DescribeDBInstanceAttributeResponseBodyDBInstance : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the AI gateway is enabled.</para>
+            /// <para>Specifies whether the AI gateway is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -39,17 +39,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The CN node specifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores and 8 GB of memory</description></item>
-            /// <item><description><b>polarx.x4.large.2e</b>: 4 cores and 16 GB of memory</description></item>
-            /// <item><description><b>polarx.x8.large.2e</b>: 4 cores and 32 GB of memory</description></item>
-            /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 cores and 32 GB of memory</description></item>
-            /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 cores and 64 GB of memory</description></item>
-            /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 cores and 64 GB of memory</description></item>
-            /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 cores and 128 GB of memory</description></item>
-            /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 cores and 128 GB of memory</description></item>
-            /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 cores and 256 GB of memory</description></item>
-            /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 cores and 470 GB of memory</description></item>
-            /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 cores and 720 GB of memory</description></item>
+            /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores, 8 GB</description></item>
+            /// <item><description><b>polarx.x4.large.2e</b>: 4 cores, 16 GB</description></item>
+            /// <item><description><b>polarx.x8.large.2e</b>: 4 cores, 32 GB</description></item>
+            /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 cores, 32 GB</description></item>
+            /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 cores, 64 GB</description></item>
+            /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 cores, 64 GB</description></item>
+            /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 cores, 128 GB</description></item>
+            /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 cores, 128 GB</description></item>
+            /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 cores, 256 GB</description></item>
+            /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 cores, 470 GB</description></item>
+            /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 cores, 720 GB</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string CnNodeClassCode { get; set; }
 
             /// <summary>
-            /// <para>The number of compute nodes (CNs).</para>
+            /// <para>The number of CN nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string ColumnarInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The information about the column store read-only instances.</para>
+            /// <para>The column store read-only instance information.</para>
             /// </summary>
             [NameInMap("ColumnarReadDBInstances")]
             [Validation(Required=false)]
@@ -124,11 +124,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public long? Port { get; set; }
 
                 /// <summary>
-                /// <para>The connection type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>VPC</b>: internal network connection</description></item>
-                /// <item><description><b>PUBLIC</b>: public network connection</description></item>
-                /// </list>
+                /// <para>The connection type. <b>VPC</b> indicates an internal network connection, and <b>PUBLIC</b> indicates a public network connection.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VPC</para>
@@ -180,7 +176,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string ConnectionString { get; set; }
 
             /// <summary>
-            /// <para>The chip type. Default value: intel.</para>
+            /// <para>The processor type. Default value: intel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>intel | hygon</para>
@@ -291,7 +287,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The zone name of the node.</para>
+                /// <para>The name of the zone where the node is deployed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou-a</para>
@@ -323,7 +319,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBVersion { get; set; }
 
             /// <summary>
-            /// <para>The instance description.</para>
+            /// <para>The description of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test instance</para>
@@ -333,7 +329,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the specifications of the data nodes (DNs) in the instance are different. Valid values:</para>
+            /// <para>Indicates whether the DN nodes of the instance have different specifications. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: The specifications are different.</description></item>
             /// <item><description>false: The specifications are the same.</description></item>
@@ -349,21 +345,21 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The DN node specifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>mysql.n2.medium.25</b>: 2 cores and 4 GB of memory</description></item>
-            /// <item><description><b>mysql.n4.medium.25</b>: 2 cores and 8 GB of memory</description></item>
-            /// <item><description><b>mysql.x8.medium.25</b>: 2 cores and 16 GB of memory</description></item>
-            /// <item><description><b>mysql.n2.large.25</b>: 4 cores and 8 GB of memory</description></item>
-            /// <item><description><b>mysql.n4.large.25</b>: 4 cores and 16 GB of memory</description></item>
-            /// <item><description><b>mysql.x8.large.25</b>: 4 cores and 32 GB of memory</description></item>
-            /// <item><description><b>mysql.n2.xlarge.25</b>: 8 cores and 16 GB of memory</description></item>
-            /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores and 32 GB of memory</description></item>
-            /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores and 64 GB of memory</description></item>
-            /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores and 64 GB of memory</description></item>
-            /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores and 128 GB of memory</description></item>
-            /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores and 128 GB of memory</description></item>
-            /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores and 256 GB of memory</description></item>
-            /// <item><description><b>mysql.st.8xlarge.25</b>: 60 cores and 470 GB of memory</description></item>
-            /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores and 720 GB of memory</description></item>
+            /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB</description></item>
+            /// <item><description><b>mysql.n4.medium.25</b>: 2 cores, 8 GB</description></item>
+            /// <item><description><b>mysql.x8.medium.25</b>: 2 cores, 16 GB</description></item>
+            /// <item><description><b>mysql.n2.large.25</b>: 4 cores, 8 GB</description></item>
+            /// <item><description><b>mysql.n4.large.25</b>: 4 cores, 16 GB</description></item>
+            /// <item><description><b>mysql.x8.large.25</b>: 4 cores, 32 GB</description></item>
+            /// <item><description><b>mysql.n2.xlarge.25</b>: 8 cores, 16 GB</description></item>
+            /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores, 32 GB</description></item>
+            /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores, 64 GB</description></item>
+            /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores, 64 GB</description></item>
+            /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores, 128 GB</description></item>
+            /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores, 128 GB</description></item>
+            /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores, 256 GB</description></item>
+            /// <item><description><b>mysql.st.8xlarge.25</b>: 60 cores, 470 GB</description></item>
+            /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores, 720 GB</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -374,7 +370,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DnNodeClassCode { get; set; }
 
             /// <summary>
-            /// <para>The number of data nodes (DNs).</para>
+            /// <para>The number of DN nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -384,7 +380,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? DnNodeCount { get; set; }
 
             /// <summary>
-            /// <para>The disk space size of the storage node, in GB.</para>
+            /// <para>The size of the disk space for the storage node. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -404,7 +400,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>The database DPI engine version. Default value: 2.0.</para>
+            /// <para>The DPI engine version. Default value: 2.0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0 | 3.0</para>
@@ -414,7 +410,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EngineVersion { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. The format is yyyy-MM-ddTHH:mm:ss.sss+0000 (UTC time).</para>
+            /// <para>The expiration time. The time is in the yyyy-MM-ddTHH:mm:ss.sss+0000 format and follows the UTC standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-31T16:00:00.000+0000</para>
@@ -438,7 +434,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Expired { get; set; }
 
             /// <summary>
-            /// <para>The name of the global database network (GDN) instance.</para>
+            /// <para>The GDN instance name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gdn-zkrkuykqglbizdhm</para>
@@ -448,14 +444,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string GdnInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The list of GDN members.</para>
+            /// <para>The GDN member list.</para>
             /// </summary>
             [NameInMap("GdnMemberList")]
             [Validation(Required=false)]
             public List<DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList> GdnMemberList { get; set; }
             public class DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList : TeaModel {
                 /// <summary>
-                /// <para>The member name, which is the PolarDB-X instance name.</para>
+                /// <para>The name of the member, which is the name of the PolarDB-X instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pxc</para>
@@ -465,10 +461,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string MemberName { get; set; }
 
                 /// <summary>
-                /// <para>The node role. Valid values:</para>
+                /// <para>The role of the node. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>master</b>: primary node</description></item>
-                /// <item><description><b>standby</b>: secondary node</description></item>
+                /// <item><description><b>master</b>: The primary node.</description></item>
+                /// <item><description><b>standby</b>: The secondary node.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -491,7 +487,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             }
 
             /// <summary>
-            /// <para>The GDN role.</para>
+            /// <para>The role in the global database network (GDN).</para>
             /// 
             /// <b>Example:</b>
             /// <para>master | standby</para>
@@ -541,12 +537,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The lock mode of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Unlock</b>: The instance is running normally.</description></item>
-            /// <item><description><b>ManualLock</b>: The instance is manually locked.</description></item>
-            /// <item><description><b>LockByExpiration</b>: The instance is automatically locked upon expiration.</description></item>
-            /// <item><description><b>LockByRestoration</b>: The instance is automatically locked before a rollback.</description></item>
-            /// <item><description><b>LockByDiskQuota</b>: The instance is automatically locked when the storage space is exhausted.</description></item>
-            /// <item><description><b>LockReadInstanceByDiskQuota</b>: The read-only instance is automatically locked when the storage space is exhausted.</description></item>
+            /// <item><description><b>Unlock</b>: normal</description></item>
+            /// <item><description><b>ManualLock</b>: manually locked</description></item>
+            /// <item><description><b>LockByExpiration</b>: automatically locked due to expiration</description></item>
+            /// <item><description><b>LockByRestoration</b>: automatically locked before a rollback</description></item>
+            /// <item><description><b>LockByDiskQuota</b>: automatically locked due to full storage space</description></item>
+            /// <item><description><b>LockReadInstanceByDiskQuota</b>: automatically locked due to full storage space of the read-only instance</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -557,7 +553,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string LockMode { get; set; }
 
             /// <summary>
-            /// <para>The end time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.</para>
+            /// <para>The end time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>06:00</para>
@@ -567,7 +563,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string MaintainEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.</para>
+            /// <para>The start time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>06:00</para>
@@ -587,7 +583,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string MinorVersion { get; set; }
 
             /// <summary>
-            /// <para>The network type of the instance. Only VPC is supported, which indicates a virtual private cloud (VPC).</para>
+            /// <para>The network type of the instance. Only VPC is supported, which indicates a virtual private cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VPC</para>
@@ -649,7 +645,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public List<string> ReadDBInstances { get; set; }
 
             /// <summary>
-            /// <para>The region of the instance.</para>
+            /// <para>The region where the instance resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -659,7 +655,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-*********</para>
@@ -669,9 +665,9 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The status of the three-role mode. Valid values:</para>
+            /// <para>Indicates whether the three-role mode is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b>: disabled</description></item>
+            /// <item><description><b>false</b>: not enabled</description></item>
             /// <item><description><b>true</b>: enabled</description></item>
             /// </list>
             /// 
@@ -683,12 +679,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public bool? RightsSeparationEnabled { get; set; }
 
             /// <summary>
-            /// <para>The status of the three-role mode. Valid values:</para>
+            /// <para>The three-role mode status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>disabled</b>: The feature is disabled.</description></item>
-            /// <item><description><b>enabled</b>: The feature is enabled.</description></item>
-            /// <item><description><b>processing</b>: The feature is being configured.</description></item>
-            /// <item><description><b>unknown</b>: The status is unknown, which may be caused by a connection failure to the instance.</description></item>
+            /// <item><description><b>disabled</b>: not enabled</description></item>
+            /// <item><description><b>enabled</b>: enabled</description></item>
+            /// <item><description><b>processing</b>: processing</description></item>
+            /// <item><description><b>unknown</b>: unknown, which may be caused by instance connection failures</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -699,14 +695,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string RightsSeparationStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the search engine is activated.</para>
+            /// <para>Specifies whether the search engine is activated.</para>
             /// </summary>
             [NameInMap("SearchEnabled")]
             [Validation(Required=false)]
             public bool? SearchEnabled { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the search engine is activated.</para>
+            /// <para>Specifies whether the search engine is activated.</para>
             /// </summary>
             [NameInMap("SearchInstance")]
             [Validation(Required=false)]
@@ -759,10 +755,99 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Series { get; set; }
 
             /// <summary>
-            /// <para>Valid values:</para>
+            /// <para>The summary of serverless configurations and current resources. This field is not returned for instances with defined specifications.</para>
+            /// </summary>
+            [NameInMap("ServerlessSummary")]
+            [Validation(Required=false)]
+            public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary ServerlessSummary { get; set; }
+            public class DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary : TeaModel {
+                /// <summary>
+                /// <para>The version number of the serverless configuration. The value is incremented after a configuration change.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("ConfigVersion")]
+                [Validation(Required=false)]
+                public long? ConfigVersion { get; set; }
+
+                /// <summary>
+                /// <para>The time when the current PCU was observed. The time is displayed in UTC.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-12-10T00:00:00Z</para>
+                /// </summary>
+                [NameInMap("CurrentObservedAt")]
+                [Validation(Required=false)]
+                public string CurrentObservedAt { get; set; }
+
+                /// <summary>
+                /// <para>The most recently observed effective PCU of the DN.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("CurrentPcu")]
+                [Validation(Required=false)]
+                public double? CurrentPcu { get; set; }
+
+                /// <summary>
+                /// <para>The baseline PCU of the DN. Valid values: 0 to 32. Step size: 0.5.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("DnBaselinePcu")]
+                [Validation(Required=false)]
+                public double? DnBaselinePcu { get; set; }
+
+                /// <summary>
+                /// <para>The maximum PCU of the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>4</para>
+                /// </summary>
+                [NameInMap("DnMaxPcu")]
+                [Validation(Required=false)]
+                public double? DnMaxPcu { get; set; }
+
+                /// <summary>
+                /// <para>The serverless mode. Valid value: SENSITIVE, which indicates the sensitive mode of the Standard Edition.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>SENSITIVE</para>
+                /// </summary>
+                [NameInMap("ServerlessMode")]
+                [Validation(Required=false)]
+                public string ServerlessMode { get; set; }
+
+                /// <summary>
+                /// <para>The serverless commercial type. Valid value: sensitive, which indicates the sensitive mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sensitive</para>
+                /// </summary>
+                [NameInMap("ServerlessType")]
+                [Validation(Required=false)]
+                public string ServerlessType { get; set; }
+
+                /// <summary>
+                /// <para>The current status of the serverless operation or configuration.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ACTIVE</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The specification category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>exclusive: Exclusive.</description></item>
-            /// <item><description>general: General.</description></item>
+            /// <item><description>exclusive: Dedicated.</description></item>
+            /// <item><description>general: General-purpose.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -793,7 +878,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The amount of storage used, in bytes.</para>
+            /// <para>The used storage space, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>17042505728</para>
@@ -832,7 +917,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             }
 
             /// <summary>
-            /// <para>The third zone.</para>
+            /// <para>The tertiary zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shenzhen-e</para>
@@ -844,8 +929,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The topology type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>3azones</b>: Three-zone deployment.</description></item>
-            /// <item><description><b>1azone</b>: Single-zone deployment.</description></item>
+            /// <item><description><b>3azones</b>: Three-zone deployment</description></item>
+            /// <item><description><b>1azone</b>: single zone</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -891,7 +976,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string VSwitchId { get; set; }
 
             /// <summary>
-            /// <para>The zone where the instance is located.</para>
+            /// <para>The zone where the instance is deployed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-a</para>

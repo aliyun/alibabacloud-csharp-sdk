@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>Specifies whether to enable auto-renewal. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes</description></item>
-        /// <item><description><b>false</b>: no</description></item>
+        /// <item><description><b>true</b>: Enables auto-renewal.</description></item>
+        /// <item><description><b>false</b>: Disables auto-renewal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? CNNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxxxxx-xxx</para>
@@ -44,38 +44,38 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
-        /// <para>Local disk specifications for Enterprise Edition:</para>
+        /// <para>The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
+        /// <para>Enterprise Edition local node specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.large.2e</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x8.large.2e</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x2.large.2x</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x4.xlarge.2x</b>: 8 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 cores, 470 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 cores, 720 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.medium.2e</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.large.2e</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x8.large.2e</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x2.large.2x</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.xlarge.2x</b>: 8 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 vCPUs, 470 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 vCPUs, 720 GB (dedicated)</description></item>
         /// </list>
-        /// <para>Cloud disk specifications for Enterprise Edition:</para>
+        /// <para>Enterprise Edition cloud node specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>polarx.x4.medium.c2e</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.large.c2e</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.xlarge.c2e</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x4.2xlarge.c2e</b>: 16 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.x8.large.c2e</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x2.large.c2x</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x4.xlarge.c2x</b>: 8 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.xlarge.c2e</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.2xlarge.c2e</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x4.4xlarge.c2e</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.x8.4xlarge.c2e</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.st.8xlarge.c2e</b>: 60 cores, 470 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.st.12xlarge.c2e</b>: 90 cores, 720 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.medium.c2e</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.large.c2e</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.xlarge.c2e</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x4.2xlarge.c2e</b>: 16 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.x8.large.c2e</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x2.large.c2x</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.xlarge.c2x</b>: 8 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.xlarge.c2e</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.2xlarge.c2e</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x4.4xlarge.c2e</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.x8.4xlarge.c2e</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.st.8xlarge.c2e</b>: 60 vCPUs, 470 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.st.12xlarge.c2e</b>: 90 vCPUs, 720 GB (dedicated)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,69 +86,79 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string CnClass { get; set; }
 
         /// <summary>
-        /// <para>The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</para>
-        /// <para>Local disk specifications for Standard Edition:</para>
+        /// <para>The CPU architecture type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>x86</para>
+        /// </summary>
+        [NameInMap("CpuType")]
+        [Validation(Required=false)]
+        public string CpuType { get; set; }
+
+        /// <summary>
+        /// <para>The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</para>
+        /// <para>Standard Edition local disk specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>mysql.n8.small.25</b>: 1 core, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.medium.25</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n8.medium.25</b>: 2 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n2.large.25</b>: 4 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.large.25</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n8.large.25</b>: 4 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n2.xlarge.25</b>: 8 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n8.xlarge.25</b>: 8 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n2.2xlarge.25</b>: 16 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n8.2xlarge.25</b>: 16 cores, 128 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.x2.medium.25</b>: 2 cores, 4 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.medium.25</b>: 2 cores, 8 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.medium.25</b>: 2 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x2.large.25</b>: 4 cores, 8 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.large.25</b>: 4 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.large.25</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x2.xlarge.25</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.xlarge.25</b>: 8 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x2.2xlarge.25</b>: 16 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.2xlarge.25</b>: 16 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.8xlarge.25</b>: 64 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.8xlarge.25</b>: 64 cores, 512 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores, 720 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.n8.small.25</b>: 1 vCPU, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n2.medium.25</b>: 2 vCPUs, 4 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.medium.25</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n8.medium.25</b>: 2 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n2.large.25</b>: 4 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.large.25</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n8.large.25</b>: 4 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n2.xlarge.25</b>: 8 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.xlarge.25</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n8.xlarge.25</b>: 8 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n2.2xlarge.25</b>: 16 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n8.2xlarge.25</b>: 16 vCPUs, 128 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.x2.medium.25</b>: 2 vCPUs, 4 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.medium.25</b>: 2 vCPUs, 8 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.medium.25</b>: 2 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x2.large.25</b>: 4 vCPUs, 8 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.large.25</b>: 4 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.large.25</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x2.xlarge.25</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.xlarge.25</b>: 8 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.xlarge.25</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x2.2xlarge.25</b>: 16 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.2xlarge.25</b>: 16 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.8xlarge.25</b>: 64 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.8xlarge.25</b>: 64 vCPUs, 512 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.st.12xlarge.25</b>: 90 vCPUs, 720 GB (dedicated)</description></item>
         /// </list>
-        /// <para>Cloud disk specifications for Standard Edition:</para>
+        /// <para>Standard Edition cloud disk specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>polarx.mysql.n2.medium.c25</b>: 2 cores, 4 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.medium.c25</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n8.medium.c25</b>: 2 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n2.large.c25</b>: 4 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.large.c25</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n8.large.c25</b>: 4 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n2.xlarge.c25</b>: 8 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.xlarge.c25</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n8.xlarge.c25</b>: 8 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.x2.medium.c25</b>: 2 cores, 4 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.medium.c25</b>: 2 cores, 8 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.medium.c25</b>: 2 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.large.c25</b>: 4 cores, 8 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.large.c25</b>: 4 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.large.c25</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.xlarge.c25</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.xlarge.c25</b>: 8 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.xlarge.c25</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.2xlarge.c25</b>: 16 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.2xlarge.c25</b>: 16 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.2xlarge.c25</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.4xlarge.c25</b>: 32 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.4xlarge.c25</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.4xlarge.c25</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.8xlarge.c25</b>: 64 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.8xlarge.c25</b>: 64 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.8xlarge.c25</b>: 64 cores, 512 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.n2.medium.c25</b>: 2 vCPUs, 4 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.medium.c25</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n8.medium.c25</b>: 2 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n2.large.c25</b>: 4 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.large.c25</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n8.large.c25</b>: 4 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n2.xlarge.c25</b>: 8 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.xlarge.c25</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n8.xlarge.c25</b>: 8 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.x2.medium.c25</b>: 2 vCPUs, 4 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.medium.c25</b>: 2 vCPUs, 8 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.medium.c25</b>: 2 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.large.c25</b>: 4 vCPUs, 8 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.large.c25</b>: 4 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.large.c25</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.xlarge.c25</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.xlarge.c25</b>: 8 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.xlarge.c25</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.2xlarge.c25</b>: 16 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.2xlarge.c25</b>: 16 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.2xlarge.c25</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.4xlarge.c25</b>: 32 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.4xlarge.c25</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.4xlarge.c25</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.8xlarge.c25</b>: 64 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.8xlarge.c25</b>: 64 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.8xlarge.c25</b>: 64 vCPUs, 512 GB (dedicated)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -161,8 +171,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The number of nodes in the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Standard Edition: 1</description></item>
-        /// <item><description>Enterprise Edition: &gt;=2</description></item>
+        /// <item><description>Standard Edition: 1.</description></item>
+        /// <item><description>Enterprise Edition: A value greater than or equal to 2.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -193,46 +203,46 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
-        /// <para>Local disk specifications for Enterprise Edition:</para>
+        /// <para>The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
+        /// <para>Enterprise Edition local node specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.medium.25</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n2.large.25</b>: 4 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.large.25</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>mysql.x4.large.25</b>: 4 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.large.25</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x2.xlarge.25</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.st.8xlarge.25</b>: 60 cores, 470 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores, 720 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.45xlarge.25</b>: 180 cores, 1440 GB (dedicated)</description></item>
-        /// <item><description><b>mysql.x8.60xlarge.25</b>: 240 cores, 1920 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.n2.medium.25</b>: 2 vCPUs, 4 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.medium.25</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n2.large.25</b>: 4 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.large.25</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.xlarge.25</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>mysql.x4.large.25</b>: 4 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.large.25</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x2.xlarge.25</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.xlarge.25</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.st.8xlarge.25</b>: 60 vCPUs, 470 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.st.12xlarge.25</b>: 90 vCPUs, 720 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.45xlarge.25</b>: 180 vCPUs, 1440 GB (dedicated)</description></item>
+        /// <item><description><b>mysql.x8.60xlarge.25</b>: 240 vCPUs, 1920 GB (dedicated)</description></item>
         /// </list>
-        /// <para>Cloud disk specifications for Enterprise Edition:</para>
+        /// <para>Enterprise Edition cloud node specifications:</para>
         /// <list type="bullet">
-        /// <item><description><b>polarx.mysql.n2.medium.c25</b>: 2 cores, 4 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.medium.c25</b>: 2 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n2.large.c25</b>: 4 cores, 8 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.large.c25</b>: 4 cores, 16 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.xlarge.c25</b>: 8 cores, 32 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.n4.2xlarge.c25</b>: 16 cores, 64 GB (general-purpose)</description></item>
-        /// <item><description><b>polarx.mysql.x4.large.c25</b>: 4 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.large.c25</b>: 4 cores, 32 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x2.xlarge.c25</b>: 8 cores, 16 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.xlarge.c25</b>: 8 cores, 64 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.2xlarge.c25</b>: 16 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x4.4xlarge.c25</b>: 32 cores, 128 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.4xlarge.c25</b>: 32 cores, 256 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.st.8xlarge.c25</b>: 60 cores, 470 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.st.12xlarge.c25</b>: 90 cores, 720 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.45xlarge.c25</b>: 180 cores, 1440 GB (dedicated)</description></item>
-        /// <item><description><b>polarx.mysql.x8.60xlarge.c25</b>: 240 cores, 1920 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.n2.medium.c25</b>: 2 vCPUs, 4 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.medium.c25</b>: 2 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n2.large.c25</b>: 4 vCPUs, 8 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.large.c25</b>: 4 vCPUs, 16 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.xlarge.c25</b>: 8 vCPUs, 32 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.n4.2xlarge.c25</b>: 16 vCPUs, 64 GB (general-purpose)</description></item>
+        /// <item><description><b>polarx.mysql.x4.large.c25</b>: 4 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.large.c25</b>: 4 vCPUs, 32 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x2.xlarge.c25</b>: 8 vCPUs, 16 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.xlarge.c25</b>: 8 vCPUs, 64 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.2xlarge.c25</b>: 16 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x4.4xlarge.c25</b>: 32 vCPUs, 128 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.4xlarge.c25</b>: 32 vCPUs, 256 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.st.8xlarge.c25</b>: 60 vCPUs, 470 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.st.12xlarge.c25</b>: 90 vCPUs, 720 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.45xlarge.c25</b>: 180 vCPUs, 1440 GB (dedicated)</description></item>
+        /// <item><description><b>polarx.mysql.x8.60xlarge.c25</b>: 240 vCPUs, 1920 GB (dedicated)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -243,7 +253,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DnClass { get; set; }
 
         /// <summary>
-        /// <para>The disk space of the storage node.</para>
+        /// <para>The disk space size of the storage node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1500</para>
@@ -264,7 +274,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters.</para>
+        /// <para>The extra parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -274,7 +284,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string ExtraParamsShrink { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the instance to be created is a column store read-only instance.</para>
+        /// <para>Specifies whether the created instance is a column store read-only instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -286,8 +296,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>Specifies whether the instance is a read-only instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes</description></item>
-        /// <item><description><b>false</b>: no</description></item>
+        /// <item><description><b>true</b>: The instance is a read-only instance.</description></item>
+        /// <item><description><b>false</b>: The instance is not a read-only instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -320,8 +330,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PREPAY</b>: subscription</description></item>
-        /// <item><description><b>POSTPAY</b>: pay-as-you-go</description></item>
+        /// <item><description><b>PREPAY</b>: Subscription.</description></item>
+        /// <item><description><b>POSTPAY</b>: Pay-as-you-go.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -333,7 +343,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</para>
+        /// <para>The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -374,7 +384,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This parameter can be left empty. Resource groups are not supported.</para>
+        /// <para>The resource group ID. This parameter can be left empty and is currently not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -394,10 +404,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string SecondaryZone { get; set; }
 
         /// <summary>
-        /// <para>The instance edition. Valid values:</para>
+        /// <para>The edition of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>enterprise: Enterprise Edition</description></item>
-        /// <item><description>standard: Standard Edition</description></item>
+        /// <item><description>enterprise: Enterprise Edition.</description></item>
+        /// <item><description>standard: Standard Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -408,10 +418,37 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Series { get; set; }
 
         /// <summary>
+        /// <para>The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;ServerlessMode&quot;:&quot;SENSITIVE&quot;,&quot;DnBaselinePcu&quot;:2,&quot;DnMaxPcu&quot;:4,&quot;RuleTemplateVersion&quot;:&quot;standard-sensitive-v1&quot;,&quot;Rules&quot;:[{&quot;category&quot;:&quot;enlarge&quot;,&quot;rule_num&quot;:1,&quot;window&quot;:3,&quot;silence_period&quot;:10,&quot;metric_expressions&quot;:[{&quot;metric&quot;:&quot;cpu_usage&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;threshold&quot;:80}]}]}</para>
+        /// </summary>
+        [NameInMap("ServerlessConfiguration")]
+        [Validation(Required=false)]
+        public string ServerlessConfigurationShrink { get; set; }
+
+        /// <summary>
+        /// <para>The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>general</para>
+        /// </summary>
+        [NameInMap("SpecCategory")]
+        [Validation(Required=false)]
+        public string SpecCategory { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.</para>
+        /// </summary>
+        [NameInMap("SpecificationComplete")]
+        [Validation(Required=false)]
+        public bool? SpecificationComplete { get; set; }
+
+        /// <summary>
         /// <para>The storage type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>custom_local_ssd: local disk</description></item>
-        /// <item><description>cloud_auto: cloud disk</description></item>
+        /// <item><description>custom_local_ssd: Local disk.</description></item>
+        /// <item><description>cloud_auto: Cloud disk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -422,7 +459,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The third active zone in a Three-zone deployment.</para>
+        /// <para>The tertiary active zone in a Three-zone deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shenzhen-e</para>
@@ -447,7 +484,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string TopologyType { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration. This parameter is valid when the billing method is subscription.</para>
+        /// <para>The subscription duration when the billing method is subscription. You can specify a duration in months or years.</para>
         /// <remarks>
         /// <para>If Period is set to Year, valid values are 1, 2, and 3.</para>
         /// </remarks>

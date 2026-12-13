@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public List<DescribeDBInstancesResponseBodyDBInstances> DBInstances { get; set; }
         public class DescribeDBInstancesResponseBodyDBInstances : TeaModel {
             /// <summary>
-            /// <para>The name of the log node.</para>
+            /// <para>The name of the CDC node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxc-c-dmlgit****</para>
@@ -27,19 +27,19 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string CdcInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The node specifications of the CN node. Valid values:</para>
+            /// <para>The CN node specifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores and 8 GB memory</description></item>
-            /// <item><description><b>polarx.x4.large.2e</b>: 4 cores and 16 GB memory</description></item>
-            /// <item><description><b>polarx.x8.large.2e</b>: 4 cores and 32 GB memory</description></item>
-            /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 cores and 32 GB memory</description></item>
-            /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 cores and 64 GB memory</description></item>
-            /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 cores and 64 GB memory</description></item>
-            /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 cores and 128 GB memory</description></item>
-            /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 cores and 128 GB memory</description></item>
-            /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 cores and 256 GB memory</description></item>
-            /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 cores and 470 GB memory</description></item>
-            /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 cores and 720 GB memory</description></item>
+            /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores, 8 GB.</description></item>
+            /// <item><description><b>polarx.x4.large.2e</b>: 4 cores, 16 GB.</description></item>
+            /// <item><description><b>polarx.x8.large.2e</b>: 4 cores, 32 GB.</description></item>
+            /// <item><description><b>polarx.x4.xlarge.2e</b>: 8 cores, 32 GB.</description></item>
+            /// <item><description><b>polarx.x8.xlarge.2e</b>: 8 cores, 64 GB.</description></item>
+            /// <item><description><b>polarx.x4.2xlarge.2e</b>: 16 cores, 64 GB.</description></item>
+            /// <item><description><b>polarx.x8.2xlarge.2e</b>: 16 cores, 128 GB.</description></item>
+            /// <item><description><b>polarx.x4.4xlarge.2e</b>: 32 cores, 128 GB.</description></item>
+            /// <item><description><b>polarx.x8.4xlarge.2e</b>: 32 cores, 256 GB.</description></item>
+            /// <item><description><b>polarx.st.8xlarge.2e</b>: 60 cores, 470 GB.</description></item>
+            /// <item><description><b>polarx.st.12xlarge.2e</b>: 90 cores, 720 GB.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The name of the column store engine instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxxxxx</para>
+            /// <para>pxc-columnar-demo****</para>
             /// </summary>
             [NameInMap("ColumnarInstanceName")]
             [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public List<string> ColumnarReadDBInstances { get; set; }
 
             /// <summary>
-            /// <para>The commodity type.</para>
+            /// <para>The commodity code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>drds_polarxpre_public_cn</para>
@@ -87,10 +87,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string CommodityCode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the multi-stream log service is included. Valid values:</para>
+            /// <para>Indicates whether the multi-flow log service is included. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes</description></item>
-            /// <item><description><b>false</b>: no</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The database instance name.</para>
+            /// <para>The name of the database instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxc-xxxxx</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBVersion { get; set; }
 
             /// <summary>
-            /// <para>The database description.</para>
+            /// <para>The description of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test</para>
@@ -161,23 +161,23 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The node specifications of the DN node. Valid values:</para>
+            /// <para>The DN node specifications. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>mysql.n2.medium.25</b>: 2 cores and 4 GB memory</description></item>
-            /// <item><description><b>mysql.n4.medium.25</b>: 2 cores and 8 GB memory</description></item>
-            /// <item><description><b>mysql.x8.medium.25</b>: 2 cores and 16 GB memory</description></item>
-            /// <item><description><b>mysql.n2.large.25</b>: 4 cores and 8 GB memory</description></item>
-            /// <item><description><b>mysql.n4.large.25</b>: 4 cores and 16 GB memory</description></item>
-            /// <item><description><b>mysql.x8.large.25</b>: 4 cores and 32 GB memory</description></item>
-            /// <item><description><b>mysql.n2.xlarge.25</b>: 8 cores and 16 GB memory</description></item>
-            /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores and 32 GB memory</description></item>
-            /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores and 64 GB memory</description></item>
-            /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores and 64 GB memory</description></item>
-            /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores and 128 GB memory</description></item>
-            /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores and 128 GB memory</description></item>
-            /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores and 256 GB memory</description></item>
-            /// <item><description><b>mysql.st.8xlarge.25</b>: 60 cores and 470 GB memory</description></item>
-            /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores and 720 GB memory</description></item>
+            /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB.</description></item>
+            /// <item><description><b>mysql.n4.medium.25</b>: 2 cores, 8 GB.</description></item>
+            /// <item><description><b>mysql.x8.medium.25</b>: 2 cores, 16 GB.</description></item>
+            /// <item><description><b>mysql.n2.large.25</b>: 4 cores, 8 GB.</description></item>
+            /// <item><description><b>mysql.n4.large.25</b>: 4 cores, 16 GB.</description></item>
+            /// <item><description><b>mysql.x8.large.25</b>: 4 cores, 32 GB.</description></item>
+            /// <item><description><b>mysql.n2.xlarge.25</b>: 8 cores, 16 GB.</description></item>
+            /// <item><description><b>mysql.n4.xlarge.25</b>: 8 cores, 32 GB.</description></item>
+            /// <item><description><b>mysql.x8.xlarge.25</b>: 8 cores, 64 GB.</description></item>
+            /// <item><description><b>mysql.n4.2xlarge.25</b>: 16 cores, 64 GB.</description></item>
+            /// <item><description><b>mysql.x8.2xlarge.25</b>: 16 cores, 128 GB.</description></item>
+            /// <item><description><b>mysql.x4.4xlarge.25</b>: 32 cores, 128 GB.</description></item>
+            /// <item><description><b>mysql.x8.4xlarge.25</b>: 32 cores, 256 GB.</description></item>
+            /// <item><description><b>mysql.st.8xlarge.25</b>: 60 cores, 470 GB.</description></item>
+            /// <item><description><b>mysql.st.12xlarge.25</b>: 90 cores, 720 GB.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? DnNodeCount { get; set; }
 
             /// <summary>
-            /// <para>The engine type.</para>
+            /// <para>The database engine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polarx</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>The database engine version.</para>
+            /// <para>The DPI engine version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8.0</para>
@@ -258,17 +258,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string LockMode { get; set; }
 
             /// <summary>
-            /// <para>The lock reason.</para>
+            /// <para>The reason why the instance is locked.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Overdue payment</para>
+            /// <para>Overdue payments</para>
             /// </summary>
             [NameInMap("LockReason")]
             [Validation(Required=false)]
             public string LockReason { get; set; }
 
             /// <summary>
-            /// <para>The current kernel version.</para>
+            /// <para>The current Milvus version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polarx-kernel_5.4.12-16349923_xcluster-20210926</para>
@@ -372,8 +372,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The billing method of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Postpaid</b>: pay-as-you-go</description></item>
-            /// <item><description><b>Prepaid</b>: subscription</description></item>
+            /// <item><description><b>Postpaid</b>: Pay-as-you-go.</description></item>
+            /// <item><description><b>Prepaid</b>: Subscription.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -456,7 +456,96 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Series { get; set; }
 
             /// <summary>
-            /// <para>The instance status. For more information, see the following table.</para>
+            /// <para>The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.</para>
+            /// </summary>
+            [NameInMap("ServerlessSummary")]
+            [Validation(Required=false)]
+            public DescribeDBInstancesResponseBodyDBInstancesServerlessSummary ServerlessSummary { get; set; }
+            public class DescribeDBInstancesResponseBodyDBInstancesServerlessSummary : TeaModel {
+                /// <summary>
+                /// <para>The Serverless configuration version number. It increments after a configuration change.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("ConfigVersion")]
+                [Validation(Required=false)]
+                public long? ConfigVersion { get; set; }
+
+                /// <summary>
+                /// <para>The time when the current PCU was observed, in UTC format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-12-10T00:00:00Z</para>
+                /// </summary>
+                [NameInMap("CurrentObservedAt")]
+                [Validation(Required=false)]
+                public string CurrentObservedAt { get; set; }
+
+                /// <summary>
+                /// <para>The most recently observed effective PCU for the DN.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("CurrentPcu")]
+                [Validation(Required=false)]
+                public double? CurrentPcu { get; set; }
+
+                /// <summary>
+                /// <para>The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("DnBaselinePcu")]
+                [Validation(Required=false)]
+                public double? DnBaselinePcu { get; set; }
+
+                /// <summary>
+                /// <para>The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>4</para>
+                /// </summary>
+                [NameInMap("DnMaxPcu")]
+                [Validation(Required=false)]
+                public double? DnMaxPcu { get; set; }
+
+                /// <summary>
+                /// <para>The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>SENSITIVE</para>
+                /// </summary>
+                [NameInMap("ServerlessMode")]
+                [Validation(Required=false)]
+                public string ServerlessMode { get; set; }
+
+                /// <summary>
+                /// <para>The Serverless commercial type. The value for the sensitive mode is sensitive.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>sensitive</para>
+                /// </summary>
+                [NameInMap("ServerlessType")]
+                [Validation(Required=false)]
+                public string ServerlessType { get; set; }
+
+                /// <summary>
+                /// <para>The current status of the Serverless operation or configuration.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ACTIVE</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The instance status. For more information, see the following description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>
@@ -476,7 +565,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The used storage.</para>
+            /// <para>The used storage capacity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>40658534400</para>
@@ -488,8 +577,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>Indicates whether the current instance supports multi-stream. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes</description></item>
-            /// <item><description><b>false</b>: no</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -529,7 +618,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             }
 
             /// <summary>
-            /// <para>The third zone in a Three-zone deployment.</para>
+            /// <para>The tertiary zone in a Three-zone deployment when the instance is active.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-k</para>
@@ -541,8 +630,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The topology type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>3azones</b>: Three-zone deployment</description></item>
-            /// <item><description><b>1azone</b>: Single zone</description></item>
+            /// <item><description><b>3azones</b>: Three-zone deployment.</description></item>
+            /// <item><description><b>1azone</b>: Single-zone deployment.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -556,8 +645,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <summary>
             /// <para>The instance type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ReadWrite</b>: primary instance</description></item>
-            /// <item><description><b>ReadOnly</b>: read-only instance</description></item>
+            /// <item><description><b>ReadWrite</b>: Primary instance.</description></item>
+            /// <item><description><b>ReadOnly</b>: Read-only instance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -568,7 +657,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID.</para>
+            /// <para>The ID of the virtual private cloud (VPC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>VPCID</para>
@@ -598,7 +687,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string GdnRole { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance belongs to a GDN.</para>
+            /// <para>Indicates whether the instance belongs to a global database network (GDN).</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

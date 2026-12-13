@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DescribeArchiveTableListResponseBodyData Data { get; set; }
         public class DescribeArchiveTableListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page index.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public long? PageIndex { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The number of tables whose archiving is paused.</para>
+            /// <para>The number of tables in the paused state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? PausedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of tables currently being archived.</para>
+            /// <para>The number of tables that are being archived.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -84,7 +84,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string ArchiveStatus { get; set; }
 
                 /// <summary>
-                /// <para>The time when the table was created.</para>
+                /// <para>The time when the table was created. The value is a UNIX timestamp in milliseconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1796054400000</para>
                 /// </summary>
                 [NameInMap("CreatedDate")]
                 [Validation(Required=false)]
@@ -101,14 +104,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public int? FileCount { get; set; }
 
                 /// <summary>
-                /// <para>The time of the last successful archiving.</para>
+                /// <para>The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1796140800000</para>
                 /// </summary>
                 [NameInMap("LastSuccessArchiveTime")]
                 [Validation(Required=false)]
                 public long? LastSuccessArchiveTime { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database.</para>
+                /// <para>The database name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -118,7 +124,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public string SchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The amount of storage space used.</para>
+                /// <para>The amount of space used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -128,7 +134,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public double? SpaceSize { get; set; }
 
                 /// <summary>
-                /// <para>The name of the table.</para>
+                /// <para>The table name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -150,7 +156,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? TobeArchivedConut { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -162,7 +168,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>requestId</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1A6D328C-84B8-40DC-BF49-6C73984D7494</para>

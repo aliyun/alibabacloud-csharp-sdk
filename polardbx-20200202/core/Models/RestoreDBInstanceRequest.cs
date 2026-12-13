@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class RestoreDBInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable auto-renewal. Default value: true.</para>
+        /// <para>Specifies whether to enable auto-renewal. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Enabled.</description></item>
-        /// <item><description>false: Disabled.</description></item>
+        /// <item><description>true: Enables auto-renewal.</description></item>
+        /// <item><description>false: Disables auto-renewal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The backup set ID.</para>
+        /// <para>The ID of the backup set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>111</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string CNNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The client token used to ensure the idempotence of the request. Use a different value for each request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. Make sure that the value is unique for each creation request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxxxxx-xxx</para>
@@ -78,17 +78,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The compute node specifications. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>polarx.x4.medium.2e: 2 cores, 8 GB</description></item>
-        /// <item><description>polarx.x4.large.2e: 4 cores, 16 GB</description></item>
-        /// <item><description>polarx.x8.large.2e: 4 cores, 32 GB</description></item>
-        /// <item><description>polarx.x4.xlarge.2e: 8 cores, 32 GB</description></item>
-        /// <item><description>polarx.x8.xlarge.2e: 8 cores, 64 GB</description></item>
-        /// <item><description>polarx.x4.2xlarge.2e: 16 cores, 64 GB</description></item>
-        /// <item><description>polarx.x8.2xlarge.2e: 16 cores, 128 GB</description></item>
-        /// <item><description>polarx.x4.4xlarge.2e: 32 cores, 128 GB</description></item>
-        /// <item><description>polarx.x8.4xlarge.2e: 32 cores, 256 GB</description></item>
-        /// <item><description>polarx.st.8xlarge.2e: 60 cores, 470 GB</description></item>
-        /// <item><description>polarx.st.12xlarge.2e: 90 cores, 720 GB</description></item>
+        /// <item><description>polarx.x4.medium.2e: 2 cores and 8 GB memory.</description></item>
+        /// <item><description>polarx.x4.large.2e: 4 cores and 16 GB memory.</description></item>
+        /// <item><description>polarx.x8.large.2e: 4 cores and 32 GB memory.</description></item>
+        /// <item><description>polarx.x4.xlarge.2e: 8 cores and 32 GB memory.</description></item>
+        /// <item><description>polarx.x8.xlarge.2e: 8 cores and 64 GB memory.</description></item>
+        /// <item><description>polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.</description></item>
+        /// <item><description>polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.</description></item>
+        /// <item><description>polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.</description></item>
+        /// <item><description>polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.</description></item>
+        /// <item><description>polarx.st.8xlarge.2e: 60 cores and 470 GB memory.</description></item>
+        /// <item><description>polarx.st.12xlarge.2e: 90 cores and 720 GB memory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -101,17 +101,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The node specifications. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>polarx.x4.medium.2e: 2 cores, 8 GB</description></item>
-        /// <item><description>polarx.x4.large.2e: 4 cores, 16 GB</description></item>
-        /// <item><description>polarx.x8.large.2e: 4 cores, 32 GB</description></item>
-        /// <item><description>polarx.x4.xlarge.2e: 8 cores, 32 GB</description></item>
-        /// <item><description>polarx.x8.xlarge.2e: 8 cores, 64 GB</description></item>
-        /// <item><description>polarx.x4.2xlarge.2e: 16 cores, 64 GB</description></item>
-        /// <item><description>polarx.x8.2xlarge.2e: 16 cores, 128 GB</description></item>
-        /// <item><description>polarx.x4.4xlarge.2e: 32 cores, 128 GB</description></item>
-        /// <item><description>polarx.x8.4xlarge.2e: 32 cores, 256 GB</description></item>
-        /// <item><description>polarx.st.8xlarge.2e: 60 cores, 470 GB</description></item>
-        /// <item><description>polarx.st.12xlarge.2e: 90 cores, 720 GB</description></item>
+        /// <item><description>polarx.x4.medium.2e: 2 cores and 8 GB memory.</description></item>
+        /// <item><description>polarx.x4.large.2e: 4 cores and 16 GB memory.</description></item>
+        /// <item><description>polarx.x8.large.2e: 4 cores and 32 GB memory.</description></item>
+        /// <item><description>polarx.x4.xlarge.2e: 8 cores and 32 GB memory.</description></item>
+        /// <item><description>polarx.x8.xlarge.2e: 8 cores and 64 GB memory.</description></item>
+        /// <item><description>polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.</description></item>
+        /// <item><description>polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.</description></item>
+        /// <item><description>polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.</description></item>
+        /// <item><description>polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.</description></item>
+        /// <item><description>polarx.st.8xlarge.2e: 60 cores and 470 GB memory.</description></item>
+        /// <item><description>polarx.st.12xlarge.2e: 90 cores and 720 GB memory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DBNodeClass { get; set; }
 
         /// <summary>
-        /// <para>The number of instance nodes. The minimum value is 2.</para>
+        /// <para>The number of nodes in the instance. The minimum value is 2.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -144,17 +144,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The storage node specifications. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>mysql.n4.medium.25: 2 cores, 8 GB</description></item>
-        /// <item><description>mysql.n4.large.25: 4 cores, 16 GB</description></item>
-        /// <item><description>mysql.x8.large.25: 4 cores, 32 GB</description></item>
-        /// <item><description>mysql.n4.xlarge.25: 8 cores, 32 GB</description></item>
-        /// <item><description>mysql.x8.xlarge.25: 8 cores, 64 GB</description></item>
-        /// <item><description>mysql.n4.2xlarge.25: 16 cores, 64 GB</description></item>
-        /// <item><description>mysql.x8.2xlarge.25: 16 cores, 128 GB</description></item>
-        /// <item><description>mysql.x4.4xlarge.25: 32 cores, 128 GB</description></item>
-        /// <item><description>mysql.x8.4xlarge.25: 32 cores, 256 GB</description></item>
-        /// <item><description>mysql.st.8xlarge.25: 60 cores, 470 GB</description></item>
-        /// <item><description>mysql.st.12xlarge.25: 90 cores, 720 GB</description></item>
+        /// <item><description>mysql.n4.medium.25: 2 cores and 8 GB memory.</description></item>
+        /// <item><description>mysql.n4.large.25: 4 cores and 16 GB memory.</description></item>
+        /// <item><description>mysql.x8.large.25: 4 cores and 32 GB memory.</description></item>
+        /// <item><description>mysql.n4.xlarge.25: 8 cores and 32 GB memory.</description></item>
+        /// <item><description>mysql.x8.xlarge.25: 8 cores and 64 GB memory.</description></item>
+        /// <item><description>mysql.n4.2xlarge.25: 16 cores and 64 GB memory.</description></item>
+        /// <item><description>mysql.x8.2xlarge.25: 16 cores and 128 GB memory.</description></item>
+        /// <item><description>mysql.x4.4xlarge.25: 32 cores and 128 GB memory.</description></item>
+        /// <item><description>mysql.x8.4xlarge.25: 32 cores and 256 GB memory.</description></item>
+        /// <item><description>mysql.st.8xlarge.25: 60 cores and 470 GB memory.</description></item>
+        /// <item><description>mysql.st.12xlarge.25: 90 cores and 720 GB memory.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -196,10 +196,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the instance.</para>
+        /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PREPAY: subscription</description></item>
-        /// <item><description>POSTPAY: pay-as-you-go</description></item>
+        /// <item><description>PREPAY: subscription.</description></item>
+        /// <item><description>POSTPAY: pay-as-you-go.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</para>
+        /// <para>The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This parameter can be left empty. This parameter is not supported.</para>
+        /// <para>The resource group ID. This parameter can be left empty. Resource groups are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which you want to restore the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+        /// <para>The point in time to which you want to restore the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-10-14T00:00:00Z</para>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string SecondaryZone { get; set; }
 
         /// <summary>
-        /// <para>The instance series. Valid values:</para>
+        /// <para>The edition of the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>enterprise: Enterprise Edition.</description></item>
         /// <item><description>standard: Standard Edition.</description></item>
@@ -295,6 +295,16 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         [NameInMap("Series")]
         [Validation(Required=false)]
         public string Series { get; set; }
+
+        /// <summary>
+        /// <para>The serverless configuration used when TargetMode or PayType is set to Serverless. The backend verifies the completeness of the configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;ServerlessMode&quot;:&quot;SENSITIVE&quot;,&quot;DnBaselinePcu&quot;:2,&quot;DnMaxPcu&quot;:4,&quot;RuleTemplateVersion&quot;:&quot;standard-sensitive-v1&quot;,&quot;Rules&quot;:[{&quot;category&quot;:&quot;enlarge&quot;,&quot;rule_num&quot;:1,&quot;window&quot;:3,&quot;silence_period&quot;:10,&quot;metric_expressions&quot;:[{&quot;metric&quot;:&quot;cpu_usage&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;threshold&quot;:80}]}]}</para>
+        /// </summary>
+        [NameInMap("ServerlessConfiguration")]
+        [Validation(Required=false)]
+        public string ServerlessConfiguration { get; set; }
 
         /// <summary>
         /// <para>The region where the source instance resides.</para>
@@ -318,7 +328,21 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The zone for Three-zone deployment.</para>
+        /// <para>The mode to recover the target instance. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>SERVERLESS: serverless mode.</description></item>
+        /// <item><description>FIXED: defined specifications.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>SERVERLESS</para>
+        /// </summary>
+        [NameInMap("TargetMode")]
+        [Validation(Required=false)]
+        public string TargetMode { get; set; }
+
+        /// <summary>
+        /// <para>The active tertiary zone in a Three-zone deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shenzhen-e</para>
@@ -330,8 +354,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The topology type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>3azones: three-zone deployment.</description></item>
-        /// <item><description>1azone: single-zone deployment.</description></item>
+        /// <item><description>3azones: Three-zone deployment.</description></item>
+        /// <item><description>1azone: Single-zone deployment.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -343,9 +367,9 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string TopologyType { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration. Specify the number of months or years.</para>
+        /// <para>The subscription duration. You can specify the duration in months or years.</para>
         /// <remarks>
-        /// <para>If Period is set to Year, valid values of this parameter are 1, 2, and 3.</para>
+        /// <para>If Period is set to Year, valid values are 1, 2, and 3.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -356,7 +380,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? UsedTime { get; set; }
 
         /// <summary>
-        /// <para>VPC ID。</para>
+        /// <para>The VPC ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-*****</para>

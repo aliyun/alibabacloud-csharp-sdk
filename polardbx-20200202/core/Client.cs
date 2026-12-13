@@ -3377,6 +3377,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 request.ExtraParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExtraParams, "ExtraParams", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ServerlessConfiguration))
+            {
+                request.ServerlessConfigurationShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ServerlessConfiguration, "ServerlessConfiguration", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoRenew))
             {
@@ -3393,6 +3397,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CnClass))
             {
                 query["CnClass"] = request.CnClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CpuType))
+            {
+                query["CpuType"] = request.CpuType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeClass))
             {
@@ -3473,6 +3481,18 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Series))
             {
                 query["Series"] = request.Series;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfigurationShrink))
+            {
+                query["ServerlessConfiguration"] = request.ServerlessConfigurationShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecCategory))
+            {
+                query["SpecCategory"] = request.SpecCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecificationComplete))
+            {
+                query["SpecificationComplete"] = request.SpecificationComplete;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageType))
             {
@@ -3550,6 +3570,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 request.ExtraParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExtraParams, "ExtraParams", "json");
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ServerlessConfiguration))
+            {
+                request.ServerlessConfigurationShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ServerlessConfiguration, "ServerlessConfiguration", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoRenew))
             {
@@ -3566,6 +3590,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CnClass))
             {
                 query["CnClass"] = request.CnClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CpuType))
+            {
+                query["CpuType"] = request.CpuType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBNodeClass))
             {
@@ -3646,6 +3674,18 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Series))
             {
                 query["Series"] = request.Series;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfigurationShrink))
+            {
+                query["ServerlessConfiguration"] = request.ServerlessConfigurationShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecCategory))
+            {
+                query["SpecCategory"] = request.SpecCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecificationComplete))
+            {
+                query["SpecificationComplete"] = request.SpecificationComplete;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageType))
             {
@@ -4750,7 +4790,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a PolarDB-X Search instance.</para>
+        /// <para>Creates a PolarDBX Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4873,7 +4913,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a PolarDB-X Search instance.</para>
+        /// <para>Creates a PolarDBX Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4996,7 +5036,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a PolarDB-X Search instance.</para>
+        /// <para>Creates a PolarDBX Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5019,7 +5059,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a PolarDB-X Search instance.</para>
+        /// <para>Creates a PolarDBX Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8738,7 +8778,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteDBInstance operation to delete an instance.</para>
+        /// <para>Deletes an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8784,7 +8824,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteDBInstance operation to delete an instance.</para>
+        /// <para>Deletes an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8830,7 +8870,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteDBInstance operation to delete an instance.</para>
+        /// <para>Deletes an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8848,7 +8888,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DeleteDBInstance operation to delete an instance.</para>
+        /// <para>Deletes an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14638,12 +14678,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the attributes of an instance.</para>
+        /// <para>Queries the attributes of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</para>
+        /// <para>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14693,12 +14733,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the attributes of an instance.</para>
+        /// <para>Queries the attributes of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</para>
+        /// <para>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14748,12 +14788,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the attributes of an instance.</para>
+        /// <para>Queries the attributes of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</para>
+        /// <para>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14771,12 +14811,12 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the attributes of an instance.</para>
+        /// <para>Queries the attributes of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</para>
+        /// <para>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15478,7 +15518,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the topology information of an instance.</para>
+        /// <para>Queries the topology information of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15536,7 +15576,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the topology information of an instance.</para>
+        /// <para>Queries the topology information of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15594,7 +15634,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the topology information of an instance.</para>
+        /// <para>Queries the topology information of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15612,7 +15652,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the topology information of an instance.</para>
+        /// <para>Queries the topology information of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23378,7 +23418,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task list of an instance.</para>
+        /// <para>Retrieves the list of tasks for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23456,7 +23496,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task list of an instance.</para>
+        /// <para>Retrieves the list of tasks for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23534,7 +23574,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task list of an instance.</para>
+        /// <para>Retrieves the list of tasks for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23552,7 +23592,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the task list of an instance.</para>
+        /// <para>Retrieves the list of tasks for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23570,7 +23610,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</para>
+        /// <para>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23620,7 +23660,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</para>
+        /// <para>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23670,7 +23710,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</para>
+        /// <para>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23688,7 +23728,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</para>
+        /// <para>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30738,15 +30778,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
+        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce PageSize.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
+        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
+        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
+        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -30757,145 +30797,145 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DATABASES</td>
+        /// <td><c>DATABASES</c></td>
         /// <td>Database list</td>
         /// <td>None</td>
         /// <td><c>SHOW DATABASES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_DATABASE</td>
+        /// <td><c>CREATE_DATABASE</c></td>
         /// <td>Database definition</td>
         /// <td>Database name</td>
         /// <td><c>SHOW CREATE DATABASE `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_TABLE</td>
+        /// <td><c>CREATE_TABLE</c></td>
         /// <td>Table definition</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW CREATE TABLE `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLES</td>
-        /// <td>List of tables and views in a database</td>
+        /// <td><c>TABLES</c></td>
+        /// <td>List of tables and views in the database</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLES FROM `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>BROADCASTS</td>
+        /// <td><c>BROADCASTS</c></td>
         /// <td>Broadcast table list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW BROADCASTS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLEGROUP</td>
+        /// <td><c>TABLEGROUP</c></td>
         /// <td>Table group information</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLEGROUP</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TOPOLOGY</td>
-        /// <td>Physical topology of a table</td>
+        /// <td><c>TOPOLOGY</c></td>
+        /// <td>Physical topology of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TOPOLOGY FROM `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLE_INFO</td>
+        /// <td><c>TABLE_INFO</c></td>
         /// <td>Detailed table information</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>STORAGE</td>
+        /// <td><c>STORAGE</c></td>
         /// <td>Storage node information</td>
         /// <td>None</td>
         /// <td><c>SHOW STORAGE</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DS</td>
+        /// <td><c>DS</c></td>
         /// <td>Data source information</td>
         /// <td>None</td>
         /// <td><c>SHOW DS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PROCESSLIST</td>
+        /// <td><c>PROCESSLIST</c></td>
         /// <td>Sessions and executing statements</td>
         /// <td>None</td>
         /// <td><c>SHOW PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PHYSICAL_PROCESSLIST</td>
+        /// <td><c>PHYSICAL_PROCESSLIST</c></td>
         /// <td>Sessions on physical storage nodes</td>
         /// <td>None</td>
         /// <td><c>SHOW PHYSICAL_PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TRANS</td>
+        /// <td><c>TRANS</c></td>
         /// <td>Active transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>COLUMNAR_TRANS</td>
+        /// <td><c>COLUMNAR_TRANS</c></td>
         /// <td>Column store transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW COLUMNAR TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>LOCAL_DEADLOCKS</td>
+        /// <td><c>LOCAL_DEADLOCKS</c></td>
         /// <td>Local deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW LOCAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>GLOBAL_DEADLOCKS</td>
+        /// <td><c>GLOBAL_DEADLOCKS</c></td>
         /// <td>Global deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW GLOBAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>METADATA_LOCK</td>
-        /// <td>Metadata locks of a table</td>
+        /// <td><c>METADATA_LOCK</c></td>
+        /// <td>Metadata locks of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW METADATA LOCK `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>VARIABLES</td>
+        /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name (optional)</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. If VariableName is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name can be passed</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
-        /// <td>STATS</td>
+        /// <td><c>STATS</c></td>
         /// <td>Instance running statistics</td>
         /// <td>None</td>
         /// <td><c>SHOW STATS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL</td>
+        /// <td><c>DDL</c></td>
         /// <td>DDL job list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_RESULT</td>
+        /// <td><c>DDL_RESULT</c></td>
         /// <td>DDL job execution results</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL RESULT</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_STATUS</td>
+        /// <td><c>DDL_STATUS</c></td>
         /// <td>DDL job execution status</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL STATUS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CCL_RULES</td>
+        /// <td><c>CCL_RULES</c></td>
         /// <td>Concurrency control rules</td>
         /// <td>None</td>
         /// <td><c>SHOW CCL_RULES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>SEQUENCES</td>
+        /// <td><c>SEQUENCES</c></td>
         /// <td>Sequence list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW SEQUENCES</c></td>
@@ -30974,15 +31014,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
+        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce PageSize.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
+        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
+        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
+        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -30993,145 +31033,145 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DATABASES</td>
+        /// <td><c>DATABASES</c></td>
         /// <td>Database list</td>
         /// <td>None</td>
         /// <td><c>SHOW DATABASES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_DATABASE</td>
+        /// <td><c>CREATE_DATABASE</c></td>
         /// <td>Database definition</td>
         /// <td>Database name</td>
         /// <td><c>SHOW CREATE DATABASE `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_TABLE</td>
+        /// <td><c>CREATE_TABLE</c></td>
         /// <td>Table definition</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW CREATE TABLE `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLES</td>
-        /// <td>List of tables and views in a database</td>
+        /// <td><c>TABLES</c></td>
+        /// <td>List of tables and views in the database</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLES FROM `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>BROADCASTS</td>
+        /// <td><c>BROADCASTS</c></td>
         /// <td>Broadcast table list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW BROADCASTS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLEGROUP</td>
+        /// <td><c>TABLEGROUP</c></td>
         /// <td>Table group information</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLEGROUP</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TOPOLOGY</td>
-        /// <td>Physical topology of a table</td>
+        /// <td><c>TOPOLOGY</c></td>
+        /// <td>Physical topology of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TOPOLOGY FROM `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLE_INFO</td>
+        /// <td><c>TABLE_INFO</c></td>
         /// <td>Detailed table information</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>STORAGE</td>
+        /// <td><c>STORAGE</c></td>
         /// <td>Storage node information</td>
         /// <td>None</td>
         /// <td><c>SHOW STORAGE</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DS</td>
+        /// <td><c>DS</c></td>
         /// <td>Data source information</td>
         /// <td>None</td>
         /// <td><c>SHOW DS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PROCESSLIST</td>
+        /// <td><c>PROCESSLIST</c></td>
         /// <td>Sessions and executing statements</td>
         /// <td>None</td>
         /// <td><c>SHOW PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PHYSICAL_PROCESSLIST</td>
+        /// <td><c>PHYSICAL_PROCESSLIST</c></td>
         /// <td>Sessions on physical storage nodes</td>
         /// <td>None</td>
         /// <td><c>SHOW PHYSICAL_PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TRANS</td>
+        /// <td><c>TRANS</c></td>
         /// <td>Active transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>COLUMNAR_TRANS</td>
+        /// <td><c>COLUMNAR_TRANS</c></td>
         /// <td>Column store transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW COLUMNAR TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>LOCAL_DEADLOCKS</td>
+        /// <td><c>LOCAL_DEADLOCKS</c></td>
         /// <td>Local deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW LOCAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>GLOBAL_DEADLOCKS</td>
+        /// <td><c>GLOBAL_DEADLOCKS</c></td>
         /// <td>Global deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW GLOBAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>METADATA_LOCK</td>
-        /// <td>Metadata locks of a table</td>
+        /// <td><c>METADATA_LOCK</c></td>
+        /// <td>Metadata locks of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW METADATA LOCK `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>VARIABLES</td>
+        /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name (optional)</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. If VariableName is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name can be passed</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
-        /// <td>STATS</td>
+        /// <td><c>STATS</c></td>
         /// <td>Instance running statistics</td>
         /// <td>None</td>
         /// <td><c>SHOW STATS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL</td>
+        /// <td><c>DDL</c></td>
         /// <td>DDL job list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_RESULT</td>
+        /// <td><c>DDL_RESULT</c></td>
         /// <td>DDL job execution results</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL RESULT</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_STATUS</td>
+        /// <td><c>DDL_STATUS</c></td>
         /// <td>DDL job execution status</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL STATUS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CCL_RULES</td>
+        /// <td><c>CCL_RULES</c></td>
         /// <td>Concurrency control rules</td>
         /// <td>None</td>
         /// <td><c>SHOW CCL_RULES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>SEQUENCES</td>
+        /// <td><c>SEQUENCES</c></td>
         /// <td>Sequence list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW SEQUENCES</c></td>
@@ -31210,15 +31250,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
+        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce PageSize.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
+        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
+        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
+        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -31229,145 +31269,145 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DATABASES</td>
+        /// <td><c>DATABASES</c></td>
         /// <td>Database list</td>
         /// <td>None</td>
         /// <td><c>SHOW DATABASES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_DATABASE</td>
+        /// <td><c>CREATE_DATABASE</c></td>
         /// <td>Database definition</td>
         /// <td>Database name</td>
         /// <td><c>SHOW CREATE DATABASE `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_TABLE</td>
+        /// <td><c>CREATE_TABLE</c></td>
         /// <td>Table definition</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW CREATE TABLE `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLES</td>
-        /// <td>List of tables and views in a database</td>
+        /// <td><c>TABLES</c></td>
+        /// <td>List of tables and views in the database</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLES FROM `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>BROADCASTS</td>
+        /// <td><c>BROADCASTS</c></td>
         /// <td>Broadcast table list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW BROADCASTS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLEGROUP</td>
+        /// <td><c>TABLEGROUP</c></td>
         /// <td>Table group information</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLEGROUP</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TOPOLOGY</td>
-        /// <td>Physical topology of a table</td>
+        /// <td><c>TOPOLOGY</c></td>
+        /// <td>Physical topology of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TOPOLOGY FROM `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLE_INFO</td>
+        /// <td><c>TABLE_INFO</c></td>
         /// <td>Detailed table information</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>STORAGE</td>
+        /// <td><c>STORAGE</c></td>
         /// <td>Storage node information</td>
         /// <td>None</td>
         /// <td><c>SHOW STORAGE</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DS</td>
+        /// <td><c>DS</c></td>
         /// <td>Data source information</td>
         /// <td>None</td>
         /// <td><c>SHOW DS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PROCESSLIST</td>
+        /// <td><c>PROCESSLIST</c></td>
         /// <td>Sessions and executing statements</td>
         /// <td>None</td>
         /// <td><c>SHOW PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PHYSICAL_PROCESSLIST</td>
+        /// <td><c>PHYSICAL_PROCESSLIST</c></td>
         /// <td>Sessions on physical storage nodes</td>
         /// <td>None</td>
         /// <td><c>SHOW PHYSICAL_PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TRANS</td>
+        /// <td><c>TRANS</c></td>
         /// <td>Active transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>COLUMNAR_TRANS</td>
+        /// <td><c>COLUMNAR_TRANS</c></td>
         /// <td>Column store transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW COLUMNAR TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>LOCAL_DEADLOCKS</td>
+        /// <td><c>LOCAL_DEADLOCKS</c></td>
         /// <td>Local deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW LOCAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>GLOBAL_DEADLOCKS</td>
+        /// <td><c>GLOBAL_DEADLOCKS</c></td>
         /// <td>Global deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW GLOBAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>METADATA_LOCK</td>
-        /// <td>Metadata locks of a table</td>
+        /// <td><c>METADATA_LOCK</c></td>
+        /// <td>Metadata locks of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW METADATA LOCK `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>VARIABLES</td>
+        /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name (optional)</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. If VariableName is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name can be passed</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
-        /// <td>STATS</td>
+        /// <td><c>STATS</c></td>
         /// <td>Instance running statistics</td>
         /// <td>None</td>
         /// <td><c>SHOW STATS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL</td>
+        /// <td><c>DDL</c></td>
         /// <td>DDL job list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_RESULT</td>
+        /// <td><c>DDL_RESULT</c></td>
         /// <td>DDL job execution results</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL RESULT</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_STATUS</td>
+        /// <td><c>DDL_STATUS</c></td>
         /// <td>DDL job execution status</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL STATUS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CCL_RULES</td>
+        /// <td><c>CCL_RULES</c></td>
         /// <td>Concurrency control rules</td>
         /// <td>None</td>
         /// <td><c>SHOW CCL_RULES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>SEQUENCES</td>
+        /// <td><c>SEQUENCES</c></td>
         /// <td>Sequence list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW SEQUENCES</c></td>
@@ -31390,15 +31430,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
+        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce PageSize.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
+        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
+        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
+        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -31409,145 +31449,145 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DATABASES</td>
+        /// <td><c>DATABASES</c></td>
         /// <td>Database list</td>
         /// <td>None</td>
         /// <td><c>SHOW DATABASES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_DATABASE</td>
+        /// <td><c>CREATE_DATABASE</c></td>
         /// <td>Database definition</td>
         /// <td>Database name</td>
         /// <td><c>SHOW CREATE DATABASE `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CREATE_TABLE</td>
+        /// <td><c>CREATE_TABLE</c></td>
         /// <td>Table definition</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW CREATE TABLE `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLES</td>
-        /// <td>List of tables and views in a database</td>
+        /// <td><c>TABLES</c></td>
+        /// <td>List of tables and views in the database</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLES FROM `{db}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>BROADCASTS</td>
+        /// <td><c>BROADCASTS</c></td>
         /// <td>Broadcast table list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW BROADCASTS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLEGROUP</td>
+        /// <td><c>TABLEGROUP</c></td>
         /// <td>Table group information</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TABLEGROUP</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TOPOLOGY</td>
-        /// <td>Physical topology of a table</td>
+        /// <td><c>TOPOLOGY</c></td>
+        /// <td>Physical topology of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TOPOLOGY FROM `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TABLE_INFO</td>
+        /// <td><c>TABLE_INFO</c></td>
         /// <td>Detailed table information</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>STORAGE</td>
+        /// <td><c>STORAGE</c></td>
         /// <td>Storage node information</td>
         /// <td>None</td>
         /// <td><c>SHOW STORAGE</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DS</td>
+        /// <td><c>DS</c></td>
         /// <td>Data source information</td>
         /// <td>None</td>
         /// <td><c>SHOW DS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PROCESSLIST</td>
+        /// <td><c>PROCESSLIST</c></td>
         /// <td>Sessions and executing statements</td>
         /// <td>None</td>
         /// <td><c>SHOW PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>PHYSICAL_PROCESSLIST</td>
+        /// <td><c>PHYSICAL_PROCESSLIST</c></td>
         /// <td>Sessions on physical storage nodes</td>
         /// <td>None</td>
         /// <td><c>SHOW PHYSICAL_PROCESSLIST</c></td>
         /// </tr>
         /// <tr>
-        /// <td>TRANS</td>
+        /// <td><c>TRANS</c></td>
         /// <td>Active transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>COLUMNAR_TRANS</td>
+        /// <td><c>COLUMNAR_TRANS</c></td>
         /// <td>Column store transactions</td>
         /// <td>Database name</td>
         /// <td><c>SHOW COLUMNAR TRANS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>LOCAL_DEADLOCKS</td>
+        /// <td><c>LOCAL_DEADLOCKS</c></td>
         /// <td>Local deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW LOCAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>GLOBAL_DEADLOCKS</td>
+        /// <td><c>GLOBAL_DEADLOCKS</c></td>
         /// <td>Global deadlocks</td>
         /// <td>None</td>
         /// <td><c>SHOW GLOBAL DEADLOCKS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>METADATA_LOCK</td>
-        /// <td>Metadata locks of a table</td>
+        /// <td><c>METADATA_LOCK</c></td>
+        /// <td>Metadata locks of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW METADATA LOCK `{db}`.`{table}`</c></td>
         /// </tr>
         /// <tr>
-        /// <td>VARIABLES</td>
+        /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name (optional)</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. If VariableName is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name can be passed</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
-        /// <td>STATS</td>
+        /// <td><c>STATS</c></td>
         /// <td>Instance running statistics</td>
         /// <td>None</td>
         /// <td><c>SHOW STATS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL</td>
+        /// <td><c>DDL</c></td>
         /// <td>DDL job list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_RESULT</td>
+        /// <td><c>DDL_RESULT</c></td>
         /// <td>DDL job execution results</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL RESULT</c></td>
         /// </tr>
         /// <tr>
-        /// <td>DDL_STATUS</td>
+        /// <td><c>DDL_STATUS</c></td>
         /// <td>DDL job execution status</td>
         /// <td>Database name</td>
         /// <td><c>SHOW DDL STATUS</c></td>
         /// </tr>
         /// <tr>
-        /// <td>CCL_RULES</td>
+        /// <td><c>CCL_RULES</c></td>
         /// <td>Concurrency control rules</td>
         /// <td>None</td>
         /// <td><c>SHOW CCL_RULES</c></td>
         /// </tr>
         /// <tr>
-        /// <td>SEQUENCES</td>
+        /// <td><c>SEQUENCES</c></td>
         /// <td>Sequence list</td>
         /// <td>Database name</td>
         /// <td><c>SHOW SEQUENCES</c></td>
@@ -34092,6 +34132,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 query["Series"] = request.Series;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfiguration))
+            {
+                query["ServerlessConfiguration"] = request.ServerlessConfiguration;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceInstanceRegion))
             {
                 query["SourceInstanceRegion"] = request.SourceInstanceRegion;
@@ -34099,6 +34143,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageType))
             {
                 query["StorageType"] = request.StorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetMode))
+            {
+                query["TargetMode"] = request.TargetMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TertiaryZone))
             {
@@ -34259,6 +34307,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 query["Series"] = request.Series;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfiguration))
+            {
+                query["ServerlessConfiguration"] = request.ServerlessConfiguration;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceInstanceRegion))
             {
                 query["SourceInstanceRegion"] = request.SourceInstanceRegion;
@@ -34266,6 +34318,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageType))
             {
                 query["StorageType"] = request.StorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetMode))
+            {
+                query["TargetMode"] = request.TargetMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TertiaryZone))
             {

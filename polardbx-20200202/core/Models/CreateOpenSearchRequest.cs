@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>Specifies whether to enable auto-renewal. Default value: true. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. Keep the value unique for each request.</para>
+        /// <para>The client token used to ensure the idempotence of the request. Keep the token unique for each creation request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FEA5DC20-6D8A-5979-97AA-FC57546ADC20</para>
@@ -44,38 +44,113 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DBInstanceDescription { get; set; }
 
         /// <summary>
-        /// <para>The node specification code of the PolarDB-X Search data node. Available specifications vary by region and sales configuration. Use a PolarDB-X Search node specification code that is available for purchase in the current region.</para>
+        /// <para>The specification code of a single data node for PolarDBX Search. The specifications and the corresponding CPU and memory are as follows:</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>Specification code</th>
+        /// <th>CPU (cores)</th>
+        /// <th>Memory (GiB)</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>polarx.search.x4.xlarge</td>
+        /// <td>4</td>
+        /// <td>16</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x8.xlarge</td>
+        /// <td>4</td>
+        /// <td>32</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x2.2xlarge</td>
+        /// <td>8</td>
+        /// <td>16</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x4.4xlarge</td>
+        /// <td>8</td>
+        /// <td>32</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x8.2xlarge</td>
+        /// <td>8</td>
+        /// <td>64</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x2.8xlarge</td>
+        /// <td>16</td>
+        /// <td>32</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x4.8xlarge</td>
+        /// <td>16</td>
+        /// <td>64</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x8.4xlarge</td>
+        /// <td>16</td>
+        /// <td>128</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x2.16xlarge</td>
+        /// <td>32</td>
+        /// <td>64</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x4.16xlarge</td>
+        /// <td>32</td>
+        /// <td>128</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x8.8xlarge</td>
+        /// <td>32</td>
+        /// <td>256</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x2.32xlarge</td>
+        /// <td>64</td>
+        /// <td>128</td>
+        /// </tr>
+        /// <tr>
+        /// <td>polarx.search.x4.32xlarge</td>
+        /// <td>64</td>
+        /// <td>256</td>
+        /// </tr>
+        /// </tbody></table>
+        /// <para>Use the specifications available in the target region. The actual available specifications are subject to the sales configuration of the region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>opensearch.sn2ne.large.1</para>
+        /// <para>polarx.search.x4.xlarge</para>
         /// </summary>
         [NameInMap("DBNodeClass")]
         [Validation(Required=false)]
         public string DBNodeClass { get; set; }
 
         /// <summary>
-        /// <para>The PolarDB-X Search engine version. The value is fixed to 3.0. If you do not specify this parameter, 3.0 is used.</para>
+        /// <para>The engine version. This is a compatibility parameter and can be left empty. By default, the latest 3.7 version is created.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>3.0</para>
+        /// <para>3.7</para>
         /// </summary>
         [NameInMap("EngineVersion")]
         [Validation(Required=false)]
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>A compatible parameter. This parameter does not take effect. Specify the node specification of the PolarDB-X Search data node by using DBNodeClass.</para>
+        /// <para>The instance specification. This is a compatible parameter and currently does not take effect. Specify the node specifications for PolarDBX Search by using DBNodeClass.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>opensearch.sn2ne.large.1</para>
+        /// <para>polarx.search.x4.xlarge</para>
         /// </summary>
         [NameInMap("InstanceSpec")]
         [Validation(Required=false)]
         public string InstanceSpec { get; set; }
 
         /// <summary>
-        /// <para>The number of PolarDB-X Search data nodes. The value must be a positive integer and an integer multiple of the number of selected zones.</para>
+        /// <para>The number of data nodes for PolarDBX Search. The value must be a positive integer and an integer multiple of the number of selected zones.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -88,8 +163,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PREPAY</b>: Subscription.</description></item>
-        /// <item><description><b>POSTPAY</b>: Pay-as-you-go.</description></item>
+        /// <item><description><b>PREPAY</b>: subscription</description></item>
+        /// <item><description><b>POSTPAY</b>: pay-as-you-go</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -111,7 +186,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,7 +197,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This parameter can be left empty. Resource groups are not currently supported.</para>
+        /// <para>The resource group ID. This parameter can be left empty and is not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-xxxxx</para>
@@ -132,7 +207,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The storage space per node. Unit: GB. The value must be a positive integer.</para>
+        /// <para>The storage space per node, in GB. The value must be a positive integer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -154,7 +229,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The topology type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1azone</b>: Single zone.</description></item>
+        /// <item><description><b>1azone</b>: single active zone.</description></item>
         /// <item><description><b>3azones</b>: Three-zone deployment.</description></item>
         /// </list>
         /// 
@@ -166,9 +241,9 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string TopologyType { get; set; }
 
         /// <summary>
-        /// <para>Specifies the subscription duration in months or years.</para>
+        /// <para>The subscription duration. This parameter is valid only for subscription instances. You can specify a duration in months or years.</para>
         /// <remarks>
-        /// <para>If Period is set to Year, valid values for this parameter are 1, 2, and 3.</para>
+        /// <para>If Period is set to Year, valid values are 1, 2, and 3.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -201,7 +276,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The secondary zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.</para>
+        /// <para>The secondary zone. This parameter is required when TopologyType is set to 3azones, and the value must be different from other zones.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-i</para>
@@ -211,7 +286,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Zone2 { get; set; }
 
         /// <summary>
-        /// <para>The third zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.</para>
+        /// <para>The third active zone. This parameter is required for a Three-zone deployment when TopologyType is set to 3azones, and the value must be different from other active zones.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-j</para>
@@ -221,7 +296,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Zone3 { get; set; }
 
         /// <summary>
-        /// <para>The zone ID of the instance.</para>
+        /// <para>The zone ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

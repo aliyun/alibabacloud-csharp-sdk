@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class RestoreDBInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance name.</para>
+        /// <para>The version number of the serverless configuration. The version number increments after the configuration is changed.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
+        [NameInMap("ConfigVersion")]
+        [Validation(Required=false)]
+        public long? ConfigVersion { get; set; }
+
+        /// <summary>
+        /// <para>The name of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pxc-*********</para>
@@ -38,6 +48,16 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The current status of the serverless operation or configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ACTIVE</para>
+        /// </summary>
+        [NameInMap("Status")]
+        [Validation(Required=false)]
+        public string Status { get; set; }
 
     }
 

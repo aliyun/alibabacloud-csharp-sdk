@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public bool? CanCancel { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current task is completed.</para>
+            /// <para>Specifies whether the current task is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public bool? CanUndoSwitch { get; set; }
 
             /// <summary>
-            /// <para>The name of the enterprise instance.</para>
+            /// <para>The name of the Enterprise instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxc-*****</para>
@@ -88,10 +88,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public Dictionary<string, object> ReportSummary { get; set; }
 
             /// <summary>
-            /// <para>The generation date of the data report.</para>
+            /// <para>The report time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-09-02 16:52:47.0</para>
+            /// <para>1756803167000</para>
             /// </summary>
             [NameInMap("ReportTime")]
             [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173CA69A-3513-591D-8A09-C1EA37CBE2D9</para>

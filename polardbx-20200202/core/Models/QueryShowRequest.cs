@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The database name. This parameter is required for queries marked as &quot;Database name&quot; or &quot;Database name, table name&quot; in the following table. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-).</para>
+        /// <para>The database name. This parameter is required when Key is set to CREATE_DATABASE, CREATE_TABLE, TABLES, BROADCASTS, TABLEGROUP, TOPOLOGY, TABLE_INFO, TRANS, COLUMNAR_TRANS, METADATA_LOCK, DDL, DDL_RESULT, DDL_STATUS, or SEQUENCES. The name must be 1 to 64 characters in length and can contain letters, digits, underscores, and hyphens.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sales</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to request extended results. Default value: false. For example, when querying PROCESSLIST, you can pass true to obtain the full SQL text. This option requires support from the target kernel.</para>
+        /// <para>Specifies whether to request extended results. Default value: <c>false</c>. For example, when querying <c>PROCESSLIST</c>, you can pass <c>true</c> to obtain the complete SQL text. This option requires support from the target kernel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? Full { get; set; }
 
         /// <summary>
-        /// <para>The query type. For valid values and required name parameters, see the following table.</para>
+        /// <para>The query type. For the required conditions of the database name and table name, see the parameter descriptions of DatabaseName and TableName. For the SQL statements corresponding to each query type, see the QueryShow operation description.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20. When using Alibaba Cloud CLI to automatically obtain all paginated results, pass <c>--pager path=Data TotalCount=TotalNumber</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The table name. This parameter is required when querying table definitions, topologies, table information, or metadata locks. Pass the original table name, which must be 1 to 64 characters in length.</para>
+        /// <para>The table name. When Key is set to CREATE_TABLE, TOPOLOGY, TABLE_INFO, or METADATA_LOCK, both TableName and DatabaseName are required. Pass the original table name, which must be 1 to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>orders</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The global variable name. This parameter is only used for VARIABLES. Pass the full variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.</para>
+        /// <para>The global variable name, used only for <c>VARIABLES</c>. Pass the complete variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>max_connections</para>

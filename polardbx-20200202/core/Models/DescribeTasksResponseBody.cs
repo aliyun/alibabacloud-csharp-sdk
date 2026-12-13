@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class DescribeTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of items.</para>
+        /// <para>The list of result items.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeTasksResponseBodyItems> Items { get; set; }
         public class DescribeTasksResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The start time of the task. The format is yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</para>
+            /// <para>The start time of the task. Format: yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-20T19:40:00Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string BeginTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the database associated with the task. This parameter is usually empty.</para>
+            /// <para>The name of the database associated with the task. This field is usually empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DBName</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBName { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task. The format is yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</para>
+            /// <para>The end time of the task. Format: yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-20T20:00:00Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The task progress, in percentage.</para>
+            /// <para>The progress of the task, in percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The detailed task progress. This parameter is usually empty.</para>
+            /// <para>The detailed progress of the task. This field is usually empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ProgressInfo</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string ProgressInfo { get; set; }
 
             /// <summary>
-            /// <para>The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.</para>
+            /// <para>The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FEA5DC20-6D8A-5979-97AA-FC57546ADC20</para>
@@ -129,6 +129,16 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             [NameInMap("TaskId")]
             [Validation(Required=false)]
             public string TaskId { get; set; }
+
+            /// <summary>
+            /// <para>The identifier of the workflow associated with the task.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>enable_polardbx_stable_serverless</para>
+            /// </summary>
+            [NameInMap("WorkflowId")]
+            [Validation(Required=false)]
+            public string WorkflowId { get; set; }
 
         }
 

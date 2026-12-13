@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public QueryShowResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class QueryShowResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The operation checked in the current authentication.</para>
+            /// <para>The operation checked in this authentication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardbx:QueryShow</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The type of the identity that initiated the call.</para>
+            /// <para>The identity type that initiated the call.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SubUser</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission denial.</para>
+            /// <para>The permission denial type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>The type of the policy that caused the denial.</para>
+            /// <para>The policy type that caused the denial.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AccountLevelIdentityBasedPolicy</para>
@@ -69,14 +69,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and Milvus version. SQL NULL is represented as the character string <c>&quot;null&quot;</c>. An empty array is returned if the result is empty.</para>
+        /// <para>The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string <c>&quot;null&quot;</c>. An empty array is returned when the result is empty.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<Dictionary<string, object>> Data { get; set; }
 
         /// <summary>
-        /// <para>The description of the call result. This can be an empty string if the call is successful.</para>
+        /// <para>The description of the call result. It can be an empty string when the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Unable to connect to the instance</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number returned in the current response.</para>
+        /// <para>The page number returned in this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of rows per page for the current request.</para>
+        /// <para>The maximum number of rows per page for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to troubleshoot the call.</para>
+        /// <para>The request ID, used to troubleshoot this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1090E608-D26F-5A08-BAE3-80D350E9FE20</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of rows for the current query.</para>
+        /// <para>The total number of rows for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
