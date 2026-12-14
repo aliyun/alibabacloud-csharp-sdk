@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? AuditRetentionDays { get; set; }
 
         /// <summary>
-        /// <para>The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.</para>
+        /// <para>The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PENDING</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to retain the legacy SLS SQL asset delivery.</para>
+        /// <para>Indicates whether legacy SLS SQL asset delivery is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeSQLCatalogTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ApsaraDB RDS instance.</para>
+        /// <para>The RDS instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? IncludeSQL { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</para>
+        /// <para>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SQL template.</para>
+        /// <para>The SQL template ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

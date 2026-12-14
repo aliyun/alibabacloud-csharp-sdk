@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class GenerateSQLCatalogProfilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID, which is used for troubleshooting. This is not an asynchronous task ID.</para>
+        /// <para>The ID of the request. You can use the ID to troubleshoot issues. This is not the ID of an asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-0000-0000-000000000000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<GenerateSQLCatalogProfilesResponseBodyTasks> Tasks { get; set; }
         public class GenerateSQLCatalogProfilesResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>The status of the current object. For a profile task, READY indicates that the task is complete, and PENDING or PROCESSING indicates that the task is accepted or in progress. To check the data progress status, you must also refer to CompleteThrough.</para>
+            /// <para>The status of the current object. For a profile task, READY indicates that the task is completed, while PENDING or PROCESSING indicates that the task is accepted or being executed. To check the data watermark status, you must also refer to CompleteThrough.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The asynchronous task identifier. For switch tasks, use DescribeTaskInfo to query the task. For profile tasks, retrieve the status by reading ProfileStatus and ProfileTaskId in the template details.</para>
+            /// <para>The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read ProfileStatus and ProfileTaskId in the template details to retrieve the status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-0000-0000-000000000001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The SQL template identifier. The format is t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
+            /// <para>The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain the ID from the template list of the current instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>

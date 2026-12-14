@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class ModifyIntelligentAuditRequest : TeaModel {
         /// <summary>
-        /// <para>The number of days to retain SQL asset details. If this parameter is omitted, the existing configuration is retained. Default value for the first time: 7.</para>
+        /// <para>The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -46,10 +46,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to retain the legacy SLS SQL asset delivery. If this parameter is omitted, the existing configuration is retained. Default value for the first time: <b>true</b>. Valid values:</para>
+        /// <para>Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: <b>true</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Retains the legacy SLS SQL asset delivery.</description></item>
-        /// <item><description><b>false</b>: Does not retain the legacy SLS SQL asset delivery.</description></item>
+        /// <item><description><b>true</b>: Retains legacy SLS SQL asset delivery.</description></item>
+        /// <item><description><b>false</b>: Does not retain legacy SLS SQL asset delivery.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? KeepOldAudit { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the DescribeRegions operation to query the region ID.</para>
+        /// <para>The region ID. You can call DescribeRegions to query the region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

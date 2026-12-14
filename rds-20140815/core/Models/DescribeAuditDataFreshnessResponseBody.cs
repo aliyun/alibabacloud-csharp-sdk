@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public DescribeAuditDataFreshnessResponseBodyDataCompleteness DataCompleteness { get; set; }
         public class DescribeAuditDataFreshnessResponseBodyDataCompleteness : TeaModel {
             /// <summary>
-            /// <para>The data completeness cutoff time.</para>
+            /// <para>The data completeness end time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CompleteThrough { get; set; }
 
             /// <summary>
-            /// <para>The data lake ingestion lag, in seconds.</para>
+            /// <para>The data lake ingestion latency, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

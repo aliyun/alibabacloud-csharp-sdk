@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<AggregateAuditLogsResponseBodyColumns> Columns { get; set; }
         public class AggregateAuditLogsResponseBodyColumns : TeaModel {
             /// <summary>
-            /// <para>The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</para>
+            /// <para>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</para>
+            /// <para>Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Filterable { get; set; }
 
             /// <summary>
-            /// <para>The field name. The original name returned by the current schema is used during the query.</para>
+            /// <para>The field name. The original name returned by the current schema is used in queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Sortable { get; set; }
 
             /// <summary>
-            /// <para>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</para>
+            /// <para>The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;EQ&quot;]</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> SupportedOperators { get; set; }
 
             /// <summary>
-            /// <para>The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.</para>
+            /// <para>The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public AggregateAuditLogsResponseBodyDataCompleteness DataCompleteness { get; set; }
         public class AggregateAuditLogsResponseBodyDataCompleteness : TeaModel {
             /// <summary>
-            /// <para>The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.</para>
+            /// <para>The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>

@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of fields to return.</para>
+        /// <para>The list of returned fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string FieldsShrink { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
+        /// <para>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string FilterShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</para>
+        /// <para>The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
+        /// <para>The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rn-example</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string OrderByShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</para>
+        /// <para>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only validation and scan volume estimation without actual execution.</para>
+        /// <para>Specifies whether to perform only validation and estimate the scan volume without actual execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string FilterShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of dimensions for aggregation grouping.</para>
+        /// <para>The list of aggregation grouping dimensions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;account&quot;]</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The list of measure definitions for aggregation.</para>
+        /// <para>The list of aggregation metric definitions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Function&quot;:&quot;COUNT&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Alias&quot;:&quot;execution_count&quot;,&quot;Percentile&quot;:95,&quot;Filter&quot;:{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}}]</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string MeasuresShrink { get; set; }
 
         /// <summary>
-        /// <para>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.</para>
+        /// <para>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-token-from-previous-response</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
+        /// <para>The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rn-example</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string OrderByShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</para>
+        /// <para>The region ID of the instance. The request uses the RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The configuration for time bucket aggregation.</para>
+        /// <para>The time bucket aggregation configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Field&quot;:&quot;account&quot;,&quot;Interval&quot;:&quot;1h&quot;,&quot;Alias&quot;:&quot;execution_count&quot;}</para>

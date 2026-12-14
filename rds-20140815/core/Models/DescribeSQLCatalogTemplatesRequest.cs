@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, with a maximum duration of 7 days.</para>
+        /// <para>The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, and the maximum duration is 7 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T00:00:00Z</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? IncludeSQL { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the bucketed trend for the fixed top 5 members by total execution count in window mode.</para>
+        /// <para>Specifies whether to return the bucketed trends for the fixed top 5 members by total execution count in window mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</para>
+        /// <para>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SQLType { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the normal list. Valid values: EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.</para>
+        /// <para>The field by which to sort the results. For a normal list, valid values are EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This parameter does not indicate table member matching and is not supported for window analysis.</para>
+        /// <para>The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This does not indicate table member matching. This parameter is not supported for window analysis.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string TableKeyword { get; set; }
 
         /// <summary>
-        /// <para>The bucket width for the window trend. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the bucket width is adaptive, and the total number of data points is up to 1,000.</para>
+        /// <para>The bucket width for window trends. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the value is adaptive, and the maximum number of data points is 1,000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1h</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string TimeBucketInterval { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to explicitly enable the selected window analysis. By default, the 7-day profile list is retained.</para>
+        /// <para>Specifies whether to explicitly enable window analysis. By default, the 7-day profile list is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

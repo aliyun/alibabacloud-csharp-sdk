@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the attributed hour in UNIX seconds.</para>
+        /// <para>The end time of the associated hour in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? HourEndUtc { get; set; }
 
         /// <summary>
-        /// <para>The start time of the attributed hour in UNIX seconds.</para>
+        /// <para>The start time of the associated hour in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? HourStartUtc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-0000-0000-000000000000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? SampleStartedAtUtc { get; set; }
 
         /// <summary>
-        /// <para>The account sealing time in UNIX seconds.</para>
+        /// <para>The time of account sealing in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? SealedAtUtc { get; set; }
 
         /// <summary>
-        /// <para>The total physical bytes of data. This field is empty when data collection is pending.</para>
+        /// <para>The total physical bytes of data. This field is empty when data is pending collection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

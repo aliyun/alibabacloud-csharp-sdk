@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of fields to return.</para>
+        /// <para>The list of returned fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<string> Fields { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
+        /// <para>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public QueryAuditLogsRequestFilter Filter { get; set; }
         public class QueryAuditLogsRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The name of the filter field. This field is not used for logical operators.</para>
+            /// <para>The name of the filter field. This field is not used by logical operators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Field { get; set; }
 
             /// <summary>
-            /// <para>The list of sub-filter conditions used for AND, OR, and NOT operators. Sub-conditions support scalar operators and do not nest Values or Filters.</para>
+            /// <para>The list of sub-filter conditions used by the AND, OR, and NOT operators. Subconditions support scalar operators and do not nest Values or Filters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}]</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<QueryAuditLogsRequestFilterFilters> Filters { get; set; }
             public class QueryAuditLogsRequestFilterFilters : TeaModel {
                 /// <summary>
-                /// <para>The field name allowed by the current schema. This field is not used for logical filter operators.</para>
+                /// <para>The field name allowed by the current schema. This field is not used by logical filter operators.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>account</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public string Field { get; set; }
 
                 /// <summary>
-                /// <para>The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions only support one-level scalar sub-conditions.</para>
+                /// <para>The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>EQ</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public string Operator { get; set; }
 
                 /// <summary>
-                /// <para>The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.</para>
+                /// <para>The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example_user</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             }
 
             /// <summary>
-            /// <para>The operator. Supported values include EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.</para>
+            /// <para>The operator. Valid values: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EQ</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Operator { get; set; }
 
             /// <summary>
-            /// <para>The filter value used for single-value operators.</para>
+            /// <para>The filter value used by single-value operators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example_user</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Value { get; set; }
 
             /// <summary>
-            /// <para>The list of filter values used for IN, NOT_IN, and BETWEEN operators.</para>
+            /// <para>The list of filter values used by the IN, NOT_IN, and BETWEEN operators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example_user&quot;]</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</para>
+        /// <para>The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
+        /// <para>The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rn-example</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Direction { get; set; }
 
             /// <summary>
-            /// <para>The field to sort by.</para>
+            /// <para>The sort field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</para>
+        /// <para>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public float? AssumedStorageGB { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.</para>
+        /// <para>The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

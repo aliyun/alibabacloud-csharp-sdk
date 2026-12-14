@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<QueryAuditLogsResponseBodyColumns> Columns { get; set; }
         public class QueryAuditLogsResponseBodyColumns : TeaModel {
             /// <summary>
-            /// <para>The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.</para>
+            /// <para>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Sortable { get; set; }
 
             /// <summary>
-            /// <para>The filter operators supported by the field. Not all operators can be used simply because the field is readable.</para>
+            /// <para>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;EQ&quot;]</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> SupportedOperators { get; set; }
 
             /// <summary>
-            /// <para>The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.</para>
+            /// <para>The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public QueryAuditLogsResponseBodyDataCompleteness DataCompleteness { get; set; }
         public class QueryAuditLogsResponseBodyDataCompleteness : TeaModel {
             /// <summary>
-            /// <para>The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</para>
+            /// <para>The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CompleteThrough { get; set; }
 
             /// <summary>
-            /// <para>The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.</para>
+            /// <para>The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string QueryId { get; set; }
 
         /// <summary>
-        /// <para>The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.</para>
+        /// <para>The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{}]</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ReturnedRows { get; set; }
 
             /// <summary>
-            /// <para>The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.</para>
+            /// <para>The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ScannedBytes { get; set; }
 
             /// <summary>
-            /// <para>The number of rows scanned in this query. This is not equal to the number of rows returned.</para>
+            /// <para>The number of rows scanned by this query. This is not equal to the number of rows returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

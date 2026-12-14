@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the task. After creation, the status is typically PENDING.</para>
+        /// <para>The task status. The value is usually PENDING after creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>

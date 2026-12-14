@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class GenerateSQLCatalogProfilesRequest : TeaModel {
         /// <summary>
-        /// <para>The RDS instance ID.</para>
+        /// <para>The ID of the ApsaraDB RDS instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the templates for which to generate profiles. You can specify 1 to 100 template IDs.</para>
+        /// <para>The IDs of the templates for which you want to generate profiles. You can specify 1 to 100 template IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

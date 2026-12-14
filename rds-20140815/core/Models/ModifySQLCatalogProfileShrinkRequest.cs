@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The read profile version, used for concurrent update checks.</para>
+        /// <para>The profile version that was read, which is used for concurrent update checks.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? ExpectedProfileVersion { get; set; }
 
         /// <summary>
-        /// <para>The profile fields that are manually confirmed or revised. Pass an empty object to clear the manual profile.</para>
+        /// <para>The manually confirmed or revised profile fields. Pass an empty object to clear the manual profile.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The tags of the template. You can specify up to 20 tags. Pass an empty array to clear the tags.</para>
+        /// <para>The tags of the template. A maximum of 20 tags are allowed. Pass an empty array to clear the tags.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeDedicatedHostGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the dedicated cluster.</para>
+        /// <para>The dedicated cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dhg-7a9xxxxxxxx</para>
@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The host image used to query dedicated clusters. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>WindowsWithMssqlStdLicense</b>: Windows (with SQL Server Standard Edition license).</description></item>
-        /// <item><description><b>WindowsWithMssqlEntLisence</b>: Windows (with SQL Server Enterprise Edition license).</description></item>
-        /// <item><description><b>WindowsWithMssqlWebLisence</b>: Windows (with SQL Server Web Edition license).</description></item>
+        /// <item><description><b>WindowsWithMssqlStdLicense</b>: Windows (including the SQL Server Standard Edition license).</description></item>
+        /// <item><description><b>WindowsWithMssqlEntLisence</b>: Windows (including the SQL Server Enterprise Edition license).</description></item>
+        /// <item><description><b>WindowsWithMssqlWebLisence</b>: Windows (including the SQL Server Web Edition license).</description></item>
         /// <item><description><b>AliLinux</b>: Linux.</description></item>
         /// </list>
         /// 

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeDBInstanceAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</para>
         /// <remarks>
-        /// <para><warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning></para>
+        /// <para>Warning: Do not specify multiple instance IDs for batch queries at the same time. Otherwise, the query will time out and fail.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

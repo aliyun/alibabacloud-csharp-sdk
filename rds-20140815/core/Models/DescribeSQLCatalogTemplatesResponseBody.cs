@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public DescribeSQLCatalogTemplatesResponseBodyDataCompleteness DataCompleteness { get; set; }
         public class DescribeSQLCatalogTemplatesResponseBodyDataCompleteness : TeaModel {
             /// <summary>
-            /// <para>The data watermark in ISO 8601 format. The entire window cannot be considered complete if this timestamp is earlier than the request end time.</para>
+            /// <para>The submitted data watermark in ISO 8601 format. The entire window cannot be considered complete if this time is earlier than the request end time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CompleteThrough { get; set; }
 
             /// <summary>
-            /// <para>The current data completeness status. Combine this with CompleteThrough to determine the window coverage. The status itself does not prove end-to-end zero data loss.</para>
+            /// <para>The current data completeness status. Use this in conjunction with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero data loss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The catalog release version for this read operation, which is used to interpret the version and pagination consistency of template facts.</para>
+        /// <para>The catalog release version for this read operation, used to interpret the version and pagination consistency of template facts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? Generation { get; set; }
 
         /// <summary>
-        /// <para>The source commit watermark for the template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.</para>
+        /// <para>The source commit watermark for template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T00:00:00Z</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LatestSourceCompleteThrough { get; set; }
 
         /// <summary>
-        /// <para>The source snapshot identifier corresponding to the currently published template facts. This identifier cannot be parsed by the client.</para>
+        /// <para>The source snapshot identifier corresponding to the currently published template facts. This cannot be parsed by the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LatestSourceSnapshotId { get; set; }
 
         /// <summary>
-        /// <para>The opaque cursor for the next page. To retrieve the next page, keep all other parameters identical and replace only this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.</para>
+        /// <para>The opaque cursor for the next page. When fetching the next page, keep all other parameters identical and only replace this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-token-from-previous-response</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Do not mix metrics between modes.</para>
+        /// <para>The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Metrics from different modes must not be mixed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ROLLING_7_DAYS</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string StatisticsWindow { get; set; }
 
         /// <summary>
-        /// <para>The list of SQL template profiles. The list does not return the template text or anomaly evidence.</para>
+        /// <para>The SQL template profile list. The list does not return template text or anomaly evidence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQLSHA256&quot;:&quot;example&quot;,&quot;TemplateSQLFullBytes&quot;:1,&quot;TemplateSQLStoredBytes&quot;:1,&quot;TemplateSQLTruncated&quot;:false,&quot;SQLType&quot;:&quot;SELECT&quot;,&quot;DatabaseName&quot;:&quot;example_db&quot;,&quot;TableNames&quot;:[&quot;example_table&quot;],&quot;ParameterVersion&quot;:&quot;example&quot;,&quot;ParameterHash&quot;:&quot;example&quot;,&quot;ExecutionCountTotal&quot;:1,&quot;ExecutionCount30Days&quot;:1,&quot;UsageWindowStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UsageWindowEnd&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ErrorCount30Days&quot;:1,&quot;ErrorRate30Days&quot;:&quot;example&quot;,&quot;AverageLatencyMicroseconds30Days&quot;:1,&quot;MaximumLatencyMicroseconds30Days&quot;:1,&quot;P95LatencyMicroseconds30Days&quot;:1,&quot;RowsExamined30Days&quot;:1,&quot;AffectedRows30Days&quot;:1,&quot;FirstSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;LastSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;AnomalyFlags&quot;:[&quot;example&quot;],&quot;SourceSnapshotId&quot;:&quot;example&quot;,&quot;SourceCompleteThrough&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UpdatedGeneration&quot;:1,&quot;ExecutionCount7Days&quot;:1,&quot;ErrorCount7Days&quot;:1,&quot;ErrorRate7Days&quot;:&quot;0.0100000000&quot;,&quot;LatencySampleCount7Days&quot;:1,&quot;AverageLatencyMicroseconds7Days&quot;:1,&quot;MaximumLatencyMicroseconds7Days&quot;:1,&quot;P95LatencyMicroseconds7Days&quot;:1,&quot;P99LatencyMicroseconds7Days&quot;:1,&quot;RowsExamined7Days&quot;:1,&quot;AffectedRows7Days&quot;:1,&quot;FactsAsOf&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageMode&quot;:&quot;coverage-mode-from-response&quot;,&quot;CurrentTop&quot;:true,&quot;ProfileStatus&quot;:&quot;READY&quot;,&quot;ProfileTaskId&quot;:&quot;00000000-0000-0000-0000-000000000001&quot;,&quot;Profile&quot;:{},&quot;ManualProfile&quot;:{},&quot;Tags&quot;:[&quot;example&quot;],&quot;ThrottleRuleReferences&quot;:[{}],&quot;AlertRuleReferences&quot;:[{}],&quot;ProfileVersion&quot;:1,&quot;SQLDigest&quot;:&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQL&quot;:&quot;SELECT id FROM example_table WHERE id = ?&quot;,&quot;CatalogAvailable&quot;:false,&quot;WindowMetrics&quot;:{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1},&quot;TableList&quot;:&quot;example_table&quot;}]</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> AnomalyFlags { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day average execution duration field in microseconds. The current implementation may not return this field.</para>
+            /// <para>The reserved 30-day average execute duration field in microseconds. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? AverageLatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The average execution duration in the current 7-day window in microseconds. This field can be empty when there are no duration samples.</para>
+            /// <para>The average execute duration in the current 7-day window in microseconds. This can be empty when there are no duration samples.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? CatalogAvailable { get; set; }
 
             /// <summary>
-            /// <para>The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</para>
+            /// <para>The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>coverage-mode-from-response</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CoverageMode { get; set; }
 
             /// <summary>
-            /// <para>The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.</para>
+            /// <para>The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CoverageStart { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.</para>
+            /// <para>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? CurrentTop { get; set; }
 
             /// <summary>
-            /// <para>The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.</para>
+            /// <para>The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example_db</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ErrorRate30Days { get; set; }
 
             /// <summary>
-            /// <para>The decimal string ratio of the error count to the execution count. This is not a percentage. Multiply by 100 to display it as a percentage.</para>
+            /// <para>The decimal character string ratio of the error count to the execute count. This is not a percentage. Multiply by 100 to display as a percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0100000000</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ErrorRate7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day execution count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.</para>
+            /// <para>The reserved 30-day execute count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ExecutionCount30Days { get; set; }
 
             /// <summary>
-            /// <para>The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</para>
+            /// <para>The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ExecutionCount7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved cumulative execution count field. The current standard catalog does not guarantee the return of cumulative values.</para>
+            /// <para>The reserved cumulative execute count field. The current standard catalog does not guarantee the return of cumulative values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string LastSeenAt { get; set; }
 
             /// <summary>
-            /// <para>The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.</para>
+            /// <para>The number of samples used for duration statistics in the current 7-day window. This does not necessarily equal the total execute count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public Dictionary<string, object> ManualProfile { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day maximum execution duration field in microseconds. The current implementation may not return this field.</para>
+            /// <para>The reserved 30-day maximum execute duration field in microseconds. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? MaximumLatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The maximum execution duration in the current 7-day window in microseconds.</para>
+            /// <para>The maximum execute duration in the current 7-day window in microseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? P95LatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.</para>
+            /// <para>The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? P95LatencyMicroseconds7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.</para>
+            /// <para>The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ParameterVersion { get; set; }
 
             /// <summary>
-            /// <para>The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.</para>
+            /// <para>The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -432,7 +432,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public Dictionary<string, object> Profile { get; set; }
 
             /// <summary>
-            /// <para>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.</para>
+            /// <para>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -442,7 +442,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ProfileStatus { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.</para>
+            /// <para>The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-0000-0000-000000000001</para>
@@ -452,7 +452,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ProfileTaskId { get; set; }
 
             /// <summary>
-            /// <para>The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.</para>
+            /// <para>The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -482,7 +482,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? RowsExamined7Days { get; set; }
 
             /// <summary>
-            /// <para>The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.</para>
+            /// <para>The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
@@ -492,7 +492,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string SQLDigest { get; set; }
 
             /// <summary>
-            /// <para>The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.</para>
+            /// <para>The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT</para>
@@ -522,7 +522,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string SourceSnapshotId { get; set; }
 
             /// <summary>
-            /// <para>The native table name text. The original value from the data lake is retained. Completeness is not guaranteed, and the value is not split by commas.</para>
+            /// <para>The native table name text. This retains the original value from the data lake side, does not guarantee completeness, and is not split by commas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example_table</para>
@@ -532,7 +532,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TableList { get; set; }
 
             /// <summary>
-            /// <para>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.</para>
+            /// <para>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example_table&quot;]</para>
@@ -542,7 +542,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> TableNames { get; set; }
 
             /// <summary>
-            /// <para>The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.</para>
+            /// <para>The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example&quot;]</para>
@@ -552,7 +552,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> Tags { get; set; }
 
             /// <summary>
-            /// <para>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
+            /// <para>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
@@ -562,7 +562,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.</para>
+            /// <para>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT id FROM example_table WHERE id = ?</para>
@@ -572,7 +572,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateSQL { get; set; }
 
             /// <summary>
-            /// <para>The reserved full template text UTF-8 byte array field. The current implementation may not return this field.</para>
+            /// <para>The reserved full template text UTF-8 byte count field. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -582,7 +582,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? TemplateSQLFullBytes { get; set; }
 
             /// <summary>
-            /// <para>The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.</para>
+            /// <para>The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -592,7 +592,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateSQLSHA256 { get; set; }
 
             /// <summary>
-            /// <para>The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.</para>
+            /// <para>The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -612,7 +612,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? TemplateSQLTruncated { get; set; }
 
             /// <summary>
-            /// <para>The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.</para>
+            /// <para>The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{}]</para>
@@ -622,7 +622,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<Dictionary<string, object>> ThrottleRuleReferences { get; set; }
 
             /// <summary>
-            /// <para>The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.</para>
+            /// <para>The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -652,7 +652,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string UsageWindowStart { get; set; }
 
             /// <summary>
-            /// <para>The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.</para>
+            /// <para>The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}</para>
@@ -662,7 +662,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics WindowMetrics { get; set; }
             public class DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics : TeaModel {
                 /// <summary>
-                /// <para>The average execution duration in the specified window in microseconds. This value can be a decimal.</para>
+                /// <para>The average execute duration in the specified window in microseconds. This can be a decimal value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -672,7 +672,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public double? AverageLatencyMicroseconds { get; set; }
 
                 /// <summary>
-                /// <para>The number of failed executions in the specified window.</para>
+                /// <para>The number of failed executions within the specified window.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -692,7 +692,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public long? ExecutionCount { get; set; }
 
                 /// <summary>
-                /// <para>The maximum execution duration in the specified window in microseconds.</para>
+                /// <para>The maximum execute duration in the specified window in microseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -716,7 +716,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If this parameter is omitted, the service selects a granularity that meets the data point budget.</para>
+        /// <para>The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If omitted, the service selects a granularity that meets the data point budget.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1h</para>
@@ -726,7 +726,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string TimeBucketInterval { get; set; }
 
         /// <summary>
-        /// <para>The trend time buckets for the template. The standard mode uses existing calendar-day facts, and the window mode uses the specified time window. Missing coverage cannot be filled with zeros.</para>
+        /// <para>The time buckets for template trends. The standard mode uses existing daily facts, while the window mode uses the specified time window. Missing coverage cannot be filled with zeros.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;BucketStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ExecutionCount&quot;:1}]</para>
@@ -756,7 +756,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ExecutionCount { get; set; }
 
             /// <summary>
-            /// <para>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
+            /// <para>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
@@ -768,7 +768,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The fixed top 5 members selected by total execution count across the full window, independent of ranking metrics.</para>
+        /// <para>The top 5 members selected by total execution count across the full window, independent of ranking metrics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQLSHA256&quot;:&quot;example&quot;,&quot;TemplateSQLFullBytes&quot;:1,&quot;TemplateSQLStoredBytes&quot;:1,&quot;TemplateSQLTruncated&quot;:false,&quot;SQLType&quot;:&quot;SELECT&quot;,&quot;DatabaseName&quot;:&quot;example_db&quot;,&quot;TableNames&quot;:[&quot;example_table&quot;],&quot;ParameterVersion&quot;:&quot;example&quot;,&quot;ParameterHash&quot;:&quot;example&quot;,&quot;ExecutionCountTotal&quot;:1,&quot;ExecutionCount30Days&quot;:1,&quot;UsageWindowStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UsageWindowEnd&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ErrorCount30Days&quot;:1,&quot;ErrorRate30Days&quot;:&quot;example&quot;,&quot;AverageLatencyMicroseconds30Days&quot;:1,&quot;MaximumLatencyMicroseconds30Days&quot;:1,&quot;P95LatencyMicroseconds30Days&quot;:1,&quot;RowsExamined30Days&quot;:1,&quot;AffectedRows30Days&quot;:1,&quot;FirstSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;LastSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;AnomalyFlags&quot;:[&quot;example&quot;],&quot;SourceSnapshotId&quot;:&quot;example&quot;,&quot;SourceCompleteThrough&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UpdatedGeneration&quot;:1,&quot;ExecutionCount7Days&quot;:1,&quot;ErrorCount7Days&quot;:1,&quot;ErrorRate7Days&quot;:&quot;0.0100000000&quot;,&quot;LatencySampleCount7Days&quot;:1,&quot;AverageLatencyMicroseconds7Days&quot;:1,&quot;MaximumLatencyMicroseconds7Days&quot;:1,&quot;P95LatencyMicroseconds7Days&quot;:1,&quot;P99LatencyMicroseconds7Days&quot;:1,&quot;RowsExamined7Days&quot;:1,&quot;AffectedRows7Days&quot;:1,&quot;FactsAsOf&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageMode&quot;:&quot;coverage-mode-from-response&quot;,&quot;CurrentTop&quot;:true,&quot;ProfileStatus&quot;:&quot;READY&quot;,&quot;ProfileTaskId&quot;:&quot;00000000-0000-0000-0000-000000000001&quot;,&quot;Profile&quot;:{},&quot;ManualProfile&quot;:{},&quot;Tags&quot;:[&quot;example&quot;],&quot;ThrottleRuleReferences&quot;:[{}],&quot;AlertRuleReferences&quot;:[{}],&quot;ProfileVersion&quot;:1,&quot;SQLDigest&quot;:&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;CatalogAvailable&quot;:false,&quot;TemplateSQL&quot;:&quot;SELECT id FROM example_table WHERE id = ?&quot;,&quot;WindowMetrics&quot;:{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}}]</para>
@@ -818,7 +818,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> AnomalyFlags { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day average latency of executed SQL statements in microseconds. The current implementation may not return this field.</para>
+            /// <para>The reserved field for the 30-day average execute duration in microseconds. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -828,7 +828,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? AverageLatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The average latency of executed SQL statements in microseconds for the current 7-calendar-day window. This field can be null if no latency samples are available.</para>
+            /// <para>The average execute duration in microseconds for the current 7-day window. This field can be empty if no latency samples are available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -848,7 +848,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? CatalogAvailable { get; set; }
 
             /// <summary>
-            /// <para>The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</para>
+            /// <para>The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>coverage-mode-from-response</para>
@@ -858,7 +858,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CoverageMode { get; set; }
 
             /// <summary>
-            /// <para>The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.</para>
+            /// <para>The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -868,7 +868,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string CoverageStart { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.</para>
+            /// <para>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -878,7 +878,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? CurrentTop { get; set; }
 
             /// <summary>
-            /// <para>The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.</para>
+            /// <para>The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example_db</para>
@@ -918,7 +918,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ErrorRate30Days { get; set; }
 
             /// <summary>
-            /// <para>The decimal string ratio of the error count to the count of executed SQL statements, not a percentage. Multiply by 100 to display as a percentage.</para>
+            /// <para>The decimal character string ratio of the error count to the execute count, not a percentage. Multiply by 100 to display as a percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0100000000</para>
@@ -928,7 +928,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ErrorRate7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day count of executed SQL statements. The current standard catalog relies on the 7-day field and does not treat missing values as zero.</para>
+            /// <para>The reserved field for the 30-day execute count. The current standard catalog relies on the 7-day field and does not treat missing values as 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -938,7 +938,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ExecutionCount30Days { get; set; }
 
             /// <summary>
-            /// <para>The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</para>
+            /// <para>The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -948,7 +948,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ExecutionCount7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved cumulative count of executed SQL statements. The current standard catalog does not guarantee the return of cumulative values.</para>
+            /// <para>The reserved field for the cumulative execute count. The current standard catalog does not guarantee the return of cumulative values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -988,7 +988,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string LastSeenAt { get; set; }
 
             /// <summary>
-            /// <para>The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.</para>
+            /// <para>The number of samples used for latency statistics in the current 7-day window. This value does not necessarily equal the total execute count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1008,7 +1008,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public Dictionary<string, object> ManualProfile { get; set; }
 
             /// <summary>
-            /// <para>The reserved 30-day maximum latency of executed SQL statements in microseconds. The current implementation may not return this field.</para>
+            /// <para>The reserved field for the 30-day maximum execute duration in microseconds. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1018,7 +1018,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? MaximumLatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The maximum latency of executed SQL statements in microseconds for the current 7-calendar-day window.</para>
+            /// <para>The maximum execute duration in microseconds for the current 7-day window.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1038,7 +1038,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? P95LatencyMicroseconds30Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.</para>
+            /// <para>The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1048,7 +1048,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? P95LatencyMicroseconds7Days { get; set; }
 
             /// <summary>
-            /// <para>The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.</para>
+            /// <para>The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1078,7 +1078,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ParameterVersion { get; set; }
 
             /// <summary>
-            /// <para>The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.</para>
+            /// <para>The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -1088,7 +1088,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public Dictionary<string, object> Profile { get; set; }
 
             /// <summary>
-            /// <para>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.</para>
+            /// <para>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -1098,7 +1098,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ProfileStatus { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.</para>
+            /// <para>The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-0000-0000-000000000001</para>
@@ -1108,7 +1108,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ProfileTaskId { get; set; }
 
             /// <summary>
-            /// <para>The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.</para>
+            /// <para>The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1138,7 +1138,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? RowsExamined7Days { get; set; }
 
             /// <summary>
-            /// <para>The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.</para>
+            /// <para>The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
@@ -1148,7 +1148,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string SQLDigest { get; set; }
 
             /// <summary>
-            /// <para>The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.</para>
+            /// <para>The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT</para>
@@ -1178,7 +1178,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string SourceSnapshotId { get; set; }
 
             /// <summary>
-            /// <para>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.</para>
+            /// <para>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example_table&quot;]</para>
@@ -1188,7 +1188,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> TableNames { get; set; }
 
             /// <summary>
-            /// <para>The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.</para>
+            /// <para>The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example&quot;]</para>
@@ -1198,7 +1198,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> Tags { get; set; }
 
             /// <summary>
-            /// <para>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
+            /// <para>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
@@ -1208,7 +1208,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateId { get; set; }
 
             /// <summary>
-            /// <para>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.</para>
+            /// <para>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT id FROM example_table WHERE id = ?</para>
@@ -1218,7 +1218,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateSQL { get; set; }
 
             /// <summary>
-            /// <para>The reserved full template text UTF-8 byte array field. The current implementation may not return this field.</para>
+            /// <para>The reserved full template text UTF-8 byte count field. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1228,7 +1228,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? TemplateSQLFullBytes { get; set; }
 
             /// <summary>
-            /// <para>The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.</para>
+            /// <para>The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -1238,7 +1238,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TemplateSQLSHA256 { get; set; }
 
             /// <summary>
-            /// <para>The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.</para>
+            /// <para>The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1258,7 +1258,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? TemplateSQLTruncated { get; set; }
 
             /// <summary>
-            /// <para>The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.</para>
+            /// <para>The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{}]</para>
@@ -1268,7 +1268,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<Dictionary<string, object>> ThrottleRuleReferences { get; set; }
 
             /// <summary>
-            /// <para>The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.</para>
+            /// <para>The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1298,7 +1298,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string UsageWindowStart { get; set; }
 
             /// <summary>
-            /// <para>The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.</para>
+            /// <para>The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}</para>
@@ -1308,7 +1308,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics WindowMetrics { get; set; }
             public class DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics : TeaModel {
                 /// <summary>
-                /// <para>The average latency of executed SQL statements in microseconds for the specified window. The value can be a decimal.</para>
+                /// <para>The average execute duration in microseconds for the specified window. This value can be a decimal.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -1318,7 +1318,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public double? AverageLatencyMicroseconds { get; set; }
 
                 /// <summary>
-                /// <para>The number of failed executions in the specified window.</para>
+                /// <para>The number of failed executions within the specified window.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -1338,7 +1338,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
                 public long? ExecutionCount { get; set; }
 
                 /// <summary>
-                /// <para>The maximum latency of executed SQL statements in microseconds for the specified window.</para>
+                /// <para>The maximum execute duration in microseconds for the specified window.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>

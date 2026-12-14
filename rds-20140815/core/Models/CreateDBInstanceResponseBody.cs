@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance. If you set the <b>Amount</b> parameter to a value greater than <b>1</b>, the IDs of the corresponding number of instances are returned and separated by commas.</para>
+        /// <para>The instance ID. If the <b>Amount</b> parameter is set to a value greater than <b>1</b>, the corresponding number of instance IDs are returned and separated by commas.</para>
         /// <para>For example, if the <b>Amount</b> parameter is set to <b>3</b>, three instance IDs are returned. Example:
-        /// <c>rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3</c></para>
+        /// <c>rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3</c></para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-uf6wjk5****</para>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Indicates that the current request requires a precheck before the instance is created.</para>
+        /// <para>Indicates whether the current request requires a precheck before creating the instance.</para>
         /// <list type="bullet">
         /// <item><description>The value is fixed to <b>true</b>.</description></item>
-        /// <item><description>If no precheck is performed, this parameter is not returned.</description></item>
+        /// <item><description>This parameter is not returned if no precheck is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,12 +48,12 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>Indicates whether the precheck for creating the instance passed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Passed.</description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: The precheck passed.</description></item>
+        /// <item><description><b>false</b>: The precheck failed.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If no precheck is performed, this parameter is not returned.</description></item>
+        /// <item><description>This parameter is not returned if no precheck is performed.</description></item>
         /// <item><description>If the precheck fails, the corresponding error is returned.</description></item>
         /// </list>
         /// </remarks>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The prompt message for the batch creation task.</para>
         /// <remarks>
-        /// <para>This parameter is returned only when the <b>Amount</b> parameter is greater than 1.</para>
+        /// <para>This parameter is returned only when the <b>Amount</b> parameter is set to a value greater than 1.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the order.</para>
+        /// <para>The order ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1007893702****</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string Port { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1E43AAE0-BEE8-43DA-860D-EAF2AA0724DC</para>
@@ -109,13 +109,13 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether tags were successfully bound to the instance. Valid values:</para>
+        /// <para>Indicates whether tags are successfully bound to the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Successful.</description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: The tags are successfully bound.</description></item>
+        /// <item><description><b>false</b>: The tags fail to be bound.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If no tags are bound to the instance, this parameter is not returned.</para>
+        /// <para>This parameter is not returned if no tags are bound to the instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -126,10 +126,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? TagResult { get; set; }
 
         /// <summary>
-        /// <para>The ID of the batch creation task.</para>
+        /// <para>The task ID of the batch creation task.</para>
         /// <list type="bullet">
-        /// <item><description>This parameter is returned only when the <b>Amount</b> parameter is greater than 1.</description></item>
-        /// <item><description>You cannot currently view the task by using the <b>TaskId</b> value.</description></item>
+        /// <item><description>This parameter is returned only when the <b>Amount</b> parameter is set to a value greater than 1.</description></item>
+        /// <item><description>Currently, you cannot view the task by using the <b>TaskId</b> value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

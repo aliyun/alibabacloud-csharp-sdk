@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeAuditLogSchemaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The summary of the service field policy and the current lake capability version. Re-obtain this when changes occur.</para>
+        /// <para>The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</para>
+            /// <para>Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Filterable { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</para>
+            /// <para>Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.</para>
+            /// <para>Indicates whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Nullable { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether detail selection and export are allowed.</para>
+            /// <para>Indicates whether detail selection and export are allowed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Sensitive { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column can be used as an OrderBy field.</para>
+            /// <para>Indicates whether the column can be used as an OrderBy field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> SupportedAggregateFunctions { get; set; }
 
             /// <summary>
-            /// <para>The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.</para>
+            /// <para>The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;EQ&quot;]</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string TextMatchMode { get; set; }
 
             /// <summary>
-            /// <para>The logical type of the field. Process numeric, Boolean, time, and null values according to the type.</para>
+            /// <para>The logical type of the field. Process numeric, Boolean, time, and null values based on the type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The logical table name for SQL asset details.</para>
+        /// <para>The logical table name of SQL asset details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LogicalTable { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of aggregate measures.</para>
+        /// <para>The maximum number of aggregate metrics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MaxFilterNodes { get; set; }
 
         /// <summary>
-        /// <para>The upper limit on the total number of filter values in the entire request list.</para>
+        /// <para>The maximum total number of list filter values in the entire request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<string> SupportedAggregateFunctions { get; set; }
 
         /// <summary>
-        /// <para>The aggregate functions that allow an attached filter.</para>
+        /// <para>The aggregate functions that allow attached filters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;example&quot;]</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<string> SupportedTimeBuckets { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether dry-run queries are supported.</para>
+        /// <para>Indicates whether dry-run queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? SupportsDryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</para>
+        /// <para>Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
