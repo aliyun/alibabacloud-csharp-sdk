@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The client secret. This parameter is required when \<c>grant_type\\</c> is \<c>client_credentials\\</c> and the \<c>client_secret_post\\</c> method is used.</para>
+        /// <para>The client secret. This value is required when grant_type is client_credentials and the client_secret_post method is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CSEHDcHcrUKHw1CuxkJEHPveWRXBGqVqRsxxxx</para>
@@ -30,30 +30,30 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientSecret { get; set; }
 
         /// <summary>
-        /// <para>The authorization code. This parameter is required when \<c>grant_type\\</c> is \<c>authorization_code\\</c>.</para>
+        /// <para>The authorization code. This parameter is required when grant_type is authorization_code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>CO541xY59EsKniV2wvWDXZ4jiKxxxxx</para>
         /// </summary>
         [NameInMap("code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The code verifier. This is used in the authorization code grant type when PKCE is enabled.</para>
+        /// <para>The code verifier used when the PKCE mechanism is enabled in the authorization code grant mode.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</para>
         /// </summary>
         [NameInMap("code_verifier")]
         [Validation(Required=false)]
         public string CodeVerifier { get; set; }
 
         /// <summary>
-        /// <para>The device code. This parameter is required when \<c>grant_type\\</c> is \<c>urn:ietf:params:oauth:grant-type:device_code\\</c> (device flow).</para>
+        /// <para>The device code. This parameter is required when grant_type is urn:ietf:params:oauth:grant-type:device_code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>DCxxxxxx</para>
         /// </summary>
         [NameInMap("device_code")]
         [Validation(Required=false)]
@@ -70,18 +70,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ExclusiveTag { get; set; }
 
         /// <summary>
-        /// <para>The authorization grant type. The following types are supported:</para>
+        /// <para>The grant type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>\<c>client_credentials\\</c>: Client credentials grant. Requires \<c>client_id\\</c> and \<c>client_secret\\</c>.</para>
-        /// </description></item>
-        /// <item><description><para>\<c>refresh_token\\</c>: Refresh token grant.</para>
-        /// </description></item>
-        /// <item><description><para>\<c>authorization_code\\</c>: Authorization code grant.</para>
-        /// </description></item>
-        /// <item><description><para>\<c>urn:ietf:params:oauth:grant-type:device_code\\</c>: Device flow.</para>
-        /// </description></item>
-        /// <item><description><para>\<c>password\\</c>: Password grant.</para>
-        /// </description></item>
+        /// <item><description>client_credentials: Client credentials grant. Requires client_id and client_secret.</description></item>
+        /// <item><description>refresh_token: Refresh token.</description></item>
+        /// <item><description>authorization_code: Authorization code grant.</description></item>
+        /// <item><description>urn:ietf:params:oauth:grant-type:device_code: Device flow.</description></item>
+        /// <item><description>password: Password grant.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -93,27 +88,27 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string GrantType { get; set; }
 
         /// <summary>
-        /// <para>The username. This parameter is required for password mode.</para>
+        /// <para>The username. This parameter is required in the password grant mode.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxx</para>
+        /// <para>ExamplePassword123!</para>
         /// </summary>
         [NameInMap("password")]
         [Validation(Required=false)]
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The redirection URI. This parameter is required for the authorization code grant type. It must match the redirection URI in the request to get the authorization code.</para>
+        /// <para>The redirect URI. This parameter is required when grant_type is authorization_code. It must be the same as the redirect URI used in the authorization code request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para><a href="https://example.com/xxxxx">https://example.com/xxxxx</a></para>
         /// </summary>
         [NameInMap("redirect_uri")]
         [Validation(Required=false)]
         public string RedirectUri { get; set; }
 
         /// <summary>
-        /// <para>The refresh token. This parameter is required when \<c>grant_type\\</c> is \<c>refresh_token\\</c> (refresh token grant).</para>
+        /// <para>The refresh token. This parameter is required when grant_type is refresh_token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ATxxx</para>
@@ -123,28 +118,23 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string RefreshToken { get; set; }
 
         /// <summary>
-        /// <para>The scope. This parameter is optional. Multiple values are supported. Separate multiple values with spaces.
-        /// Valid values:</para>
+        /// <para>The scope. This parameter is optional. Multiple values are supported and must be separated by spaces. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>openid</para>
-        /// </description></item>
-        /// <item><description><para>email</para>
-        /// </description></item>
-        /// <item><description><para>phone</para>
-        /// </description></item>
-        /// <item><description><para>profile</para>
-        /// </description></item>
+        /// <item><description>openid </description></item>
+        /// <item><description>email</description></item>
+        /// <item><description>phone</description></item>
+        /// <item><description>profile</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>openid</para>
         /// </summary>
         [NameInMap("scope")]
         [Validation(Required=false)]
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The username. This parameter is required for the password grant type.</para>
+        /// <para>The username. This parameter is required in the password grant mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>uesrname_001</para>

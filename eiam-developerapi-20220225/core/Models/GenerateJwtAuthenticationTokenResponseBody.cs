@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GenerateJwtAuthenticationTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>Authentication token ID.</para>
+        /// <para>The authentication token ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string AuthenticationTokenId { get; set; }
 
         /// <summary>
-        /// <para>Authentication token type.</para>
+        /// <para>The authentication token type.</para>
         /// <remarks>
-        /// <para>The value is fixed as <c>jwt</c>, indicating a JWT authentication token.</para>
+        /// <para>The value is fixed as <c>jwt</c>, which indicates a JWT authentication token.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string AuthenticationTokenType { get; set; }
 
         /// <summary>
-        /// <para>Authentication token consumer ID.</para>
+        /// <para>The consumer ID of the authentication token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_jwt_subject</para>
@@ -43,12 +43,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerId { get; set; }
 
         /// <summary>
-        /// <para>Authentication token consumer type. Valid values:</para>
+        /// <para>The consumer type of the authentication token. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>application: Application</para>
-        /// </description></item>
-        /// <item><description><para>custom: Custom type</para>
-        /// </description></item>
+        /// <item><description>application: application</description></item>
+        /// <item><description>custom: custom type</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerType { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the authentication token, UNIX timestamp, in milliseconds.</para>
+        /// <para>The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>
@@ -69,7 +67,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>Authentication token creator ID.</para>
+        /// <para>The creator ID of the authentication token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app_ngtkgrrxxxxktg5eao6z4xxxxx</para>
@@ -79,9 +77,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CreatorId { get; set; }
 
         /// <summary>
-        /// <para>Authentication token creator type. Valid values:</para>
+        /// <para>The creator type of the authentication token. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>application: Application</description></item>
+        /// <item><description>application: application</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +90,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CreatorType { get; set; }
 
         /// <summary>
-        /// <para>Credential provider ID.</para>
+        /// <para>The credential provider ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>atp_01kr2cmj5gxxx4fvmls2e93dxxxxx</para>
@@ -102,7 +100,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderId { get; set; }
 
         /// <summary>
-        /// <para>Authentication token expiration time, UNIX timestamp, in milliseconds.</para>
+        /// <para>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1772693568000</para>
@@ -112,7 +110,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? ExpirationTime { get; set; }
 
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idaas_ue2jvisn35ea5lmthk267xxxxx</para>
@@ -122,7 +120,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>JWT authentication token content.</para>
+        /// <para>The content of the JWT authentication token.</para>
         /// </summary>
         [NameInMap("jwtContent")]
         [Validation(Required=false)]
@@ -139,7 +137,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string DerivedShortToken { get; set; }
 
             /// <summary>
-            /// <para>JWT content.</para>
+            /// <para>The JWT content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -151,7 +149,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>Whether the authentication token is revoked.</para>
+        /// <para>Indicates whether the authentication token is revoked.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -161,7 +159,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? Revoked { get; set; }
 
         /// <summary>
-        /// <para>The update time of the authentication token, UNIX timestamp, in milliseconds.</para>
+        /// <para>The update time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>

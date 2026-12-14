@@ -21,7 +21,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderIdentifier { get; set; }
 
         /// <summary>
-        /// <para>Custom key-value pairs appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.</para>
+        /// <para>The custom key-value pairs that are appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;access_type&quot;:&quot;offline&quot;,&quot;prompt&quot;:&quot;consent&quot;}</para>
         /// </summary>
         [NameInMap("customParameters")]
         [Validation(Required=false)]
@@ -38,9 +41,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? ForceAuthentication { get; set; }
 
         /// <summary>
-        /// <para>The scope corresponding to the OAuth protocol.</para>
+        /// <para>The scope of the OAuth protocol.</para>
         /// <remarks>
-        /// <para>If not specified, the scope of the issued OAuth Access Token defaults to the scope configuration of the corresponding credential provider.</para>
+        /// <para>If you do not specify this parameter, the scope of the issued OAuth access token is the scope configured for the corresponding credential provider.</para>
         /// </remarks>
         /// <remarks>
         /// <para>Notice: Multiple scope values are separated by spaces.</para>

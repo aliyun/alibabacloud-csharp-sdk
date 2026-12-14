@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <summary>
         /// <para>The type of the authentication token.</para>
         /// <remarks>
-        /// <para>The value is always <c>jwt</c>, indicating a JWT-based authentication token.</para>
+        /// <para>The value is fixed as <c>jwt</c>, which indicates a JWT authentication token.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -43,12 +43,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerId { get; set; }
 
         /// <summary>
-        /// <para>The type of entity that consumes the authentication token. Valid values:</para>
+        /// <para>The type of the authentication token consumer. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>application</c>: The token is consumed by an application.</para>
-        /// </description></item>
-        /// <item><description><para><c>custom</c>: Indicates a user-defined consumer.</para>
-        /// </description></item>
+        /// <item><description>application: application</description></item>
+        /// <item><description>custom: custom type</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerType { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the authentication token, provided as a Unix timestamp in milliseconds.</para>
+        /// <para>The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>
@@ -69,7 +67,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the authentication token\&quot;s creator.</para>
+        /// <para>The ID of the authentication token creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app_ngtkgrrxxxxktg5eao6z4xxxxx</para>
@@ -79,9 +77,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CreatorId { get; set; }
 
         /// <summary>
-        /// <para>The type of the entity that created the authentication token. Valid value:</para>
+        /// <para>The type of the authentication token creator. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>application</c>: The token was created by an application.</description></item>
+        /// <item><description>application: application</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -102,7 +100,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the authentication token, provided as a Unix timestamp in milliseconds.</para>
+        /// <para>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1772693568000</para>
@@ -112,7 +110,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? ExpirationTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idaas_ue2jvisn35ea5lmthk267xxxxx</para>
@@ -122,14 +120,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The content of the JWT-based authentication token.</para>
+        /// <para>The content of the JWT authentication token.</para>
         /// </summary>
         [NameInMap("jwtContent")]
         [Validation(Required=false)]
         public ObtainJwtAuthenticationTokenResponseBodyJwtContent JwtContent { get; set; }
         public class ObtainJwtAuthenticationTokenResponseBodyJwtContent : TeaModel {
             /// <summary>
-            /// <para>A short token derived from the JWT.</para>
+            /// <para>The derived short token of the JWT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sk-Nx2vzxxxxxxxxxxxxxxxxx</para>
@@ -151,7 +149,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the authentication token has been revoked.</para>
+        /// <para>Indicates whether the authentication token is revoked.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -161,7 +159,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? Revoked { get; set; }
 
         /// <summary>
-        /// <para>The time the authentication token was last updated, provided as a Unix timestamp in milliseconds.</para>
+        /// <para>The update time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>

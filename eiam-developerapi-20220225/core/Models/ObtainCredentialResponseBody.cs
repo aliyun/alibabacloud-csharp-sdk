@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class ObtainCredentialResponseBody : TeaModel {
         /// <summary>
-        /// <para>The creation time, in UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public ObtainCredentialResponseBodyCredentialContent CredentialContent { get; set; }
         public class ObtainCredentialResponseBodyCredentialContent : TeaModel {
             /// <summary>
-            /// <para>The credential content of the API Key credential type.</para>
+            /// <para>The credential content of the API key credential type.</para>
             /// </summary>
             [NameInMap("apiKeyContent")]
             [Validation(Required=false)]
             public ObtainCredentialResponseBodyCredentialContentApiKeyContent ApiKeyContent { get; set; }
             public class ObtainCredentialResponseBodyCredentialContentApiKeyContent : TeaModel {
                 /// <summary>
-                /// <para>The value of the API Key.</para>
+                /// <para>The value of the API key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sk-nsklncmwizncxxxx</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <para>The creation type of the credential. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>system_init: Created by the system.</description></item>
-        /// <item><description>user_custom: Created by the user.</description></item>
+        /// <item><description>user_custom: Created by a user.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialName { get; set; }
 
         /// <summary>
-        /// <para>The Scenarios label of the credential. Valid values:</para>
+        /// <para>The scenarios label of the credential. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>llm: Large language model.</description></item>
         /// <item><description>saas: Third-party SaaS service.</description></item>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialSharingScope { get; set; }
 
         /// <summary>
-        /// <para>The subject ID that the credential belongs to.</para>
+        /// <para>The ID of the subject to which the credential belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apt_werthgfdsasffxxxxx</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialSubjectId { get; set; }
 
         /// <summary>
-        /// <para>The subject type that the credential belongs to. Valid values:</para>
+        /// <para>The subject type to which the credential belongs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>authentication_token_provider: Authentication token provider.</description></item>
         /// </list>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <summary>
         /// <para>The credential type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>api_key: API Key authentication credential.</description></item>
+        /// <item><description>api_key: API key authentication credential.</description></item>
         /// <item><description>oauth_client: OAuth client authentication credential.</description></item>
         /// </list>
         /// 
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The update time, in UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830227000</para>

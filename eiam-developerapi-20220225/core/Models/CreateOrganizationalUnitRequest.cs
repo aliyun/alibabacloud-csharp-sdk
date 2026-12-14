@@ -10,18 +10,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class CreateOrganizationalUnitRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the organizational unit.</para>
+        /// <para>The description of the organizational unit. The maximum length is 128 characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试组织</para>
+        /// <para>Test organizational unit</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The external ID of the organizational unit. The external ID can be used to map external data to the data of the organizational unit in Employee Identity and Access Management (EIAM) of Identity as a Service (IDaaS). By default, the external ID is the organizational unit ID.</para>
-        /// <para>For organizational units with the same source type and source ID, each organizational unit has a unique external ID.</para>
+        /// <para>The external ID of the organizational unit. This ID is used to map external data to IDaaS organizational units. Default value: the ID of the IDaaS organizational unit. The maximum length is 64 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ou_wovwffm62xifdziem7an7xxxxx</para>
@@ -31,7 +30,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitExternalId { get; set; }
 
         /// <summary>
-        /// <para>The name of the organizational unit.</para>
+        /// <para>The name of the organizational unit. The maximum length is 64 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GetGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the group was created. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1652085686179</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The source ID of the group.</para>
+        /// <para>The group source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idaas_ue2jvisn35ea5lmthk267xxxxx</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string GroupSourceId { get; set; }
 
         /// <summary>
-        /// <para>The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.</para>
+        /// <para>The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).</para>
         /// 
         /// <b>Example:</b>
         /// <para>build_in</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The time when the group was last updated. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1652085686179</para>

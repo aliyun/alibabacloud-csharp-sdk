@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GetOrganizationalUnitResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1652083425923</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the organizational unit.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>R&amp;D department</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The external ID of the organizational unit.</para>
+        /// <para>The external ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id_wovwffm62xifdziem7an7xxxxx</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitExternalId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the organizational unit.</para>
+        /// <para>The organizational unit ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ou_wovwffm62xifdziem7an7xxxxx</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitId { get; set; }
 
         /// <summary>
-        /// <para>The name of the organizational unit.</para>
+        /// <para>The organizational unit name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name001</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitName { get; set; }
 
         /// <summary>
-        /// <para>The source ID of the organizational unit.</para>
+        /// <para>The source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id_wovwffm62xifdziem7an7xxxxx</para>
@@ -80,16 +80,12 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitSourceId { get; set; }
 
         /// <summary>
-        /// <para>The source type of the organizational unit. Valid values:</para>
+        /// <para>The source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>build_in: The organizational unit was created in Identity as a Service (IDaaS).</para>
-        /// </description></item>
-        /// <item><description><para>ding_talk: The organizational unit was imported from DingTalk.</para>
-        /// </description></item>
-        /// <item><description><para>ad: The organizational unit was imported from Microsoft Active Directory (AD).</para>
-        /// </description></item>
-        /// <item><description><para>ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.</para>
-        /// </description></item>
+        /// <item><description>build_in: Self-managed.</description></item>
+        /// <item><description>ding_talk: Imported from DingTalk.</description></item>
+        /// <item><description>ad: Imported from AD.</description></item>
+        /// <item><description>ldap: Imported from LDAP.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,7 +96,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string OrganizationalUnitSourceType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the parent organizational unit.</para>
+        /// <para>The parent organizational unit ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ou_wovwffm62xifdziem7an7xxxxx</para>
@@ -110,7 +106,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ParentId { get; set; }
 
         /// <summary>
-        /// <para>The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The last update time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1652083425923</para>

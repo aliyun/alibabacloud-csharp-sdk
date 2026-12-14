@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class ListAuthenticationTokensRequest : TeaModel {
         /// <summary>
-        /// <para>ID of the authentication token consumer.</para>
+        /// <para>The ID of the authentication token consumer.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerId { get; set; }
 
         /// <summary>
-        /// <para>Credential provider identifier.</para>
+        /// <para>The identifier of the credential provider.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderIdentifier { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the authentication token is expired.</para>
+        /// <para>Specifies whether the authentication token is expired.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? Expired { get; set; }
 
         /// <summary>
-        /// <para>Maximum number of records to return in this paged query.</para>
+        /// <para>The maximum number of records to return for the current paging in the paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Token that marks the start of the next page in a paged query.</para>
+        /// <para>The paging token for the paged query. This token specifies the starting position index for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxxxexample</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the authentication token is revoked.</para>
+        /// <para>Specifies whether the authentication token is revoked.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

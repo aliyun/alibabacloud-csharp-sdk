@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
-        /// <para>The temporary access credentials for assuming the cloud account role.</para>
+        /// <para>The temporary access credential that can be used to assume the cloud role.</para>
         /// </summary>
         [NameInMap("cloudAccountRoleAccessCredential")]
         [Validation(Required=false)]
         public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential CloudAccountRoleAccessCredential { get; set; }
         public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the temporary access credentials for the cloud account role, in UNIX timestamp format (seconds).</para>
+            /// <para>The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1767196800</para>
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public long? AccessCredentialExpiresAt { get; set; }
 
             /// <summary>
-            /// <para>The temporary identity credentials (STS Token) for assuming an Alibaba Cloud RAM role.</para>
+            /// <para>The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.</para>
             /// <remarks>
-            /// <para>This field is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).</para>
+            /// <para>This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).</para>
             /// </remarks>
             /// </summary>
             [NameInMap("alibabaCloudStsToken")]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAlibabaCloudStsToken AlibabaCloudStsToken { get; set; }
             public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAlibabaCloudStsToken : TeaModel {
                 /// <summary>
-                /// <para>The access key ID.</para>
+                /// <para>The AccessKey ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>STS.NUgYrLnoC37mZZCNnAbez****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string AccessKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The access key secret.</para>
+                /// <para>The AccessKey secret.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CVwjCkNzTMupZ8NbTCxCBRq3K16jtcWFTJAyBEv2****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string AccessKeySecret { get; set; }
 
                 /// <summary>
-                /// <para>The token expiration time (UTC).</para>
+                /// <para>The expiration time of the token in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             }
 
             /// <summary>
-            /// <para>The STS Token representing an AWS role.</para>
+            /// <para>The STS token for the AWS role.</para>
             /// </summary>
             [NameInMap("awsStsToken")]
             [Validation(Required=false)]
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string AccessKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The STS Token expiration time (UTC).</para>
+                /// <para>The expiration time of the STS token in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string SecretAccessKey { get; set; }
 
                 /// <summary>
-                /// <para>The session security token of the temporary credentials.</para>
+                /// <para>The session token of the temporary credential.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FwoDYXdzEJzfSjIr5bSEsj4g7BihPWGWHz****</para>
@@ -138,14 +138,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             }
 
             /// <summary>
-            /// <para>The STS Token representing a Tencent Cloud role.</para>
+            /// <para>The STS token for the Tencent Cloud role.</para>
             /// </summary>
             [NameInMap("tencentCloudStsToken")]
             [Validation(Required=false)]
             public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken TencentCloudStsToken { get; set; }
             public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken : TeaModel {
                 /// <summary>
-                /// <para>The STS Token expiration time (UTC).</para>
+                /// <para>The expiration time of the STS token in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string TmpSecretKey { get; set; }
 
                 /// <summary>
-                /// <para>The session security token of the temporary credentials.</para>
+                /// <para>The session token of the temporary credential.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aHv1Z6aO7sxRbV4G2vjAij50jdew5Kaa****</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>The business identifier of the cloud account role.</para>
+        /// <para>The business identifier of the cloud role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::xxx:role/role-test</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountRoleExternalId { get; set; }
 
         /// <summary>
-        /// <para>The cloud account role ID.</para>
+        /// <para>The cloud role ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>carole_01kmek49aqxxxx</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountRoleId { get; set; }
 
         /// <summary>
-        /// <para>The cloud account role name.</para>
+        /// <para>The cloud role name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>role-test</para>

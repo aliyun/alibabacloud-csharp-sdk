@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             /// <para>The description of the organization.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>测试组织</para>
+            /// <para>Test organization</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The external ID of the organization. This ID is used to map external data to the organization\&quot;s data in IDaaS. The default value is the IDaaS organization ID.</para>
+            /// <para>The external ID of the organization. This ID is used to map external data to the organization&quot;s data in IDaaS. The default value is the IDaaS organization ID.</para>
             /// <para>Note: The external ID must be unique for the same source type and source ID.</para>
             /// 
             /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 
             /// <summary>
             /// <para>The source ID of the organization.</para>
-            /// <para>For the \<c>build_in\\</c> type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \<c>corpId\\</c> of the DingTalk enterprise.</para>
+            /// <para>For the `build_in` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the `corpId` of the DingTalk enterprise.</para>
             /// 
             /// <b>Example:</b>
             /// <para>idaas_ue2jvisn35ea5lmthk267xxxxx</para>
@@ -91,13 +91,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             /// <summary>
             /// <para>The source type of the organization. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>\<c>build_in\\</c>: The organization is created in IDaaS.</para>
+            /// <item><description><para>`build_in`: The organization is created in IDaaS.</para>
             /// </description></item>
-            /// <item><description><para>\<c>ding_talk\\</c>: The organization is imported from DingTalk.</para>
+            /// <item><description><para>`ding_talk`: The organization is imported from DingTalk.</para>
             /// </description></item>
-            /// <item><description><para>\<c>ad\\</c>: The organization is imported from Active Directory (AD).</para>
+            /// <item><description><para>`ad`: The organization is imported from Active Directory (AD).</para>
             /// </description></item>
-            /// <item><description><para>\<c>ldap\\</c>: The organization is imported from LDAP.</para>
+            /// <item><description><para>`ldap`: The organization is imported from LDAP.</para>
             /// </description></item>
             /// </list>
             /// 

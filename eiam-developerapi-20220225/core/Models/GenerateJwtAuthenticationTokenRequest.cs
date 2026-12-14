@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GenerateJwtAuthenticationTokenRequest : TeaModel {
         /// <summary>
-        /// <para>The \<c>aud\\</c> field of the JWT.</para>
+        /// <para>The aud field of the JWT.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("audiences")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public List<string> Audiences { get; set; }
 
         /// <summary>
-        /// <para>Credential provider identity.</para>
+        /// <para>The credential provider identifier.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,11 +29,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderIdentifier { get; set; }
 
         /// <summary>
-        /// <para>Custom claims.</para>
+        /// <para>The custom claims.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: The claims are in key-value pairs, where the keys must be of the string type.</para>
         /// </remarks>
-        /// <para>Key-value pairs. Keys must be strings.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;department&quot;:&quot;engineering&quot;}</para>
         /// </summary>
         [NameInMap("customClaims")]
         [Validation(Required=false)]
@@ -50,7 +52,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public int? Expiration { get; set; }
 
         /// <summary>
-        /// <para>Whether the generated JWT needs to include a &quot;derived short token&quot;.</para>
+        /// <para>Specifies whether to include a derived short token when generating the JWT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -60,7 +62,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? IncludeDerivedShortToken { get; set; }
 
         /// <summary>
-        /// <para>The \<c>iss\\</c> field of the JWT.</para>
+        /// <para>The iss field of the JWT.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://test.issuer.com">https://test.issuer.com</a></para>
@@ -70,7 +72,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Issuer { get; set; }
 
         /// <summary>
-        /// <para>The \<c>sub\\</c> field of the JWT.</para>
+        /// <para>The sub field of the JWT.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

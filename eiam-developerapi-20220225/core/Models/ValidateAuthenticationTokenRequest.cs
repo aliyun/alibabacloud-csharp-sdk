@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class ValidateAuthenticationTokenRequest : TeaModel {
         /// <summary>
-        /// <para>The original authentication token.</para>
+        /// <para>The raw authentication token.</para>
         /// <remarks>
-        /// <para>Pass either the original authentication token or a derived short token.</para>
+        /// <para>You can pass either the raw authentication token or a derived short token.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,16 +24,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Token { get; set; }
 
         /// <summary>
-        /// <para>A hint about the type of the authentication token.</para>
+        /// <para>The authentication token type hint.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Currently, no value is required.</notice></para>
         /// </remarks>
-        /// <para>No value is currently required for this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>access_token</para>
         /// </summary>
         [NameInMap("token_type_hint")]
         [Validation(Required=false)]

@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Eiam-developerapi";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</para>
+        /// <para>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94,7 +97,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</para>
+        /// <para>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -149,7 +152,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</para>
+        /// <para>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -168,7 +171,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</para>
+        /// <para>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -187,7 +190,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</para>
+        /// <para>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -242,7 +245,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</para>
+        /// <para>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -297,7 +300,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</para>
+        /// <para>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -316,7 +319,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</para>
+        /// <para>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -491,7 +494,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an organizational unit.</para>
+        /// <para>Creates an organizational unit under a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -558,7 +561,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an organizational unit.</para>
+        /// <para>Creates an organizational unit under a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -625,7 +628,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an organizational unit.</para>
+        /// <para>Creates an organizational unit under a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -644,7 +647,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an organizational unit.</para>
+        /// <para>Creates an organizational unit under a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -663,7 +666,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new EIAM account in a specified organization.</para>
+        /// <para>Creates an EIAM account in a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -766,7 +769,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new EIAM account in a specified organization.</para>
+        /// <para>Creates an EIAM account in a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -869,7 +872,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new EIAM account in a specified organization.</para>
+        /// <para>Creates an EIAM account in a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -888,7 +891,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new EIAM account in a specified organization.</para>
+        /// <para>Creates an EIAM account in a specified organization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -912,8 +915,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:manage</c>.</para>
         /// </remarks>
@@ -1004,8 +1007,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:manage</c>.</para>
         /// </remarks>
@@ -1096,8 +1099,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:manage</c>.</para>
         /// </remarks>
@@ -1124,8 +1127,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:manage</c>.</para>
         /// </remarks>
@@ -1147,7 +1150,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a group.</para>
+        /// <para>Deletes a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1196,7 +1199,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a group.</para>
+        /// <para>Deletes a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1245,7 +1248,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a group.</para>
+        /// <para>Deletes a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1264,7 +1267,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a group.</para>
+        /// <para>Deletes a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1283,7 +1286,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an organizational unit.</para>
+        /// <para>Deletes a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1332,7 +1335,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an organizational unit.</para>
+        /// <para>Deletes a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1381,7 +1384,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an organizational unit.</para>
+        /// <para>Deletes a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1400,7 +1403,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an organizational unit.</para>
+        /// <para>Deletes a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1419,7 +1422,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Deletes an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1468,7 +1471,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Deletes an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1517,7 +1520,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Deletes an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1536,7 +1539,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Deletes an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1691,7 +1694,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Enables a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1740,7 +1743,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Enables a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1789,7 +1792,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Enables a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1808,7 +1811,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Enables a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1832,8 +1835,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -1908,8 +1911,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -1984,8 +1987,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2012,8 +2015,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2035,7 +2038,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a device code.</para>
+        /// <para>Generates a device flow code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2081,7 +2084,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a device code.</para>
+        /// <para>Generates a device flow code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2127,7 +2130,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a device code.</para>
+        /// <para>Generates a device flow code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2146,7 +2149,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a device code.</para>
+        /// <para>Generates a device flow code.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2165,13 +2168,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a JSON Web Token (JWT) authentication token.</para>
+        /// <para>Generates a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-        /// Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2253,13 +2256,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a JSON Web Token (JWT) authentication token.</para>
+        /// <para>Generates a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-        /// Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2341,13 +2344,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a JSON Web Token (JWT) authentication token.</para>
+        /// <para>Generates a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-        /// Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2369,13 +2372,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a JSON Web Token (JWT) authentication token.</para>
+        /// <para>Generates a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-        /// Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -2397,15 +2400,15 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access token for an application in a specified IDaaS instance based on credential information.</para>
+        /// <para>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</para>
-        /// <h3>1. Authorization Code</h3>
-        /// <para>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-        /// Example call:</para>
+        /// <para>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</para>
+        /// <h3>1. Authorization code grant (Authorization Code)</h3>
+        /// <para>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+        /// Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2414,11 +2417,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>Parameters:
+        /// <para>Parameter description:
         /// ● code: The authorization code obtained from the authorization endpoint.
-        /// ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</para>
-        /// <h3>1.1 Authorization Code for public clients</h3>
-        /// <para>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</para>
+        /// ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</para>
+        /// <h3>1.1 Authorization code grant for public clients</h3>
+        /// <para>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2427,14 +2430,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;code_verifier={code_verifier}
         /// </c></pre>
-        /// <para>Parameters:
-        /// ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<c>code_challenge\\</c>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<c>code_challenge\\</c>.
-        /// Java example for generating a code_verifier and code_challenge:</para>
+        /// <para>Parameter description:
+        /// ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+        /// Java example for generating code_verifier and code_challenge:</para>
         /// <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
         /// String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
         /// </c></pre>
-        /// <h3>2. Device Flow</h3>
-        /// <para>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</para>
+        /// <h3>2. Device flow</h3>
+        /// <para>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -2442,17 +2445,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>To obtain the device code, first call <c>/oauth2/device/code</c> to retrieve the device_code and user_code.</para>
-        /// <h3>2.1 Device Flow for public clients</h3>
-        /// <para>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</para>
+        /// <para>Obtaining the device code: You must first call <c>/oauth2/device/code</c> to obtain the device_code and user_code.</para>
+        /// <h3>2.1 Device flow for public clients</h3>
+        /// <para>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
         /// &amp;device_code={device_code}
         /// &amp;client_id={client_id}
         /// </c></pre>
-        /// <h3>3. Refresh Token</h3>
-        /// <para>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</para>
+        /// <h3>3. Refresh token</h3>
+        /// <para>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=refresh_token
@@ -2460,8 +2463,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <h3>4. Client Credentials</h3>
-        /// <para>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</para>
+        /// <h3>4. Client credentials grant</h3>
+        /// <para>Applicable scenario: Server-to-server authentication without user involvement. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=client_credentials
@@ -2469,8 +2472,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_secret={client_secret}
         /// &amp;scope={scope}
         /// </c></pre>
-        /// <h3>5. Password</h3>
-        /// <para>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</para>
+        /// <h3>5. Password grant</h3>
+        /// <para>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=password
@@ -2568,15 +2571,15 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access token for an application in a specified IDaaS instance based on credential information.</para>
+        /// <para>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</para>
-        /// <h3>1. Authorization Code</h3>
-        /// <para>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-        /// Example call:</para>
+        /// <para>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</para>
+        /// <h3>1. Authorization code grant (Authorization Code)</h3>
+        /// <para>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+        /// Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2585,11 +2588,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>Parameters:
+        /// <para>Parameter description:
         /// ● code: The authorization code obtained from the authorization endpoint.
-        /// ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</para>
-        /// <h3>1.1 Authorization Code for public clients</h3>
-        /// <para>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</para>
+        /// ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</para>
+        /// <h3>1.1 Authorization code grant for public clients</h3>
+        /// <para>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2598,14 +2601,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;code_verifier={code_verifier}
         /// </c></pre>
-        /// <para>Parameters:
-        /// ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<c>code_challenge\\</c>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<c>code_challenge\\</c>.
-        /// Java example for generating a code_verifier and code_challenge:</para>
+        /// <para>Parameter description:
+        /// ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+        /// Java example for generating code_verifier and code_challenge:</para>
         /// <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
         /// String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
         /// </c></pre>
-        /// <h3>2. Device Flow</h3>
-        /// <para>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</para>
+        /// <h3>2. Device flow</h3>
+        /// <para>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -2613,17 +2616,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>To obtain the device code, first call <c>/oauth2/device/code</c> to retrieve the device_code and user_code.</para>
-        /// <h3>2.1 Device Flow for public clients</h3>
-        /// <para>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</para>
+        /// <para>Obtaining the device code: You must first call <c>/oauth2/device/code</c> to obtain the device_code and user_code.</para>
+        /// <h3>2.1 Device flow for public clients</h3>
+        /// <para>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
         /// &amp;device_code={device_code}
         /// &amp;client_id={client_id}
         /// </c></pre>
-        /// <h3>3. Refresh Token</h3>
-        /// <para>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</para>
+        /// <h3>3. Refresh token</h3>
+        /// <para>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=refresh_token
@@ -2631,8 +2634,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <h3>4. Client Credentials</h3>
-        /// <para>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</para>
+        /// <h3>4. Client credentials grant</h3>
+        /// <para>Applicable scenario: Server-to-server authentication without user involvement. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=client_credentials
@@ -2640,8 +2643,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_secret={client_secret}
         /// &amp;scope={scope}
         /// </c></pre>
-        /// <h3>5. Password</h3>
-        /// <para>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</para>
+        /// <h3>5. Password grant</h3>
+        /// <para>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=password
@@ -2739,15 +2742,15 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access token for an application in a specified IDaaS instance based on credential information.</para>
+        /// <para>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</para>
-        /// <h3>1. Authorization Code</h3>
-        /// <para>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-        /// Example call:</para>
+        /// <para>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</para>
+        /// <h3>1. Authorization code grant (Authorization Code)</h3>
+        /// <para>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+        /// Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2756,11 +2759,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>Parameters:
+        /// <para>Parameter description:
         /// ● code: The authorization code obtained from the authorization endpoint.
-        /// ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</para>
-        /// <h3>1.1 Authorization Code for public clients</h3>
-        /// <para>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</para>
+        /// ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</para>
+        /// <h3>1.1 Authorization code grant for public clients</h3>
+        /// <para>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2769,14 +2772,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;code_verifier={code_verifier}
         /// </c></pre>
-        /// <para>Parameters:
-        /// ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<c>code_challenge\\</c>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<c>code_challenge\\</c>.
-        /// Java example for generating a code_verifier and code_challenge:</para>
+        /// <para>Parameter description:
+        /// ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+        /// Java example for generating code_verifier and code_challenge:</para>
         /// <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
         /// String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
         /// </c></pre>
-        /// <h3>2. Device Flow</h3>
-        /// <para>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</para>
+        /// <h3>2. Device flow</h3>
+        /// <para>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -2784,17 +2787,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>To obtain the device code, first call <c>/oauth2/device/code</c> to retrieve the device_code and user_code.</para>
-        /// <h3>2.1 Device Flow for public clients</h3>
-        /// <para>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</para>
+        /// <para>Obtaining the device code: You must first call <c>/oauth2/device/code</c> to obtain the device_code and user_code.</para>
+        /// <h3>2.1 Device flow for public clients</h3>
+        /// <para>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
         /// &amp;device_code={device_code}
         /// &amp;client_id={client_id}
         /// </c></pre>
-        /// <h3>3. Refresh Token</h3>
-        /// <para>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</para>
+        /// <h3>3. Refresh token</h3>
+        /// <para>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=refresh_token
@@ -2802,8 +2805,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <h3>4. Client Credentials</h3>
-        /// <para>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</para>
+        /// <h3>4. Client credentials grant</h3>
+        /// <para>Applicable scenario: Server-to-server authentication without user involvement. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=client_credentials
@@ -2811,8 +2814,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_secret={client_secret}
         /// &amp;scope={scope}
         /// </c></pre>
-        /// <h3>5. Password</h3>
-        /// <para>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</para>
+        /// <h3>5. Password grant</h3>
+        /// <para>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=password
@@ -2839,15 +2842,15 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access token for an application in a specified IDaaS instance based on credential information.</para>
+        /// <para>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</para>
-        /// <h3>1. Authorization Code</h3>
-        /// <para>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-        /// Example call:</para>
+        /// <para>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</para>
+        /// <h3>1. Authorization code grant (Authorization Code)</h3>
+        /// <para>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+        /// Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2856,11 +2859,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>Parameters:
+        /// <para>Parameter description:
         /// ● code: The authorization code obtained from the authorization endpoint.
-        /// ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</para>
-        /// <h3>1.1 Authorization Code for public clients</h3>
-        /// <para>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</para>
+        /// ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</para>
+        /// <h3>1.1 Authorization code grant for public clients</h3>
+        /// <para>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=authorization_code
@@ -2869,14 +2872,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;code_verifier={code_verifier}
         /// </c></pre>
-        /// <para>Parameters:
-        /// ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<c>code_challenge\\</c>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<c>code_challenge\\</c>.
-        /// Java example for generating a code_verifier and code_challenge:</para>
+        /// <para>Parameter description:
+        /// ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+        /// Java example for generating code_verifier and code_challenge:</para>
         /// <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
         /// String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
         /// </c></pre>
-        /// <h3>2. Device Flow</h3>
-        /// <para>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</para>
+        /// <h3>2. Device flow</h3>
+        /// <para>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -2884,17 +2887,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <para>To obtain the device code, first call <c>/oauth2/device/code</c> to retrieve the device_code and user_code.</para>
-        /// <h3>2.1 Device Flow for public clients</h3>
-        /// <para>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</para>
+        /// <para>Obtaining the device code: You must first call <c>/oauth2/device/code</c> to obtain the device_code and user_code.</para>
+        /// <h3>2.1 Device flow for public clients</h3>
+        /// <para>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=urn:ietf:params:oauth:grant-type:device_code
         /// &amp;device_code={device_code}
         /// &amp;client_id={client_id}
         /// </c></pre>
-        /// <h3>3. Refresh Token</h3>
-        /// <para>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</para>
+        /// <h3>3. Refresh token</h3>
+        /// <para>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=refresh_token
@@ -2902,8 +2905,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_id={client_id}
         /// &amp;client_secret={client_secret}
         /// </c></pre>
-        /// <h3>4. Client Credentials</h3>
-        /// <para>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</para>
+        /// <h3>4. Client credentials grant</h3>
+        /// <para>Applicable scenario: Server-to-server authentication without user involvement. Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=client_credentials
@@ -2911,8 +2914,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// &amp;client_secret={client_secret}
         /// &amp;scope={scope}
         /// </c></pre>
-        /// <h3>5. Password</h3>
-        /// <para>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</para>
+        /// <h3>5. Password grant</h3>
+        /// <para>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</para>
         /// <pre><c>POST /v2/{instanceId}/{applicationId}/oauth2/token
         /// Content-Type: application/x-www-form-urlencoded
         /// grant_type=password
@@ -2939,7 +2942,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The token endpoint for an instance-level authorization server.</para>
+        /// <para>Generates an application authentication token from the instance-level authorization server token endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3045,7 +3048,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The token endpoint for an instance-level authorization server.</para>
+        /// <para>Generates an application authentication token from the instance-level authorization server token endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3151,7 +3154,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The token endpoint for an instance-level authorization server.</para>
+        /// <para>Generates an application authentication token from the instance-level authorization server token endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3170,7 +3173,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The token endpoint for an instance-level authorization server.</para>
+        /// <para>Generates an application authentication token from the instance-level authorization server token endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3361,7 +3364,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a group.</para>
+        /// <para>Queries the details of a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3410,7 +3413,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a group.</para>
+        /// <para>Queries the details of a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3459,7 +3462,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a group.</para>
+        /// <para>Queries the details of a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3478,7 +3481,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a group.</para>
+        /// <para>Queries the details of a specified group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3645,7 +3648,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information about an organizational unit.</para>
+        /// <para>Queries the details of a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3694,7 +3697,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information about an organizational unit.</para>
+        /// <para>Queries the details of a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3743,7 +3746,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information about an organizational unit.</para>
+        /// <para>Queries the details of a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3762,7 +3765,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information about an organizational unit.</para>
+        /// <para>Queries the details of a specified organizational unit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3945,7 +3948,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Queries the details of an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3994,7 +3997,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Queries the details of an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4043,7 +4046,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Queries the details of an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4062,7 +4065,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</para>
+        /// <para>Queries the details of an EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4081,7 +4084,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</para>
+        /// <para>Retrieves the EIAM account ID by email address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4136,7 +4139,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</para>
+        /// <para>Retrieves the EIAM account ID by email address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4191,7 +4194,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</para>
+        /// <para>Retrieves the EIAM account ID by email address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4210,7 +4213,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</para>
+        /// <para>Retrieves the EIAM account ID by email address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4830,10 +4833,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4914,10 +4917,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4998,10 +5001,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5026,10 +5029,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:read</c>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6025,13 +6028,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</para>
+        /// <para>Retrieves temporary access credentials for a cloud role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6093,13 +6096,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</para>
+        /// <para>Retrieves temporary access credentials for a cloud role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6161,13 +6164,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</para>
+        /// <para>Retrieves temporary access credentials for a cloud role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6189,13 +6192,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</para>
+        /// <para>Retrieves temporary access credentials for a cloud role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-        /// Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6222,8 +6225,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:obtain</c>.</para>
         /// </remarks>
@@ -6286,8 +6289,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:obtain</c>.</para>
         /// </remarks>
@@ -6350,8 +6353,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:obtain</c>.</para>
         /// </remarks>
@@ -6378,8 +6381,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-        /// Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|credential:obtain</c>.</para>
         /// </remarks>
@@ -6401,13 +6404,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a JWT authentication token.</para>
+        /// <para>Retrieves the plaintext of a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API requires an access token issued by IDaaS for authentication and authorization.
-        /// The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -6469,13 +6472,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a JWT authentication token.</para>
+        /// <para>Retrieves the plaintext of a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API requires an access token issued by IDaaS for authentication and authorization.
-        /// The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -6537,13 +6540,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a JWT authentication token.</para>
+        /// <para>Retrieves the plaintext of a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API requires an access token issued by IDaaS for authentication and authorization.
-        /// The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -6565,13 +6568,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a JWT authentication token.</para>
+        /// <para>Retrieves the plaintext of a JWT authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API requires an access token issued by IDaaS for authentication and authorization.
-        /// The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</para>
+        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:obtain</c>.</para>
         /// </remarks>
@@ -6593,7 +6596,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain a JWT authentication token using a derived short token.</para>
+        /// <para>Queries a JWT authentication token based on a derived short token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6639,7 +6642,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain a JWT authentication token using a derived short token.</para>
+        /// <para>Queries a JWT authentication token based on a derived short token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6685,7 +6688,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain a JWT authentication token using a derived short token.</para>
+        /// <para>Queries a JWT authentication token based on a derived short token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6704,7 +6707,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain a JWT authentication token using a derived short token.</para>
+        /// <para>Queries a JWT authentication token based on a derived short token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7419,17 +7422,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token.</para>
+        /// <para>Recovers an authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// Only JWT authentication tokens support this operation.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7489,17 +7491,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token.</para>
+        /// <para>Recovers an authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// Only JWT authentication tokens support this operation.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7559,17 +7560,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token.</para>
+        /// <para>Recovers an authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// Only JWT authentication tokens support this operation.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7589,17 +7589,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token.</para>
+        /// <para>Recovers an authentication token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-        /// Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// Only JWT authentication tokens support this operation.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7619,17 +7618,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token for a consumer.</para>
+        /// <para>Recovers an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation supports only JWT-type authentication tokens.</para>
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7689,17 +7687,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token for a consumer.</para>
+        /// <para>Recovers an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation supports only JWT-type authentication tokens.</para>
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7759,17 +7756,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token for a consumer.</para>
+        /// <para>Recovers an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation supports only JWT-type authentication tokens.</para>
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7789,17 +7785,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reinstate an authentication token for a consumer.</para>
+        /// <para>Recovers an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation supports only JWT-type authentication tokens.</para>
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8120,12 +8115,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation currently supports only JWT authentication tokens.</para>
+        /// Notice: Currently, only JWT-based authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8190,12 +8184,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation currently supports only JWT authentication tokens.</para>
+        /// Notice: Currently, only JWT-based authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8260,12 +8253,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation currently supports only JWT authentication tokens.</para>
+        /// Notice: Currently, only JWT-based authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8290,12 +8282,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-        /// Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API uses an access token issued by IDaaS for authentication and authorization.
+        /// Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation currently supports only JWT authentication tokens.</para>
+        /// Notice: Currently, only JWT-based authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8315,17 +8306,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an authentication token for a consumer.</para>
+        /// <para>Revokes an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-        /// Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+        /// Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation can revoke only JWT authentication tokens.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8385,17 +8375,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an authentication token for a consumer.</para>
+        /// <para>Revokes an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-        /// Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+        /// Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation can revoke only JWT authentication tokens.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8455,17 +8444,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an authentication token for a consumer.</para>
+        /// <para>Revokes an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-        /// Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+        /// Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation can revoke only JWT authentication tokens.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8485,17 +8473,16 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an authentication token for a consumer.</para>
+        /// <para>Revokes an authentication token based on the consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-        /// Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</para>
+        /// <para>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+        /// Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</para>
         /// <remarks>
-        /// <para>The required scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
-        /// Notice: 
-        /// This operation can revoke only JWT authentication tokens.</para>
+        /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|authentication_token:manage</c>.
+        /// Notice: Currently, only JWT authentication tokens support this operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8515,7 +8502,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an access token or refresh token.</para>
+        /// <para>Revokes a specified access token or refresh token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8573,7 +8560,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an access token or refresh token.</para>
+        /// <para>Revokes a specified access token or refresh token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8631,7 +8618,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an access token or refresh token.</para>
+        /// <para>Revokes a specified access token or refresh token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8650,7 +8637,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes an access token or refresh token.</para>
+        /// <para>Revokes a specified access token or refresh token.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8817,7 +8804,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the password for a specified EIAM account.</para>
+        /// <para>Updates the password information of a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8872,7 +8859,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the password for a specified EIAM account.</para>
+        /// <para>Updates the password information of a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8927,7 +8914,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the password for a specified EIAM account.</para>
+        /// <para>Updates the password information of a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8946,7 +8933,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the password for a specified EIAM account.</para>
+        /// <para>Updates the password information of a specified EIAM account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8971,8 +8958,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation is supported only for JSON Web Token (JWT) authentication tokens.</para>
+        /// <para>Notice: Currently, only JWT authentication tokens support this operation.</notice></para>
         /// </remarks>
         /// </description>
         /// 
@@ -9029,8 +9015,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation is supported only for JSON Web Token (JWT) authentication tokens.</para>
+        /// <para>Notice: Currently, only JWT authentication tokens support this operation.</notice></para>
         /// </remarks>
         /// </description>
         /// 
@@ -9087,8 +9072,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation is supported only for JSON Web Token (JWT) authentication tokens.</para>
+        /// <para>Notice: Currently, only JWT authentication tokens support this operation.</notice></para>
         /// </remarks>
         /// </description>
         /// 
@@ -9114,8 +9098,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation is supported only for JSON Web Token (JWT) authentication tokens.</para>
+        /// <para>Notice: Currently, only JWT authentication tokens support this operation.</notice></para>
         /// </remarks>
         /// </description>
         /// 

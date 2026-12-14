@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class CreateUserExclusiveCredentialRequest : TeaModel {
         /// <summary>
-        /// <para>The credential content.</para>
+        /// <para>The content of the credential.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("credentialContent")]
@@ -18,14 +18,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public CreateUserExclusiveCredentialRequestCredentialContent CredentialContent { get; set; }
         public class CreateUserExclusiveCredentialRequestCredentialContent : TeaModel {
             /// <summary>
-            /// <para>The credential content for the API Key credential type.</para>
+            /// <para>The credential content for the API key type.</para>
             /// </summary>
             [NameInMap("apiKeyContent")]
             [Validation(Required=false)]
             public CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent ApiKeyContent { get; set; }
             public class CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent : TeaModel {
                 /// <summary>
-                /// <para>The value of the API Key.</para>
+                /// <para>The value of the API key.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialName { get; set; }
 
         /// <summary>
-        /// <para>The scenarios label of the credential. Valid values:</para>
+        /// <para>The Scenarios label of the credential. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>llm: large language model.</description></item>
-        /// <item><description>saas: third-party SaaS service.</description></item>
+        /// <item><description>llm: Large language model.</description></item>
+        /// <item><description>saas: Third-party SaaS service.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <summary>
         /// <para>The credential type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>api_key: API Key authentication credential.</description></item>
-        /// <item><description>oauth_client: OAuth client authentication credential.</description></item>
+        /// <item><description>api_key: API key credential.</description></item>
+        /// <item><description>oauth_client: OAuth client credential.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialType { get; set; }
 
         /// <summary>
-        /// <para>The credential description.</para>
+        /// <para>The description of the credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>credential_description</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the encrypted ciphertext of the credential.</para>
+        /// <para>Specifies whether to return the ciphertext of the encrypted credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

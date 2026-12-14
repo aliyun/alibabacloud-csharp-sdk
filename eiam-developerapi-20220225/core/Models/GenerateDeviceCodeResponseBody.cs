@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <para>The device code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>DCxxxxxx</para>
         /// </summary>
         [NameInMap("device_code")]
         [Validation(Required=false)]
         public string DeviceCode { get; set; }
 
         /// <summary>
-        /// <para>The time when the token expires. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The expiration time in the UNIX timestamp format, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1653288641</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? ExpiresAt { get; set; }
 
         /// <summary>
-        /// <para>The remaining validity period of the device code. Unit: seconds.</para>
+        /// <para>The validity period in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? ExpiresIn { get; set; }
 
         /// <summary>
-        /// <para>The timeout period of the request token. Unit: seconds.</para>
+        /// <para>The timeout period for requesting the token endpoint, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <para>The user authorization code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>ABCD-EFGH</para>
         /// </summary>
         [NameInMap("user_code")]
         [Validation(Required=false)]

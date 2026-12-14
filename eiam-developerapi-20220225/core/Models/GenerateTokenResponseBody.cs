@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? ExpiresAt { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the token in seconds.</para>
+        /// <para>The validity period, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1200</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <para>The ID token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>eyJraWQiOiJLRVlLZ0Iyxxxxx</para>
         /// </summary>
         [NameInMap("id_token")]
         [Validation(Required=false)]
@@ -60,9 +60,11 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string RefreshToken { get; set; }
 
         /// <summary>
-        /// <para>The token type. Valid values:
-        /// Basic - Basic type
-        /// Bearer - Bearer type</para>
+        /// <para>The token type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Basic: Basic type.</description></item>
+        /// <item><description>Bearer: Bearer type.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Bearer</para>

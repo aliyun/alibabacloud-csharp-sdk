@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GenerateDeviceCodeRequest : TeaModel {
         /// <summary>
-        /// <para>The authorization scope.</para>
+        /// <para>The scope.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>openid</para>
         /// </summary>
         [NameInMap("scope")]
         [Validation(Required=false)]

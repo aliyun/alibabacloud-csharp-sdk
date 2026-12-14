@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class ListAuthenticationTokensResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of resource entities.</para>
+        /// <para>The resource entity list.</para>
         /// </summary>
         [NameInMap("entities")]
         [Validation(Required=false)]
         public List<ListAuthenticationTokensResponseBodyEntities> Entities { get; set; }
         public class ListAuthenticationTokensResponseBodyEntities : TeaModel {
             /// <summary>
-            /// <para>Authentication token ID.</para>
+            /// <para>The ID of the authentication token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx</para>
@@ -27,12 +27,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string AuthenticationTokenId { get; set; }
 
             /// <summary>
-            /// <para>Authentication token type. Valid values:</para>
+            /// <para>The type of the authentication token. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>jwt: JWT authentication token</para>
-            /// </description></item>
-            /// <item><description><para>oauth_access_token: OAuth Access Token authentication token</para>
-            /// </description></item>
+            /// <item><description>jwt: JWT authentication token</description></item>
+            /// <item><description>oauth_access_token: OAuth access token</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,7 +41,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string AuthenticationTokenType { get; set; }
 
             /// <summary>
-            /// <para>ID of the authentication token consumer.</para>
+            /// <para>The ID of the authentication token consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_jwt_subject</para>
@@ -53,12 +51,10 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string ConsumerId { get; set; }
 
             /// <summary>
-            /// <para>Type of the authentication token consumer. Valid values:</para>
+            /// <para>The type of the authentication token consumer. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>application: Application</para>
-            /// </description></item>
-            /// <item><description><para>custom: Custom type</para>
-            /// </description></item>
+            /// <item><description>application: Application</description></item>
+            /// <item><description>custom: Custom type</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,7 +65,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string ConsumerType { get; set; }
 
             /// <summary>
-            /// <para>Creation time of the authentication token, as a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830225000</para>
@@ -79,7 +75,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>ID of the authentication token creator.</para>
+            /// <para>The ID of the authentication token creator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app_ngtkgrrxxxxktg5eao6z4xxxxx</para>
@@ -89,7 +85,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string CreatorId { get; set; }
 
             /// <summary>
-            /// <para>Type of the authentication token creator. Valid values:</para>
+            /// <para>The type of the authentication token creator. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>application: Application</description></item>
             /// </list>
@@ -102,7 +98,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string CreatorType { get; set; }
 
             /// <summary>
-            /// <para>Credential provider ID.</para>
+            /// <para>The ID of the credential provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>atp_01kr2cmj5gxxx4fvmls2e93dxxxxx</para>
@@ -112,7 +108,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string CredentialProviderId { get; set; }
 
             /// <summary>
-            /// <para>Expiration time of the authentication token, as a UNIX timestamp in milliseconds.</para>
+            /// <para>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1772693568000</para>
@@ -122,7 +118,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public long? ExpirationTime { get; set; }
 
             /// <summary>
-            /// <para>Instance ID.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>idaas_ue2jvisn35ea5lmthk267xxxxx</para>
@@ -142,7 +138,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public bool? Revoked { get; set; }
 
             /// <summary>
-            /// <para>Last update time of the authentication token, as a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830225000</para>
@@ -154,7 +150,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>Maximum number of records returned in this query.</para>
+        /// <para>The maximum number of records returned for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -164,7 +160,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Token returned by this call. Use it for the next paged query to get the next page.</para>
+        /// <para>The pagination token returned by the current call for the next page query. This token specifies the starting position index for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxexample</para>
@@ -174,7 +170,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Total number of resource entities that match the query criteria.</para>
+        /// <para>The total number of resource entity records that meet the conditional query criteria.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

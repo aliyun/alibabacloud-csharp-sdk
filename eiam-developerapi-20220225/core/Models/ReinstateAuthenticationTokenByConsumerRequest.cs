@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerId { get; set; }
 
         /// <summary>
-        /// <para>The credential provider identifier.</para>
+        /// <para>The identifier of the credential provider.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <summary>
         /// <para>The authentication information. Format: Bearer ${access_token}. </para>
         /// <remarks>
-        /// <para>Enter the Access Token issued by IDaaS.</para>
+        /// <para>Enter the access token issued by IDaaS.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class CreateUserExclusiveCredentialResponseBody : TeaModel {
         /// <summary>
-        /// <para>The encrypted ciphertext of the credential.</para>
+        /// <para>The ciphertext of the encrypted credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJraWQiOiJBVVRIU0tFWxxxxx</para>

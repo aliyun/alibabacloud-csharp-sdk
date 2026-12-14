@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <para>The description of the organizational unit.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试组织</para>
+        /// <para>Test organization</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
 {
     public class GenerateTokenByAuthorizationServerRequest : TeaModel {
         /// <summary>
-        /// <para>Federated application credential name.</para>
+        /// <para>The application federated credential name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ApplicationFederatedCredentialName { get; set; }
 
         /// <summary>
-        /// <para>Client assertion.</para>
+        /// <para>The client assertion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJraWQiOiJLRVlLZ0Iyxxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientAssertion { get; set; }
 
         /// <summary>
-        /// <para>Client assertion type.</para>
+        /// <para>The client assertion type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>urn:ietf:params:oauth:client-assertion-type:jwt-bearer</para>
@@ -40,8 +40,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientAssertionType { get; set; }
 
         /// <summary>
-        /// <para>Client ID.</para>
-        /// <para>This parameter is required.</para>
+        /// <para>The client ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app_mkv7rgt4d7i4u7zqtzev2mxxxx</para>
@@ -51,7 +50,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>Client key.</para>
+        /// <para>The client secret.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CSEHDcHcrUKHw1CuxkJEHPveWRxxxxx</para>
@@ -61,7 +60,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientSecret { get; set; }
 
         /// <summary>
-        /// <para>Client certificate.</para>
+        /// <para>The client certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testxxxxx</para>
@@ -71,7 +70,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientX509 { get; set; }
 
         /// <summary>
-        /// <para>Intermediate certificate list.</para>
+        /// <para>The list of intermediate certificates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testxxxxx</para>
@@ -81,7 +80,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ClientX509Chain { get; set; }
 
         /// <summary>
-        /// <para>Authorization code. Required when grant_type is authorization_code.</para>
+        /// <para>The authorization code. Required when grant_type is set to authorization_code for the authorization code grant type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CO541xY59EsKniV2wvWDXZ4jiKxxxxx</para>
@@ -91,17 +90,17 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>You can validate the code.</para>
+        /// <para>The code verifier.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</para>
         /// </summary>
         [NameInMap("code_verifier")]
         [Validation(Required=false)]
         public string CodeVerifier { get; set; }
 
         /// <summary>
-        /// <para>Device code. Required when grant_type is urn:ietf:params:oauth:grant-type:device_code.</para>
+        /// <para>The device code. Required when grant_type is set to urn:ietf:params:oauth:grant-type:device_code for the device authorization grant type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DCxxxxxx</para>
@@ -111,7 +110,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string DeviceCode { get; set; }
 
         /// <summary>
-        /// <para>Grant type.</para>
+        /// <para>The grant type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,7 +121,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string GrantType { get; set; }
 
         /// <summary>
-        /// <para>Password.</para>
+        /// <para>The user password.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testxxxxx</para>
@@ -132,7 +131,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>Redirection URI. Required when grant_type is authorization_code. Must match the redirect_uri used in the authorization code request.</para>
+        /// <para>The redirect URI. Required when grant_type is set to authorization_code for the authorization code grant type. The value must be identical to the redirect URI used in the authorization code request.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/xxxxx">https://example.com/xxxxx</a></para>
@@ -142,7 +141,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string RedirectUri { get; set; }
 
         /// <summary>
-        /// <para>Refresh token.</para>
+        /// <para>The refresh token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RTxxxxx</para>
@@ -152,7 +151,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string RefreshToken { get; set; }
 
         /// <summary>
-        /// <para>Scope.</para>
+        /// <para>The scope.</para>
         /// 
         /// <b>Example:</b>
         /// <para>openid</para>
@@ -162,7 +161,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>Username.</para>
+        /// <para>The username.</para>
         /// 
         /// <b>Example:</b>
         /// <para>userxxxxx</para>

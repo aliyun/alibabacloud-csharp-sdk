@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         /// <summary>
         /// <para>The authentication token type.</para>
         /// <remarks>
-        /// <para>The value is fixed as <c>oauth_access_token</c>, indicating an OAuth Access Token type authentication token.</para>
+        /// <para>The value is fixed as <c>oauth_access_token</c>, which indicates an OAuth access token.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string ConsumerType { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CredentialProviderId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1772693568000</para>
@@ -113,14 +113,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The content of the OAuth Access Token type authentication token.</para>
+        /// <para>The content of the OAuth access token.</para>
         /// </summary>
         [NameInMap("oauthAccessTokenContent")]
         [Validation(Required=false)]
         public FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent OauthAccessTokenContent { get; set; }
         public class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent : TeaModel {
             /// <summary>
-            /// <para>The access_token field in the OAuth protocol token endpoint response.</para>
+            /// <para>The access_token field in the token endpoint response of the OAuth protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DgEBAGP2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string AccessTokenValue { get; set; }
 
             /// <summary>
-            /// <para>The scope field in the OAuth protocol token endpoint response.</para>
+            /// <para>The scope field in the token endpoint response of the OAuth protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example:test_01 example:test_02</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public string Scope { get; set; }
 
             /// <summary>
-            /// <para>The token_type field in the OAuth protocol token endpoint response.</para>
+            /// <para>The token_type field in the token endpoint response of the OAuth protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Bearer</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.</para>
+        /// <para>The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.</para>
         /// </summary>
         [NameInMap("oauthAuthorizationSession")]
         [Validation(Required=false)]
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public bool? Revoked { get; set; }
 
         /// <summary>
-        /// <para>The update time of the authentication token. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649830225000</para>

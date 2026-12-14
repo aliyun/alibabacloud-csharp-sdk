@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             /// <para>The description of the account.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>测试账户</para>
+            /// <para>Test account</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]

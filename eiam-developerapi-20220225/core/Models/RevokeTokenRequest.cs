@@ -41,7 +41,9 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string Token { get; set; }
 
         /// <summary>
-        /// <para>The type of the token. Valid values: access_token refresh_token</para>
+        /// <para>The token type. Valid values:
+        /// access_token
+        /// refresh_token</para>
         /// 
         /// <b>Example:</b>
         /// <para>access_token</para>
