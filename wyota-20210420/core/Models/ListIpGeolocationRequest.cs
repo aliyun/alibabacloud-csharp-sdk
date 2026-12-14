@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListIpGeolocationRequest : TeaModel {
         /// <summary>
-        /// <para>The device type. Valid values: 0: Hardware terminal. 1: Software terminal.</para>
+        /// <para>The device type. Valid values: 0: hardware terminal, 1: software terminal.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

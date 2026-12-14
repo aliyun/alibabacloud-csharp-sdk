@@ -478,7 +478,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// <para>Adds the specified resource groups to a virtual circuit in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -532,7 +532,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// <para>Adds the specified resource groups to a virtual circuit in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -586,7 +586,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// <para>Adds the specified resource groups to a virtual circuit in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -604,7 +604,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// <para>Adds the specified resource groups to a virtual circuit in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4414,6 +4414,202 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListUserInvitationCodesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserInvitationCodesResponse
+        /// </returns>
+        public ListUserInvitationCodesResponse ListUserInvitationCodesWithOptions(ListUserInvitationCodesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InvitationCode))
+            {
+                body["InvitationCode"] = request.InvitationCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchKeyword))
+            {
+                body["SearchKeyword"] = request.SearchKeyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserName))
+            {
+                body["UserName"] = request.UserName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListUserInvitationCodes",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListUserInvitationCodesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListUserInvitationCodesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserInvitationCodesResponse
+        /// </returns>
+        public async Task<ListUserInvitationCodesResponse> ListUserInvitationCodesWithOptionsAsync(ListUserInvitationCodesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InvitationCode))
+            {
+                body["InvitationCode"] = request.InvitationCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchKeyword))
+            {
+                body["SearchKeyword"] = request.SearchKeyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserName))
+            {
+                body["UserName"] = request.UserName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListUserInvitationCodes",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListUserInvitationCodesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListUserInvitationCodesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserInvitationCodesResponse
+        /// </returns>
+        public ListUserInvitationCodesResponse ListUserInvitationCodes(ListUserInvitationCodesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListUserInvitationCodesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListUserInvitationCodesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserInvitationCodesResponse
+        /// </returns>
+        public async Task<ListUserInvitationCodesResponse> ListUserInvitationCodesAsync(ListUserInvitationCodesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListUserInvitationCodesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
@@ -4566,7 +4762,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// <para>Modifies the name of a virtual private line in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4620,7 +4816,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// <para>Modifies the name of a virtual private line in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4674,7 +4870,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// <para>Modifies the name of a virtual private line in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4692,7 +4888,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// <para>Modifies the name of a virtual private line in a specified workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5542,7 +5738,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the specified on-premises device.</para>
+        /// <para>Disassociates a specified on-premises device.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5584,7 +5780,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the specified on-premises device.</para>
+        /// <para>Disassociates a specified on-premises device.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5626,7 +5822,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the specified on-premises device.</para>
+        /// <para>Disassociates a specified on-premises device.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5644,7 +5840,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disassociates the specified on-premises device.</para>
+        /// <para>Disassociates a specified on-premises device.</para>
         /// </summary>
         /// 
         /// <param name="request">

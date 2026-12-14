@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class BatchAddRgToSdnResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue by using this code and the error message.</para>
+        /// <para>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>parameter error</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID used to trace the call.</para>
+        /// <para>The request ID used to locate the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. A value of true indicates that the call was successful, and a value of false indicates that the call failed.</para>
+        /// <para>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

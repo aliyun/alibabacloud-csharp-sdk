@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string OfficeSiteId { get; set; }
 
         /// <summary>
-        /// <para>The region of the workspace.</para>
+        /// <para>The workspace region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class UnbindSdnDeviceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on the error message.</para>
+        /// <para>The status code that indicates the processing result. If the call fails, you can use this code along with the error message for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The processing result of disassociating the device.</para>
+        /// <para>The result of the device disassociation operation.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to trace the call.</para>
+        /// <para>The request ID used to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

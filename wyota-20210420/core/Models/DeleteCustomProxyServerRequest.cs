@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string OfficeSiteRegion { get; set; }
 
         /// <summary>
-        /// <para>The proxy ID.</para>
+        /// <para>The ID of the proxy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pxy-0jl0****************</para>

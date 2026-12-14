@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ModifySdnNameRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the virtual leased line.</para>
+        /// <para>The name of the virtual private line.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Demo office leased line</para>
+        /// <para>Demo office line</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string OfficeSiteRegion { get; set; }
 
         /// <summary>
-        /// <para>The ID of the virtual leased line.</para>
+        /// <para>The ID of the virtual private line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sdn-bp103****</para>

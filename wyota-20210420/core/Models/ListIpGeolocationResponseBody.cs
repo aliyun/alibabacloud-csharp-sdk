@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListIpGeolocationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.</para>
+        /// <para>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public ListIpGeolocationResponseBodyData Data { get; set; }
         public class ListIpGeolocationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of locations for the public IP addresses of terminals.</para>
+            /// <para>The list of locations of the public IP addresses of terminals.</para>
             /// </summary>
             [NameInMap("LocationLists")]
             [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.</para>
+        /// <para>Indicates whether the call is successful. Valid values: true: successful, false: failed.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

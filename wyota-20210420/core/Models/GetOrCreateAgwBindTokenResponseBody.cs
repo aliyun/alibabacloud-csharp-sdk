@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID used to locate this call.</para>
+        /// <para>The request ID used to locate the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. Valid values: true: Successful. false: Failed.</para>
+        /// <para>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

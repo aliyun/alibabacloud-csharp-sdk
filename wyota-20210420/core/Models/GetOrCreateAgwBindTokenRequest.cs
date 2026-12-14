@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string MainBizType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the terminal group.</para>
+        /// <para>The group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tg-example</para>
