@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryFailingReasonListForQualificationResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of domain name qualification verification failures.</para>
+        /// <para>The list of domain name qualification verification failures.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryFailingReasonListForQualificationResponseBodyData> Data { get; set; }
         public class QueryFailingReasonListForQualificationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Review date.</para>
+            /// <para>The verification date. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-03-17 11:08:02</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>Reason for domain name qualification verification failure.</para>
+            /// <para>The reason for the domain name qualification verification failure.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>证件审核不通过</para>
+            /// <para>Certificate verification failed</para>
             /// </summary>
             [NameInMap("FailReason")]
             [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9DFCF6F8-243C-****-8035-4B12FEFD7D48</para>

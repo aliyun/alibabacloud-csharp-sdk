@@ -10,24 +10,22 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryDomainGroupListRequest : TeaModel {
         /// <summary>
-        /// <para>The user-defined domain group name.</para>
+        /// <para>The custom name of the domain name group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>默认分组</para>
+        /// <para>Default group</para>
         /// </summary>
         [NameInMap("DomainGroupName")]
         [Validation(Required=false)]
         public string DomainGroupName { get; set; }
 
         /// <summary>
-        /// <para>The language of error messages in the response. Valid values:</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>The default value is <b>en</b>.</para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -36,23 +34,33 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>The sort order of domain name groups. A value of ASC specifies ascending order, and other values specify descending order.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ASC</para>
+        /// </summary>
         [NameInMap("OrderByType")]
         [Validation(Required=false)]
         public string OrderByType { get; set; }
 
+        /// <summary>
+        /// <para>The field by which to sort domain name groups. A value of groupName sorts by group name, updateTime sorts by update time, and other values sort by creation time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>groupName</para>
+        /// </summary>
         [NameInMap("OrderKeyType")]
         [Validation(Required=false)]
         public string OrderKeyType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to show domain groups that are being deleted. Valid values:</para>
+        /// <para>Specifies whether to display domain name groups that are being deleted. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// </list>
-        /// <para>The default value is <b>false</b>.</para>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -62,7 +70,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? ShowDeletingGroup { get; set; }
 
         /// <summary>
-        /// <para>The client IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the client. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

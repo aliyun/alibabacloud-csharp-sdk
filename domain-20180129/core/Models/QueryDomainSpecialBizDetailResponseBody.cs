@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The name of the application for which the error code is returned.</para>
+        /// <para>The name of the application that generated the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-com</para>
@@ -33,9 +33,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The dynamic error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>PARAMETER.ILLEGALL</para>
         /// </summary>
         [NameInMap("DynamicCode")]
         [Validation(Required=false)]
@@ -45,16 +43,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The dynamic error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Parameter[%s] is required.</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The array of error parameters that are returned.</para>
+        /// <para>The array of returned error parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
@@ -64,7 +60,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>参数错误</para>
+        /// <para>Invalid parameter</para>
         /// </summary>
         [NameInMap("ErrorCode")]
         [Validation(Required=false)]
@@ -81,7 +77,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code that is directly returned.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -91,17 +87,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response object.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public QueryDomainSpecialBizDetailResponseBodyModule Module { get; set; }
         public class QueryDomainSpecialBizDetailResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The review information.</para>
+            /// <para>The review message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>审核通过</para>
+            /// <para>Approved</para>
             /// </summary>
             [NameInMap("AuditMsg")]
             [Validation(Required=false)]
@@ -111,14 +107,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             /// <para>The business name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>GOV.CN域名注册(test003.cn)</para>
+            /// <para>GOV.CN domain name registration (test003.cn)</para>
             /// </summary>
             [NameInMap("BizName")]
             [Validation(Required=false)]
             public string BizName { get; set; }
 
             /// <summary>
-            /// <para>The business ID.</para>
+            /// <para>The business number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A83E1D74-E46B-505C-947A-8C6B7E41C012</para>
@@ -148,10 +144,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string BizType { get; set; }
 
             /// <summary>
-            /// <para>The time when the business was created.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2023-01-17 11:31:10</para>
+            /// <para>1673926270000</para>
             /// </summary>
             [NameInMap("CreateTime")]
             [Validation(Required=false)]
@@ -175,7 +171,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact DomainSpecialBizContact { get; set; }
             public class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact : TeaModel {
                 /// <summary>
-                /// <para>The business ID.</para>
+                /// <para>The service ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>258</para>
@@ -188,7 +184,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The city.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>鞍山市</para>
+                /// <para>Anshan</para>
                 /// </summary>
                 [NameInMap("CCity")]
                 [Validation(Required=false)]
@@ -198,7 +194,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The organization name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>河北易迪管道制造有限公司</para>
+                /// <para>Hebei Yidi Pipeline Manufacturing Co., Ltd</para>
                 /// </summary>
                 [NameInMap("CCompany")]
                 [Validation(Required=false)]
@@ -218,7 +214,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The contact name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>佟大伟</para>
+                /// <para>Tong Dawei</para>
                 /// </summary>
                 [NameInMap("CName")]
                 [Validation(Required=false)]
@@ -228,7 +224,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The province.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>辽宁</para>
+                /// <para>Liaoning</para>
                 /// </summary>
                 [NameInMap("CProvince")]
                 [Validation(Required=false)]
@@ -238,7 +234,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The address.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>铁西区新开街59-4号</para>
+                /// <para>No. 59-4 Xinkai Street, Tiexi District</para>
                 /// </summary>
                 [NameInMap("CVenu")]
                 [Validation(Required=false)]
@@ -308,16 +304,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <para>The extended information.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>{&quot;bid&quot;:123456}</para>
                 /// </summary>
                 [NameInMap("Extend")]
                 [Validation(Required=false)]
                 public string Extend { get; set; }
 
                 /// <summary>
-                /// <para>The fax country code.</para>
+                /// <para>The country code of the fax number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>86</para>
@@ -337,7 +331,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string FaxExt { get; set; }
 
                 /// <summary>
-                /// <para>The fax number with an area code or mobile number.</para>
+                /// <para>The area code and fax or mobile phone number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16604121234</para>
@@ -347,7 +341,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string FaxMain { get; set; }
 
                 /// <summary>
-                /// <para>The mobile number.</para>
+                /// <para>The mobile phone number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>156********</para>
@@ -357,7 +351,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string Mobile { get; set; }
 
                 /// <summary>
-                /// <para>The zip code.</para>
+                /// <para>The postal code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100000</para>
@@ -367,7 +361,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string Postalcode { get; set; }
 
                 /// <summary>
-                /// <para>The contact type. Valid values: 1: individual. 2: enterprise.</para>
+                /// <para>The registrant type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Individual.</description></item>
+                /// <item><description>2: Enterprise.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -387,7 +385,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string RegistrantId { get; set; }
 
                 /// <summary>
-                /// <para>The calling code of the country or region where the domain name contact is located.</para>
+                /// <para>The country code of the phone number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>86</para>
@@ -397,7 +395,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string TelArea { get; set; }
 
                 /// <summary>
-                /// <para>The telephone extension number.</para>
+                /// <para>The phone extension number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61284565</para>
@@ -407,7 +405,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string TelExt { get; set; }
 
                 /// <summary>
-                /// <para>The landline number with an area code or mobile number.</para>
+                /// <para>The area code and landline or mobile phone number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16604121234</para>
@@ -436,10 +434,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public List<QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials> DomainSpecialBizCredentials { get; set; }
             public class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials : TeaModel {
                 /// <summary>
-                /// <para>The ID of the associated workflow.</para>
+                /// <para>The associated process ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>T20220831150014000001</para>
+                /// <para>123456</para>
                 /// </summary>
                 [NameInMap("BizId")]
                 [Validation(Required=false)]
@@ -508,14 +506,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             }
 
             /// <summary>
-            /// <para>The information about the order.</para>
+            /// <para>The order information.</para>
             /// </summary>
             [NameInMap("DomainSpecialOrderResult")]
             [Validation(Required=false)]
             public QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult DomainSpecialOrderResult { get; set; }
             public class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult : TeaModel {
                 /// <summary>
-                /// <para>The cost type.</para>
+                /// <para>The charge type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>activate</para>
@@ -525,7 +523,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string ActionType { get; set; }
 
                 /// <summary>
-                /// <para>The amount of the order.</para>
+                /// <para>The order amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0</para>
@@ -565,7 +563,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string OrderStatus { get; set; }
 
                 /// <summary>
-                /// <para>The time when the order was placed.</para>
+                /// <para>The time when the order was placed. The time is displayed in ISO 8601 format in UTC, such as 2023-09-19T14:28Z.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-09-19T14:28Z</para>
@@ -575,7 +573,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string OrderTime { get; set; }
 
                 /// <summary>
-                /// <para>The validity period.</para>
+                /// <para>The validity period in years.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -595,7 +593,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string SaleId { get; set; }
 
                 /// <summary>
-                /// <para>The suborder ID.</para>
+                /// <para>The sub-order ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>S201601061234567</para>
@@ -607,7 +605,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             }
 
             /// <summary>
-            /// <para>The time when the business was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-21 15:10:04.0</para>
@@ -617,7 +615,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the business was modified.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-21 15:10:04.0</para>
@@ -647,7 +645,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string OrderId { get; set; }
 
             /// <summary>
-            /// <para>The service ID.</para>
+            /// <para>The product ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -667,7 +665,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string SaleId { get; set; }
 
             /// <summary>
-            /// <para>The business status.</para>
+            /// <para>The business status displayed on the frontend.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -677,20 +675,20 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The description of business status.</para>
+            /// <para>The description of the business status displayed on the frontend.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>信息审核成功</para>
+            /// <para>Information verification succeeded</para>
             /// </summary>
             [NameInMap("StatusDesc")]
             [Validation(Required=false)]
             public string StatusDesc { get; set; }
 
             /// <summary>
-            /// <para>The time when the business was updated.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2020-11-17 18:11:15</para>
+            /// <para>1605607875000</para>
             /// </summary>
             [NameInMap("UpdateTime")]
             [Validation(Required=false)]
@@ -709,7 +707,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A83E1D74-E46B-505C-947A-8C6B7E41C011</para>
@@ -719,10 +717,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -733,7 +731,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to perform synchronous processing.</para>
+        /// <para>Indicates whether the request is processed synchronously.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

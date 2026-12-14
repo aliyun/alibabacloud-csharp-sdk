@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>The TMCH notification ID.</para>
+        /// <para>The TMCH notice ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>586608000000</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string NotBefore { get; set; }
 
         /// <summary>
-        /// <para>A unique identifier for the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01C10C8E-0468-468C-BCD9-E709BDD0AE8F</para>

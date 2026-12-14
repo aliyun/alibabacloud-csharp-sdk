@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? NextPage { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? PrePage { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2DEDFF32-7827-46B1-BE90-3DB8ABD91A58</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The API returns a maximum of 1,000 recent records per query, regardless of the specified page size. If your query matches more than 1,000 records, <b>ResultLimit</b> is <b>true</b>. To retrieve all results, narrow the time range and query again. Otherwise, <b>ResultLimit</b> is <b>false</b>.</para>
+        /// <para>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <b>ResultLimit</b> is <b>true</b>. In this case, narrow the time range and search again. Otherwise, <b>ResultLimit</b> is <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? ResultLimit { get; set; }
 
         /// <summary>
-        /// <para>The total number of items.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

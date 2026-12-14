@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainType { get; set; }
 
         /// <summary>
-        /// <para>The registrant\&quot;s email.</para>
+        /// <para>The registrant&quot;s email.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:username@example.com">username@example.com</a></para>
@@ -311,6 +311,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 
         /// <summary>
         /// <para>The registrar of the domain name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>aliyun</para>
         /// </summary>
         [NameInMap("Registrar")]
         [Validation(Required=false)]

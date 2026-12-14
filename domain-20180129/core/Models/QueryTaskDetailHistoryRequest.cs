@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryTaskDetailHistoryRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name.</para>
+        /// <para>The domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Domain name cursor.</para>
+        /// <para>The domain name cursor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainNameCursor { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Page size.</para>
+        /// <para>The page size.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Task detail cursor.</para>
+        /// <para>The task detail cursor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>75addb07-28a3-450e-b5ec</para>
@@ -66,9 +66,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TaskDetailNoCursor { get; set; }
 
         /// <summary>
-        /// <para>Job number.</para>
+        /// <para>The task ID.</para>
         /// <remarks>
-        /// <para>You can obtain the job number by calling the <a href="https://help.aliyun.com/document_detail/67709.html">QueryTaskList</a> API.</para>
+        /// <para>You can obtain the task ID by calling the <a href="https://help.aliyun.com/document_detail/67709.html">QueryTaskList</a> operation.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,12 +80,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TaskNo { get; set; }
 
         /// <summary>
-        /// <para>Job status. Valid values:</para>
+        /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Waiting to execute.</description></item>
-        /// <item><description><b>1</b>: Executing.</description></item>
-        /// <item><description><b>2</b>: Succeeded.</description></item>
-        /// <item><description><b>3</b>: Failed.</description></item>
+        /// <item><description><b>0</b>: pending execution</description></item>
+        /// <item><description><b>1</b>: executing</description></item>
+        /// <item><description><b>2</b>: succeeded</description></item>
+        /// <item><description><b>3</b>: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TaskStatus { get; set; }
 
         /// <summary>
-        /// <para>User IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

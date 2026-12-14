@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class DomainKnowledgeRetrieveRequest : TeaModel {
         /// <summary>
-        /// <para>Le nombre de résultats à renvoyer.</para>
+        /// <para>The number of retrieve results that need to be returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -20,18 +20,18 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? GlobalTopN { get; set; }
 
         /// <summary>
-        /// <para>Les mots-clés à récupérer.</para>
+        /// <para>Keywords to be retrieved.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>comment renouveler</para>
+        /// <para>how to renew</para>
         /// </summary>
         [NameInMap("Keyword")]
         [Validation(Required=false)]
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>Les sites de la base de connaissances à interroger, y compris cn pour le national, intl pour l\&quot;international et all pour tous.</para>
+        /// <para>Search knowledge base sites, including domestic cn, international intl, and all.</para>
         /// 
         /// <b>Example:</b>
         /// <para>all</para>

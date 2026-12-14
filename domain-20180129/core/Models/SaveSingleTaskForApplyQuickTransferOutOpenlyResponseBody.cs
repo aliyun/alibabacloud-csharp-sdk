@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForApplyQuickTransferOutOpenlyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D200000-C0B9-4CD3-B92A-9B44A000000</para>

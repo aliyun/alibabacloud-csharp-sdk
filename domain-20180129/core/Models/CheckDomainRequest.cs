@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class CheckDomainRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name.</para>
+        /// <para>The domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,12 +21,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Operation command. Valid values:  </para>
+        /// <para>The operation command. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>create</b>: Purchase.  </description></item>
-        /// <item><description><b>renew</b>: Renewal.  </description></item>
-        /// <item><description><b>transfer</b>: Transfer-in.  </description></item>
-        /// <item><description><b>restore</b>: Redeem.</description></item>
+        /// <item><description><b>create</b>: Registration.</description></item>
+        /// <item><description><b>renew</b>: Renewal.</description></item>
+        /// <item><description><b>transfer</b>: Transfer-in.</description></item>
+        /// <item><description><b>restore</b>: Redemption.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string FeeCommand { get; set; }
 
         /// <summary>
-        /// <para>Currency type. Valid value: <b>USD</b> (US Dollar).</para>
+        /// <para>The currency type. Valid value: <b>USD</b> (US dollar).</para>
         /// 
         /// <b>Example:</b>
         /// <para>USD</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string FeeCurrency { get; set; }
 
         /// <summary>
-        /// <para>Registration period in years. Unit: <b>year</b>. Valid range: <b>1</b> to <b>10</b> years.</para>
+        /// <para>The purchase period in <b>years</b>. Valid values: <b>1</b> to <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,9 +57,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? FeePeriod { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:  </para>
+        /// <para>The language of the error message returned by the operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.  </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>

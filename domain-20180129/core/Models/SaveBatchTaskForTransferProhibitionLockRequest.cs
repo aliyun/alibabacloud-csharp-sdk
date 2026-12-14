@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveBatchTaskForTransferProhibitionLockRequest : TeaModel {
         /// <summary>
-        /// <para>The domain names for which you want to enable or disable the transfer prohibition lock.</para>
+        /// <para>The list of domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public List<string> DomainName { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message that is returned if the request fails. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
         /// 
@@ -38,12 +36,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable or disable the transfer prohibition lock. Valid values:</para>
+        /// <para>Specifies whether to enable the transfer prohibition lock. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enable the transfer prohibition lock.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Disable the transfer prohibition lock.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -55,7 +51,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Status { get; set; }
 
         /// <summary>
-        /// <para>The client IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

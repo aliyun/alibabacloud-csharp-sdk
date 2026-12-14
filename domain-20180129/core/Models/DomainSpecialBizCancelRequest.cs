@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? BizId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client.</para>
+        /// <para>The IP address of the user client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

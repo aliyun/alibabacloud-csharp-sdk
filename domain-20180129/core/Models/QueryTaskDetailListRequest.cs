@@ -20,10 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The domain name instance ID.</para>
-        /// <remarks>
-        /// <para>You can call &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/442021.html">QueryDomainByDomainName</a>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/121704.html">QueryDomainByDomainName</a> to query the domain name instance ID.</para>
-        /// </remarks>
+        /// <para>The domain name instance ID. You can obtain the domain name instance ID by calling the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/442021.html">QueryDomainByDomainName</a>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/121704.html">QueryDomainByDomainName</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>S20179H1BBI9test</para>
@@ -33,7 +30,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message returned by the operation. Valid values:</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -70,7 +67,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The task number. This is the TaskNo value returned by a successfully executed task.</para>
+        /// <para>The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -83,7 +80,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Waiting to be executed.</description></item>
+        /// <item><description><b>0</b>: Pending.</description></item>
         /// <item><description><b>1</b>: Executing.</description></item>
         /// <item><description><b>2</b>: Successful.</description></item>
         /// <item><description><b>3</b>: Failed.</description></item>
@@ -97,7 +94,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TaskStatus { get; set; }
 
         /// <summary>
-        /// <para>The user IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the client. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.0</para>

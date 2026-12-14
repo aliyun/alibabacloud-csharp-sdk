@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryIntlFixedPriceOrderListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response object.</para>
+        /// <para>The returned object.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
@@ -64,10 +64,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 public string Domain { get; set; }
 
                 /// <summary>
-                /// <para>The order type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>11: international fixed-price.</description></item>
-                /// </list>
+                /// <para>The order type. Valid values: 11: international fixed-price.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11</para>
@@ -89,10 +86,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
                 /// <summary>
                 /// <para>The order status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>5: Transaction closed.</description></item>
-                /// <item><description>6: Paid.</description></item>
-                /// <item><description>7: Pending production.</description></item>
-                /// <item><description>9: Transaction completed.</description></item>
+                /// <item><description>5: transaction closed</description></item>
+                /// <item><description>6: paid</description></item>
+                /// <item><description>7: pending production</description></item>
+                /// <item><description>9: transaction completed</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -125,7 +122,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

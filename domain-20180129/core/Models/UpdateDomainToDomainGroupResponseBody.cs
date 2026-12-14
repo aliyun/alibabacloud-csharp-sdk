@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class UpdateDomainToDomainGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40F46D3D-F4F3-4CCB-AC30-2DD20E32E528</para>

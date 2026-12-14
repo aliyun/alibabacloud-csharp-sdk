@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>false (default): manual payment.</para>
+        /// <item><description><para>false: Manual payment. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>true: automatic payment.</para>
+        /// <item><description><para>true: Automatic payment.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? AutoPay { get; set; }
 
         /// <summary>
-        /// <para>The contact ID.</para>
+        /// <para>The ID of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13350500</para>
@@ -55,6 +55,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         [Validation(Required=false)]
         public long? ExpectedPrice { get; set; }
 
+        /// <summary>
+        /// <para>The product type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>5</para>
+        /// </summary>
         [NameInMap("ProductType")]
         [Validation(Required=false)]
         public int? ProductType { get; set; }

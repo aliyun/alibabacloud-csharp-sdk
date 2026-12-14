@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4DF9D693-0D5B-4EB7-8922-7ECA6BD59314</para>

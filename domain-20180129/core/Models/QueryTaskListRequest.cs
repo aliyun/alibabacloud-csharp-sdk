@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryTaskListRequest : TeaModel {
         /// <summary>
-        /// <para>Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.</para>
+        /// <para>The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? BeginCreateTime { get; set; }
 
         /// <summary>
-        /// <para>End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.</para>
+        /// <para>The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndCreateTime { get; set; }
 
         /// <summary>
-        /// <para>Language for API error messages. Valid values:  </para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.  </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Page number for paging.</para>
+        /// <para>The page number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>Page size for paging.</para>
+        /// <para>The number of entries per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>User IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

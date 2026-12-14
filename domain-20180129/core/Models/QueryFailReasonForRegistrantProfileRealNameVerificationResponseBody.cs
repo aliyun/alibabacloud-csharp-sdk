@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The List of reasons why identity verification failed the Review.</para>
+        /// <para>The list of reasons for the real-name verification failure.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData> Data { get; set; }
         public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The Review Date.</para>
+            /// <para>The date of the verification. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-03-17 11:08:02</para>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The reason why identity verification failed the Review.</para>
-            /// <para>For Solutions after identity verification fails the Review, see <a href="https://help.aliyun.com/document_detail/35885.html">Reasons for identity verification failure and Solutions</a>.</para>
+            /// <para>The reason for the real-name verification failure.</para>
+            /// <para>For more information about how to handle a real-name verification failure, see <a href="https://help.aliyun.com/document_detail/35885.html">Reasons for real-name verification failures and solutions</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>证件电子信息核验不合格</para>
+            /// <para>Unqualified electronic information verification of the identity document</para>
             /// </summary>
             [NameInMap("FailReason")]
             [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>548C407F-AEA2-4B5D-90DF-EC11EBB1D76F</para>

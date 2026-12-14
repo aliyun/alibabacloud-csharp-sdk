@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0x1234567890123456789012345678901234567890</para>

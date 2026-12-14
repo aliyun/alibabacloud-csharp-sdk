@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryDnsHostResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of DNS hosts.</para>
+        /// <para>The DNS host information.</para>
         /// </summary>
         [NameInMap("DnsHostList")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string DnsName { get; set; }
 
             /// <summary>
-            /// <para>A list of IP addresses.</para>
+            /// <para>The list of IP addresses corresponding to the DNS host.</para>
             /// </summary>
             [NameInMap("IpList")]
             [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>A unique ID for the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>18A313DD-3AF3-40AA-84F9-56BA45DC511F</para>

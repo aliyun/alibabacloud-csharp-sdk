@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? CurrentPageNum { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether there is a next page. Valid values:</para>
+        /// <para>Specifies whether a next page exists. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? NextPage { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Default value: <b>0</b>. Maximum value: <b>5000</b>.</para>
+        /// <para>The number of entries per page. Default value: <b>0</b>. Maximum value: <b>5000</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether there is a previous page. Valid values:</para>
+        /// <para>Specifies whether a previous page exists. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>
@@ -192,9 +192,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// <remarks>
-        /// <para>The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.</para>
+        /// <para>The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

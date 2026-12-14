@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Domain";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -43,7 +46,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke AcknowledgeTaskResult to confirm the task detail result.</para>
+        /// <para>Confirms the result of a task detail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -98,7 +101,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke AcknowledgeTaskResult to confirm the task detail result.</para>
+        /// <para>Confirms the result of a task detail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -153,7 +156,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke AcknowledgeTaskResult to confirm the task detail result.</para>
+        /// <para>Confirms the result of a task detail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -176,7 +179,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke AcknowledgeTaskResult to confirm the task detail result.</para>
+        /// <para>Confirms the result of a task detail.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -199,7 +202,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</para>
+        /// <para>Checks whether domain names contain sensitive words in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -249,7 +252,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</para>
+        /// <para>Checks whether domain names contain sensitive words in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -299,7 +302,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</para>
+        /// <para>Checks whether domain names contain sensitive words in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -317,7 +320,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</para>
+        /// <para>Checks whether domain names contain sensitive words in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -335,7 +338,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels real-name verification for a domain name.</para>
+        /// <para>Cancels the real-name verification audit for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -389,7 +392,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels real-name verification for a domain name.</para>
+        /// <para>Cancels the real-name verification audit for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -443,7 +446,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels real-name verification for a domain name.</para>
+        /// <para>Cancels the real-name verification audit for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -461,7 +464,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels real-name verification for a domain name.</para>
+        /// <para>Cancels the real-name verification audit for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -479,7 +482,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</para>
+        /// <para>Cancels a self-service business audit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -525,7 +528,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</para>
+        /// <para>Cancels a self-service business audit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -571,7 +574,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</para>
+        /// <para>Cancels a self-service business audit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -589,7 +592,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</para>
+        /// <para>Cancels a self-service business audit.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -751,7 +754,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke CancelTask to cancel an ongoing job.</para>
+        /// <para>Cancels an ongoing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -801,7 +804,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke CancelTask to cancel an ongoing job.</para>
+        /// <para>Cancels an ongoing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -851,7 +854,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke CancelTask to cancel an ongoing job.</para>
+        /// <para>Cancels an ongoing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -869,7 +872,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke CancelTask to cancel an ongoing job.</para>
+        /// <para>Cancels an ongoing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -887,7 +890,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the resource group to which a domain name belongs.</para>
+        /// <para>Modifies the resource group to which a domain name belongs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -945,7 +948,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the resource group to which a domain name belongs.</para>
+        /// <para>Modifies the resource group to which a domain name belongs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1003,7 +1006,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the resource group to which a domain name belongs.</para>
+        /// <para>Modifies the resource group to which a domain name belongs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1021,7 +1024,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the resource group to which a domain name belongs.</para>
+        /// <para>Modifies the resource group to which a domain name belongs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1039,14 +1042,14 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckDomain API to check whether a domain name can be registered.</para>
+        /// <para>Checks whether a domain name can be registered.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</para>
+        /// <para>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</para>
         /// <remarks>
-        /// <para>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</para>
+        /// <para>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1105,14 +1108,14 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckDomain API to check whether a domain name can be registered.</para>
+        /// <para>Checks whether a domain name can be registered.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</para>
+        /// <para>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</para>
         /// <remarks>
-        /// <para>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</para>
+        /// <para>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1171,14 +1174,14 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckDomain API to check whether a domain name can be registered.</para>
+        /// <para>Checks whether a domain name can be registered.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</para>
+        /// <para>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</para>
         /// <remarks>
-        /// <para>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</para>
+        /// <para>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1197,14 +1200,14 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckDomain API to check whether a domain name can be registered.</para>
+        /// <para>Checks whether a domain name can be registered.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</para>
+        /// <para>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</para>
         /// <remarks>
-        /// <para>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</para>
+        /// <para>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1359,7 +1362,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</para>
+        /// <para>Checks the status and price of international fixed-price domain names on sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1401,7 +1404,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</para>
+        /// <para>Checks the status and price of international fixed-price domain names on sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1443,7 +1446,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</para>
+        /// <para>Checks the status and price of international fixed-price domain names on sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1461,7 +1464,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</para>
+        /// <para>Checks the status and price of international fixed-price domain names on sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1479,7 +1482,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects the maximum number of years for which a domain name can be purchased or renewed.</para>
+        /// <para>Checks the maximum number of years for which a domain name can be purchased or renewed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1533,7 +1536,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects the maximum number of years for which a domain name can be purchased or renewed.</para>
+        /// <para>Checks the maximum number of years for which a domain name can be purchased or renewed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1587,7 +1590,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects the maximum number of years for which a domain name can be purchased or renewed.</para>
+        /// <para>Checks the maximum number of years for which a domain name can be purchased or renewed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1605,7 +1608,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects the maximum number of years for which a domain name can be purchased or renewed.</para>
+        /// <para>Checks the maximum number of years for which a domain name can be purchased or renewed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1623,7 +1626,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the domain name has a registry lock service request with the <b>Processing</b> status at the domain name registry.</para>
+        /// <para>Checks whether a registry lock application for the domain name is in the processing state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1677,7 +1680,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the domain name has a registry lock service request with the <b>Processing</b> status at the domain name registry.</para>
+        /// <para>Checks whether a registry lock application for the domain name is in the processing state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1731,7 +1734,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the domain name has a registry lock service request with the <b>Processing</b> status at the domain name registry.</para>
+        /// <para>Checks whether a registry lock application for the domain name is in the processing state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1749,7 +1752,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the domain name has a registry lock service request with the <b>Processing</b> status at the domain name registry.</para>
+        /// <para>Checks whether a registry lock application for the domain name is in the processing state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1767,7 +1770,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</para>
+        /// <para>Checks whether a domain name can be transferred in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1821,7 +1824,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</para>
+        /// <para>Checks whether a domain name can be transferred in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1875,7 +1878,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</para>
+        /// <para>Checks whether a domain name can be transferred in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1893,7 +1896,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</para>
+        /// <para>Checks whether a domain name can be transferred in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1911,12 +1914,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</para>
+        /// <para>Confirms the transfer-in email address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Directly confirm the transfer-in mailbox.</para>
+        /// <para>Directly confirms the transfer-in email address.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1970,12 +1973,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</para>
+        /// <para>Confirms the transfer-in email address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Directly confirm the transfer-in mailbox.</para>
+        /// <para>Directly confirms the transfer-in email address.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2029,12 +2032,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</para>
+        /// <para>Confirms the transfer-in email address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Directly confirm the transfer-in mailbox.</para>
+        /// <para>Directly confirms the transfer-in email address.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2052,12 +2055,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</para>
+        /// <para>Confirms the transfer-in email address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Directly confirm the transfer-in mailbox.</para>
+        /// <para>Directly confirms the transfer-in email address.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2075,7 +2078,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</para>
+        /// <para>Creates an international fixed-price domain name order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2133,7 +2136,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</para>
+        /// <para>Creates an international fixed-price domain name order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2191,7 +2194,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</para>
+        /// <para>Creates an international fixed-price domain name order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2209,7 +2212,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</para>
+        /// <para>Creates an international fixed-price domain name order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2227,7 +2230,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch delete domain contact templates.</para>
+        /// <para>Deletes multiple domain name registrant profiles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2273,7 +2276,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch delete domain contact templates.</para>
+        /// <para>Deletes multiple domain name registrant profiles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2319,7 +2322,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch delete domain contact templates.</para>
+        /// <para>Deletes multiple domain name registrant profiles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2337,7 +2340,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch delete domain contact templates.</para>
+        /// <para>Deletes multiple domain name registrant profiles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2491,13 +2494,13 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</para>
+        /// <para>Deletes email addresses that have passed email verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>If you want to use the email address again after deletion, you must complete email verification again.</para>
+        /// <para>To continue using an email address after it is deleted, you must complete email verification again.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2548,13 +2551,13 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</para>
+        /// <para>Deletes email addresses that have passed email verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>If you want to use the email address again after deletion, you must complete email verification again.</para>
+        /// <para>To continue using an email address after it is deleted, you must complete email verification again.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2605,13 +2608,13 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</para>
+        /// <para>Deletes email addresses that have passed email verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>If you want to use the email address again after deletion, you must complete email verification again.</para>
+        /// <para>To continue using an email address after it is deleted, you must complete email verification again.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2630,13 +2633,13 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</para>
+        /// <para>Deletes email addresses that have passed email verification.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>If you want to use the email address again after deletion, you must complete email verification again.</para>
+        /// <para>To continue using an email address after it is deleted, you must complete email verification again.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2655,7 +2658,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</para>
+        /// <para>Deletes a specified domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2712,7 +2715,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</para>
+        /// <para>Deletes a specified domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2769,7 +2772,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</para>
+        /// <para>Deletes a specified domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2794,7 +2797,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</para>
+        /// <para>Deletes a specified domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2819,7 +2822,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information from the domain name knowledge base.</para>
+        /// <para>Queries the domain name knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2869,7 +2872,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information from the domain name knowledge base.</para>
+        /// <para>Queries the domain name knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2919,7 +2922,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information from the domain name knowledge base.</para>
+        /// <para>Queries the domain name knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2937,7 +2940,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information from the domain name knowledge base.</para>
+        /// <para>Queries the domain name knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2955,7 +2958,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the special business process for a domain name</para>
+        /// <para>Cancels the special business process for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3003,7 +3006,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the special business process for a domain name</para>
+        /// <para>Cancels the special business process for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3051,7 +3054,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the special business process for a domain name</para>
+        /// <para>Cancels the special business process for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3069,7 +3072,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the special business process for a domain name</para>
+        /// <para>Cancels the special business process for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3223,7 +3226,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</para>
+        /// <para>Checks whether a domain name contains sensitive words.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3273,7 +3276,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</para>
+        /// <para>Checks whether a domain name contains sensitive words.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3323,7 +3326,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</para>
+        /// <para>Checks whether a domain name contains sensitive words.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3341,7 +3344,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</para>
+        /// <para>Checks whether a domain name contains sensitive words.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3359,7 +3362,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</para>
+        /// <para>Retrieves the URL for the list of international fixed-price domain names for sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3401,7 +3404,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</para>
+        /// <para>Retrieves the URL for the list of international fixed-price domain names for sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3443,7 +3446,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</para>
+        /// <para>Retrieves the URL for the list of international fixed-price domain names for sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3461,7 +3464,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</para>
+        /// <para>Retrieves the URL for the list of international fixed-price domain names for sale.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3479,7 +3482,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</para>
+        /// <para>Retrieves the storage information for audit materials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3525,7 +3528,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</para>
+        /// <para>Retrieves the storage information for audit materials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3571,7 +3574,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</para>
+        /// <para>Retrieves the storage information for audit materials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3589,7 +3592,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</para>
+        /// <para>Retrieves the storage information for audit materials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3607,7 +3610,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3653,7 +3656,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3699,7 +3702,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3717,7 +3720,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3735,7 +3738,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ListEmailVerification API to query the email verification list.</para>
+        /// <para>Queries the email verification list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3805,7 +3808,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ListEmailVerification API to query the email verification list.</para>
+        /// <para>Queries the email verification list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3875,7 +3878,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ListEmailVerification API to query the email verification list.</para>
+        /// <para>Queries the email verification list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3893,7 +3896,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ListEmailVerification API to query the email verification list.</para>
+        /// <para>Queries the email verification list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3911,7 +3914,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about domain names for which registry locks are enabled.</para>
+        /// <para>Queries the registry lock list for domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4001,7 +4004,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about domain names for which registry locks are enabled.</para>
+        /// <para>Queries the registry lock list for domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4091,7 +4094,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about domain names for which registry locks are enabled.</para>
+        /// <para>Queries the registry lock list for domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4109,7 +4112,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about domain names for which registry locks are enabled.</para>
+        /// <para>Queries the registry lock list for domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4127,7 +4130,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>LookupTmchNotice</c> to look up a trademark term from the TMCH by passing it as the <c>key</c>.</para>
+        /// <para>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4177,7 +4180,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>LookupTmchNotice</c> to look up a trademark term from the TMCH by passing it as the <c>key</c>.</para>
+        /// <para>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4227,7 +4230,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>LookupTmchNotice</c> to look up a trademark term from the TMCH by passing it as the <c>key</c>.</para>
+        /// <para>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4245,7 +4248,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>LookupTmchNotice</c> to look up a trademark term from the TMCH by passing it as the <c>key</c>.</para>
+        /// <para>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4263,12 +4266,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</para>
+        /// <para>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</para>
+        /// <para>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4338,12 +4341,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</para>
+        /// <para>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</para>
+        /// <para>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4413,12 +4416,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</para>
+        /// <para>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</para>
+        /// <para>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4436,12 +4439,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</para>
+        /// <para>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</para>
+        /// <para>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4459,7 +4462,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</para>
+        /// <para>Performs an advanced search of the domain name list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4618,7 +4621,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</para>
+        /// <para>Performs an advanced search of the domain name list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4777,7 +4780,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</para>
+        /// <para>Performs an advanced search of the domain name list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4800,7 +4803,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</para>
+        /// <para>Performs an advanced search of the domain name list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -4823,7 +4826,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryArtExtension API to query Art extension information.</para>
+        /// <para>Queries the information about an Art extension.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4873,7 +4876,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryArtExtension API to query Art extension information.</para>
+        /// <para>Queries the information about an Art extension.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4923,7 +4926,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryArtExtension API to query Art extension information.</para>
+        /// <para>Queries the information about an Art extension.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4941,7 +4944,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryArtExtension API to query Art extension information.</para>
+        /// <para>Queries the information about an Art extension.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4959,7 +4962,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryChangeLogList to get a paginated list of the operation logs.</para>
+        /// <para>Queries the operation logs under your current Alibaba Cloud account by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5025,7 +5028,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryChangeLogList to get a paginated list of the operation logs.</para>
+        /// <para>Queries the operation logs under your current Alibaba Cloud account by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5091,7 +5094,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryChangeLogList to get a paginated list of the operation logs.</para>
+        /// <para>Queries the operation logs under your current Alibaba Cloud account by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5109,7 +5112,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call QueryChangeLogList to get a paginated list of the operation logs.</para>
+        /// <para>Queries the operation logs under your current Alibaba Cloud account by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5127,7 +5130,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryContactInfo to query domain contact information.</para>
+        /// <para>Queries the contact information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5181,7 +5184,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryContactInfo to query domain contact information.</para>
+        /// <para>Queries the contact information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5235,7 +5238,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryContactInfo to query domain contact information.</para>
+        /// <para>Queries the contact information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5253,7 +5256,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryContactInfo to query domain contact information.</para>
+        /// <para>Queries the contact information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5271,7 +5274,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDSRecord to query the DS records of a domain name.</para>
+        /// <para>Queries the DS records of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5321,7 +5324,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDSRecord to query the DS records of a domain name.</para>
+        /// <para>Queries the DS records of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5371,7 +5374,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDSRecord to query the DS records of a domain name.</para>
+        /// <para>Queries the DS records of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5389,7 +5392,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDSRecord to query the DS records of a domain name.</para>
+        /// <para>Queries the DS records of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5407,7 +5410,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the DNS host for a domain name.</para>
+        /// <para>Queries the DNS host of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5457,7 +5460,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the DNS host for a domain name.</para>
+        /// <para>Queries the DNS host of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5507,7 +5510,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the DNS host for a domain name.</para>
+        /// <para>Queries the DNS host of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5525,7 +5528,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the DNS host for a domain name.</para>
+        /// <para>Queries the DNS host of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5543,7 +5546,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</para>
+        /// <para>Queries Chinese administrative regions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5589,7 +5592,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</para>
+        /// <para>Queries Chinese administrative regions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5635,7 +5638,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</para>
+        /// <para>Queries Chinese administrative regions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5653,7 +5656,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</para>
+        /// <para>Queries Chinese administrative regions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5671,7 +5674,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByDomainName</c> to retrieve information about a domain name.</para>
+        /// <para>Queries the information about a domain name by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5721,7 +5724,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByDomainName</c> to retrieve information about a domain name.</para>
+        /// <para>Queries the information about a domain name by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5771,7 +5774,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByDomainName</c> to retrieve information about a domain name.</para>
+        /// <para>Queries the information about a domain name by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5789,7 +5792,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByDomainName</c> to retrieve information about a domain name.</para>
+        /// <para>Queries the information about a domain name by domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5807,7 +5810,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByInstanceId</c> to retrieve the basic information of a domain name by instance ID.</para>
+        /// <para>Queries the basic information of a domain name based on the domain name instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5857,7 +5860,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByInstanceId</c> to retrieve the basic information of a domain name by instance ID.</para>
+        /// <para>Queries the basic information of a domain name based on the domain name instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5907,7 +5910,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByInstanceId</c> to retrieve the basic information of a domain name by instance ID.</para>
+        /// <para>Queries the basic information of a domain name based on the domain name instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5925,7 +5928,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>QueryDomainByInstanceId</c> to retrieve the basic information of a domain name by instance ID.</para>
+        /// <para>Queries the basic information of a domain name based on the domain name instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5943,7 +5946,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain groups.</para>
+        /// <para>Queries the list of domain name groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6005,7 +6008,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain groups.</para>
+        /// <para>Queries the list of domain name groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6067,7 +6070,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain groups.</para>
+        /// <para>Queries the list of domain name groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6085,7 +6088,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of domain groups.</para>
+        /// <para>Queries the list of domain name groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6103,7 +6106,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a paginated list of domain names in your account.</para>
+        /// <para>Performs a paging query for the list of domain names under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6221,7 +6224,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a paginated list of domain names in your account.</para>
+        /// <para>Performs a paging query for the list of domain names under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6339,7 +6342,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a paginated list of domain names in your account.</para>
+        /// <para>Performs a paging query for the list of domain names under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6357,7 +6360,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a paginated list of domain names in your account.</para>
+        /// <para>Performs a paging query for the list of domain names under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6375,7 +6378,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</para>
+        /// <para>Queries the real-name verification information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6429,7 +6432,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</para>
+        /// <para>Queries the real-name verification information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6483,7 +6486,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</para>
+        /// <para>Queries the real-name verification information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6501,7 +6504,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</para>
+        /// <para>Queries the real-name verification information of a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6659,7 +6662,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain name special business details</para>
+        /// <para>Queries the details of special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6707,7 +6710,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain name special business details</para>
+        /// <para>Queries the details of special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6755,7 +6758,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain name special business details</para>
+        /// <para>Queries the details of special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6773,7 +6776,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain name special business details</para>
+        /// <para>Queries the details of special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6791,7 +6794,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain special business details by domain name</para>
+        /// <para>Queries the details of special domain name services for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6843,7 +6846,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain special business details by domain name</para>
+        /// <para>Queries the details of special domain name services for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6895,7 +6898,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain special business details by domain name</para>
+        /// <para>Queries the details of special domain name services for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6913,7 +6916,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query domain special business details by domain name</para>
+        /// <para>Queries the details of special domain name services for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6931,7 +6934,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available domain name suffixes.</para>
+        /// <para>Queries the list of domain name suffixes for advanced search.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6977,7 +6980,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available domain name suffixes.</para>
+        /// <para>Queries the list of domain name suffixes for advanced search.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7023,7 +7026,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available domain name suffixes.</para>
+        /// <para>Queries the list of domain name suffixes for advanced search.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7041,7 +7044,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available domain name suffixes.</para>
+        /// <para>Queries the list of domain name suffixes for advanced search.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7059,7 +7062,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEmailVerification API to query the email verification result.</para>
+        /// <para>Queries the email verification result.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7109,7 +7112,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEmailVerification API to query the email verification result.</para>
+        /// <para>Queries the email verification result.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7159,7 +7162,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEmailVerification API to query the email verification result.</para>
+        /// <para>Queries the email verification result.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7177,7 +7180,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEmailVerification API to query the email verification result.</para>
+        /// <para>Queries the email verification result.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7195,7 +7198,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</para>
+        /// <para>Queries the wallet address attached in the ENS system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7245,7 +7248,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</para>
+        /// <para>Queries the wallet address attached in the ENS system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7295,7 +7298,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</para>
+        /// <para>Queries the wallet address attached in the ENS system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7313,7 +7316,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</para>
+        /// <para>Queries the wallet address attached in the ENS system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7331,7 +7334,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for real-name verification (including naming review) failure for a domain name.</para>
+        /// <para>Queries the reasons for domain name real-name verification failures, including naming review failures.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7385,7 +7388,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for real-name verification (including naming review) failure for a domain name.</para>
+        /// <para>Queries the reasons for domain name real-name verification failures, including naming review failures.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7439,7 +7442,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for real-name verification (including naming review) failure for a domain name.</para>
+        /// <para>Queries the reasons for domain name real-name verification failures, including naming review failures.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7457,7 +7460,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for real-name verification (including naming review) failure for a domain name.</para>
+        /// <para>Queries the reasons for domain name real-name verification failures, including naming review failures.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7475,7 +7478,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</para>
+        /// <para>Queries the reason for the real-name verification failure of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7525,7 +7528,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</para>
+        /// <para>Queries the reason for the real-name verification failure of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7575,7 +7578,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</para>
+        /// <para>Queries the reason for the real-name verification failure of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7593,7 +7596,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</para>
+        /// <para>Queries the reason for the real-name verification failure of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7611,7 +7614,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7669,7 +7672,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7727,7 +7730,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7745,7 +7748,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
+        /// <para>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7763,7 +7766,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</para>
+        /// <para>Queries the list of international fixed-price orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7817,7 +7820,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</para>
+        /// <para>Queries the list of international fixed-price orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7871,7 +7874,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</para>
+        /// <para>Queries the list of international fixed-price orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7889,7 +7892,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</para>
+        /// <para>Queries the list of international fixed-price orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7907,7 +7910,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</para>
+        /// <para>Queries the ENS binding address recorded in the Alibaba Cloud system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7957,7 +7960,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</para>
+        /// <para>Queries the ENS binding address recorded in the Alibaba Cloud system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8007,7 +8010,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</para>
+        /// <para>Queries the ENS binding address recorded in the Alibaba Cloud system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8025,7 +8028,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</para>
+        /// <para>Queries the ENS binding address recorded in the Alibaba Cloud system.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8043,7 +8046,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</para>
+        /// <para>Queries the details of audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8089,7 +8092,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</para>
+        /// <para>Queries the details of audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8135,7 +8138,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</para>
+        /// <para>Queries the details of audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8153,7 +8156,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</para>
+        /// <para>Queries the details of audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8171,7 +8174,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</para>
+        /// <para>Queries the audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8233,7 +8236,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</para>
+        /// <para>Queries the audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8295,7 +8298,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</para>
+        /// <para>Queries the audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8313,7 +8316,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</para>
+        /// <para>Queries the audit records for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8475,7 +8478,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</para>
+        /// <para>Queries the real-name verification materials of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8529,7 +8532,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</para>
+        /// <para>Queries the real-name verification materials of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8583,7 +8586,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</para>
+        /// <para>Queries the real-name verification materials of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8601,7 +8604,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</para>
+        /// <para>Queries the real-name verification materials of a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8624,10 +8627,10 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</para>
+        /// <para>You can specify optional parameters to search for registrant profiles more accurately. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</description></item>
-        /// <item><description>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</description></item>
+        /// <item><description>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</description></item>
+        /// <item><description>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8723,10 +8726,10 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</para>
+        /// <para>You can specify optional parameters to search for registrant profiles more accurately. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</description></item>
-        /// <item><description>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</description></item>
+        /// <item><description>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</description></item>
+        /// <item><description>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8822,10 +8825,10 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</para>
+        /// <para>You can specify optional parameters to search for registrant profiles more accurately. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</description></item>
-        /// <item><description>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</description></item>
+        /// <item><description>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</description></item>
+        /// <item><description>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8849,10 +8852,10 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</para>
+        /// <para>You can specify optional parameters to search for registrant profiles more accurately. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</description></item>
-        /// <item><description>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</description></item>
+        /// <item><description>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</description></item>
+        /// <item><description>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8871,7 +8874,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the registry lock details of a domain name.</para>
+        /// <para>Queries the details of the registry lock for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8921,7 +8924,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the registry lock details of a domain name.</para>
+        /// <para>Queries the details of the registry lock for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8971,7 +8974,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the registry lock details of a domain name.</para>
+        /// <para>Queries the details of the registry lock for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8989,7 +8992,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the registry lock details of a domain name.</para>
+        /// <para>Queries the details of the registry lock for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9007,7 +9010,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</para>
+        /// <para>Queries the history list of details for a specified domain name node by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9077,7 +9080,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</para>
+        /// <para>Queries the history list of details for a specified domain name node by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9147,7 +9150,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</para>
+        /// <para>Queries the history list of details for a specified domain name node by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9165,7 +9168,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</para>
+        /// <para>Queries the history list of details for a specified domain name node by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9183,7 +9186,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details list of a specified domain name task by paging.</para>
+        /// <para>Queries a paginated list of task details for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9253,7 +9256,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details list of a specified domain name task by paging.</para>
+        /// <para>Queries a paginated list of task details for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9323,7 +9326,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details list of a specified domain name task by paging.</para>
+        /// <para>Queries a paginated list of task details for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9341,7 +9344,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details list of a specified domain name task by paging.</para>
+        /// <para>Queries a paginated list of task details for a specified domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9359,7 +9362,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</para>
+        /// <para>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9425,7 +9428,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</para>
+        /// <para>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9491,7 +9494,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</para>
+        /// <para>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9509,7 +9512,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</para>
+        /// <para>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9527,7 +9530,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</para>
+        /// <para>Queries a paginated list of domain name tasks under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9589,7 +9592,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</para>
+        /// <para>Queries a paginated list of domain name tasks under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9651,7 +9654,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</para>
+        /// <para>Queries a paginated list of domain name tasks under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9669,7 +9672,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</para>
+        /// <para>Queries a paginated list of domain name tasks under your account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9687,7 +9690,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</para>
+        /// <para>Queries the domain name transfer-in information based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9737,7 +9740,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</para>
+        /// <para>Queries the domain name transfer-in information based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9787,7 +9790,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</para>
+        /// <para>Queries the domain name transfer-in information based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9805,7 +9808,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</para>
+        /// <para>Queries the domain name transfer-in information based on the instance ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9823,7 +9826,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInList to query the domain name transfer-in list.</para>
+        /// <para>Queries the domain name transfer-in list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9893,7 +9896,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInList to query the domain name transfer-in list.</para>
+        /// <para>Queries the domain name transfer-in list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9963,7 +9966,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInList to query the domain name transfer-in list.</para>
+        /// <para>Queries the domain name transfer-in list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9981,7 +9984,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferInList to query the domain name transfer-in list.</para>
+        /// <para>Queries the domain name transfer-in list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9999,7 +10002,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferOutInfo to query domain name transfer-out information.</para>
+        /// <para>Queries domain name transfer-out information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10049,7 +10052,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferOutInfo to query domain name transfer-out information.</para>
+        /// <para>Queries domain name transfer-out information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10099,7 +10102,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferOutInfo to query domain name transfer-out information.</para>
+        /// <para>Queries domain name transfer-out information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10117,7 +10120,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke QueryTransferOutInfo to query domain name transfer-out information.</para>
+        /// <para>Queries domain name transfer-out information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10135,7 +10138,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</para>
+        /// <para>Submits real-name verification for a registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10210,7 +10213,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</para>
+        /// <para>Submits real-name verification for a registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10285,7 +10288,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</para>
+        /// <para>Submits real-name verification for a registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10314,7 +10317,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</para>
+        /// <para>Submits real-name verification for a registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10343,7 +10346,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ResendEmailVerification API to resend the verification email.</para>
+        /// <para>Resends the verification email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10393,7 +10396,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ResendEmailVerification API to resend the verification email.</para>
+        /// <para>Resends the verification email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10443,7 +10446,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ResendEmailVerification API to resend the verification email.</para>
+        /// <para>Resends the verification email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10461,7 +10464,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the ResendEmailVerification API to resend the verification email.</para>
+        /// <para>Resends the verification email.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10615,7 +10618,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveBatchDomainRemark to batch save domain name remarks.</para>
+        /// <para>Saves the remarks of multiple domain names at a time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10669,7 +10672,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveBatchDomainRemark to batch save domain name remarks.</para>
+        /// <para>Saves the remarks of multiple domain names at a time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10723,7 +10726,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveBatchDomainRemark to batch save domain name remarks.</para>
+        /// <para>Saves the remarks of multiple domain names at a time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10741,7 +10744,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveBatchDomainRemark to batch save domain name remarks.</para>
+        /// <para>Saves the remarks of multiple domain names at a time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10920,16 +10923,16 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-        /// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
+        /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The total number of domain names registered per week cannot exceed 100,000.</description></item>
-        /// <item><description>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</description></item>
+        /// <item><description>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The request parameter format for the <b>SaveBatchTaskForCreatingOrderActivate</b> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+        /// <item><description>In the <b>SaveBatchTaskForCreatingOrderActivate</b> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
         /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -11002,16 +11005,16 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-        /// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
+        /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The total number of domain names registered per week cannot exceed 100,000.</description></item>
-        /// <item><description>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</description></item>
+        /// <item><description>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The request parameter format for the <b>SaveBatchTaskForCreatingOrderActivate</b> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+        /// <item><description>In the <b>SaveBatchTaskForCreatingOrderActivate</b> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
         /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -11084,16 +11087,16 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-        /// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
+        /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The total number of domain names registered per week cannot exceed 100,000.</description></item>
-        /// <item><description>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</description></item>
+        /// <item><description>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The request parameter format for the <b>SaveBatchTaskForCreatingOrderActivate</b> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+        /// <item><description>In the <b>SaveBatchTaskForCreatingOrderActivate</b> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
         /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -11118,16 +11121,16 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-        /// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
+        /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The total number of domain names registered per week cannot exceed 100,000.</description></item>
-        /// <item><description>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</description></item>
+        /// <item><description>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The request parameter format for the <b>SaveBatchTaskForCreatingOrderActivate</b> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+        /// <item><description>In the <b>SaveBatchTaskForCreatingOrderActivate</b> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
         /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</description></item>
         /// </list>
         /// </description>
@@ -11147,12 +11150,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</para>
+        /// <para>Submits a batch domain name redeem task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11218,12 +11221,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</para>
+        /// <para>Submits a batch domain name redeem task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11289,12 +11292,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</para>
+        /// <para>Submits a batch domain name redeem task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11312,12 +11315,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</para>
+        /// <para>Submits a batch domain name redeem task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11340,7 +11343,7 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11411,7 +11414,7 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11482,7 +11485,7 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11505,7 +11508,7 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11523,7 +11526,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</para>
+        /// <para>Submits a batch domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11594,7 +11597,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</para>
+        /// <para>Submits a batch domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11665,7 +11668,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</para>
+        /// <para>Submits a batch domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11688,7 +11691,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</para>
+        /// <para>Submits a batch domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11711,12 +11714,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</para>
+        /// <para>Submits a batch task for the domain name privacy protection service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11774,12 +11777,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</para>
+        /// <para>Submits a batch task for the domain name privacy protection service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11837,12 +11840,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</para>
+        /// <para>Submits a batch task for the domain name privacy protection service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11860,12 +11863,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</para>
+        /// <para>Submits a batch task for the domain name privacy protection service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12031,12 +12034,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to modify the DNS servers for the specified domain names.</para>
+        /// <para>Submits a batch task to modify the DNS servers of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12094,12 +12097,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to modify the DNS servers for the specified domain names.</para>
+        /// <para>Submits a batch task to modify the DNS servers of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12157,12 +12160,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to modify the DNS servers for the specified domain names.</para>
+        /// <para>Submits a batch task to modify the DNS servers of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12180,12 +12183,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to modify the DNS servers for the specified domain names.</para>
+        /// <para>Submits a batch task to modify the DNS servers of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12203,12 +12206,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</para>
+        /// <para>Submits a batch task to reserve dropped Wanwang domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12254,12 +12257,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</para>
+        /// <para>Submits a batch task to reserve dropped Wanwang domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12305,12 +12308,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</para>
+        /// <para>Submits a batch task to reserve dropped Wanwang domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12328,12 +12331,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</para>
+        /// <para>Submits a batch task to reserve dropped Wanwang domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12351,12 +12354,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch transfer-out task for multiple domain names using their authorization codes.</para>
+        /// <para>Submits a batch transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. After submitting the task, call <c>QueryTaskDetailList</c> to check its status.</para>
+        /// <para>Query the task execution results by calling the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12398,12 +12401,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch transfer-out task for multiple domain names using their authorization codes.</para>
+        /// <para>Submits a batch transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. After submitting the task, call <c>QueryTaskDetailList</c> to check its status.</para>
+        /// <para>Query the task execution results by calling the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12445,12 +12448,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch transfer-out task for multiple domain names using their authorization codes.</para>
+        /// <para>Submits a batch transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. After submitting the task, call <c>QueryTaskDetailList</c> to check its status.</para>
+        /// <para>Query the task execution results by calling the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12468,12 +12471,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch transfer-out task for multiple domain names using their authorization codes.</para>
+        /// <para>Submits a batch transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. After submitting the task, call <c>QueryTaskDetailList</c> to check its status.</para>
+        /// <para>Query the task execution results by calling the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12491,12 +12494,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</para>
+        /// <para>Submits a batch task to enable the transfer prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12550,12 +12553,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</para>
+        /// <para>Submits a batch task to enable the transfer prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12609,12 +12612,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</para>
+        /// <para>Submits a batch task to enable the transfer prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12632,12 +12635,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</para>
+        /// <para>Submits a batch task to enable the transfer prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12655,12 +12658,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</para>
+        /// <para>Submits a batch task for the update prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12714,12 +12717,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</para>
+        /// <para>Submits a batch task for the update prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12773,12 +12776,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</para>
+        /// <para>Submits a batch task for the update prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12796,12 +12799,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</para>
+        /// <para>Submits a batch task for the update prohibition lock.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12819,12 +12822,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a domain information modification job with new contact information.</para>
+        /// <para>Submits a domain name information modification task with new contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12950,12 +12953,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a domain information modification job with new contact information.</para>
+        /// <para>Submits a domain name information modification task with new contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13081,12 +13084,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a domain information modification job with new contact information.</para>
+        /// <para>Submits a domain name information modification task with new contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13104,12 +13107,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a domain information modification job with new contact information.</para>
+        /// <para>Submits a domain name information modification task with new contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13127,12 +13130,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</para>
+        /// <para>Submits a batch task to update domain name information by registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13194,12 +13197,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</para>
+        /// <para>Submits a batch task to update domain name information by registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13261,12 +13264,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</para>
+        /// <para>Submits a batch task to update domain name information by registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13284,12 +13287,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</para>
+        /// <para>Submits a batch task to update domain name information by registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13307,7 +13310,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveDomainGroup API to create or update a domain name group.</para>
+        /// <para>Creates or updates a domain name group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13361,7 +13364,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveDomainGroup API to create or update a domain name group.</para>
+        /// <para>Creates or updates a domain name group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13415,7 +13418,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveDomainGroup API to create or update a domain name group.</para>
+        /// <para>Creates or updates a domain name group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13433,7 +13436,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveDomainGroup API to create or update a domain name group.</para>
+        /// <para>Creates or updates a domain name group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13451,7 +13454,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</para>
+        /// <para>Creates or updates a domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13582,7 +13585,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</para>
+        /// <para>Creates or updates a domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13713,7 +13716,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</para>
+        /// <para>Creates or updates a domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13736,7 +13739,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</para>
+        /// <para>Creates or updates a domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13759,7 +13762,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</para>
+        /// <para>Saves the contact and certificate information for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13893,7 +13896,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</para>
+        /// <para>Saves the contact and certificate information for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14027,7 +14030,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</para>
+        /// <para>Saves the contact and certificate information for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14045,7 +14048,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</para>
+        /// <para>Saves the contact and certificate information for a domain name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14063,7 +14066,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</para>
+        /// <para>Submits a task to create a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14134,7 +14137,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</para>
+        /// <para>Submits a task to create a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14205,7 +14208,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</para>
+        /// <para>Submits a task to create a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14228,7 +14231,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</para>
+        /// <para>Submits a task to create a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14251,12 +14254,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task for a quick transfer-out of a domain name.</para>
+        /// <para>Submits a fast domain name transfer-out task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14306,12 +14309,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task for a quick transfer-out of a domain name.</para>
+        /// <para>Submits a fast domain name transfer-out task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14361,12 +14364,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task for a quick transfer-out of a domain name.</para>
+        /// <para>Submits a fast domain name transfer-out task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14384,12 +14387,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task for a quick transfer-out of a domain name.</para>
+        /// <para>Submits a fast domain name transfer-out task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</para>
+        /// <para>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14707,7 +14710,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</para>
+        /// <para>Submits a task to cancel a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14762,7 +14765,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</para>
+        /// <para>Submits a task to cancel a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14817,7 +14820,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</para>
+        /// <para>Submits a task to cancel a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14840,7 +14843,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</para>
+        /// <para>Submits a task to cancel a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14863,7 +14866,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</para>
+        /// <para>Submits a task to cancel a domain name transfer-out.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14918,7 +14921,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</para>
+        /// <para>Submits a task to cancel a domain name transfer-out.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14973,7 +14976,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</para>
+        /// <para>Submits a task to cancel a domain name transfer-out.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14996,7 +14999,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</para>
+        /// <para>Submits a task to cancel a domain name transfer-out.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15019,12 +15022,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</para>
+        /// <para>Submits a single task to create a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15082,12 +15085,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</para>
+        /// <para>Submits a single task to create a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15145,12 +15148,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</para>
+        /// <para>Submits a single task to create a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15168,12 +15171,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</para>
+        /// <para>Submits a single task to create a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15197,8 +15200,8 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-        /// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-        /// You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+        /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15378,8 +15381,8 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-        /// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-        /// You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+        /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15559,8 +15562,8 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-        /// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-        /// You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+        /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15584,8 +15587,8 @@ namespace AlibabaCloud.SDK.Domain20180129
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-        /// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-        /// You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
+        /// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+        /// To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15603,7 +15606,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</para>
+        /// <para>Submits a domain name redemption task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15678,7 +15681,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</para>
+        /// <para>Submits a domain name redemption task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15753,7 +15756,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</para>
+        /// <para>Submits a domain name redemption task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15776,7 +15779,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</para>
+        /// <para>Submits a domain name redemption task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15799,12 +15802,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</para>
+        /// <para>Submits a domain name renewal task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</para>
+        /// <para>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15882,12 +15885,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</para>
+        /// <para>Submits a domain name renewal task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</para>
+        /// <para>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15965,12 +15968,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</para>
+        /// <para>Submits a domain name renewal task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</para>
+        /// <para>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15988,12 +15991,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</para>
+        /// <para>Submits a domain name renewal task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</para>
+        /// <para>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16011,7 +16014,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</para>
+        /// <para>Submits a domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16094,7 +16097,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</para>
+        /// <para>Submits a domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16177,7 +16180,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</para>
+        /// <para>Submits a domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16200,7 +16203,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</para>
+        /// <para>Submits a domain name transfer-in task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16223,7 +16226,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</para>
+        /// <para>Submits a task to delete a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16282,7 +16285,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</para>
+        /// <para>Submits a task to delete a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16341,7 +16344,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</para>
+        /// <para>Submits a task to delete a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16364,7 +16367,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</para>
+        /// <para>Submits a task to delete a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16387,7 +16390,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</para>
+        /// <para>Submits a task to delete a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16446,7 +16449,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</para>
+        /// <para>Submits a task to delete a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16505,7 +16508,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</para>
+        /// <para>Submits a task to delete a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16528,7 +16531,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</para>
+        /// <para>Submits a task to delete a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16551,7 +16554,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</para>
+        /// <para>Submits a task to disassociate an ENS address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16606,7 +16609,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</para>
+        /// <para>Submits a task to disassociate an ENS address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16661,7 +16664,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</para>
+        /// <para>Submits a task to disassociate an ENS address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16684,7 +16687,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</para>
+        /// <para>Submits a task to disassociate an ENS address.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16707,12 +16710,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16766,12 +16769,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16825,12 +16828,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16848,12 +16851,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</para>
+        /// <para>Submits a domain name privacy protection service task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17007,7 +17010,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</para>
+        /// <para>Submits a task to modify a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17078,7 +17081,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</para>
+        /// <para>Submits a task to modify a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17149,7 +17152,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</para>
+        /// <para>Submits a task to modify a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17172,7 +17175,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</para>
+        /// <para>Submits a task to modify a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17195,7 +17198,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</para>
+        /// <para>Submits a task to modify a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17258,7 +17261,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</para>
+        /// <para>Submits a task to modify a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17321,7 +17324,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</para>
+        /// <para>Submits a task to modify a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17344,7 +17347,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</para>
+        /// <para>Submits a task to modify a DNS host.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17367,7 +17370,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</para>
+        /// <para>Submits a task to obtain the transfer password of a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17422,7 +17425,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</para>
+        /// <para>Submits a task to obtain the transfer password of a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17477,7 +17480,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</para>
+        /// <para>Submits a task to obtain the transfer password of a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17500,7 +17503,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</para>
+        /// <para>Submits a task to obtain the transfer password of a domain name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17667,7 +17670,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</para>
+        /// <para>Submits a task to create Art extension information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17758,7 +17761,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</para>
+        /// <para>Submits a task to create Art extension information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17849,7 +17852,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</para>
+        /// <para>Submits a task to create Art extension information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17872,7 +17875,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</para>
+        /// <para>Submits a task to create Art extension information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17895,7 +17898,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</para>
+        /// <para>Submits a task to synchronize a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17950,7 +17953,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</para>
+        /// <para>Submits a task to synchronize a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18005,7 +18008,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</para>
+        /// <para>Submits a task to synchronize a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18028,7 +18031,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</para>
+        /// <para>Submits a task to synchronize a DS record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18051,7 +18054,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</para>
+        /// <para>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18106,7 +18109,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</para>
+        /// <para>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18161,7 +18164,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</para>
+        /// <para>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18184,7 +18187,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</para>
+        /// <para>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18207,12 +18210,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single transfer-out task based on the transfer key of a domain name.</para>
+        /// <para>Submits a single transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The task ID.</para>
+        /// <para>To query the task execution result, call the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18258,12 +18261,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single transfer-out task based on the transfer key of a domain name.</para>
+        /// <para>Submits a single transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The task ID.</para>
+        /// <para>To query the task execution result, call the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18309,12 +18312,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single transfer-out task based on the transfer key of a domain name.</para>
+        /// <para>Submits a single transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The task ID.</para>
+        /// <para>To query the task execution result, call the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18332,12 +18335,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a single transfer-out task based on the transfer key of a domain name.</para>
+        /// <para>Submits a single transfer-out task based on an authorization code.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The task ID.</para>
+        /// <para>To query the task execution result, call the QueryTaskDetailList operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18355,7 +18358,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</para>
+        /// <para>Submits a transfer prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18414,7 +18417,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</para>
+        /// <para>Submits a transfer prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18473,7 +18476,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</para>
+        /// <para>Submits a transfer prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18496,7 +18499,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</para>
+        /// <para>Submits a transfer prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18519,7 +18522,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</para>
+        /// <para>Submits an update prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18578,7 +18581,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</para>
+        /// <para>Submits an update prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18637,7 +18640,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</para>
+        /// <para>Submits an update prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18660,7 +18663,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</para>
+        /// <para>Submits an update prohibition lock task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18683,7 +18686,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</para>
+        /// <para>Submits a task to update domain name contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18754,7 +18757,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</para>
+        /// <para>Submits a task to update domain name contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18825,7 +18828,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</para>
+        /// <para>Submits a task to update domain name contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18848,7 +18851,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</para>
+        /// <para>Submits a task to update domain name contact information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19027,8 +19030,16 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits real-name verification information for one or more domain names in bulk.</para>
+        /// <para>Submits a domain name real-name verification task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</para>
+        /// <remarks>
+        /// <para>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
@@ -19091,8 +19102,16 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits real-name verification information for one or more domain names in bulk.</para>
+        /// <para>Submits a domain name real-name verification task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</para>
+        /// <remarks>
+        /// <para>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
@@ -19155,8 +19174,16 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits real-name verification information for one or more domain names in bulk.</para>
+        /// <para>Submits a domain name real-name verification task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</para>
+        /// <remarks>
+        /// <para>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
@@ -19173,8 +19200,16 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits real-name verification information for one or more domain names in bulk.</para>
+        /// <para>Submits a domain name real-name verification task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</para>
+        /// <remarks>
+        /// <para>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
@@ -19191,7 +19226,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</para>
+        /// <para>Saves the real-name verification information for a domain name based on a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19249,7 +19284,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</para>
+        /// <para>Saves the real-name verification information for a domain name based on a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19307,7 +19342,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</para>
+        /// <para>Saves the real-name verification information for a domain name based on a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19325,7 +19360,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</para>
+        /// <para>Saves the real-name verification information for a domain name based on a registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19343,12 +19378,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</para>
+        /// <para>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19484,12 +19519,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</para>
+        /// <para>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19625,12 +19660,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</para>
+        /// <para>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19648,12 +19683,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</para>
+        /// <para>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19671,12 +19706,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task to update registrant information using a registrant profile ID.</para>
+        /// <para>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19734,12 +19769,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task to update registrant information using a registrant profile ID.</para>
+        /// <para>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19797,12 +19832,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task to update registrant information using a registrant profile ID.</para>
+        /// <para>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19820,12 +19855,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a task to update registrant information using a registrant profile ID.</para>
+        /// <para>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</para>
+        /// <para>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19843,12 +19878,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses domain names.</para>
+        /// <para>Scrolls through a list of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</para>
+        /// <para>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19978,12 +20013,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses domain names.</para>
+        /// <para>Scrolls through a list of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</para>
+        /// <para>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20113,12 +20148,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses domain names.</para>
+        /// <para>Scrolls through a list of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</para>
+        /// <para>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20136,12 +20171,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses domain names.</para>
+        /// <para>Scrolls through a list of domain names.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</para>
+        /// <para>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20159,7 +20194,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</para>
+        /// <para>Sets the default domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20205,7 +20240,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</para>
+        /// <para>Sets the default domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20251,7 +20286,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</para>
+        /// <para>Sets the default domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20269,7 +20304,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</para>
+        /// <para>Sets the default domain name registrant profile.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20439,7 +20474,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit documentation for special domain name services</para>
+        /// <para>Submits materials for special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20495,7 +20530,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit documentation for special domain name services</para>
+        /// <para>Submits materials for special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20551,7 +20586,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit documentation for special domain name services</para>
+        /// <para>Submits materials for special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20569,7 +20604,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit documentation for special domain name services</para>
+        /// <para>Submits materials for special domain name services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20587,12 +20622,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitEmailVerification API to send an email verification message.</para>
+        /// <para>Sends an email to authenticate the mailbox.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</para>
+        /// <para>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20646,12 +20681,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitEmailVerification API to send an email verification message.</para>
+        /// <para>Sends an email to authenticate the mailbox.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</para>
+        /// <para>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20705,12 +20740,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitEmailVerification API to send an email verification message.</para>
+        /// <para>Sends an email to authenticate the mailbox.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</para>
+        /// <para>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20728,12 +20763,12 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitEmailVerification API to send an email verification message.</para>
+        /// <para>Sends an email to authenticate the mailbox.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</para>
+        /// <para>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20751,7 +20786,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</para>
+        /// <para>Submits self-service business audit information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20809,7 +20844,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</para>
+        /// <para>Submits self-service business audit information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20867,7 +20902,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</para>
+        /// <para>Submits self-service business audit information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20885,7 +20920,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</para>
+        /// <para>Submits self-service business audit information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20903,7 +20938,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</para>
+        /// <para>Submits the certificate materials pending review for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20961,7 +20996,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</para>
+        /// <para>Submits the certificate materials pending review for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21019,7 +21054,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</para>
+        /// <para>Submits the certificate materials pending review for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21037,7 +21072,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</para>
+        /// <para>Submits the certificate materials pending review for self-service operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21055,7 +21090,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</para>
+        /// <para>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21105,7 +21140,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</para>
+        /// <para>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21155,7 +21190,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</para>
+        /// <para>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21173,7 +21208,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</para>
+        /// <para>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21191,7 +21226,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</para>
+        /// <para>Re-enters the transfer password for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21245,7 +21280,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</para>
+        /// <para>Re-enters the transfer password for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21299,7 +21334,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</para>
+        /// <para>Re-enters the transfer password for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21317,7 +21352,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</para>
+        /// <para>Re-enters the transfer password for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21335,7 +21370,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</para>
+        /// <para>Performs email verification for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21390,7 +21425,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</para>
+        /// <para>Performs email verification for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21445,7 +21480,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</para>
+        /// <para>Performs email verification for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21468,7 +21503,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</para>
+        /// <para>Performs email verification for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -21491,7 +21526,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</para>
+        /// <para>Resends the verification email for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21541,7 +21576,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</para>
+        /// <para>Resends the verification email for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21591,7 +21626,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</para>
+        /// <para>Resends the verification email for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21609,7 +21644,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</para>
+        /// <para>Resends the verification email for a domain name transfer-in.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21627,7 +21662,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</para>
+        /// <para>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21695,7 +21730,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</para>
+        /// <para>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21763,7 +21798,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</para>
+        /// <para>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21781,7 +21816,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</para>
+        /// <para>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22071,7 +22106,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the VerifyEmail API to submit email verification.</para>
+        /// <para>Submits an email verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22121,7 +22156,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the VerifyEmail API to submit email verification.</para>
+        /// <para>Submits an email verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22171,7 +22206,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the VerifyEmail API to submit email verification.</para>
+        /// <para>Submits an email verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22189,7 +22224,7 @@ namespace AlibabaCloud.SDK.Domain20180129
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invoke the VerifyEmail API to submit email verification.</para>
+        /// <para>Submits an email verification.</para>
         /// </summary>
         /// 
         /// <param name="request">

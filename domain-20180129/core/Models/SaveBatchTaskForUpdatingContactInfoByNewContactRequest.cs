@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest : TeaModel {
         /// <summary>
-        /// <para>Specific address.</para>
+        /// <para>The detailed address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>chao yang qu</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Address { get; set; }
 
         /// <summary>
-        /// <para>City.</para>
+        /// <para>The city.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bei jing shi</para>
@@ -30,11 +30,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string City { get; set; }
 
         /// <summary>
-        /// <para>Contact type. Valid values:  </para>
+        /// <para>The contact type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>registrant</b>: Registrant.  </description></item>
-        /// <item><description><b>admin</b>: Administrator.  </description></item>
-        /// <item><description><b>billing</b>: Billing contact.  </description></item>
+        /// <item><description><b>registrant</b>: Domain name registrant.</description></item>
+        /// <item><description><b>admin</b>: Administrator.</description></item>
+        /// <item><description><b>billing</b>: Billing contact.</description></item>
         /// <item><description><b>tech</b>: Technical contact.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ContactType { get; set; }
 
         /// <summary>
-        /// <para>Country code, such as <b>CN</b> or <b>US</b>.</para>
+        /// <para>The country code, such as <b>CN</b> or <b>US</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CN</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Country { get; set; }
 
         /// <summary>
-        /// <para>Domain name list.</para>
+        /// <para>The list of domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public List<string> DomainName { get; set; }
 
         /// <summary>
-        /// <para>Mailbox.</para>
+        /// <para>The email address.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:test@aliyun.com">test@aliyun.com</a></para>
@@ -78,9 +78,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Email { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:  </para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.  </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Postal code.</para>
+        /// <para>The postal code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string PostalCode { get; set; }
 
         /// <summary>
-        /// <para>Province.</para>
+        /// <para>The province.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bei jing</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Province { get; set; }
 
         /// <summary>
-        /// <para>Contact name.</para>
+        /// <para>The name of the contact.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ce shi</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RegistrantName { get; set; }
 
         /// <summary>
-        /// <para>Registrant organization name.</para>
+        /// <para>The name of the registrant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ce shi</para>
@@ -133,9 +133,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RegistrantOrganization { get; set; }
 
         /// <summary>
-        /// <para>Domain registrant type. Valid values:  </para>
+        /// <para>The registrant type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Individual.  </description></item>
+        /// <item><description><b>1</b>: Individual.</description></item>
         /// <item><description><b>2</b>: Enterprise.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RegistrantType { get; set; }
 
         /// <summary>
-        /// <para>Telephone country code.</para>
+        /// <para>The country code of the phone number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TelArea { get; set; }
 
         /// <summary>
-        /// <para>Extension number.</para>
+        /// <para>The extension number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1235</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TelExt { get; set; }
 
         /// <summary>
-        /// <para>Telephone number.</para>
+        /// <para>The phone number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Telephone { get; set; }
 
         /// <summary>
-        /// <para>Whether to add a transfer-out prohibition restriction. This parameter only takes effect when <b>ContactType</b> is <b>registrant</b>, indicating whether the domain name is restricted from transfer-out for 60 days after the registrant is modified. The default value is <b>false</b>, which means transfer-out is not restricted.</para>
+        /// <para>Specifies whether to add a transfer prohibition lock. This parameter takes effect only when <b>ContactType</b> is set to <b>registrant</b>, and specifies whether to restrict the domain name from being transferred out within 60 days after the registrant is modified. Default value: <b>false</b>, which indicates that the transfer-out is not restricted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? TransferOutProhibited { get; set; }
 
         /// <summary>
-        /// <para>User IP.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>Chinese address.</para>
+        /// <para>The address in Chinese.</para>
         /// 
         /// <b>Example:</b>
         /// <para>朝阳区</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ZhAddress { get; set; }
 
         /// <summary>
-        /// <para>Chinese city.</para>
+        /// <para>The city name in Chinese.</para>
         /// 
         /// <b>Example:</b>
         /// <para>北京市</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ZhCity { get; set; }
 
         /// <summary>
-        /// <para>Chinese province.</para>
+        /// <para>The province name in Chinese.</para>
         /// 
         /// <b>Example:</b>
         /// <para>北京</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ZhProvince { get; set; }
 
         /// <summary>
-        /// <para>Chinese contact name.</para>
+        /// <para>The contact name in Chinese.</para>
         /// 
         /// <b>Example:</b>
         /// <para>测试</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ZhRegistrantName { get; set; }
 
         /// <summary>
-        /// <para>Chinese registrant organization name.</para>
+        /// <para>The registrant name in Chinese.</para>
         /// 
         /// <b>Example:</b>
         /// <para>测试</para>

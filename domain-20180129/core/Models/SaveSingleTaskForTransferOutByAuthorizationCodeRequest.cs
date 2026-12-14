@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest : TeaModel {
         /// <summary>
-        /// <para>Schema of Response</para>
+        /// <para>The authorization code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string AuthorizationCode { get; set; }
 
         /// <summary>
-        /// <para>The transfer key.</para>
+        /// <para>The domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

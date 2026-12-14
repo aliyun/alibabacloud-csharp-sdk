@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForCreatingOrderRenewRequest : TeaModel {
         /// <summary>
-        /// <para>The coupon number.</para>
+        /// <para>The voucher number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123123</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string CouponNo { get; set; }
 
         /// <summary>
-        /// <para>The current expiration date of the domain name. This value is a Unix timestamp in milliseconds, representing the time elapsed since 00:00:00 UTC on January 1, 1970.</para>
+        /// <para>The current expiration time of the domain name. The value is the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration time of the domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? CurrentExpirationDate { get; set; }
 
         /// <summary>
-        /// <para>The domain name to renew.</para>
+        /// <para>The domain name to be renewed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,14 +42,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The language of error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>The default value is <b>en</b>.</para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -58,12 +56,15 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to allow the renewal of premium domain names.</para>
+        /// </summary>
         [NameInMap("PermitPremiumRenew")]
         [Validation(Required=false)]
         public bool? PermitPremiumRenew { get; set; }
 
         /// <summary>
-        /// <para>The promotion number.</para>
+        /// <para>The coupon number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123132</para>
@@ -73,7 +74,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string PromotionNo { get; set; }
 
         /// <summary>
-        /// <para>The renewal period, in years. The value must be an integer from <b>1</b> to <b>10</b>.</para>
+        /// <para>The renewal period in years. Valid values: <b>1</b> to <b>10</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -84,12 +85,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? SubscriptionDuration { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a coupon. Valid values:</para>
+        /// <para>Specifies whether to use a voucher. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b>: Do not use a coupon.</para>
-        /// </description></item>
-        /// <item><description><para><b>true</b>: Use a coupon.</para>
-        /// </description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,12 +99,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? UseCoupon { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a promotion. Valid values:</para>
+        /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b>: Do not use a promotion.</para>
-        /// </description></item>
-        /// <item><description><para><b>true</b>: Use a promotion.</para>
-        /// </description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -116,7 +113,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? UsePromotion { get; set; }
 
         /// <summary>
-        /// <para>The user\&quot;s IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

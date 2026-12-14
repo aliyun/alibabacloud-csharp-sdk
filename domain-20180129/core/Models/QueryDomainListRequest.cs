@@ -9,27 +9,40 @@ using Tea;
 namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryDomainListRequest : TeaModel {
+        /// <summary>
+        /// <para>The auto-renewal status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: enabled</description></item>
+        /// <item><description>false: disabled</description></item>
+        /// </list>
+        /// </summary>
         [NameInMap("AutoRenewEnabled")]
         [Validation(Required=false)]
         public bool? AutoRenewEnabled { get; set; }
 
         /// <summary>
-        /// <para>The name of the domain owner.</para>
+        /// <para>The name of the domain name registrant.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>广州金烨再生资源回收有限公司</para>
+        /// <para>Guangzhou Jinye Renewable Resources Recycling Co., Ltd</para>
         /// </summary>
         [NameInMap("Ccompany")]
         [Validation(Required=false)]
         public string Ccompany { get; set; }
 
+        /// <summary>
+        /// <para>Filters domain names by DNS server name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>dns1.hichina.com</para>
+        /// </summary>
         [NameInMap("Dns")]
         [Validation(Required=false)]
         public string Dns { get; set; }
 
         /// <summary>
-        /// <para>&lt;props=&quot;china&quot;&gt;The ID of the domain group. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.
-        /// &lt;props=&quot;intl&quot;&gt;The ID of the domain group.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to query the ID.
+        /// &lt;props=&quot;intl&quot;&gt;The ID of the domain name group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -39,7 +52,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainGroupId { get; set; }
 
         /// <summary>
-        /// <para>The domain name to query.</para>
+        /// <para>The domain name. You can search for the domain name in the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test.com</para>
@@ -49,7 +62,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</para>
+        /// <para>The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -59,7 +72,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndExpirationDate { get; set; }
 
         /// <summary>
-        /// <para>The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</para>
+        /// <para>The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -69,14 +82,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndRegistrationDate { get; set; }
 
         /// <summary>
-        /// <para>The language for API error messages. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>The default value is <b>en</b>.</para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -86,16 +97,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The sort order for the results. Valid values:</para>
+        /// <para>The sort order of the business content, such as the registration time and expiration time. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ASC</b>: Ascending.</para>
-        /// </description></item>
-        /// <item><description><para><b>DESC</b>: Descending.</para>
+        /// <item><description><b>ASC</b>: ascending order</description></item>
+        /// <item><description><b>DESC</b>: descending order<remarks>
+        /// <para>If you do not specify this parameter, the default value is <b>DESC</b>.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>The default value is <b>DESC</b>.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>ASC</para>
@@ -105,15 +114,13 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string OrderByType { get; set; }
 
         /// <summary>
-        /// <para>The field to use for sorting. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RegistrationDate</b>: Sorts by registration date.</para>
-        /// </description></item>
-        /// <item><description><para><b>ExpirationDate</b>: Sorts by expiration date.</para>
-        /// </description></item>
+        /// <item><description><b>RegistrationDate</b>: sorts by registration time</description></item>
+        /// <item><description><b>ExpirationDate</b>: sorts by expiration time</description></item>
         /// </list>
         /// <remarks>
-        /// <para>By default, the results are sorted by the time they were added to the system.</para>
+        /// <para>If you do not specify this parameter, the default sort field is the creation time.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -124,7 +131,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string OrderKeyType { get; set; }
 
         /// <summary>
-        /// <para>The page number for the paginated results.</para>
+        /// <para>The page number of the domain name list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -135,7 +142,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page in the domain name list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -146,14 +153,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The domain type. Valid values:</para>
+        /// <para>The domain name type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>New gTLD</b>: new generic top-level domain.</para>
-        /// </description></item>
-        /// <item><description><para><b>gTLD</b>: generic top-level domain.</para>
-        /// </description></item>
-        /// <item><description><para><b>ccTLD</b>: country-code top-level domain.</para>
-        /// </description></item>
+        /// <item><description><b>New gTLD</b>: new generic top-level domain</description></item>
+        /// <item><description><b>gTLD</b>: generic top-level domain</description></item>
+        /// <item><description><b>ccTLD</b>: country code top-level domain</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,12 +168,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ProductDomainType { get; set; }
 
         /// <summary>
-        /// <para>The type of list to return. Valid values:</para>
+        /// <para>The type of the list query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: Domain names that require urgent renewal.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: Domain names that require urgent redemption.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: urgent renewal list</description></item>
+        /// <item><description><b>2</b>: urgent redemption list</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -179,6 +181,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         [Validation(Required=false)]
         public string QueryType { get; set; }
 
+        /// <summary>
+        /// <para>Filters domain names by domain name registrar.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>aliyun</para>
+        /// </summary>
         [NameInMap("Registrar")]
         [Validation(Required=false)]
         public string Registrar { get; set; }
@@ -194,7 +202,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</para>
+        /// <para>The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -204,7 +212,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? StartExpirationDate { get; set; }
 
         /// <summary>
-        /// <para>The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</para>
+        /// <para>The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -214,27 +222,27 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? StartRegistrationDate { get; set; }
 
         /// <summary>
-        /// <para>A list of tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<QueryDomainListRequestTag> Tag { get; set; }
         public class QueryDomainListRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>备注</para>
+            /// <para>Remark</para>
             /// </summary>
             [NameInMap("Key")]
             [Validation(Required=false)]
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
+            /// <para>The tag value.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>标签1</para>
+            /// <para>Tag1</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -243,7 +251,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>The user\&quot;s client IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

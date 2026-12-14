@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class BatchFuzzyMatchDomainSensitiveWordRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name keywords, separated by commas (,).</para>
+        /// <para>The domain name keywords. Separate multiple keywords with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>Language of the error message returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>User IP.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

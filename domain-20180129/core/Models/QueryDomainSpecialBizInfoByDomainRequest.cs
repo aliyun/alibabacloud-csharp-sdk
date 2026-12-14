@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryDomainSpecialBizInfoByDomainRequest : TeaModel {
         /// <summary>
-        /// <para>The business type.</para>
+        /// <para>The service type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client.</para>
+        /// <para>The IP address of the user client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

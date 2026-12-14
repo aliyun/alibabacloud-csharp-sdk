@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class CheckProcessingServerLockApplyResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the domain name has a registry lock service request with the <b>Processing</b> status at the domain name registry. Valid values:</para>
+        /// <para>Indicates whether a registry lock application for the domain name is in the <b>processing</b> state. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: exists</description></item>
-        /// <item><description>false: does not exist</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Exists { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9DFCF6F8-243C-****-8035-4B12FEFD7D48</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForCreatingDnsHostRequest : TeaModel {
         /// <summary>
-        /// <para>DNS name.</para>
+        /// <para>The DNS name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DnsName { get; set; }
 
         /// <summary>
-        /// <para>Domain instance ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> API.</para>
+        /// <para>The domain name instance ID. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,21 +32,21 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>List of IP addresses. You can specify up to 13 IP addresses. When specifying multiple IP addresses, pass them as a <b>list</b>.</para>
+        /// <para>The list of IP addresses. You can specify up to 13 IP addresses. If you specify multiple IP addresses, pass them as a <b>list</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>218.xx.xx.236</para>
+        /// <para>[&quot;218.xx.xx.236&quot;]</para>
         /// </summary>
         [NameInMap("Ip")]
         [Validation(Required=false)]
         public List<string> Ip { get; set; }
 
         /// <summary>
-        /// <para>Language of the error message returned by the API. Valid values:  </para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese  </description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
         /// 
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>User IP address, which can be set to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the client. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

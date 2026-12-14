@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveBatchTaskForDomainNameProxyServiceResponseBody : TeaModel {
         /// <summary>
-        /// <para>Unique request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Job number.</para>
+        /// <para>The task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d3babb0a-c939-4c25-8c65-c47b65f54923</para>

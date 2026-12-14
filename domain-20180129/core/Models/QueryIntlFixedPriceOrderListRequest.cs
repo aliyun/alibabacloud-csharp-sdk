@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The order status.</para>
+        /// <para>The status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>

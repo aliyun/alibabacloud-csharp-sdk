@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40F46D3D-F4F3-4CCB-AC30-2DD20E32E528</para>

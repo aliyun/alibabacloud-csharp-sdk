@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class CancelDomainVerificationRequest : TeaModel {
         /// <summary>
-        /// <para>The action type. Valid values:</para>
+        /// <para>The type of the operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DOMAINAUDIT</b>: review a domain name review.</description></item>
-        /// <item><description><b>AUDITCONTACT</b>: review a contact.</description></item>
+        /// <item><description><b>DOMAINAUDIT</b>: Domain name audit.</description></item>
+        /// <item><description><b>AUDITCONTACT</b>: Contact audit.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ActionType { get; set; }
 
         /// <summary>
-        /// <para>Thee instance ID of the domain name. You can call the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation to query the instance ID.</para>
+        /// <para>The ID of the domain name instance. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message to return if the request fails. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client. Set the value to <b>127.0.0.1</b>.</para>
+        /// <para>The user IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

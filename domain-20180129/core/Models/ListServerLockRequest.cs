@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class ListServerLockRequest : TeaModel {
         /// <summary>
-        /// <para>The start of the time range to query.</para>
+        /// <para>The start time for the query. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2021-07-10 17:37:36</para>
+        /// <para>1594373856000</para>
         /// </summary>
         [NameInMap("BeginStartDate")]
         [Validation(Required=false)]
         public long? BeginStartDate { get; set; }
 
         /// <summary>
-        /// <para>The domain name for which you want to query the enabled registry lock.</para>
+        /// <para>The domain name to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -30,30 +30,30 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end of the expiration time.</para>
+        /// <para>The end of the expiration time range. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2021-07-10 17:37:36</para>
+        /// <para>1625909856000</para>
         /// </summary>
         [NameInMap("EndExpireDate")]
         [Validation(Required=false)]
         public long? EndExpireDate { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query.</para>
+        /// <para>The end time for the query. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2020-07-10 17:37:36</para>
+        /// <para>1625909856000</para>
         /// </summary>
         [NameInMap("EndStartDate")]
         [Validation(Required=false)]
         public long? EndStartDate { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message to return if the request fails. Valid values:</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese</description></item>
-        /// <item><description>en: English</description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// <para>Default value: en.</para>
         /// 
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the product to which the domain name with the registry lock enabled belongs.</para>
+        /// <para>The ID of the lock product.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1807**</para>
@@ -75,11 +75,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string LockProductId { get; set; }
 
         /// <summary>
-        /// <para>The field that you use to sort the query results.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>EXPIRE_DATE</description></item>
-        /// </list>
+        /// <para>The field by which to sort the results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXPIRE_DATE</para>
@@ -89,7 +85,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The order of the information based on which you want to sort the domain names, such as the registration date and expiration date. Valid values: ASC and DESC. The value ASC specifies the ascending order. The value DESC specifies the descending order. If this parameter is not configured, the default value DESC is used.</para>
+        /// <para>The sort order for business content, such as registration time or expiration time. Valid values: ASC: ascending order. DESC: descending order. Default value: DESC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DESC</para>
@@ -99,7 +95,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string OrderByType { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -119,11 +115,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The status of the registry lock. Valid values:</para>
+        /// <para>The registry lock status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: The registry lock is not enabled.</description></item>
-        /// <item><description>2: The registry lock is enabled.</description></item>
-        /// <item><description>3: The registry lock is disabled.</description></item>
+        /// <item><description>1: Not enabled.</description></item>
+        /// <item><description>2: Enabled.</description></item>
+        /// <item><description>3: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -134,17 +130,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? ServerLockStatus { get; set; }
 
         /// <summary>
-        /// <para>The start of the expiration time.</para>
+        /// <para>The start of the expiration time range. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2020-07-10 17:37:36</para>
+        /// <para>1594373856000</para>
         /// </summary>
         [NameInMap("StartExpireDate")]
         [Validation(Required=false)]
         public long? StartExpireDate { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client. For example, you can set the value to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

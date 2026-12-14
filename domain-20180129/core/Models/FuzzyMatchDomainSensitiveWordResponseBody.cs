@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class FuzzyMatchDomainSensitiveWordResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the domain name contains sensitive words. Valid values:  </para>
+        /// <para>Indicates whether the domain name contains sensitive words. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The domain name contains sensitive words.  </description></item>
+        /// <item><description><b>true</b>: The domain name contains sensitive words.</description></item>
         /// <item><description><b>false</b>: The domain name does not contain sensitive words.</description></item>
         /// </list>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Exist { get; set; }
 
         /// <summary>
-        /// <para>The domain name keyword that was passed in.</para>
+        /// <para>The input domain name keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx**</para>

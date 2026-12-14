@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class ScrollDomainListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to obtain the ID of the domain name group.</para>
+        /// <para>The ID of the domain name group. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? DomainGroupId { get; set; }
 
         /// <summary>
-        /// <para>The status of the domain name. Valid values:</para>
+        /// <para>The domain name status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: All.</description></item>
-        /// <item><description><b>1</b>: The domain name needs to be renewed.</description></item>
-        /// <item><description><b>2</b>: The domain name needs to be redeemed.</description></item>
-        /// <item><description><b>3</b>: The domain name is normal.</description></item>
-        /// <item><description><b>4</b>: The domain name is being transferred from Alibaba Cloud.</description></item>
-        /// <item><description><b>5</b>: The information about the domain name registrant is being modified.</description></item>
-        /// <item><description><b>6</b>: Real-name verification is not performed on the domain name.</description></item>
-        /// <item><description><b>7</b>: Real-name verification for the domain name fails. Real-name reverification is required.</description></item>
-        /// <item><description><b>8</b>: The domain name is being reviewed.</description></item>
+        /// <item><description><b>1</b>: Urgent renewal required.</description></item>
+        /// <item><description><b>2</b>: Urgent redemption required.</description></item>
+        /// <item><description><b>3</b>: Normal.</description></item>
+        /// <item><description><b>4</b>: Being transferred out of Alibaba Cloud. </description></item>
+        /// <item><description><b>5</b>: Modifying registrant information.</description></item>
+        /// <item><description><b>6</b>: Real-name verification not performed.</description></item>
+        /// <item><description><b>7</b>: Real-name verification failed. Perform real-name verification again.</description></item>
+        /// <item><description><b>8</b>: Under review.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? DomainStatus { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The end time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1541520000000</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndExpirationDate { get; set; }
 
         /// <summary>
-        /// <para>The end of domain name length to query.</para>
+        /// <para>The maximum length of the domain names to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? EndLength { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The end time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1541520000000</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndRegistrationDate { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used to exclude domain names.</para>
+        /// <para>The excluded keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Excluded { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude the prefix keyword.</para>
+        /// <para>The excluded prefix keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? ExcludedPrefix { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude the suffix keyword.</para>
+        /// <para>The excluded suffix keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? ExcludedSuffix { get; set; }
 
         /// <summary>
-        /// <para>The composition of the domain name.</para>
+        /// <para>The domain name composition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the keyword is the prefix.</para>
+        /// <para>The prefix keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? KeyWordPrefix { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the keyword is the suffix.</para>
+        /// <para>The suffix keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? KeyWordSuffix { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message to return if the request fails. Valid values:</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the domain name. Valid values:</para>
+        /// <para>The domain name type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>New gTLD</b></description></item>
         /// <item><description><b>gTLD</b></description></item>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The scroll ID. This parameter is a technical parameter.</para>
+        /// <para>The scroll ID used for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ScrollId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The start time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1541520000000</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? StartExpirationDate { get; set; }
 
         /// <summary>
-        /// <para>The start of the domain name length to query.</para>
+        /// <para>The minimum length of the domain names to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? StartLength { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The start time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1541520000000</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? StartRegistrationDate { get; set; }
 
         /// <summary>
-        /// <para>The suffixes of domain names to be queried. Separate multiple suffixes with commas (,).</para>
+        /// <para>The list of suffixes to query. Separate multiple suffixes with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>com</para>
@@ -242,13 +242,13 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Suffixs { get; set; }
 
         /// <summary>
-        /// <para>The publishing status of the domain name. Valid values:</para>
+        /// <para>The publishing status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>2</b>: The domain name is published at a fixed price.</description></item>
-        /// <item><description><b>3</b>: The domain name is published with the price negotiable.</description></item>
-        /// <item><description><b>4</b>: The domain name is published for bidding.</description></item>
-        /// <item><description><b>6</b>: The domain name is published with price push.</description></item>
-        /// <item><description><b>-1</b>: The domain name is not published.</description></item>
+        /// <item><description><b>2</b>: Published with a Buy It Now price.</description></item>
+        /// <item><description><b>3</b>: Published for online negotiation.</description></item>
+        /// <item><description><b>4</b>: Published for auction.</description></item>
+        /// <item><description><b>6</b>: Published for domain push with a price.</description></item>
+        /// <item><description><b>-1</b>: Not published for domain name trading.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TradeType { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client. Set the value to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

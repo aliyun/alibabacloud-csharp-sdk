@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class DomainKnowledgeRetrieveResponseBody : TeaModel {
         /// <summary>
-        /// <para>La liste des résultats récupérés.</para>
+        /// <para>The list of retrieve result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<DomainKnowledgeRetrieveResponseBodyData> Data { get; set; }
         public class DomainKnowledgeRetrieveResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.</para>
+            /// <para>The score of the retrieved text. A higher score indicates a more relevant result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.6</para>
@@ -27,20 +27,20 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public double? Score { get; set; }
 
             /// <summary>
-            /// <para>La source des résultats récupérés.</para>
+            /// <para>Source of retrieve results.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Base de connaissances de l\&quot;activité nationale</para>
+            /// <para>Domestic Business Knowledge Base</para>
             /// </summary>
             [NameInMap("Source")]
             [Validation(Required=false)]
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>Le texte récupéré.</para>
+            /// <para>Retrieved text.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sur le site national d\&quot;Alibaba Cloud, le renouvellement de nom de domaine peut être effectué via les méthodes suivantes</para>
+            /// <para>On Alibaba Cloud&quot;s domestic website, domain name renewal can be done through the following methods.</para>
             /// </summary>
             [NameInMap("Text")]
             [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>L\&quot;identifiant de la requête.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FABCB-6C7D-18FE-AA42-922BFC9555D9</para>

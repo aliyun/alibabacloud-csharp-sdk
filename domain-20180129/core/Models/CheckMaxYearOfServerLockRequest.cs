@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class CheckMaxYearOfServerLockRequest : TeaModel {
         /// <summary>
-        /// <para>Type of purchase operation. Valid values:</para>
+        /// <para>The service type to purchase. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>activate: new registration</description></item>
-        /// <item><description>renew: renewal</description></item>
+        /// <item><description>activate: New registration</description></item>
+        /// <item><description>renew: Renewal</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese</description></item>
         /// <item><description>en: English</description></item>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>User IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

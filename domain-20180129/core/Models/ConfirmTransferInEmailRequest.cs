@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class ConfirmTransferInEmailRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name list</para>
+        /// <para>The list of domain names.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public List<string> DomainName { get; set; }
 
         /// <summary>
-        /// <para>Mailbox</para>
+        /// <para>The email address.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Email { get; set; }
 
         /// <summary>
-        /// <para>Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.</para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.
+        /// Default value: en.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -42,7 +47,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>User IP</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

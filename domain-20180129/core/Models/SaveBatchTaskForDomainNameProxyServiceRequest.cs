@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveBatchTaskForDomainNameProxyServiceRequest : TeaModel {
         /// <summary>
-        /// <para>List of domain names, separated by commas (,).</para>
+        /// <para>The list of domain names. Separate multiple domain names with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public List<string> DomainName { get; set; }
 
         /// <summary>
-        /// <para>Language for error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -36,6 +36,8 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <para>The type of the privacy service instance.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>cnnicRegistryService</para>
         /// </summary>
@@ -44,10 +46,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ServiceType { get; set; }
 
         /// <summary>
-        /// <para>Enabled or shutdown status. Valid values:</para>
+        /// <para>Specifies whether to enable the service. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled.</description></item>
-        /// <item><description><b>false</b>: Shutdown.</description></item>
+        /// <item><description><b>false</b>: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,7 +61,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Status { get; set; }
 
         /// <summary>
-        /// <para>User IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

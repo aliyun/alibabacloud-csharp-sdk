@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SubmitEmailVerificationResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of emails for which verification messages already exist.</para>
+        /// <para>The list of email addresses for which verification emails already exist.</para>
         /// </summary>
         [NameInMap("ExistList")]
         [Validation(Required=false)]
         public List<SubmitEmailVerificationResponseBodyExistList> ExistList { get; set; }
         public class SubmitEmailVerificationResponseBodyExistList : TeaModel {
             /// <summary>
-            /// <para>Returned code.</para>
+            /// <para>The returned code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SendTokenQuotaExceeded</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>Email address for verification.</para>
+            /// <para>The email address to be verified.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:username@example.com">username@example.com</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>Returned message.</para>
+            /// <para>The returned message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The maximum number of attempts allowed to send the email verification link is exceeded.</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>List of emails for which verification messages failed to send.</para>
+        /// <para>The list of email addresses for which verification emails failed to be sent.</para>
         /// </summary>
         [NameInMap("FailList")]
         [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>Email address for verification.</para>
+            /// <para>The email address to be verified.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:username@example.com">username@example.com</a></para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E2A8A5EF-DF8A-4C48-8FD4-9F6BD71AB26D</para>
@@ -98,14 +98,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>List of emails for which verification messages were sent successfully.</para>
+        /// <para>The list of email addresses for which verification emails were successfully sent.</para>
         /// </summary>
         [NameInMap("SuccessList")]
         [Validation(Required=false)]
         public List<SubmitEmailVerificationResponseBodySuccessList> SuccessList { get; set; }
         public class SubmitEmailVerificationResponseBodySuccessList : TeaModel {
             /// <summary>
-            /// <para>Returned code.</para>
+            /// <para>The returned code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>Email address for verification.</para>
+            /// <para>The email address to be verified.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:username@example.com">username@example.com</a></para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>Returned message.</para>
+            /// <para>The returned message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>

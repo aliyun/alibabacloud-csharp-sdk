@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The extended information.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;addTransferLock\&quot;:true}</para>
+        /// <para>{&quot;addTransferLock&quot;:true}</para>
         /// </summary>
         [NameInMap("Extend")]
         [Validation(Required=false)]

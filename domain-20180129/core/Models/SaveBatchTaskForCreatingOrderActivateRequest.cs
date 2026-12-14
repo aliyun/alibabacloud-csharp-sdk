@@ -59,11 +59,11 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             /// <para>Specifies whether to use Alibaba Cloud DNS. Valid values: <b>true</b> and <b>false</b>. Default value: <b>true</b>.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>If this parameter is set to <b>true</b>, you do not need to specify the <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters. Otherwise, the specified <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters do not take effect.</description></item>
+            /// <item><description>If you set this parameter to <b>true</b>, you do not need to specify the <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters. Otherwise, the specified <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters do not take effect.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>If this parameter is set to <b>false</b>, you must also specify the <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters.</description></item>
+            /// <item><description>If you set this parameter to <b>false</b>, you must also specify the <b>OrderActivateParam.N.Dns1</b> and <b>OrderActivateParam.N.Dns2</b> parameters.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public bool? AliyunDns { get; set; }
 
             /// <summary>
-            /// <para>The city name in English.</para>
+            /// <para>The city in English.</para>
             /// <remarks>
             /// <para>This parameter is available and required only when the <b>OrderActivateParam.N.RegistrantProfileId</b> parameter is not specified. If this parameter is not specified, the domain name registration fails.</para>
             /// </remarks>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             /// <summary>
             /// <para>The domain name to be registered.</para>
             /// <remarks>
-            /// <para>When you register a domain name, you must specify the domain name registrant information. Otherwise, the domain name registration fails. You can specify the domain name registrant information by using the OrderActivateParam.N.RegistrantProfileId parameter to associate a domain name registrant profile.</para>
+            /// <para>When you register a domain name, you must specify the registrant information. If the registrant information is not specified, the domain name registration fails. You can specify the OrderActivateParam.N.RegistrantProfileId parameter to use a registrant profile that defines the registrant information.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string PostalCode { get; set; }
 
             /// <summary>
-            /// <para>The province name in English.</para>
+            /// <para>The province in English.</para>
             /// <remarks>
             /// <para>This parameter is available and required only when the <b>OrderActivateParam.N.RegistrantProfileId</b> parameter is not specified. If this parameter is not specified, the domain name registration fails.</para>
             /// </remarks>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string RegistrantOrganization { get; set; }
 
             /// <summary>
-            /// <para>The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can only use the ID of a real-name verified domain name registrant profile to register a domain name. If you have created a domain name registrant profile, you can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the profile ID.</para>
+            /// <para>The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can use only a real-name verified domain name registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the profile ID.</para>
             /// <remarks>
             /// <para>After you specify this parameter, you do not need to specify the <b>OrderActivateParam.N.RegistrantType</b>, <b>OrderActivateParam.N.ZhRegistrantOrganization</b>, <b>OrderActivateParam.N.ZhRegistrantName</b>, <b>OrderActivateParam.N.ZhProvince</b>, <b>OrderActivateParam.N.ZhCity</b>, <b>OrderActivateParam.N.ZhAddress</b>, <b>OrderActivateParam.N.RegistrantOrganization</b>, <b>OrderActivateParam.N.RegistrantName</b>, <b>OrderActivateParam.N.Province</b>, <b>OrderActivateParam.N.City</b>, <b>OrderActivateParam.N.Address</b>, <b>OrderActivateParam.N.PostalCode</b>, <b>OrderActivateParam.N.Country</b>, <b>OrderActivateParam.N.TelArea</b>, <b>OrderActivateParam.N.Telephone</b>, <b>OrderActivateParam.N.TelExt</b>, and <b>OrderActivateParam.N.Email</b> parameters.</para>
             /// </remarks>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             /// <summary>
             /// <para>The resource group ID.</para>
             /// <remarks>
-            /// <para>If this parameter is not specified or the specified resource group ID does not exist, the default resource group ID is used.</para>
+            /// <para>If you do not specify a resource group ID or the specified resource group ID does not exist, the default resource group ID is used.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string ZhAddress { get; set; }
 
             /// <summary>
-            /// <para>The city name in Chinese.</para>
+            /// <para>The city in Chinese.</para>
             /// <remarks>
             /// <para>This parameter is applicable only to the China site. This parameter is available and required only when the <b>OrderActivateParam.N.RegistrantProfileId</b> parameter is not specified. If this parameter is not specified, the domain name registration fails.</para>
             /// </remarks>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string ZhCity { get; set; }
 
             /// <summary>
-            /// <para>The province name in Chinese.</para>
+            /// <para>The province in Chinese.</para>
             /// <remarks>
             /// <para>This parameter is applicable only to the China site. This parameter is available and required only when the <b>OrderActivateParam.N.RegistrantProfileId</b> parameter is not specified. If this parameter is not specified, the domain name registration fails.</para>
             /// </remarks>

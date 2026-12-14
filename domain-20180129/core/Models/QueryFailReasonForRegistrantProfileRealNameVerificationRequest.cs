@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryFailReasonForRegistrantProfileRealNameVerificationRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the error message returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the information template for which identity verification failed. You can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> API to query the template ID.</para>
+        /// <para>The ID of the registrant profile that failed the real-name verification. You can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the registrant profile ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? RegistrantProfileID { get; set; }
 
         /// <summary>
-        /// <para>The User IP address. You can set it to 127.0.0.1.</para>
+        /// <para>The IP address of the client. You can set this parameter to 127.0.0.1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

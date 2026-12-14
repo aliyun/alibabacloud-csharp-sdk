@@ -25,8 +25,8 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <item><description><b>14</b>: ECDSA Curve P-384 with SHA-384.</description></item>
         /// <item><description><b>15</b>: Ed25519 and Ed448.</description></item>
         /// <item><description><b>252</b>: Reserved for Indirect Keys.</description></item>
-        /// <item><description><b>253</b>: private algorithm.</description></item>
-        /// <item><description><b>254</b>: private algorithm OID.</description></item>
+        /// <item><description><b>253</b>: Private algorithm.</description></item>
+        /// <item><description><b>254</b>: Private algorithm OID.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

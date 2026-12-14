@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForSynchronizingDnsHostResponseBody : TeaModel {
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0F1B3547-BE50-4206-8F78-9540FFB85BC1</para>

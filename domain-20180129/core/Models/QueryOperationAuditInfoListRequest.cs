@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryOperationAuditInfoListRequest : TeaModel {
         /// <summary>
-        /// <para>Review status. Valid values:</para>
+        /// <para>The audit status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Information pending completion.</description></item>
+        /// <item><description><b>0</b>: Pending information completion.</description></item>
         /// <item><description><b>1</b>, <b>2</b>, <b>3</b>, <b>4</b>: Under review.</description></item>
         /// <item><description><b>5</b>: Review failed.</description></item>
         /// <item><description><b>6</b>: Review succeeded.</description></item>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? AuditStatus { get; set; }
 
         /// <summary>
-        /// <para>Review type. Valid value:</para>
+        /// <para>The audit type. Valid values:</para>
         /// <para><b>1</b>: Offline domain name transfer.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? AuditType { get; set; }
 
         /// <summary>
-        /// <para>Domain name to query.</para>
+        /// <para>The domain name to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Page number.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>Number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

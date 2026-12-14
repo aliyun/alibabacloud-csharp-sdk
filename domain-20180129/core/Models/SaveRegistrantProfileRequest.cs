@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <summary>
         /// <para>Information template type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>common</b>: Common template.</description></item>
+        /// <item><description><b>common</b>: General template.</description></item>
         /// <item><description><b>cnnic</b>: CNNIC template.</description></item>
         /// </list>
         /// <remarks>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <summary>
         /// <para>City (in Chinese). Enter the name of the city where the registrant resides.</para>
         /// <remarks>
-        /// <para>Include the word &quot;City&quot; in the city name. For example, if the registrant is in Hangzhou, enter &quot;杭州市&quot; for this parameter.</para>
+        /// <para>Include the Chinese character &quot;市&quot; in the city name. For example, if the registrant is in Hangzhou, enter &quot;杭州市&quot; for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

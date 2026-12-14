@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryOperationAuditInfoListResponseBody : TeaModel {
         /// <summary>
-        /// <para>Current page number.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,26 +20,26 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? CurrentPageNum { get; set; }
 
         /// <summary>
-        /// <para>Review data.</para>
+        /// <para>The audit data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryOperationAuditInfoListResponseBodyData> Data { get; set; }
         public class QueryOperationAuditInfoListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Information pending review.</para>
+            /// <para>The information to be reviewed.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;张三&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;账号丢失&quot;}</para>
+            /// <para>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;Zhang San&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;Lost account&quot;}</para>
             /// </summary>
             [NameInMap("AuditInfo")]
             [Validation(Required=false)]
             public string AuditInfo { get; set; }
 
             /// <summary>
-            /// <para>Review status. Valid values:</para>
+            /// <para>The audit status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Information to be completed.</description></item>
+            /// <item><description><b>0</b>: Pending information completion.</description></item>
             /// <item><description><b>1</b>, <b>2</b>, <b>3</b>, <b>4</b>: Under review.</description></item>
             /// <item><description><b>5</b>: Review failed.</description></item>
             /// <item><description><b>6</b>: Review succeeded.</description></item>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public int? AuditStatus { get; set; }
 
             /// <summary>
-            /// <para>Review type. Valid value:</para>
+            /// <para>The audit type. Valid values:</para>
             /// <para><b>1</b>: Offline domain name transfer.</para>
             /// 
             /// <b>Example:</b>
@@ -65,17 +65,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public int? AuditType { get; set; }
 
             /// <summary>
-            /// <para>Name of the reviewed business.</para>
+            /// <para>The name of the audited business.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>example.com等域名线下转移</para>
+            /// <para>Offline transfer of domain names such as example.com</para>
             /// </summary>
             [NameInMap("BusinessName")]
             [Validation(Required=false)]
             public string BusinessName { get; set; }
 
             /// <summary>
-            /// <para>Record creation time.</para>
+            /// <para>The time when the record was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1581919010101</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Domain name.</para>
+            /// <para>The domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com,aliyundoc.com</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>Review record ID.</para>
+            /// <para>The ID of the audit record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -105,17 +105,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Review remark.</para>
+            /// <para>The audit remark.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>审核中</para>
+            /// <para>Under review</para>
             /// </summary>
             [NameInMap("Remark")]
             [Validation(Required=false)]
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>Record update time.</para>
+            /// <para>The time when the record was updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1581919010101</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether there is a next page.</para>
+        /// <para>Indicates whether a next page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? NextPage { get; set; }
 
         /// <summary>
-        /// <para>Number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? PrePage { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9DFCF6F8-243C-40EC-8035-4B12FEFD7D48</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Total number of records.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>199</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TotalItemNum { get; set; }
 
         /// <summary>
-        /// <para>Total number of pages.</para>
+        /// <para>The total number of pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

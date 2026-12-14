@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class ListServerLockResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number of the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? CurrentPageNum { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The domain name list.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListServerLockResponseBodyData> Data { get; set; }
         public class ListServerLockResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The instance ID of the domain name.</para>
+            /// <para>The domain name instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>S20190N1DAI4****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The expiration time.</para>
+            /// <para>The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2030-07-10 17:37:36</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the domain name was last modified.</para>
+            /// <para>The last modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-02-19 16:40:38</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the domain name for which the registry lock is enabled.</para>
+            /// <para>The registry lock instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>S2021591IQ28****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string LockInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the product to which the domain name with the registry lock enabled belongs.</para>
+            /// <para>The ID of the lock product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1807**</para>
@@ -97,7 +97,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string LockProductId { get; set; }
 
             /// <summary>
-            /// <para>The status of the registry lock.</para>
+            /// <para>The registry lock status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>1: Not enabled.</description></item>
+            /// <item><description>2: Enabled.</description></item>
+            /// <item><description>3: Disabled.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -107,7 +112,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string ServerLockStatus { get; set; }
 
             /// <summary>
-            /// <para>The start time.</para>
+            /// <para>The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-10 17:37:36</para>
@@ -117,7 +122,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string StartDate { get; set; }
 
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the Alibaba Cloud user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>121000000****</para>
@@ -129,7 +134,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the current page is followed by a page.</para>
+        /// <para>Indicates whether a next page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -149,7 +154,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current page is preceded by a page.</para>
+        /// <para>Indicates whether a previous page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -169,7 +174,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of domain name records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -179,7 +184,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TotalItemNum { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages returned.</para>
+        /// <para>The total number of pages in the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

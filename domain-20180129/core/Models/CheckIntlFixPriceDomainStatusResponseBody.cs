@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             /// <summary>
             /// <para>The currency. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>RMB: Chinese Yuan.</para>
+            /// <item><description><para>RMB: RMB.</para>
             /// </description></item>
-            /// <item><description><para>USD: US Dollar.</para>
+            /// <item><description><para>USD: USD.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>The expiration date of the domain name. After this date, the domain name requires renewal.</para>
+            /// <para>The expiration date of the domain name. After this time, the domain name must be renewed. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1567353497</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The sale deadline of the domain name. After this time, the domain name is no longer available for sale.</para>
+            /// <para>The end time of the domain name sale. After this time, the domain name is no longer available for sale. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1567353497</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public long? Price { get; set; }
 
             /// <summary>
-            /// <para>The registration date of the domain name.</para>
+            /// <para>The registration date of the domain name. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1566353497</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class GetIntlFixPriceDomainListUrlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response object.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public GetIntlFixPriceDomainListUrlResponseBodyModule Module { get; set; }
         public class GetIntlFixPriceDomainListUrlResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).</para>
+            /// <para>The download URL for the list of international fixed-price domain names for sale.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://intl-fixed-price.oss-cn-zhangjiakou.aliyuncs.com/aliyun_intl_fixed_price_domain_20240827.gz?Expires=1724830838&OSSAccessKeyId=LTAI5tPMAybR4gfSEjdf****&Signature=tb0SPs6tKb9gLKyQ5ibpQnBUuT">http://intl-fixed-price.oss-cn-zhangjiakou.aliyuncs.com/aliyun_intl_fixed_price_domain_20240827.gz?Expires=1724830838&amp;OSSAccessKeyId=LTAI5tPMAybR4gfSEjdf****&amp;Signature=tb0SPs6tKb9gLKyQ5ibpQnBUuT</a>****</para>

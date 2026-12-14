@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>722AB7F5-61F0-408C-A012-4784AFD34083</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ScrollId { get; set; }
 
         /// <summary>
-        /// <para>The number of remaining domain names to be queried.</para>
+        /// <para>The total number of remaining entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

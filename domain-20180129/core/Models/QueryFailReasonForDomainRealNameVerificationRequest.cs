@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryFailReasonForDomainRealNameVerificationRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name.</para>
+        /// <para>The domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:  </para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.  </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
@@ -36,10 +36,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Review Type. Valid values:  </para>
+        /// <para>The review type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ACTIVATE</b>: New registration.  </description></item>
-        /// <item><description><b>CHGHOLDER</b>: Change of holder.  </description></item>
+        /// <item><description><b>ACTIVATE</b>: New registration.</description></item>
+        /// <item><description><b>CHGHOLDER</b>: Ownership transfer.</description></item>
         /// <item><description><b>TRANSFER</b>: Transfer-in.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RealNameVerificationAction { get; set; }
 
         /// <summary>
-        /// <para>User IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

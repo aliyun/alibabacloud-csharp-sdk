@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryTaskInfoHistoryRequest : TeaModel {
         /// <summary>
-        /// <para>Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.</para>
+        /// <para>The start time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? BeginCreateTime { get; set; }
 
         /// <summary>
-        /// <para>Cursor for creation date (technical parameter).</para>
+        /// <para>The cursor for the creation date. This is a technical parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? CreateTimeCursor { get; set; }
 
         /// <summary>
-        /// <para>End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.</para>
+        /// <para>The end time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1522080000000</para>
@@ -40,12 +40,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? EndCreateTime { get; set; }
 
         /// <summary>
-        /// <para>Language for API error messages. Valid values:  </para>
+        /// <para>The language of the error message returned by the API. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese  </description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Default value is <b>en</b>.</para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Page size.</para>
+        /// <para>The number of entries per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Job cursor; pass in the job number from the corresponding page cursor during pagination (technical parameter).</para>
+        /// <para>The task cursor. When you navigate to the next page, pass the task number from the cursor of the corresponding page. This is a technical parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aa634d3f-927e-4d17-9d2c-test</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TaskNoCursor { get; set; }
 
         /// <summary>
-        /// <para>User IP address, which can be set to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

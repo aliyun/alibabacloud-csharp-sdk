@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Reference { get; set; }
 
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>814B2AF0-ED6F-4C13-B41C-8AC0B1023583</para>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The language of the returned error message. Valid values: zh (Chinese) and en (English). The default is en.</para>
+        /// <para>The language of the error message returned by the API operation. Valid values: zh: Chinese. en: English. Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The user\&quot;s client IP.</para>
+        /// <para>The IP address of the user request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The name of the application for which the error code is returned.</para>
+        /// <para>The name of the application that generated the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-com</para>
@@ -33,9 +33,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The dynamic error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>PARAMETER.ILLEGALL</para>
         /// </summary>
         [NameInMap("DynamicCode")]
         [Validation(Required=false)]
@@ -45,16 +43,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The dynamic error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Parameter[%s] is required.</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The array of error parameters that are returned.</para>
+        /// <para>The array of returned error parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
@@ -64,7 +60,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>参数错误</para>
+        /// <para>Parameter error</para>
         /// </summary>
         [NameInMap("ErrorCode")]
         [Validation(Required=false)]
@@ -81,7 +77,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code that is directly returned.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -91,19 +87,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>The returned object.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public object Module { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A83E1D74-E46B-505C-947A-8C6B7E41C011</para>
@@ -113,10 +104,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -127,7 +118,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to perform synchronous processing.</para>
+        /// <para>Indicates whether the request is processed synchronously.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

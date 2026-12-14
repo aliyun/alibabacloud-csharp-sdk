@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveSingleTaskForCreatingOrderRenewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID generated for the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40F46D3D-F4F3-4CCB-AC30-2DD20E32E528</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The unique number for the submitted task.</para>
+        /// <para>The task number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3cb1adc3-20e8-44ae-9e76-e812fa6fc9d8</para>

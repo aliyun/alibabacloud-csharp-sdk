@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class SaveBatchTaskForTransferOutByAuthorizationCodeRequest : TeaModel {
         /// <summary>
-        /// <para>A list of domain names to transfer out, each with its authorization code.</para>
+        /// <para>The list of transfer-out parameters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public List<SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutParamList> TransferOutParamList { get; set; }
         public class SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutParamList : TeaModel {
             /// <summary>
-            /// <para>The authorization code for the domain name.</para>
+            /// <para>The authorization code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test2o#Lck</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
             public string AuthorizationCode { get; set; }
 
             /// <summary>
-            /// <para>The domain name to transfer out.</para>
+            /// <para>The domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class ChangeResourceGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The language in which error messages are returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -25,8 +25,8 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which you want to shift the domain name.</para>
-        /// <para>You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management Console</a>.</para>
+        /// <para>The ID of the destination resource group.</para>
+        /// <para>You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string NewResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The resource ID of the domain name.</para>
+        /// <para>The ID of the domain name resource.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type of the domain name. This parameter is fixed to “Domain” and does not need to be specified.</para>
+        /// <para>The type of the domain name resource. Set the value to Domain. You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Domain</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the user client.</para>
+        /// <para>The IP address of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

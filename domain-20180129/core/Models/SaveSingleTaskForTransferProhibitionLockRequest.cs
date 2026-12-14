@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         /// <para>Enabled or shutdown status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled;</description></item>
-        /// <item><description><b>false</b>: shutdown.</description></item>
+        /// <item><description><b>false</b>: Shutdown.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

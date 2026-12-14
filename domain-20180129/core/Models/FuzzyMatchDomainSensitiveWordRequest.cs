@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class FuzzyMatchDomainSensitiveWordRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name keyword (a term contained in the domain name excluding its suffix). Separate multiple keywords with commas (,).</para>
+        /// <para>The domain name keyword, which refers to the words in the domain name excluding the suffix. Separate multiple keywords with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The language of the error message returned by the API. Valid values:  </para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese  </description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// <para>Default value: <b>en</b>.</para>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The User IP address. You can set this parameter to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

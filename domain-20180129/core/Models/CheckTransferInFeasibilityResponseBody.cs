@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error description returned when the domain name cannot be transferred in.</para>
+        /// <para>The error message returned when the domain name cannot be transferred in.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This domain name is in transfer prohibited status, so it cannot be transferred. You can contact your original registrar to change its status.</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The product ID of the domain name.</para>
+        /// <para>The ID of the domain name product.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2a</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ProductId { get; set; }
 
         /// <summary>
-        /// <para>The unique request access token.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC0D6B89-2353-4D64-BD80-6606A7DBD7C1</para>

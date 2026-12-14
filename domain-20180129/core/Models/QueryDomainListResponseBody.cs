@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryDomainListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The current page number.</para>
+        /// <para>The current page number of the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether a next page is available.</para>
+        /// <para>Indicates whether a next page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? NextPage { get; set; }
 
         /// <summary>
-        /// <para>The number of domain names per page.</para>
+        /// <para>The number of entries per page in the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a previous page is available.</para>
+        /// <para>Indicates whether a previous page exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TotalItemNum { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages.</para>
+        /// <para>The total number of pages in the domain name list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

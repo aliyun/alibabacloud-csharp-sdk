@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class QueryRegistrantProfileRealNameVerificationInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Base64-encoded image of the identity verification documents.</para>
+        /// <para>The Base64-encoded image of the real-name verification material.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dGVzdA==</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string IdentityCredential { get; set; }
 
         /// <summary>
-        /// <para>The certificate number used for identity verification.</para>
+        /// <para>The certificate number for real-name verification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4111111111111110**</para>
@@ -30,17 +30,17 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string IdentityCredentialNo { get; set; }
 
         /// <summary>
-        /// <para>The type of certificate used for identity verification. Valid values:  </para>
+        /// <para>The type of the certificate used for real-name verification. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SFZ</b>: Identity card.  </description></item>
-        /// <item><description><b>HZ</b>: Passport.  </description></item>
-        /// <item><description><b>YYZZ</b>: Business license.  </description></item>
-        /// <item><description><b>ORG</b>: Organization code certificate.  </description></item>
-        /// <item><description><b>XYDM</b>: Unified Social Credit Code certificate.  </description></item>
-        /// <item><description><b>TXZ</b>: Mainland Travel Permits for Hong Kong and Macao Residents.</description></item>
+        /// <item><description><b>SFZ</b>: Resident identity card.</description></item>
+        /// <item><description><b>HZ</b>: Passport.</description></item>
+        /// <item><description><b>YYZZ</b>: Business license.</description></item>
+        /// <item><description><b>ORG</b>: Organization code certificate.</description></item>
+        /// <item><description><b>XYDM</b>: Unified social credit code certificate.</description></item>
+        /// <item><description><b>TXZ</b>: Mainland Travel Permit for Hong Kong and Macao Residents.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Certificate Types Supported for Identity Verification</a>.</para>
+        /// <para>For more information about certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Certificate types that support real-name verification</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string IdentityCredentialType { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the identity verification image.</para>
+        /// <para>The download URL of the real-name verification image.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://test.oss-cn-hangzhou.aliyuncs.com/20170522/1219541161213057_070445190.jpg">http://test.oss-cn-hangzhou.aliyuncs.com/20170522/1219541161213057_070445190.jpg</a></para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string IdentityCredentialUrl { get; set; }
 
         /// <summary>
-        /// <para>The update time of the identity verification documents.</para>
+        /// <para>The time when the real-name verification material was updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-05-22 19:04:49</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string ModificationDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the queried information template.</para>
+        /// <para>The ID of the queried registrant profile.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The submission time of the identity verification documents.</para>
+        /// <para>The time when the real-name verification material was submitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-05-22 19:04:49</para>

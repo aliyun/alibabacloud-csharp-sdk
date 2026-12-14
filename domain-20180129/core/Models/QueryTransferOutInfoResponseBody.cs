@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string PendingRequestDate { get; set; }
 
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BBEC5A50-DFDF-482E-8343-B4EB0105E055</para>

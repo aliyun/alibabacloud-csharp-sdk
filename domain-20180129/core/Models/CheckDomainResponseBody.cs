@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class CheckDomainResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the domain name can be registered. Valid values:  </para>
+        /// <para>Indicates whether the domain name can be registered. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Registrable.  </description></item>
-        /// <item><description><b>3</b>: Pre-registration.  </description></item>
-        /// <item><description><b>4</b>: Deletion reservation available.  </description></item>
-        /// <item><description><b>0</b>: Not registrable.  </description></item>
-        /// <item><description><b>-1</b>: Abnormal.  </description></item>
-        /// <item><description><b>-2</b>: Registration paused.  </description></item>
+        /// <item><description><b>1</b>: Available for registration.</description></item>
+        /// <item><description><b>3</b>: Pre-registration.</description></item>
+        /// <item><description><b>4</b>: Available for deletion back-order.</description></item>
+        /// <item><description><b>0</b>: Unavailable for registration.</description></item>
+        /// <item><description><b>-1</b>: Exception.</description></item>
+        /// <item><description><b>-2</b>: Registration suspended.</description></item>
         /// <item><description><b>-3</b>: Blacklisted.</description></item>
         /// </list>
         /// 
@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether dynamic pricing is enabled. Valid values:  </para>
+        /// <para>Indicates whether dynamic pricing is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.  </description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
@@ -53,9 +53,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public bool? DynamicCheck { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the domain name is a premium term. Valid values:  </para>
+        /// <para>Indicates whether the domain name is a premium domain name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.  </description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Premium { get; set; }
 
         /// <summary>
-        /// <para>Registration price for premium domain names.</para>
+        /// <para>The registration price of the premium domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1286</para>
@@ -77,9 +77,9 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public long? Price { get; set; }
 
         /// <summary>
-        /// <para>The reason for non-registrability returned by the domain name registry.  </para>
+        /// <para>The reason why the domain name cannot be registered, returned by the domain name registry.</para>
         /// <remarks>
-        /// <para>The reason may vary depending on the domain name registry.</para>
+        /// <para>The reason varies depending on the domain name registry.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>Unique request access token.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BA7A4FD4-EB9A-4A20-BB0C-9AEB15634DC1</para>

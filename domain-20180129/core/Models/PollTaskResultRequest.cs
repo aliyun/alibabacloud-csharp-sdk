@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
 {
     public class PollTaskResultRequest : TeaModel {
         /// <summary>
-        /// <para>Domain name.</para>
+        /// <para>The domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>Domain instance ID.</para>
-        /// <para>The system automatically generates this after the information template is created successfully. You can invoke the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> API to query the information template ID.</para>
+        /// <para>The ID of the domain name instance.</para>
+        /// <para>After a registrant profile is created, the system automatically generates the ID. You can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the registrant profile ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>S20181T0WLI85212</para>
@@ -31,12 +31,12 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Language of error messages returned by the API. Valid values:</para>
+        /// <para>The language of the error message returned by the API operation. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Default value is <b>en</b>.</para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Page number.</para>
+        /// <para>The page number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>Page size. Maximum value is <b>1000</b>.</para>
+        /// <para>The number of entries per page. Maximum value: <b>1000</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Job number.</para>
+        /// <para>The task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>75addb07-28a3-450e-b5ec-test</para>
@@ -78,10 +78,10 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public string TaskNo { get; set; }
 
         /// <summary>
-        /// <para>Task result status. Valid values:</para>
+        /// <para>The task result type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>2</b>: Succeeded.</description></item>
-        /// <item><description><b>3</b>: Failed.</description></item>
+        /// <item><description><b>2</b>: Success.</description></item>
+        /// <item><description><b>3</b>: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Domain20180129.Models
         public int? TaskResultStatus { get; set; }
 
         /// <summary>
-        /// <para>User IP address. It can be set to <b>127.0.0.1</b>.</para>
+        /// <para>The IP address of the user. You can set this parameter to <b>127.0.0.1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>
