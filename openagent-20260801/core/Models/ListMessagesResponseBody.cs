@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public ListMessagesResponseBodyData Data { get; set; }
         public class ListMessagesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</para>
+            /// <para>The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public long? Used { get; set; }
 
                 /// <summary>
-                /// <para>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</para>
+                /// <para>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.31</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public double? UsedPercentage { get; set; }
 
                 /// <summary>
-                /// <para>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.</para>
+                /// <para>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.</para>
                 /// </summary>
                 [NameInMap("version")]
                 [Validation(Required=false)]
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The ID of the session to which the messages belong.</para>
+            /// <para>The ID of the session to which the message belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session_example_001</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The message records returned in the timeline.</para>
+            /// <para>The message records returned in chronological order.</para>
             /// </summary>
             [NameInMap("timeline")]
             [Validation(Required=false)]
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     public string ActivityType { get; set; }
 
                     /// <summary>
-                    /// <para>The content of the message. The structure is determined by the message type.</para>
+                    /// <para>The message content. The structure is determined by the message type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Query the status of the sample resource</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         public List<ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts> Interrupts { get; set; }
                         public class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts : TeaModel {
                             /// <summary>
-                            /// <para>The supplementary business data of the interrupt.</para>
+                            /// <para>The supplementary business data for the interrupt.</para>
                             /// </summary>
                             [NameInMap("data")]
                             [Validation(Required=false)]
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                                     public string Action { get; set; }
 
                                     /// <summary>
-                                    /// <para>待审批的命令原文</para>
+                                    /// <para>The original command pending approval.</para>
                                     /// 
                                     /// <b>Example:</b>
                                     /// <para>aliyun ecs DescribeInstances</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                                 }
 
                                 /// <summary>
-                                /// <para>The ID of the associated approval request.</para>
+                                /// <para>The ID of the associated approval ticket.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>approval_example_001</para>
@@ -336,7 +336,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             /// <para>The interrupt prompt displayed to the user.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Specify the target region</para>
+                            /// <para>Provide the target region</para>
                             /// </summary>
                             [NameInMap("message")]
                             [Validation(Required=false)]
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             public Dictionary<string, object> Metadata { get; set; }
 
                             /// <summary>
-                            /// <para>The reason for the interrupt. Valid values: <c>tool_call</c> (a tool invocation needs to be processed), <c>input_required</c> (user input is required), <c>confirmation</c> (confirmation is required), and <c>out_of_band_approval</c> (waiting for out-of-band approval).</para>
+                            /// <para>The reason for the interrupt. Valid values: <c>tool_call</c> (the tool invocation needs to be processed), <c>input_required</c> (user input is required), <c>confirmation</c> (confirmation is required), and <c>out_of_band_approval</c> (waiting for out-of-band approval).</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>input_required</para>
@@ -385,7 +385,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         }
 
                         /// <summary>
-                        /// <para>The type of the interrupt result. The value is fixed as <c>interrupt</c>.</para>
+                        /// <para>The interrupt result type. The value is fixed as <c>interrupt</c>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>interrupt</para>
@@ -461,7 +461,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             public object Payload { get; set; }
 
                             /// <summary>
-                            /// <para>The response method for the interrupt. Valid values: <c>resolved</c> (the answer, confirmation, or tool result required by the interrupt has been submitted, including the <c>payload</c>) and <c>cancelled</c> (the interrupt has been canceled, excluding the <c>payload</c>).</para>
+                            /// <para>The response method for the current interrupt. Valid values: <c>resolved</c> (the answer, confirmation, or tool result required by the interrupt has been submitted, including the <c>payload</c>) and <c>cancelled</c> (the interrupt has been canceled, excluding the <c>payload</c>).</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>resolved</para>
@@ -495,7 +495,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     }
 
                     /// <summary>
-                    /// <para>The role of the message. Valid values: <c>user</c> (user message), <c>assistant</c> (assistant message), <c>tool</c> (tool result), <c>activity</c> (activity message), <c>reasoning</c> (reasoning message), and <c>interrupt</c> (interrupt record).</para>
+                    /// <para>The message role. Valid values: <c>user</c> (user message), <c>assistant</c> (assistant message), <c>tool</c> (tool result), <c>activity</c> (activity message), <c>reasoning</c> (reasoning message), and <c>interrupt</c> (interrupt record).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>user</para>
@@ -581,7 +581,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         public Dictionary<string, object> Metadata { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the tool invocation. The value is fixed as <c>function</c>.</para>
+                        /// <para>The tool invocation type. The value is fixed as <c>function</c>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>function</para>

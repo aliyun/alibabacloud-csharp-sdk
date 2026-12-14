@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the session was last updated, in ISO 8601 format.</para>
+            /// <para>The last update time of the session in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01T00:00:00Z</para>

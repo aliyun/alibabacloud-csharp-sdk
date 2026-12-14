@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListWorkspaceFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return on a single page. Valid values: positive integers. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return on a single page. Valid values: a positive integer. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>Filters files by category: source for uploaded input files, and artifact for generated artifact files. If you do not specify this parameter, all files are returned.</para>
+        /// <para>Filters files by category. Valid values: source (uploaded input files) and artifact (generated artifact files). If you do not specify this parameter, all files are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>artifact</para>

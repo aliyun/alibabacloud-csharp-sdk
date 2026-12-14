@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class GetWorkspaceFileUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The relative path of the file to be downloaded in the workspace, which is obtained from the files[].path field returned by the file list operation.</para>
+        /// <para>The relative path of the file to download in the workspace. This value is obtained from the files[].path field returned by the file list API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

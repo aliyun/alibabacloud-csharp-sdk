@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListAuthorizedJobSchedulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paginated list of scheduled tasks for which you have artifact viewing permissions.</para>
+        /// <para>The paginated list of scheduled tasks with artifact viewing permissions.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public ListAuthorizedJobSchedulesResponseBodyData Data { get; set; }
         public class ListAuthorizedJobSchedulesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of scheduled tasks for which you have artifact viewing permissions and that have valid artifacts.</para>
+            /// <para>The list of scheduled tasks for which you have artifact viewing permissions and that contain valid artifacts.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("jobSchedules")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public List<ListAuthorizedJobSchedulesResponseBodyDataJobSchedules> JobSchedules { get; set; }
             public class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules : TeaModel {
                 /// <summary>
-                /// <para>The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the list of artifacts under this task.</para>
+                /// <para>The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the artifacts of the task.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string JobScheduleName { get; set; }
 
                 /// <summary>
-                /// <para>The current scheduling expression of the scheduled task, such as a Cron expression, rate(...), or at(...).</para>
+                /// <para>The current schedule expression of the scheduled task, such as a Cron expression, rate(...), or at(...).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string ScheduleExpression { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling type. Valid values: CRON (Cron expression scheduling), RATE (fixed-interval scheduling), and AT (one-time trigger scheduling).</para>
+                /// <para>The schedule type. Valid values: CRON (Cron expression-based scheduling), RATE (fixed-interval scheduling), and AT (one-time scheduling).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string ScheduleType { get; set; }
 
                 /// <summary>
-                /// <para>The start time when the schedule takes effect, in ISO 8601 format with a time zone. If no start time is configured, null is returned.</para>
+                /// <para>The start time when the schedule takes effect, in ISO 8601 format with time zone. If no start time is configured, null is returned.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -84,12 +84,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The enablement status of the scheduled task. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>Enabled: The task is enabled.</description></item>
-                /// <item><description>Disabled: The task is disabled.
-                /// Enabled and disabled tasks are returned as long as they have valid artifacts.</description></item>
-                /// </list>
+                /// <para>The status of the scheduled task. Valid values: Enabled and Disabled. Both enabled and disabled tasks are returned as long as they contain valid artifacts.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -102,7 +97,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries per page that takes effect for this query.</para>
+            /// <para>The maximum number of entries returned on a single page for the current query.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -170,7 +165,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. A value of true indicates success.</para>
+        /// <para>Indicates whether the request is successful. A value of true indicates that the request is successful.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("success")]

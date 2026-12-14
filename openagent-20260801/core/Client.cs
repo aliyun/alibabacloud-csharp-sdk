@@ -210,40 +210,40 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a session attachment upload task.</para>
+        /// <para>Creates an attachment upload task for a session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
+        /// <para>Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.</para>
+        /// <para>The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):</para>
         /// <list type="bullet">
-        /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
-        /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
-        /// <item><description>Text documents (this topic): <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
-        /// <item><description>Spreadsheet data: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
-        /// <item><description>Demo presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
+        /// <item><description><b>Supported image formats (lowercase file name extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
+        /// <item><description><b>Supported document and compressed archive formats (lowercase file name extensions without a leading dot)</b>:<list type="bullet">
+        /// <item><description>Text documents: <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
+        /// <item><description>Spreadsheets: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
+        /// <item><description>Presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
-        /// <h3>Orchestration process for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.</para>
+        /// <h3>Orchestration flow for session file upload and sending</h3>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the <c>attachments</c> array in Step 4 after all uploads are confirmed):</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+        ///     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -296,9 +296,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # outcome.type being &quot;success&quot; indicates completion; if it is &quot;interrupt&quot;, continue replying according to the interrupt protocol
         ///             break
         /// </c></pre>
         /// </description>
@@ -350,40 +350,40 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a session attachment upload task.</para>
+        /// <para>Creates an attachment upload task for a session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
+        /// <para>Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.</para>
+        /// <para>The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):</para>
         /// <list type="bullet">
-        /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
-        /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
-        /// <item><description>Text documents (this topic): <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
-        /// <item><description>Spreadsheet data: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
-        /// <item><description>Demo presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
+        /// <item><description><b>Supported image formats (lowercase file name extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
+        /// <item><description><b>Supported document and compressed archive formats (lowercase file name extensions without a leading dot)</b>:<list type="bullet">
+        /// <item><description>Text documents: <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
+        /// <item><description>Spreadsheets: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
+        /// <item><description>Presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
-        /// <h3>Orchestration process for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.</para>
+        /// <h3>Orchestration flow for session file upload and sending</h3>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the <c>attachments</c> array in Step 4 after all uploads are confirmed):</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -396,7 +396,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+        ///     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -436,9 +436,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # outcome.type being &quot;success&quot; indicates completion; if it is &quot;interrupt&quot;, continue replying according to the interrupt protocol
         ///             break
         /// </c></pre>
         /// </description>
@@ -490,40 +490,40 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a session attachment upload task.</para>
+        /// <para>Creates an attachment upload task for a session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
+        /// <para>Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.</para>
+        /// <para>The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):</para>
         /// <list type="bullet">
-        /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
-        /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
-        /// <item><description>Text documents (this topic): <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
-        /// <item><description>Spreadsheet data: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
-        /// <item><description>Demo presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
+        /// <item><description><b>Supported image formats (lowercase file name extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
+        /// <item><description><b>Supported document and compressed archive formats (lowercase file name extensions without a leading dot)</b>:<list type="bullet">
+        /// <item><description>Text documents: <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
+        /// <item><description>Spreadsheets: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
+        /// <item><description>Presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
-        /// <h3>Orchestration process for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.</para>
+        /// <h3>Orchestration flow for session file upload and sending</h3>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the <c>attachments</c> array in Step 4 after all uploads are confirmed):</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -536,7 +536,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+        ///     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -576,9 +576,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # outcome.type being &quot;success&quot; indicates completion; if it is &quot;interrupt&quot;, continue replying according to the interrupt protocol
         ///             break
         /// </c></pre>
         /// </description>
@@ -599,40 +599,40 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a session attachment upload task.</para>
+        /// <para>Creates an attachment upload task for a session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
+        /// <para>Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.</para>
+        /// <para>The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):</para>
         /// <list type="bullet">
-        /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
-        /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
-        /// <item><description>Text documents (this topic): <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
-        /// <item><description>Spreadsheet data: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
-        /// <item><description>Demo presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
+        /// <item><description><b>Supported image formats (lowercase file name extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
+        /// <item><description><b>Supported document and compressed archive formats (lowercase file name extensions without a leading dot)</b>:<list type="bullet">
+        /// <item><description>Text documents: <c>md</c>, <c>markdown</c>, <c>pdf</c>, <c>doc</c>, <c>docx</c>, <c>dot</c>, <c>dotx</c>, <c>docm</c>, <c>dotm</c>, <c>rtf</c>, and <c>odt</c>.</description></item>
+        /// <item><description>Spreadsheets: <c>xls</c>, <c>xlsx</c>, <c>xlsm</c>, <c>csv</c>, and <c>tsv</c>.</description></item>
+        /// <item><description>Presentations: <c>ppt</c>, <c>pptx</c>, <c>potx</c>, <c>pptm</c>, <c>potm</c>, and <c>ppsm</c>.</description></item>
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
-        /// <h3>Orchestration process for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.</para>
+        /// <h3>Orchestration flow for session file upload and sending</h3>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the <c>attachments</c> array in Step 4 after all uploads are confirmed):</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -645,7 +645,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+        ///     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -685,9 +685,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # outcome.type being &quot;success&quot; indicates completion; if it is &quot;interrupt&quot;, continue replying according to the interrupt protocol
         ///             break
         /// </c></pre>
         /// </description>
@@ -713,7 +713,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -773,7 +773,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -833,7 +833,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -857,7 +857,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -881,7 +881,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.</para>
+        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -935,7 +935,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.</para>
+        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -989,7 +989,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.</para>
+        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1013,7 +1013,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.</para>
+        /// <para>Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1032,14 +1032,14 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Completes the upload task for a session attachment.</para>
+        /// <para>Completes a session attachment upload task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.</para>
+        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):</para>
+        /// <para>The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.</para>
         /// <list type="bullet">
         /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
         /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
@@ -1049,23 +1049,23 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>Maximum size of a single file</b>: 100 MB (104,857,600 bytes).</description></item>
+        /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
         /// <h3>Orchestration flow for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.</para>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the <c>attachments</c> array in Step 4.</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API operation directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -1078,7 +1078,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -1118,9 +1118,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # If outcome.type is &quot;success&quot;, the execution is complete. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
         ///             break
         /// </c></pre>
         /// </description>
@@ -1176,14 +1176,14 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Completes the upload task for a session attachment.</para>
+        /// <para>Completes a session attachment upload task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.</para>
+        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):</para>
+        /// <para>The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.</para>
         /// <list type="bullet">
         /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
         /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
@@ -1193,23 +1193,23 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>Maximum size of a single file</b>: 100 MB (104,857,600 bytes).</description></item>
+        /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
         /// <h3>Orchestration flow for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.</para>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the <c>attachments</c> array in Step 4.</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API operation directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -1222,7 +1222,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -1262,9 +1262,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # If outcome.type is &quot;success&quot;, the execution is complete. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
         ///             break
         /// </c></pre>
         /// </description>
@@ -1320,14 +1320,14 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Completes the upload task for a session attachment.</para>
+        /// <para>Completes a session attachment upload task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.</para>
+        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):</para>
+        /// <para>The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.</para>
         /// <list type="bullet">
         /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
         /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
@@ -1337,23 +1337,23 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>Maximum size of a single file</b>: 100 MB (104,857,600 bytes).</description></item>
+        /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
         /// <h3>Orchestration flow for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.</para>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the <c>attachments</c> array in Step 4.</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API operation directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -1366,7 +1366,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -1406,9 +1406,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # If outcome.type is &quot;success&quot;, the execution is complete. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
         ///             break
         /// </c></pre>
         /// </description>
@@ -1429,14 +1429,14 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Completes the upload task for a session attachment.</para>
+        /// <para>Completes a session attachment upload task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.</para>
+        /// <para>Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.</para>
         /// <h3>Attachment upload limits</h3>
-        /// <para>The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):</para>
+        /// <para>The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.</para>
         /// <list type="bullet">
         /// <item><description><b>Supported image formats (lowercase extensions without a leading dot)</b>: <c>jpg</c>, <c>jpeg</c>, <c>png</c>, <c>bmp</c>, and <c>webp</c>.</description></item>
         /// <item><description><b>Supported document and compressed archive formats (lowercase extensions without a leading dot)</b>:<list type="bullet">
@@ -1446,23 +1446,23 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// <item><description>Compressed archives: <c>zip</c>, <c>tar</c>, <c>gz</c>, <c>tgz</c>, <c>bz2</c>, and <c>xz</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>Maximum size of a single file</b>: 100 MB (104,857,600 bytes).</description></item>
+        /// <item><description><b>Maximum size of a single file</b>: <c>100 MB</c> (<c>104,857,600</c> bytes).</description></item>
         /// <item><description><b>Maximum number of attachments per session message</b>: A single message can contain up to <b>5 images</b> and <b>3 documents or compressed archive files</b>.</description></item>
         /// </list>
         /// <h3>Orchestration flow for session file upload and sending</h3>
-        /// <para>To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.</para>
+        /// <para>To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the <c>attachments</c> array in Step 4.</para>
         /// <ol>
-        /// <item><description><b>Create an upload task (CreateAttachmentsUploadTask)</b>: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).</description></item>
-        /// <item><description><b>Upload the file directly to OSS (HTTP POST uploadUrl)</b>: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.</description></item>
-        /// <item><description><b>Confirm upload completion (FinishAttachmentsUploadTask)</b>: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
-        /// <item><description><b>Send a message with attachments (SendMessage)</b>: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.</description></item>
+        /// <item><description><b>Create an upload task (<c>CreateAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, the original file name <c>sourceName</c>, and the lowercase file extension without a leading dot <c>fileExtension</c> to obtain the <c>fileId</c>, <c>workspacePath</c>, <c>uploadUrl</c>, <c>formFields</c>, and <c>expiresAt</c>. If the file extension is not allowed, the API operation directly returns HTTP <c>400</c> (<c>InvalidParameter.FileExtensionNotAllowed</c>).</description></item>
+        /// <item><description><b>Upload the file directly to OSS (<c>HTTP POST uploadUrl</c>)</b>: Before <c>expiresAt</c> expires, send a <c>multipart/form-data</c> form upload request to <c>uploadUrl</c>. You must submit all signature key-value pairs in <c>formFields</c> as form fields exactly as they are, and place them before the binary file field <c>file</c>. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP <c>200</c> or <c>204</c>. If the maximum size of a single file is exceeded, OSS returns HTTP <c>400</c>.</description></item>
+        /// <item><description><b>Confirm upload completion (<c>FinishAttachmentsUploadTask</c>)</b>: Pass the <c>sessionId</c>, <c>fileId</c>, and the <c>sourceName</c>, <c>fileExtension</c>, and <c>workspacePath</c> that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.</description></item>
+        /// <item><description><b>Send a message with attachments (<c>SendMessage</c>)</b>: Pass the <c>fileId</c>, <c>sourceName</c>, <c>fileExtension</c>, <c>workspacePath</c>, and message text <c>content</c> in the <c>attachments</c> list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP <c>429</c> <c>QuotaExceeded.AttachmentCount</c> is returned.</description></item>
         /// </ol>
         /// <pre><code class="language-python">from pathlib import Path
         /// import requests
         /// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -&gt; None:
         ///     path = Path(local_file_path)
-        ///     source_name = path.name                        # For example, &quot;report.md&quot;
-        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # For example, &quot;md&quot; (lowercase, without a leading dot)
+        ///     source_name = path.name                        # Example: &quot;report.md&quot;
+        ///     file_ext = path.suffix.lstrip(&quot;.&quot;).lower()     # Example: &quot;md&quot; (lowercase, without a leading dot)
         ///     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
         ///     create_resp = openapi_client.create_attachments_upload_task(
         ///         session_id=session_id,
@@ -1475,7 +1475,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///     file_id = upload_task[&quot;fileId&quot;]
         ///     workspace_path = upload_task[&quot;workspacePath&quot;]
         ///     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+        ///     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
         ///     with path.open(&quot;rb&quot;) as file_obj:
         ///         oss_resp = requests.post(
         ///             upload_task[&quot;uploadUrl&quot;],
@@ -1515,9 +1515,9 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         ///         if event[&quot;type&quot;] in (&quot;TEXT_MESSAGE_CONTENT&quot;, &quot;TEXT_MESSAGE_CHUNK&quot;):
         ///             print(event.get(&quot;delta&quot;, &quot;&quot;), end=&quot;&quot;, flush=True)
         ///         elif event[&quot;type&quot;] == &quot;RUN_ERROR&quot;:
-        ///             raise RuntimeError(f&quot;Run error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
+        ///             raise RuntimeError(f&quot;Execution error: {event.get(\\&quot;code\\&quot;)} - {event.get(\\&quot;message\\&quot;)}&quot;)
         ///         elif event[&quot;type&quot;] == &quot;RUN_FINISHED&quot;:
-        ///             # If outcome.type is &quot;success&quot;, it indicates completion. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
+        ///             # If outcome.type is &quot;success&quot;, the execution is complete. If it is &quot;interrupt&quot;, continue replying according to the interrupt protocol.
         ///             break
         /// </c></pre>
         /// </description>
@@ -1538,12 +1538,162 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the download link for a scheduled job artifact.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobWorkspaceFileUrlRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobWorkspaceFileUrlResponse
+        /// </returns>
+        public GetJobWorkspaceFileUrlResponse GetJobWorkspaceFileUrlWithOptions(string jobScheduleId, string jobExecutionId, GetJobWorkspaceFileUrlRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobWorkspaceFileUrl",
+                Version = "2026-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/openapi/v1/job-schedules/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(jobScheduleId) + "/executions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(jobExecutionId) + "/workspace/files/download-url",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobWorkspaceFileUrlResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download link for a scheduled job artifact.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobWorkspaceFileUrlRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobWorkspaceFileUrlResponse
+        /// </returns>
+        public async Task<GetJobWorkspaceFileUrlResponse> GetJobWorkspaceFileUrlWithOptionsAsync(string jobScheduleId, string jobExecutionId, GetJobWorkspaceFileUrlRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetJobWorkspaceFileUrl",
+                Version = "2026-08-01",
+                Protocol = "HTTPS",
+                Pathname = "/openapi/v1/job-schedules/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(jobScheduleId) + "/executions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(jobExecutionId) + "/workspace/files/download-url",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetJobWorkspaceFileUrlResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download link for a scheduled job artifact.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobWorkspaceFileUrlRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobWorkspaceFileUrlResponse
+        /// </returns>
+        public GetJobWorkspaceFileUrlResponse GetJobWorkspaceFileUrl(string jobScheduleId, string jobExecutionId, GetJobWorkspaceFileUrlRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetJobWorkspaceFileUrlWithOptions(jobScheduleId, jobExecutionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the download link for a scheduled job artifact.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetJobWorkspaceFileUrlRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetJobWorkspaceFileUrlResponse
+        /// </returns>
+        public async Task<GetJobWorkspaceFileUrlResponse> GetJobWorkspaceFileUrlAsync(string jobScheduleId, string jobExecutionId, GetJobWorkspaceFileUrlRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetJobWorkspaceFileUrlWithOptionsAsync(jobScheduleId, jobExecutionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the read-only mode.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.</para>
+        /// <para>Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1588,7 +1738,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.</para>
+        /// <para>Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1633,7 +1783,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.</para>
+        /// <para>Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1657,7 +1807,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.</para>
+        /// <para>Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1952,12 +2102,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for a file in a session workspace.</para>
+        /// <para>Retrieves the download link for a session workspace file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
+        /// <para>Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2003,12 +2153,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for a file in a session workspace.</para>
+        /// <para>Retrieves the download link for a session workspace file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
+        /// <para>Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2054,12 +2204,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for a file in a session workspace.</para>
+        /// <para>Retrieves the download link for a session workspace file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
+        /// <para>Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2078,12 +2228,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for a file in a session workspace.</para>
+        /// <para>Retrieves the download link for a session workspace file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
+        /// <para>Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2107,7 +2257,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2170,7 +2320,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2233,7 +2383,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2257,7 +2407,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2276,12 +2426,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the scheduled tasks for which you have permissions to view artifacts.</para>
+        /// <para>Lists the scheduled tasks with artifact permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.</para>
+        /// <para>Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2331,12 +2481,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the scheduled tasks for which you have permissions to view artifacts.</para>
+        /// <para>Lists the scheduled tasks with artifact permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.</para>
+        /// <para>Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2386,12 +2536,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the scheduled tasks for which you have permissions to view artifacts.</para>
+        /// <para>Lists the scheduled tasks with artifact permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.</para>
+        /// <para>Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2410,12 +2560,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the scheduled tasks for which you have permissions to view artifacts.</para>
+        /// <para>Lists the scheduled tasks with artifact permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.</para>
+        /// <para>Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2439,7 +2589,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.</para>
+        /// <para>Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2502,7 +2652,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.</para>
+        /// <para>Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2565,7 +2715,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.</para>
+        /// <para>Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2589,7 +2739,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.</para>
+        /// <para>Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2613,7 +2763,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
+        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2672,7 +2822,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
+        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2731,7 +2881,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
+        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2755,7 +2905,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
+        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2932,12 +3082,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the files in a session workspace.</para>
+        /// <para>Lists files in a session workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2995,12 +3145,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the files in a session workspace.</para>
+        /// <para>Lists files in a session workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3058,12 +3208,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the files in a session workspace.</para>
+        /// <para>Lists files in a session workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3082,12 +3232,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the files in a session workspace.</para>
+        /// <para>Lists files in a session workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.</para>
+        /// <para>Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3327,7 +3477,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enables or disables the read-only mode for the current account.</para>
+        /// <para>Enables or disables read-only mode for the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3378,7 +3528,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enables or disables the read-only mode for the current account.</para>
+        /// <para>Enables or disables read-only mode for the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3429,7 +3579,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enables or disables the read-only mode for the current account.</para>
+        /// <para>Enables or disables read-only mode for the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3453,7 +3603,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enables or disables the read-only mode for the current account.</para>
+        /// <para>Enables or disables read-only mode for the current account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3477,7 +3627,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3541,7 +3691,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3605,7 +3755,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3629,7 +3779,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">

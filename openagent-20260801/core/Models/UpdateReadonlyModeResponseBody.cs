@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class UpdateReadonlyModeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The current effective configuration information.</para>
+        /// <para>The currently active configuration information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public UpdateReadonlyModeResponseBodyData Data { get; set; }
         public class UpdateReadonlyModeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration name. The value is fixed to readonly.</para>
+            /// <para>The configuration name, which is fixed to readonly.</para>
             /// 
             /// <b>Example:</b>
             /// <para>readonly</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string ConfigName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a configuration record exists.</para>
+            /// <para>Indicates whether a configuration record already exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string GmtUpdate { get; set; }
 
             /// <summary>
-            /// <para>The current effective configuration value, returned as a string of true or false.</para>
+            /// <para>The currently active configuration value, which returns true or false as a string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Value { get; set; }
 
             /// <summary>
-            /// <para>The type of the configuration value. The value is BOOL for this operation.</para>
+            /// <para>The type of the configuration value. For this operation, the value is BOOL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BOOL</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. A value of true indicates success.</para>
+        /// <para>Indicates whether the request is successful. A value of true indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

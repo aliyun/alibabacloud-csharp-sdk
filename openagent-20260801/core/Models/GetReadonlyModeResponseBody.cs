@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public GetReadonlyModeResponseBodyData Data { get; set; }
         public class GetReadonlyModeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration name. The value is fixed to readonly.</para>
+            /// <para>The configuration name. The value is fixed as readonly.</para>
             /// 
             /// <b>Example:</b>
             /// <para>readonly</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string GmtUpdate { get; set; }
 
             /// <summary>
-            /// <para>The current effective read-only mode, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.</para>
+            /// <para>The current read-only mode in effect, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Value { get; set; }
 
             /// <summary>
-            /// <para>The configuration value type. The value is fixed to BOOL.</para>
+            /// <para>The configuration value type. The value is fixed as BOOL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BOOL</para>

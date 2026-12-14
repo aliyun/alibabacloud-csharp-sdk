@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class FinishAttachmentsUploadTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The lowercase file name extension without a leading dot. This value must be the same as the one specified when the upload task is created.</para>
+        /// <para>The lowercase file extension without a leading dot. Keep this value consistent with the one used when creating the upload task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string SourceName { get; set; }
 
         /// <summary>
-        /// <para>The relative path of the file in the session workspace. This value must be the same as the workspacePath returned when the upload task is created.</para>
+        /// <para>The relative path of the file in the session workspace. Keep this value consistent with the workspacePath returned when creating the upload task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public GetWorkspaceFileUrlResponseBodyData Data { get; set; }
         public class GetWorkspaceFileUrlResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.</para>
+            /// <para>The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string DownloadUrl { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the credential or download link in ISO 8601 format (UTC).</para>
+            /// <para>The expiration time of the credential or download link, in ISO 8601 format (UTC).</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

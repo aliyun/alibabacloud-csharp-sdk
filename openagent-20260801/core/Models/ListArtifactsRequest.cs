@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListArtifactsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters artifact files by type. Separate multiple types with commas. Valid values: image, document, spreadsheet, ppt, html, code, and other. If you do not specify this parameter or leave it empty, files are not filtered by type.</para>
+        /// <para>Filters artifact files by type. Separate multiple types with commas to form a union. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others). If this parameter is not specified or is empty, no filtering by type is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>document,spreadsheet</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string FileTypes { get; set; }
 
         /// <summary>
-        /// <para>Filters by a literal substring of the actual file name. Does not match the path or source name. Maximum length: 1024 characters. If you do not specify this parameter or pass an empty string, files are not filtered by file name.</para>
+        /// <para>Filters by a literal substring of the actual file name. Does not match paths or source names. Maximum length: 1024 characters. If this parameter is not specified or is an empty string, no filtering by file name is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>report</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on a single page. Valid values: 1 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the previous response as is.</para>
+        /// <para>The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJ2IjoyLCJpZCI6MTIzNDV9</para>

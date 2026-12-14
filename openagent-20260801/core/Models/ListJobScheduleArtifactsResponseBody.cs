@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListJobScheduleArtifactsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paging list and statistics information of artifacts for the specified scheduled node.</para>
+        /// <para>The paging list and statistics of artifacts for the specified scheduled task.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public List<ListJobScheduleArtifactsResponseBodyDataItems> Items { get; set; }
             public class ListJobScheduleArtifactsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.</para>
+                /// <para>The file type of the artifact. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string SourceName { get; set; }
 
                 /// <summary>
-                /// <para>The source type of the artifact. Valid values: CONVERSATION and SCHEDULED_TASK. This operation always returns SCHEDULED_TASK.</para>
+                /// <para>The source type of the artifact. Valid values: CONVERSATION (regular conversation) and SCHEDULED_TASK (scheduled task). This operation always returns SCHEDULED_TASK.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries per page that takes effect for this query.</para>
+            /// <para>The maximum number of records per page that takes effect for this query.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of artifacts that meet the current filter conditions.</para>
+            /// <para>The total number of artifacts that match the current filter conditions.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The business error code. This field is not returned when the request is successful.</para>
+        /// <para>The business error code. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. This field is not returned when the request is successful.</para>
+        /// <para>The HTTP status code. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>400</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is not returned when the request is successful.</para>
+        /// <para>The error message. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>

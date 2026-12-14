@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string LastRunId { get; set; }
 
             /// <summary>
-            /// <para>The status of the most recent run. Valid values: <c>PENDING</c> (Pending), <c>RUNNING</c> (Running), <c>WAITING_USER</c> (Waiting for interrupt handling), <c>COMPLETED</c> (Completed), <c>FAILED</c> (Failed), <c>CANCELLED</c> (Cancelled), and <c>REJECTED</c> (Rejected).</para>
+            /// <para>The status of the most recent run. Valid values: <c>PENDING</c> (pending), <c>RUNNING</c> (running), <c>WAITING_USER</c> (waiting for interrupt handling), <c>COMPLETED</c> (completed), <c>FAILED</c> (failed), <c>CANCELLED</c> (cancelled), and <c>REJECTED</c> (rejected).</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string LastRunStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the model most recently selected for the session. This parameter is not returned if no model is selected.</para>
+            /// <para>The ID of the model most recently selected for the session. This field is not returned if no model has been selected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen4-max</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The session status. Valid values: <c>IDLE</c> (Idle), <c>ACTIVE</c> (Running), <c>WAITING_USER_INPUT</c> (Waiting for user input), <c>WAITING_APPROVAL</c> (Waiting for approval), <c>WAITING_OUT_OF_BAND_APPROVAL</c> (Waiting for out-of-band approval), and <c>CLOSED</c> (Closed).</para>
+            /// <para>The session status. Valid values: <c>IDLE</c> (idle), <c>ACTIVE</c> (running), <c>WAITING_USER_INPUT</c> (waiting for user input), <c>WAITING_APPROVAL</c> (waiting for user confirmation), <c>WAITING_OUT_OF_BAND_APPROVAL</c> (waiting for out-of-band approval), and <c>CLOSED</c> (closed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>IDLE</para>

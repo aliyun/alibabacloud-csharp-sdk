@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. A value of true indicates success.</para>
+        /// <para>Indicates whether the request is successful. A value of true indicates success.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

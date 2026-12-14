@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListWorkspaceFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of files in the session workspace and pagination information.</para>
+        /// <para>The list of session workspace files and pagination information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries returned on a single page for this query.</para>
+            /// <para>The maximum number of entries returned on a single page for the current query.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.</para>
+            /// <para>The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJjdXJzb3IiOiJleGFtcGxlIn0=</para>

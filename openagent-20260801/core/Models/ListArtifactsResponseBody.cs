@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class ListArtifactsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paging list and statistics information of artifacts in regular sessions.</para>
+        /// <para>The paging list and statistics information of regular session artifacts.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public List<ListArtifactsResponseBodyDataItems> Items { get; set; }
             public class ListArtifactsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.</para>
+                /// <para>The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.</para>
+                /// <para>The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string JobExecutionId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.</para>
+                /// <para>The ID of the associated scheduled task. This value is always null for regular session artifacts.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.</para>
+                /// <para>The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Monthly resource inspection and analysis</para>
+                /// <para>Monthly resource inspection analysis</para>
                 /// 
                 /// <b>if can be null:</b>
                 /// <c>true</c>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The business error code. This field is not returned when the request is successful.</para>
+        /// <para>The business error code. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. This field is not returned when the request is successful.</para>
+        /// <para>The HTTP status code. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>400</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message. This field is not returned when the request is successful.</para>
+        /// <para>The error message. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>
