@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
 {
     public class ListMissionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The actual maximum number of records returned per page in this query.</para>
+        /// <para>The actual maximum number of records returned per page for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string CloudProduct { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The time when the mission was created. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the mission is enabled.</para>
+            /// <para>Specifies whether the mission is enabled overall.</para>
             /// </summary>
             [NameInMap("enabled")]
             [Validation(Required=false)]
@@ -92,14 +92,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public ListMissionsResponseBodyMissionsNotificationPolicy NotificationPolicy { get; set; }
             public class ListMissionsResponseBodyMissionsNotificationPolicy : TeaModel {
                 /// <summary>
-                /// <para>The mapping of human-in-the-loop (HIL) interactive card recipients, grouped by IM platform identifier. The identifier must be in lowercase. Valid values: dingtalk, feishu, lark, wecom, slack, and msteams.</para>
+                /// <para>The mapping of human-in-the-loop (HIL) interactive card receiving targets, grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.</para>
                 /// </summary>
                 [NameInMap("hilChannels")]
                 [Validation(Required=false)]
                 public Dictionary<string, List<MissionConnectorTarget>> HilChannels { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region associated with the notification policy. This parameter must be specified together with workspace.</para>
+                /// <para>The ID of the region associated with the notification policy. It must be specified together with the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Region { get; set; }
 
                 /// <summary>
-                /// <para>The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.</para>
+                /// <para>The name of the observability workspace associated with the notification policy. It must be specified together with the region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default-workspace</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The last update time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</para>
+            /// <para>The time when the mission was last updated. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>

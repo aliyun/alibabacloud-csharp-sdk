@@ -2407,7 +2407,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// <para>Deletes the specified mission and its associated scheduling configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2452,7 +2452,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// <para>Deletes the specified mission and its associated scheduling configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2497,7 +2497,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// <para>Deletes the specified mission and its associated scheduling configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2521,7 +2521,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified mission and its associated scheduling configurations.</para>
+        /// <para>Deletes the specified mission and its associated scheduling configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4314,12 +4314,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// <para>Queries the full configuration of a specified mission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// <para>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4359,12 +4359,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// <para>Queries the full configuration of a specified mission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// <para>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4404,12 +4404,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// <para>Queries the full configuration of a specified mission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// <para>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4428,12 +4428,12 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the complete configuration information of a specified mission.</para>
+        /// <para>Queries the full configuration of a specified mission.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
+        /// <para>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5875,7 +5875,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// <para>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5934,7 +5934,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// <para>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5993,7 +5993,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// <para>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6017,7 +6017,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</para>
+        /// <para>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6490,6 +6490,196 @@ namespace AlibabaCloud.SDK.STAROps20260428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists the tasks of a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTasksRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTasksResponse
+        /// </returns>
+        public ListTasksResponse ListTasksWithOptions(string name, ListTasksRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BlueprintId))
+            {
+                query["blueprintId"] = request.BlueprintId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["endTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["startTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTasks",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/tasks",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTasksResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the tasks of a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTasksRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTasksResponse
+        /// </returns>
+        public async Task<ListTasksResponse> ListTasksWithOptionsAsync(string name, ListTasksRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BlueprintId))
+            {
+                query["blueprintId"] = request.BlueprintId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["endTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["startTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTasks",
+                Version = "2026-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/mission/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(name) + "/tasks",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTasksResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the tasks of a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTasksRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTasksResponse
+        /// </returns>
+        public ListTasksResponse ListTasks(string name, ListTasksRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListTasksWithOptions(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the tasks of a mission.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListTasksRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTasksResponse
+        /// </returns>
+        public async Task<ListTasksResponse> ListTasksAsync(string name, ListTasksRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListTasksWithOptionsAsync(name, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists sessions.</para>
         /// </summary>
         /// 
@@ -6835,7 +7025,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6880,7 +7070,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6925,7 +7115,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6949,7 +7139,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</para>
+        /// <para>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7819,7 +8009,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7902,7 +8092,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7985,7 +8175,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8009,7 +8199,7 @@ namespace AlibabaCloud.SDK.STAROps20260428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
+        /// <para>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</para>
         /// </description>
         /// 
         /// <param name="request">

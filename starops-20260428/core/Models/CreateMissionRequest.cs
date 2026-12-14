@@ -24,12 +24,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<CreateMissionRequestBlueprintCalendar> Calendar { get; set; }
             public class CreateMissionRequestBlueprintCalendar : TeaModel {
                 /// <summary>
-                /// <para>(Reserved field. Not supported.) The concurrent execution policy. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>skip: Skips the current trigger if the previous task is not completed.</description></item>
-                /// <item><description>queue: Queues the task for execution.
-                /// Default value: skip.</description></item>
-                /// </list>
+                /// <para>(Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>skip</para>
@@ -155,12 +150,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<CreateMissionRequestBlueprintCron> Cron { get; set; }
             public class CreateMissionRequestBlueprintCron : TeaModel {
                 /// <summary>
-                /// <para>The concurrent execution policy. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>skip: Skips the current trigger if the previous task is not completed.</description></item>
-                /// <item><description>queue: Queues the task for execution.
-                /// Default value: skip.</description></item>
-                /// </list>
+                /// <para>The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>skip</para>
@@ -279,19 +269,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             }
 
             /// <summary>
-            /// <para>The list of event-triggered blueprints based on log or workspace events.</para>
+            /// <para>The list of event-triggered blueprints based on logs or workspace events.</para>
             /// </summary>
             [NameInMap("event")]
             [Validation(Required=false)]
             public List<CreateMissionRequestBlueprintEvent> Event { get; set; }
             public class CreateMissionRequestBlueprintEvent : TeaModel {
                 /// <summary>
-                /// <para>The concurrent execution control policy for event triggers. Settings:</para>
-                /// <list type="bullet">
-                /// <item><description>skip: Skips the current trigger if the number of nodes in concurrent execution reaches the maxConcurrency value.</description></item>
-                /// <item><description>queue: Does not currently queue nodes, but will execute them as direct triggers.
-                /// Default value: skip.</description></item>
-                /// </list>
+                /// <para>The concurrent execution control policy for event triggers. When Settings is skip, if the number of nodes in concurrent execution has reached maxConcurrency, the current trigger is skipped. When Settings is queue, nodes are not currently queued and are triggered to execute directly. Default value: skip.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>skip</para>
@@ -301,7 +286,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string ConcurrencyPolicy { get; set; }
 
                 /// <summary>
-                /// <para>The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.</para>
+                /// <para>The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -341,7 +326,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the Simple Log Service Logstore to which the event source belongs. You must specify this parameter together with project.</para>
+                /// <para>The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>service-error-logstore</para>
@@ -371,7 +356,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public int? Priority { get; set; }
 
                 /// <summary>
-                /// <para>The name of the Simple Log Service project to which the event source belongs. You must specify this parameter together with logstore.</para>
+                /// <para>The name of the Simple Log Service (SLS) project to which the event source belongs. This parameter must be specified together with logstore.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ops-log-project</para>
@@ -391,7 +376,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Prompt { get; set; }
 
                 /// <summary>
-                /// <para>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If you leave this parameter empty, all events are forwarded.</para>
+                /// <para>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If left empty, all events are forwarded.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -403,7 +388,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public string Spl { get; set; }
 
                 /// <summary>
-                /// <para>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.</para>
+                /// <para>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3600</para>
@@ -423,7 +408,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
                 public Dictionary<string, object> Variables { get; set; }
 
                 /// <summary>
-                /// <para>The name of the observable workspace to which the listened events belong. You can specify this parameter or the project and logstore parameters, or use them together.</para>
+                /// <para>The name of the observability workspace to which the listened events belong. You can specify this parameter or project/logstore, or use them together.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default-workspace</para>
@@ -464,14 +449,14 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public Dictionary<string, object> CustomConfig { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable a logon-free sharing link for task report artifacts.</para>
+            /// <para>Specifies whether to enable login-free sharing links for task report artifacts.</para>
             /// </summary>
             [NameInMap("enableShareToken")]
             [Validation(Required=false)]
             public bool? EnableShareToken { get; set; }
 
             /// <summary>
-            /// <para>The JSON string for model configuration. You can specify the provider and modelId parameters, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</para>
+            /// <para>The JSON string for model configuration. You can specify provider and modelId, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;provider&quot;:&quot;qwen&quot;,&quot;modelId&quot;:&quot;qwen3-max&quot;,&quot;temperature&quot;:0.3}</para>
@@ -481,13 +466,13 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public string ModelConfig { get; set; }
 
             /// <summary>
-            /// <para>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If specified, the length must be 256 to 40,960 bytes.</para>
+            /// <para>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <h1>Daily inspection plan</h1>
             /// <ol>
-            /// <item><description>Check the error rate, concurrent requests, and latency changes of core services in the target workspace over the past 24 hours.</description></item>
-            /// <item><description>Summarize anomaly alert and alerting records, locate the root cause, generate an inspection report, and send it to the notification channel.</description></item>
+            /// <item><description>Check the error rate, latency changes, and concurrent traffic of core services in the target workspace over the past 24 hours.</description></item>
+            /// <item><description>Summarize anomaly alert and alerting, locate the root cause, generate an inspection report, and send it to the notification channel.</description></item>
             /// </ol>
             /// </summary>
             [NameInMap("plan")]
@@ -528,7 +513,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation if an event-type blueprint is configured.</para>
+        /// <para>Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation when an event-type blueprint is configured.</para>
         /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
@@ -546,28 +531,28 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The notification configuration for a mission, including a list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors must not exceed 10) and IM connector receiving targets.</para>
+        /// <para>The mission notification configuration, which includes a list of CloudMonitor notification recipient IDs (the total count excluding connectors must not exceed 10) and IM connector receiving targets.</para>
         /// </summary>
         [NameInMap("notification")]
         [Validation(Required=false)]
         public CreateMissionRequestNotification Notification { get; set; }
         public class CreateMissionRequestNotification : TeaModel {
             /// <summary>
-            /// <para>Reserved field. This field is not supported. The voice notification channel is currently disabled. Do not use this field.</para>
+            /// <para>Reserved field. This field is not currently supported. The voice notification channel is disabled. Do not use this field.</para>
             /// </summary>
             [NameInMap("call")]
             [Validation(Required=false)]
             public List<string> Call { get; set; }
 
             /// <summary>
-            /// <para>The mapping of notification targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).</para>
+            /// <para>The mapping of notification receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.</para>
             /// </summary>
             [NameInMap("connector")]
             [Validation(Required=false)]
             public Dictionary<string, List<MissionConnectorTarget>> Connector { get; set; }
 
             /// <summary>
-            /// <para>Reserved field. This field is not supported. The contact group notification channel is not currently active. Do not use this field.</para>
+            /// <para>Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.</para>
             /// </summary>
             [NameInMap("contactGroup")]
             [Validation(Required=false)]
@@ -581,7 +566,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<string> Dingtalk { get; set; }
 
             /// <summary>
-            /// <para>The list of CloudMonitor contact IDs. The contacts must have email addresses configured.</para>
+            /// <para>The list of CloudMonitor contact IDs. The contacts must have an email address configured.</para>
             /// </summary>
             [NameInMap("email")]
             [Validation(Required=false)]
@@ -602,7 +587,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
             public List<string> Slack { get; set; }
 
             /// <summary>
-            /// <para>The list of CloudMonitor contact IDs. The contacts must have phone numbers configured.</para>
+            /// <para>The list of CloudMonitor contact IDs. The contacts must have a mobile phone number configured.</para>
             /// </summary>
             [NameInMap("sms")]
             [Validation(Required=false)]
@@ -625,21 +610,21 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</para>
+        /// <para>The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</para>
         /// </summary>
         [NameInMap("notificationPolicy")]
         [Validation(Required=false)]
         public CreateMissionRequestNotificationPolicy NotificationPolicy { get; set; }
         public class CreateMissionRequestNotificationPolicy : TeaModel {
             /// <summary>
-            /// <para>The mapping of human-in-the-loop (HIL) interactive card targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).</para>
+            /// <para>The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.</para>
             /// </summary>
             [NameInMap("hilChannels")]
             [Validation(Required=false)]
             public Dictionary<string, List<MissionConnectorTarget>> HilChannels { get; set; }
 
             /// <summary>
-            /// <para>The region ID associated with the notification policy. This parameter must be specified together with workspace.</para>
+            /// <para>The ID of the region associated with the notification policy. This parameter must be specified together with workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -661,7 +646,7 @@ namespace AlibabaCloud.SDK.STAROps20260428.Models
         }
 
         /// <summary>
-        /// <para>The custom variable key-value pairs at the mission level. The value is a JSON object with string values. You can optionally specify workspace or project as the default observability context. If specified, resource ownership is verified. You can also optionally specify region to indicate the region where the workspace resides.</para>
+        /// <para>The mission-level custom variable key-value pairs in a JSON object with string values. You can optionally specify workspace or project as the default observability context, which triggers resource ownership verification. You can also optionally specify region to indicate the region of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;region&quot;:&quot;cn-hangzhou&quot;}</para>
