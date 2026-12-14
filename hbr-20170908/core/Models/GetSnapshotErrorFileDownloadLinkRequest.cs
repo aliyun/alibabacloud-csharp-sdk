@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The file that records backup failure information, including information about partially completed backups. Set the value to the ErrorFile field returned by operations such as ListSnapshots. The value is typically the backup job ID with a .csv suffix. Temporary report files that start with temp/ are also supported.</para>
+        /// <para>The file that records backup failure information, including information about partially completed backups. The value is the ErrorFile field returned by operations such as ListSnapshots. It is usually the backup job ID with a .csv suffix. Temporary report files starting with temp/ are also supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job-000***gb6_0.csv</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ErrorFile { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Do not specify this parameter.</para>
+        /// <para>Deprecated. Do not specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deprecated</para>

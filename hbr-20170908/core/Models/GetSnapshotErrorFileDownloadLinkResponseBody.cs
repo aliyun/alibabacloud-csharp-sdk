@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. The value is typically successful if the request is successful, or the corresponding error message if an error occurs.</para>
+        /// <para>The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the error file. The URL is a signed temporary Object Storage Service (OSS) URL and is valid for 1 hour.</para>
+        /// <para>The download URL of the error file. It is a signed temporary Object Storage Service (OSS) URL that is valid for 1 hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://a-hbr-temp-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/job-000***gb6_0.csv?Expires=1649406469&OSSAccessKeyId=LTAI************&Signature=26%2B***KU8%3D">https://a-hbr-temp-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/job-000***gb6_0.csv?Expires=1649406469&amp;OSSAccessKeyId=LTAI************&amp;Signature=26%2B***KU8%3D</a></para>

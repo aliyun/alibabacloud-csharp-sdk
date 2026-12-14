@@ -11,19 +11,16 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
     public class DescribeBackupClientsResponseBody : TeaModel {
         /// <summary>
         /// <para>The backup clients.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;Client&quot;: []}</para>
         /// </summary>
         [NameInMap("Clients")]
         [Validation(Required=false)]
         public List<DescribeBackupClientsResponseBodyClients> Clients { get; set; }
         public class DescribeBackupClientsResponseBodyClients : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the client is a hardware monitoring all-in-one client. Valid values:</para>
+            /// <para>Indicates whether the client is a hardware monitoring appliance client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: The client is a hardware monitoring all-in-one client.</description></item>
-            /// <item><description>false: The client is not a hardware monitoring all-in-one client.</description></item>
+            /// <item><description>true: The client is a hardware monitoring appliance client.</description></item>
+            /// <item><description>false: The client is not a hardware monitoring appliance client.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -50,8 +47,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The protection status of the backup client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UNPROTECTED</b>: unprotected</description></item>
-            /// <item><description><b>PROTECTED</b>: protected</description></item>
+            /// <item><description><b>UNPROTECTED</b>: the server is unprotected</description></item>
+            /// <item><description><b>PROTECTED</b>: the server is protected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -114,8 +111,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The instance ID.</para>
             /// <list type="bullet">
-            /// <item><description>If the client type is ECS file backup client, this parameter indicates the ECS instance ID.</description></item>
-            /// <item><description>If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</description></item>
+            /// <item><description>If the client is an ECS file backup client, this parameter indicates the ECS instance ID.</description></item>
+            /// <item><description>If the client is a local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -136,7 +133,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The time when the last heartbeat was sent from the backup client. The time is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1554347313</para>
@@ -187,7 +184,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public DescribeBackupClientsResponseBodyClientsSettings Settings { get; set; }
             public class DescribeBackupClientsResponseBodyClientsSettings : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</para>
+                /// <para>Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -214,9 +211,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <summary>
                 /// <para>The data plane proxy settings. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>DISABLE</b>: no proxy</description></item>
-                /// <item><description><b>USE_CONTROL_PROXY</b> (default): same as the control plane configuration</description></item>
-                /// <item><description><b>CUSTOM</b>: custom configuration (HTTP protocol)</description></item>
+                /// <item><description><b>DISABLE</b>: do not use a proxy</description></item>
+                /// <item><description><b>USE_CONTROL_PROXY</b> (default): use the same configuration as the control plane</description></item>
+                /// <item><description><b>CUSTOM</b>: use custom configuration (HTTP protocol)</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -266,6 +263,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 [Validation(Required=false)]
                 public string ProxyHost { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The password of the custom data plane proxy server.</para>
                 /// 
@@ -274,6 +273,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// </summary>
                 [NameInMap("ProxyPassword")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string ProxyPassword { get; set; }
 
                 /// <summary>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string ProxyUser { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether to use HTTPS to transmit data plane data. Valid values:</para>
+                /// <para>Specifies whether to use HTTPS to transmit data plane data. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: HTTPS is used.</description></item>
                 /// <item><description>false: HTTP is used.</description></item>
@@ -346,9 +346,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <summary>
                 /// <para>The tag key of the vault. Valid values of N: 1 to 20.</para>
                 /// <list type="bullet">
-                /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
-                /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
-                /// <item><description>The tag key cannot be an empty string.</description></item>
+                /// <item><description>The key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
+                /// <item><description>The key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+                /// <item><description>The key cannot be an empty string.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -361,9 +361,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <summary>
                 /// <para>The tag value of the vault. Valid values of N: 1 to 20.</para>
                 /// <list type="bullet">
-                /// <item><description>The tag value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
-                /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
-                /// <item><description>The tag value cannot be an empty string.</description></item>
+                /// <item><description>The value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
+                /// <item><description>The value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+                /// <item><description>The value cannot be an empty string.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The return code. A value of 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. If the request is successful, &quot;successful&quot; is returned. If the request fails, an error message is returned.</para>
+        /// <para>The returned message. If the request is successful, successful is returned. If the request fails, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -418,7 +418,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. Default value: 1.</para>
+        /// <para>The number of the page to return. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -428,7 +428,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -448,10 +448,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request is successful.</description></item>
-        /// <item><description>false: The request fails.</description></item>
+        /// <item><description>true: The request was successful.</description></item>
+        /// <item><description>false: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

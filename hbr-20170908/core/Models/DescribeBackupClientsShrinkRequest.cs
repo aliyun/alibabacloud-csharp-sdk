@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <list type="bullet">
         /// <item><description><b>ECS_CLIENT</b>: ECS file backup client.</description></item>
         /// <item><description><b>CONTAINER_CLIENT</b>: container backup client.</description></item>
-        /// <item><description><b>LOCAL_CLIENT</b>: local NAS backup, CPFS backup, archiving, or data synchronization client.</description></item>
+        /// <item><description><b>LOCAL_CLIENT</b>: local NAS backup, CPFS backup, archive, or data synchronization client.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The ECS instance IDs.</para>
+        /// <para>The list of ECS instance IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;i-*********************&quot;]</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string InstanceIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. Default value: 1.</para>
+        /// <para>The number of the page to return. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -137,9 +137,6 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 
         /// <summary>
         /// <para>The tag information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>33738719#</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -148,9 +145,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The tag key of the vault. Valid values of N: 1 to 20.</para>
             /// <list type="bullet">
-            /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
-            /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
-            /// <item><description>The tag key cannot be an empty string.</description></item>
+            /// <item><description>The key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
+            /// <item><description>The key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>The key cannot be an empty string.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -163,9 +160,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The tag value of the vault. Valid values of N: 1 to 20.</para>
             /// <list type="bullet">
-            /// <item><description>The tag value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
-            /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
-            /// <item><description>The tag value cannot be an empty string.</description></item>
+            /// <item><description>The value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
+            /// <item><description>The value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>The value cannot be an empty string.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

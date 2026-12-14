@@ -12796,7 +12796,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// <para>Retrieves the download link for a backup point error file that records backup failure information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12850,7 +12850,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// <para>Retrieves the download link for a backup point error file that records backup failure information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12904,7 +12904,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// <para>Retrieves the download link for a backup point error file that records backup failure information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12922,7 +12922,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of the error file for a backup point, which records backup failure information.</para>
+        /// <para>Retrieves the download link for a backup point error file that records backup failure information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16924,6 +16924,150 @@ namespace AlibabaCloud.SDK.Hbr20170908
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdatePolicyV2WithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the expiration time of a backup point.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateSnapshotExpireTimeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSnapshotExpireTimeResponse
+        /// </returns>
+        public UpdateSnapshotExpireTimeResponse UpdateSnapshotExpireTimeWithOptions(UpdateSnapshotExpireTimeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireTime))
+            {
+                query["ExpireTime"] = request.ExpireTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SnapshotId))
+            {
+                query["SnapshotId"] = request.SnapshotId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceType))
+            {
+                query["SourceType"] = request.SourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VaultId))
+            {
+                query["VaultId"] = request.VaultId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSnapshotExpireTime",
+                Version = "2017-09-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSnapshotExpireTimeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the expiration time of a backup point.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateSnapshotExpireTimeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSnapshotExpireTimeResponse
+        /// </returns>
+        public async Task<UpdateSnapshotExpireTimeResponse> UpdateSnapshotExpireTimeWithOptionsAsync(UpdateSnapshotExpireTimeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireTime))
+            {
+                query["ExpireTime"] = request.ExpireTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SnapshotId))
+            {
+                query["SnapshotId"] = request.SnapshotId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceType))
+            {
+                query["SourceType"] = request.SourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VaultId))
+            {
+                query["VaultId"] = request.VaultId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateSnapshotExpireTime",
+                Version = "2017-09-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateSnapshotExpireTimeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the expiration time of a backup point.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateSnapshotExpireTimeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSnapshotExpireTimeResponse
+        /// </returns>
+        public UpdateSnapshotExpireTimeResponse UpdateSnapshotExpireTime(UpdateSnapshotExpireTimeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateSnapshotExpireTimeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the expiration time of a backup point.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateSnapshotExpireTimeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateSnapshotExpireTimeResponse
+        /// </returns>
+        public async Task<UpdateSnapshotExpireTimeResponse> UpdateSnapshotExpireTimeAsync(UpdateSnapshotExpireTimeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateSnapshotExpireTimeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
