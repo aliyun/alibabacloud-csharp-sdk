@@ -401,6 +401,16 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                         [Validation(Required=false)]
                         public string CurrentKernelVersion { get; set; }
 
+                        /// <summary>
+                        /// <para>draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>draining</para>
+                        /// </summary>
+                        [NameInMap("DrainStatus")]
+                        [Validation(Required=false)]
+                        public string DrainStatus { get; set; }
+
                         [NameInMap("EbsBandwidth")]
                         [Validation(Required=false)]
                         public int? EbsBandwidth { get; set; }

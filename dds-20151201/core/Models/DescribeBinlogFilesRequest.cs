@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribeBinlogFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The binlog ID. This parameter is not currently supported.</para>
+        /// <para>The ID of the binary logs. This parameter is not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string BinlogId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance. If the instance is a sharded cluster, you must also specify the <b>NodeId</b> parameter.</para>
+        /// <para>The instance ID. If this parameter is set to the ID of a sharded cluster instance, you must also specify the <b>nodeid</b> parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,9 +31,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region where the cross-region backup is stored.</para>
+        /// <para>The region where the geo-redundancy backup resides.</para>
         /// <remarks>
-        /// <para>This parameter is required when you query cross-region backups.</para>
+        /// <para>This parameter is required when you query geo-redundancy backups.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DestRegion { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time must be later than the start time. The time is in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss.xxx</em>Z format. The time is displayed in UTC.</para>
+        /// <para>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the mongos node or shard node in the sharded cluster instance.</para>
+        /// <para>Instance ID of the mongos or shard node in a sharded cluster instance.</para>
         /// <remarks>
-        /// <para>This parameter is applicable only to sharded cluster instances.</para>
+        /// <para>This parameter is valid only when the <b>DBInstanceId</b> parameter is set to instance ID of a sharded cluster instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-zhangjiakou</para>
@@ -124,10 +124,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region of the source instance for a cross-region backup.</para>
+        /// <para>The region where the source instance for geo-redundancy backup resides.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is required when you query cross-region backups.</description></item>
+        /// <item><description>This parameter is required when you query geo-redundancy backups.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string SrcRegion { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time is in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss.xxx</em>Z format. The time is displayed in UTC.</para>
+        /// <para>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

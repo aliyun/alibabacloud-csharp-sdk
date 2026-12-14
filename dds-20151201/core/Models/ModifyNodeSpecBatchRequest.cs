@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class ModifyNodeSpecBatchRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the node, one primary/secondary switchover (transient connection) is prevented. Default value: true.</para>
+        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the primary node, a primary/secondary switchover (transient connection) is avoided. Default value: true.</para>
         /// </summary>
         [NameInMap("AlignPrimaryZone")]
         [Validation(Required=false)]
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: enables automatic payment. Make sure that your account has sufficient balance.
-        /// &lt;props=&quot;china&quot;&gt;- <b>false</b>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, choose <b>Orders</b> &gt; <b>My Orders</b> in the left-side navigation pane, and then find the target order on the <b>Orders</b> tab to complete the payment.
-        /// &lt;props=&quot;intl&quot;&gt;- <b>false</b>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, click <b>Order Management</b> in the left-side navigation pane, and then find the target order on the <b>Orders</b> page to complete the payment.</description></item>
+        /// &lt;props=&quot;china&quot;&gt;- <b>false</b>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <b>Billing</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, and then choose <b>Orders</b> &gt; <b>My Orders</b> in the left-side navigation pane. On the <b>Orders</b> tab, find the target order and complete the payment.
+        /// &lt;props=&quot;intl&quot;&gt;- <b>false</b>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <b>Billing</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, and then click <b>Order Management</b> in the left-side navigation pane. On the <b>Orders</b> page, find the target order and complete the payment.</description></item>
         /// </list>
         /// <para>Default value: <b>true</b>.</para>
         /// 
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string BusinessInfo { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ETnLKlblzczshOTUbOCz****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string CouponNo { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the instance whose configurations you want to modify.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,15 +78,27 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: sends the request. If the request passes the check, the operation is performed.
+        /// Default value: false.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
+
+        /// <summary>
         /// <para>The effective period of the configuration change. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Immediately</b>: The configuration change takes effect immediately.</description></item>
-        /// <item><description><b>MaintainTime</b>: The configuration change takes effect during the maintenance window of the instance.</description></item>
+        /// <item><description><b>MaintainTime</b>: The configuration change takes effect within the maintenance window of the instance.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>You can invoke the <a href="https://help.aliyun.com/document_detail/62008.html">ModifyDBInstanceMaintainTime</a> operation to modify the maintenance window of the instance.</description></item>
-        /// <item><description>You can invoke the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to view the maintenance window of the instance.</description></item>
+        /// <item><description>You can invoke the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the maintenance window of the instance.</description></item>
         /// </list>
         /// </remarks>
         /// <para>Default value: <b>Immediately</b>.</para>
@@ -99,7 +111,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string EffectiveTime { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the Mongos or shard nodes to be modified. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</para>
+        /// <para>The specifications of the Mongos or shard nodes whose configurations you want to modify. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -153,14 +165,14 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The destination zone of the hidden node when you migrate the instance across zones and change its configurations at the same time.</para>
+        /// <para>The destination zone of the hidden node when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice></para>
         /// </remarks>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -172,12 +184,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string TargetHiddenZoneId { get; set; }
 
         /// <summary>
-        /// <para>The destination zone of the secondary node when you migrate the instance across zones and change its configurations at the same time.</para>
+        /// <para>The destination zone of the secondary node when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -189,11 +201,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string TargetSecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination vSwitch when you migrate the instance across zones and change its configurations at the same time.</para>
+        /// <para>The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -205,12 +217,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string TargetVswitchId { get; set; }
 
         /// <summary>
-        /// <para>The destination zone of the primary node when you migrate the instance across zones and change its configurations at the same time.</para>
+        /// <para>The destination zone of the primary node when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// </list>
         /// </remarks>
         /// 

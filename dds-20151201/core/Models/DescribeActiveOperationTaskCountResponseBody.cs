@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribeActiveOperationTaskCountResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether any O\&amp;M tasks need pop-up windows to notify users actions. Valid values:</para>
+        /// <para>Indicates whether any O&amp;M tasks need pop-up windows to notify users actions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: No O\&amp;M tasks need pop-up windows to notify users actions.</para>
+        /// <item><description><para><b>0</b>: No O&amp;M tasks need pop-up windows to notify users actions.</para>
         /// </description></item>
-        /// <item><description><para><b>1</b>: Some O\&amp;M tasks need pop-up windows to notify users actions.</para>
+        /// <item><description><para><b>1</b>: Some O&amp;M tasks need pop-up windows to notify users actions.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of pending O\&amp;M tasks.</para>
+        /// <para>The number of pending O&amp;M tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

@@ -10,10 +10,20 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribeKernelReleaseNotesRequest : TeaModel {
         /// <summary>
-        /// <para>The minor engine version of the database. Example: <b>mongodb_20180522_0.4.8</b>.</para>
-        /// <para>You can obtain the minor engine version in the <b>Specifications</b> section on the <b>Basic Information</b> page of the instance in the MongoDB console.</para>
+        /// <para>The instance type. Set this parameter to &quot;search&quot; to query the minor version information of search nodes. If you do not specify this parameter, the minor version information of regular nodes in the instance is queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>search</para>
+        /// </summary>
+        [NameInMap("CharacterType")]
+        [Validation(Required=false)]
+        public string CharacterType { get; set; }
+
+        /// <summary>
+        /// <para>The minor engine version. Example: <b>mongodb_20180522_0.4.8</b>.</para>
+        /// <para>You can obtain the <b>Minor Version</b> in the <b>Specifications</b> section on the <b>Basic Information</b> page of the instance in the ApsaraDB for MongoDB console.</para>
         /// <remarks>
-        /// <para>This parameter is required. The response includes a list of versions that are later than the specified version.</para>
+        /// <para>This parameter is required. The system returns a list of version numbers that are later than the specified version.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

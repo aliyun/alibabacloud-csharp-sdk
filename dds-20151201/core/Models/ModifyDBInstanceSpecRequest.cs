@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>Specifies whether to enable automatic payment for the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: enables automatic payment. This is the default value. Make sure that your account has sufficient balance.
-        /// &lt;props=&quot;china&quot;&gt;- <b>false</b>: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, choose <b>Purchase Orders</b> &gt; <b>My Orders</b> in the left-side navigation pane, and then find the target order on the <b>Product Orders</b> tab to complete the payment.
-        /// &lt;props=&quot;intl&quot;&gt;- <b>false</b>: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b> in the upper-right corner, click <b>Order Management</b> in the left-side navigation pane, and then find the target order on the <b>Product Orders</b> page to complete the payment.</description></item>
+        /// &lt;props=&quot;china&quot;&gt;- <b>false</b>: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b>. In the left-side navigation pane, choose <b>Orders</b> &gt; <b>My Orders</b>. On the <b>Orders</b> tab, find the order and complete the payment.
+        /// &lt;props=&quot;intl&quot;&gt;- <b>false</b>: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <b>Expenses</b> &gt; <b>Expenses and Costs</b>. In the left-side navigation pane, click <b>Order Management</b>. On the <b>Orders</b> page, find the order and complete the payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string BusinessInfo { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwertyui1234567</para>
@@ -69,11 +69,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>The instance type. &lt;props=&quot;intl&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query instance types.</ph>
         /// &lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>For standalone instances and replica set instances, this parameter specifies the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query the instance types of standalone instances and replica set instances.</description></item>
-        /// <item><description>For serverless instances, this parameter specifies the compute specifications of the instance. Valid values: 100 to 8000.</description></item>
+        /// <item><description>For standalone instances and replica set instances, set this parameter to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query the instance types of standalone instances and replica set instances.</description></item>
+        /// <item><description>For serverless instances, set this parameter to the compute specifications of the instance. Valid values: 100 to 8000.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You must specify at least one of the <b>DBInstanceClass</b> and <b>DBInstanceStorage</b> parameters.</para>
+        /// <para>You must specify at least one of this parameter and the <b>DBInstanceStorage</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -95,16 +95,16 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The instance storage. &lt;props=&quot;intl&quot;&gt;<ph>Valid values: 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</ph></para>
+        /// <para>The storage capacity of the instance. &lt;props=&quot;intl&quot;&gt;<ph>Valid values: 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</ph></para>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</description></item>
-        /// <item><description>For serverless instances, valid values are 1 to 100. Unit: GB. Step size: 1 GB.</description></item>
+        /// <item><description>For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</description></item>
+        /// <item><description>For serverless instances, valid values are 1 to 100. Unit: GB. The value must be a multiple of 1.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>You must specify at least one of this parameter and the <b>DBInstanceClass</b> parameter.</description></item>
-        /// <item><description>You cannot decrease the quota of storage space.</description></item>
+        /// <item><description>You cannot downgrade the storage capacity.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -116,9 +116,21 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceStorage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run on the request. Valid values:
-        /// true: performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-        /// false: sends the normal request and directly performs the operation after the request passes the check. This is the default value.</para>
+        /// <para>The IDs of the replica nodes to delete.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1004,2001</para>
+        /// </summary>
+        [NameInMap("DeleteRoleIds")]
+        [Validation(Required=false)]
+        public string DeleteRoleIds { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</description></item>
+        /// <item><description>false: sends the request. This is the default value. If the request passes the dry run, the system directly performs the operation.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
@@ -159,7 +171,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <item><description><b>DOWNGRADE</b>: downgrades the configurations.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is available only when the billing method of the instance is subscription.</para>
+        /// <para>You can specify this parameter only when the instance uses the subscription billing method.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -179,9 +191,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 
         /// <summary>
         /// <para>The number of read-only nodes. Valid values: <b>0</b> to <b>5</b>.</para>
-        /// <para>If the network type of the instance includes only the <b>classic network</b> and <b>VPC</b>, you must enable Internet access or release the classic network before you can change the <b>number of read-only nodes</b>.</para>
+        /// <para>If the instance is connected to both the <b>classic network</b> and a <b>VPC</b>, you must enable Internet access or release the classic network before you can change the <b>number of read-only nodes</b>.</para>
         /// <remarks>
-        /// <para>You can log on to the ApsaraDB for MongoDB console and view the enabled network types on the <b>Database Connections</b> page.</para>
+        /// <para>You can log on to the ApsaraDB for MongoDB console and go to the <b>Database Connections</b> page to view the enabled network types.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -250,12 +262,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination zone for the hidden node when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for instances that use cloud disks.</notice>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice></para>
         /// </remarks>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// <item><description>This parameter is available only for multi-zone migration.</description></item>
         /// <item><description>The destination zone and the current zone of the instance must be in the same region.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</description></item>
@@ -272,10 +284,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination zone for the secondary node when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for instances that use cloud disks.</notice>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// <item><description>This parameter is available only for multi-zone migration.</description></item>
         /// <item><description>The destination zone and the current zone of the instance must be in the same region.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</description></item>
@@ -292,9 +304,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for instances that use cloud disks.</notice></para>
+        /// <para>Notice: This parameter is supported only for instances with cloud disks.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
+        /// <item><description>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -306,12 +318,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string TargetVswitchId { get; set; }
 
         /// <summary>
-        /// <para>The destination active zone for instance migration during a configuration change across zones.</para>
+        /// <para>The destination zone for the instance migration when you migrate the instance across zones and change its configurations at the same time. The instance will be active in this zone after migration.</para>
         /// <remarks>
         /// <para>Notice: This parameter is supported only for cloud disk instances.</notice>
         /// Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice></para>
         /// <list type="bullet">
-        /// <item><description>You need to specify this parameter only during a configuration change across zones.</description></item>
+        /// <item><description>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</description></item>
         /// <item><description>The destination zone and the current zone of the instance must be in the same region.</description></item>
         /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</description></item>
         /// </list>

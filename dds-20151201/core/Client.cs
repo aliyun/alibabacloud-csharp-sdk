@@ -1710,7 +1710,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance status must be running when you invoke the CreateBackup operation.</para>
+        /// <para>The instance status must be Running when you invoke the CreateBackup operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1734,6 +1734,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupRetentionPeriod))
             {
                 query["BackupRetentionPeriod"] = request.BackupRetentionPeriod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
@@ -1781,7 +1785,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance status must be running when you invoke the CreateBackup operation.</para>
+        /// <para>The instance status must be Running when you invoke the CreateBackup operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1805,6 +1809,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BackupRetentionPeriod))
             {
                 query["BackupRetentionPeriod"] = request.BackupRetentionPeriod;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Comment))
+            {
+                query["Comment"] = request.Comment;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
@@ -1852,7 +1860,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance status must be running when you invoke the CreateBackup operation.</para>
+        /// <para>The instance status must be Running when you invoke the CreateBackup operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1875,7 +1883,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance status must be running when you invoke the CreateBackup operation.</para>
+        /// <para>The instance status must be Running when you invoke the CreateBackup operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1899,7 +1907,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+        /// For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
         /// To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</para>
         /// </description>
         /// 
@@ -2005,6 +2013,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["NetworkType"] = request.NetworkType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenSearch))
+            {
+                query["OpenSearch"] = request.OpenSearch;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -2052,6 +2064,18 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestoreType))
             {
                 query["RestoreType"] = request.RestoreType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchClass))
+            {
+                query["SearchClass"] = request.SearchClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCount))
+            {
+                query["SearchCount"] = request.SearchCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchStorage))
+            {
+                query["SearchStorage"] = request.SearchStorage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryZoneId))
             {
@@ -2124,7 +2148,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+        /// For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
         /// To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</para>
         /// </description>
         /// 
@@ -2230,6 +2254,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["NetworkType"] = request.NetworkType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenSearch))
+            {
+                query["OpenSearch"] = request.OpenSearch;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -2277,6 +2305,18 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestoreType))
             {
                 query["RestoreType"] = request.RestoreType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchClass))
+            {
+                query["SearchClass"] = request.SearchClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCount))
+            {
+                query["SearchCount"] = request.SearchCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchStorage))
+            {
+                query["SearchStorage"] = request.SearchStorage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryZoneId))
             {
@@ -2349,7 +2389,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+        /// For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
         /// To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</para>
         /// </description>
         /// 
@@ -2374,7 +2414,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+        /// For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
         /// To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</para>
         /// </description>
         /// 
@@ -3138,9 +3178,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -3200,9 +3248,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -3383,6 +3439,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["NetworkType"] = request.NetworkType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenSearch))
+            {
+                query["OpenSearch"] = request.OpenSearch;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -3430,6 +3490,18 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestoreType))
             {
                 query["RestoreType"] = request.RestoreType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchClass))
+            {
+                query["SearchClass"] = request.SearchClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCount))
+            {
+                query["SearchCount"] = request.SearchCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchStorage))
+            {
+                query["SearchStorage"] = request.SearchStorage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryZoneId))
             {
@@ -3598,6 +3670,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["NetworkType"] = request.NetworkType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenSearch))
+            {
+                query["OpenSearch"] = request.OpenSearch;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
                 query["OwnerAccount"] = request.OwnerAccount;
@@ -3645,6 +3721,18 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RestoreType))
             {
                 query["RestoreType"] = request.RestoreType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchClass))
+            {
+                query["SearchClass"] = request.SearchClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchCount))
+            {
+                query["SearchCount"] = request.SearchCount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SearchStorage))
+            {
+                query["SearchStorage"] = request.SearchStorage;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryZoneId))
             {
@@ -4345,17 +4433,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, the instance must meet the following requirements: </para>
+        /// <para>When you invoke this operation, the instance must meet the following conditions: </para>
         /// <list type="bullet">
         /// <item><description>The instance status is Running.</description></item>
         /// <item><description>The instance is a sharded cluster instance.</description></item>
         /// <item><description>The billing method of the instance is pay-as-you-go.</description></item>
-        /// <item><description>The number of shard or mongos nodes in the instance is greater than 2.</description></item>
+        /// <item><description>The number of shard or Mongos nodes in the instance must be greater than 2.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4380,6 +4468,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -4422,17 +4514,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, the instance must meet the following requirements: </para>
+        /// <para>When you invoke this operation, the instance must meet the following conditions: </para>
         /// <list type="bullet">
         /// <item><description>The instance status is Running.</description></item>
         /// <item><description>The instance is a sharded cluster instance.</description></item>
         /// <item><description>The billing method of the instance is pay-as-you-go.</description></item>
-        /// <item><description>The number of shard or mongos nodes in the instance is greater than 2.</description></item>
+        /// <item><description>The number of shard or Mongos nodes in the instance must be greater than 2.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4457,6 +4549,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -4499,17 +4595,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, the instance must meet the following requirements: </para>
+        /// <para>When you invoke this operation, the instance must meet the following conditions: </para>
         /// <list type="bullet">
         /// <item><description>The instance status is Running.</description></item>
         /// <item><description>The instance is a sharded cluster instance.</description></item>
         /// <item><description>The billing method of the instance is pay-as-you-go.</description></item>
-        /// <item><description>The number of shard or mongos nodes in the instance is greater than 2.</description></item>
+        /// <item><description>The number of shard or Mongos nodes in the instance must be greater than 2.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4528,17 +4624,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, the instance must meet the following requirements: </para>
+        /// <para>When you invoke this operation, the instance must meet the following conditions: </para>
         /// <list type="bullet">
         /// <item><description>The instance status is Running.</description></item>
         /// <item><description>The instance is a sharded cluster instance.</description></item>
         /// <item><description>The billing method of the instance is pay-as-you-go.</description></item>
-        /// <item><description>The number of shard or mongos nodes in the instance is greater than 2.</description></item>
+        /// <item><description>The number of shard or Mongos nodes in the instance must be greater than 2.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7337,8 +7433,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available resources in the specified zone.</para>
+        /// <para>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAvailableResourceRequest
@@ -7427,8 +7528,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available resources in the specified zone.</para>
+        /// <para>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAvailableResourceRequest
@@ -7517,8 +7623,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available resources in the specified zone.</para>
+        /// <para>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAvailableResourceRequest
@@ -7535,8 +7646,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available resources in the specified zone.</para>
+        /// <para>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAvailableResourceRequest
@@ -8569,7 +8685,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query log backup files for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the log backup files of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8667,7 +8783,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query log backup files for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the log backup files of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8765,7 +8881,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query log backup files for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the log backup files of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8783,7 +8899,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query log backup files for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the log backup files of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8801,13 +8917,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</para>
+        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-        /// Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</para>
+        /// For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8905,13 +9021,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</para>
+        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-        /// Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</para>
+        /// For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9009,13 +9125,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</para>
+        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-        /// Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</para>
+        /// For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9033,13 +9149,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</para>
+        /// <para>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-        /// Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</para>
+        /// For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9273,7 +9389,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9347,7 +9463,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9421,7 +9537,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9439,7 +9555,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10777,13 +10893,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of MongoDB instances.</para>
+        /// <para>Queries a list of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query the list of Serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
-        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query a list of serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
+        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10847,6 +10963,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expired))
             {
                 query["Expired"] = request.Expired;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyId))
+            {
+                query["KeyId"] = request.KeyId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkType))
             {
@@ -10925,13 +11045,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of MongoDB instances.</para>
+        /// <para>Queries a list of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query the list of Serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
-        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query a list of serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
+        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10995,6 +11115,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expired))
             {
                 query["Expired"] = request.Expired;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyId))
+            {
+                query["KeyId"] = request.KeyId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkType))
             {
@@ -11073,13 +11197,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of MongoDB instances.</para>
+        /// <para>Queries a list of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query the list of Serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
-        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query a list of serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
+        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11097,13 +11221,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of MongoDB instances.</para>
+        /// <para>Queries a list of ApsaraDB for MongoDB instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query the list of Serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
-        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <b>DBInstanceType</b> is not specified, the default value of this parameter is <b>replicate</b>. To query the list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>. To query a list of serverless instances, set <b>DBInstanceType</b> to <b>serverless</b>.
+        /// &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <b>DBInstanceType</b> request parameter is not specified, the default value is <b>replicate</b>. To query a list of sharded cluster instances, set <b>DBInstanceType</b> to <b>sharding</b>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12933,7 +13057,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release notes of minor engine versions for a MongoDB instance.</para>
+        /// <para>Queries the release notes of minor versions for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12950,6 +13074,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CharacterType))
+            {
+                query["CharacterType"] = request.CharacterType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KernelVersion))
             {
                 query["KernelVersion"] = request.KernelVersion;
@@ -12991,7 +13119,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release notes of minor engine versions for a MongoDB instance.</para>
+        /// <para>Queries the release notes of minor versions for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13008,6 +13136,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CharacterType))
+            {
+                query["CharacterType"] = request.CharacterType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KernelVersion))
             {
                 query["KernelVersion"] = request.KernelVersion;
@@ -13049,7 +13181,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release notes of minor engine versions for a MongoDB instance.</para>
+        /// <para>Queries the release notes of minor versions for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13067,7 +13199,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release notes of minor engine versions for a MongoDB instance.</para>
+        /// <para>Queries the release notes of minor versions for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14010,6 +14142,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["DBInstances"] = request.DBInstances;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreExistingNodes))
+            {
+                query["IgnoreExistingNodes"] = request.IgnoreExistingNodes;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderParamOut))
             {
                 query["OrderParamOut"] = request.OrderParamOut;
@@ -14099,6 +14235,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstances))
             {
                 query["DBInstances"] = request.DBInstances;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreExistingNodes))
+            {
+                query["IgnoreExistingNodes"] = request.IgnoreExistingNodes;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderParamOut))
             {
@@ -14749,7 +14889,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the price to renew a specific MongoDB instance for one month.</para>
+        /// <para>Queries the price of renewing a specified MongoDB instance for one month.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14820,7 +14960,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the price to renew a specific MongoDB instance for one month.</para>
+        /// <para>Queries the price of renewing a specified MongoDB instance for one month.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14891,7 +15031,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the price to renew a specific MongoDB instance for one month.</para>
+        /// <para>Queries the price of renewing a specified MongoDB instance for one month.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14914,7 +15054,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the price to renew a specific MongoDB instance for one month.</para>
+        /// <para>Queries the price of renewing a specified MongoDB instance for one month.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16665,7 +16805,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags in a specified region.</para>
+        /// <para>Queries all tags in a specified region for ApsaraDB for MongoDB.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16735,7 +16875,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags in a specified region.</para>
+        /// <para>Queries all tags in a specified region for ApsaraDB for MongoDB.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16805,7 +16945,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags in a specified region.</para>
+        /// <para>Queries all tags in a specified region for ApsaraDB for MongoDB.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16823,7 +16963,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags in a specified region.</para>
+        /// <para>Queries all tags in a specified region for ApsaraDB for MongoDB.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17453,14 +17593,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</para>
+        /// <para>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</para>
+        /// <para>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</para>
         /// <remarks>
-        /// <para>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</para>
+        /// <para>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+        /// To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17555,14 +17696,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</para>
+        /// <para>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</para>
+        /// <para>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</para>
         /// <remarks>
-        /// <para>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</para>
+        /// <para>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+        /// To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17657,14 +17799,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</para>
+        /// <para>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</para>
+        /// <para>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</para>
         /// <remarks>
-        /// <para>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</para>
+        /// <para>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+        /// To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17683,14 +17826,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</para>
+        /// <para>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</para>
+        /// <para>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</para>
         /// <remarks>
-        /// <para>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</para>
+        /// <para>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+        /// To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -20205,12 +20349,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance release protection configuration.</para>
+        /// <para>Configures release protection for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to pay-as-you-go instances.</para>
+        /// <para>Applies only to pay-as-you-go instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20227,6 +20371,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
@@ -20234,6 +20382,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceReleaseProtection))
             {
                 query["DBInstanceReleaseProtection"] = request.DBInstanceReleaseProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -20272,12 +20424,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance release protection configuration.</para>
+        /// <para>Configures release protection for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to pay-as-you-go instances.</para>
+        /// <para>Applies only to pay-as-you-go instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20294,6 +20446,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
@@ -20301,6 +20457,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceReleaseProtection))
             {
                 query["DBInstanceReleaseProtection"] = request.DBInstanceReleaseProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -20339,12 +20499,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance release protection configuration.</para>
+        /// <para>Configures release protection for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to pay-as-you-go instances.</para>
+        /// <para>Applies only to pay-as-you-go instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20362,12 +20522,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance release protection configuration.</para>
+        /// <para>Configures release protection for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is applicable only to pay-as-you-go instances.</para>
+        /// <para>Applies only to pay-as-you-go instances.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20385,7 +20545,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance configuration</para>
+        /// <para>Modifies the configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20402,6 +20562,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigName))
             {
                 query["ConfigName"] = request.ConfigName;
@@ -20413,6 +20577,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -20451,7 +20619,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance configuration</para>
+        /// <para>Modifies the configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20468,6 +20636,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigName))
             {
                 query["ConfigName"] = request.ConfigName;
@@ -20479,6 +20651,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -20517,7 +20693,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance configuration</para>
+        /// <para>Modifies the configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20535,7 +20711,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies instance configuration</para>
+        /// <para>Modifies the configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20973,7 +21149,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <list type="bullet">
         /// <item><description>This feature is not supported if the disk space is less than 40 GB.</description></item>
         /// <item><description>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</description></item>
-        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</description></item>
+        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21003,6 +21179,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["BusinessInfo"] = request.BusinessInfo;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
             {
                 query["CouponNo"] = request.CouponNo;
@@ -21014,6 +21194,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbInstanceStorageType))
             {
                 query["DbInstanceStorageType"] = request.DbInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtraParam))
             {
@@ -21060,7 +21244,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <list type="bullet">
         /// <item><description>This feature is not supported if the disk space is less than 40 GB.</description></item>
         /// <item><description>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</description></item>
-        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</description></item>
+        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21090,6 +21274,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["BusinessInfo"] = request.BusinessInfo;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
             {
                 query["CouponNo"] = request.CouponNo;
@@ -21101,6 +21289,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbInstanceStorageType))
             {
                 query["DbInstanceStorageType"] = request.DbInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtraParam))
             {
@@ -21147,7 +21339,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <list type="bullet">
         /// <item><description>This feature is not supported if the disk space is less than 40 GB.</description></item>
         /// <item><description>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</description></item>
-        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</description></item>
+        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21174,7 +21366,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <list type="bullet">
         /// <item><description>This feature is not supported if the disk space is less than 40 GB.</description></item>
         /// <item><description>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</description></item>
-        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</description></item>
+        /// <item><description>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21193,7 +21385,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the maintenance window of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21210,9 +21402,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaintainEndTime))
             {
@@ -21259,7 +21459,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the maintenance window of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21276,9 +21476,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaintainEndTime))
             {
@@ -21325,7 +21533,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the maintenance window of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21343,7 +21551,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the maintenance window of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21361,18 +21569,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Set the monitoring collection granularity for a MongoDB instance.</para>
+        /// <para>Sets the monitoring collection granularity for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-        /// To use this operation, the instance must meet the following requirements:</para>
+        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+        /// When you call this operation, the instance must meet the following requirements:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A replica set or sharded cluster instance is used.</description></item>
-        /// <item><description>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</description></item>
+        /// <item><description>The instance is a replica set instance or a sharded cluster instance.</description></item>
+        /// <item><description>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21390,9 +21598,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Granularity))
             {
@@ -21435,18 +21651,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Set the monitoring collection granularity for a MongoDB instance.</para>
+        /// <para>Sets the monitoring collection granularity for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-        /// To use this operation, the instance must meet the following requirements:</para>
+        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+        /// When you call this operation, the instance must meet the following requirements:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A replica set or sharded cluster instance is used.</description></item>
-        /// <item><description>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</description></item>
+        /// <item><description>The instance is a replica set instance or a sharded cluster instance.</description></item>
+        /// <item><description>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21464,9 +21680,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Granularity))
             {
@@ -21509,18 +21733,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Set the monitoring collection granularity for a MongoDB instance.</para>
+        /// <para>Sets the monitoring collection granularity for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-        /// To use this operation, the instance must meet the following requirements:</para>
+        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+        /// When you call this operation, the instance must meet the following requirements:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A replica set or sharded cluster instance is used.</description></item>
-        /// <item><description>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</description></item>
+        /// <item><description>The instance is a replica set instance or a sharded cluster instance.</description></item>
+        /// <item><description>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21539,18 +21763,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Set the monitoring collection granularity for a MongoDB instance.</para>
+        /// <para>Sets the monitoring collection granularity for a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-        /// To use this operation, the instance must meet the following requirements:</para>
+        /// <para>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+        /// When you call this operation, the instance must meet the following requirements:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A replica set or sharded cluster instance is used.</description></item>
-        /// <item><description>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</description></item>
+        /// <item><description>The instance is a replica set instance or a sharded cluster instance.</description></item>
+        /// <item><description>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22257,13 +22481,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</para>
+        /// <para>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
+        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22311,6 +22535,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorage))
             {
                 query["DBInstanceStorage"] = request.DBInstanceStorage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteRoleIds))
+            {
+                query["DeleteRoleIds"] = request.DeleteRoleIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
@@ -22401,13 +22629,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</para>
+        /// <para>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
+        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22455,6 +22683,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorage))
             {
                 query["DBInstanceStorage"] = request.DBInstanceStorage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteRoleIds))
+            {
+                query["DeleteRoleIds"] = request.DeleteRoleIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
@@ -22545,13 +22777,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</para>
+        /// <para>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
+        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22569,13 +22801,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</para>
+        /// <para>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
+        /// This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23357,15 +23589,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Configures auto-renewal for an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-        /// This operation is applicable to subscription instances.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation applies only to subscription instances.</para>
         /// <remarks>
-        /// <para> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</para>
+        /// <para>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23387,9 +23619,17 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["AutoRenew"] = request.AutoRenew;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
             {
@@ -23436,15 +23676,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Configures auto-renewal for an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-        /// This operation is applicable to subscription instances.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation applies only to subscription instances.</para>
         /// <remarks>
-        /// <para> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</para>
+        /// <para>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23466,9 +23706,17 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["AutoRenew"] = request.AutoRenew;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
             {
@@ -23515,15 +23763,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Configures auto-renewal for an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-        /// This operation is applicable to subscription instances.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation applies only to subscription instances.</para>
         /// <remarks>
-        /// <para> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</para>
+        /// <para>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23542,15 +23790,15 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Configures auto-renewal for an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-        /// This operation is applicable to subscription instances.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation applies only to subscription instances.</para>
         /// <remarks>
-        /// <para> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</para>
+        /// <para>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -23781,12 +24029,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
         /// <para>This operation is applicable only to sharded cluster instances.</para>
         /// </remarks>
@@ -23829,6 +24077,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
             {
@@ -23915,12 +24167,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
         /// <para>This operation is applicable only to sharded cluster instances.</para>
         /// </remarks>
@@ -23963,6 +24215,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
             {
@@ -24049,12 +24305,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
         /// <para>This operation is applicable only to sharded cluster instances.</para>
         /// </remarks>
@@ -24075,12 +24331,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
         /// <para>This operation is applicable only to sharded cluster instances.</para>
         /// </remarks>
@@ -24106,10 +24362,9 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        ///  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-        /// When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-        /// If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+        /// When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24149,6 +24404,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
             {
@@ -24224,10 +24483,9 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        ///  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-        /// When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-        /// If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+        /// When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24267,6 +24525,10 @@ namespace AlibabaCloud.SDK.Dds20151201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
             {
@@ -24342,10 +24604,9 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        ///  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-        /// When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-        /// If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+        /// When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24368,10 +24629,9 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-        ///  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-        /// When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-        /// If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+        /// This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+        /// When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26410,7 +26670,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</para>
+        /// <para>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26427,9 +26687,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26489,7 +26757,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</para>
+        /// <para>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26506,9 +26774,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26568,7 +26844,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</para>
+        /// <para>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26591,7 +26867,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</para>
+        /// <para>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26635,9 +26911,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26714,9 +26998,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26821,18 +27113,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Switches the primary and secondary nodes of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be running when you call this operation.</para>
+        /// <para>When you invoke this operation, the required instance status is Running.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</description></item>
-        /// <item><description>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</description></item>
+        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</description></item>
         /// </list>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -26849,9 +27141,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26902,18 +27202,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Switches the primary and secondary nodes of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be running when you call this operation.</para>
+        /// <para>When you invoke this operation, the required instance status is Running.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</description></item>
-        /// <item><description>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</description></item>
+        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</description></item>
         /// </list>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -26930,9 +27230,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeId))
             {
@@ -26983,18 +27291,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Switches the primary and secondary nodes of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be running when you call this operation.</para>
+        /// <para>When you invoke this operation, the required instance status is Running.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</description></item>
-        /// <item><description>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</description></item>
+        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</description></item>
         /// </list>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -27012,18 +27320,18 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</para>
+        /// <para>Switches the primary and secondary nodes of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be running when you call this operation.</para>
+        /// <para>When you invoke this operation, the required instance status is Running.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</description></item>
-        /// <item><description>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</description></item>
+        /// <item><description>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</description></item>
         /// </list>
+        /// </remarks>
         /// </description>
         /// 
         /// <param name="request">
@@ -27457,17 +27765,233 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</para>
+        /// <para>Migrates an instance from the local disk architecture to the cloud disk architecture.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+        /// <para>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>Only pay-as-you-go instances are supported.</description></item>
+        /// </list>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TransformDBInstanceToEcsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TransformDBInstanceToEcsResponse
+        /// </returns>
+        public TransformDBInstanceToEcsResponse TransformDBInstanceToEcsWithOptions(TransformDBInstanceToEcsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
+            {
+                query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
+            {
+                query["CouponNo"] = request.CouponNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorageType))
+            {
+                query["DBInstanceStorageType"] = request.DBInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
+            {
+                query["EffectiveTime"] = request.EffectiveTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderType))
+            {
+                query["OrderType"] = request.OrderType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Storage))
+            {
+                query["Storage"] = request.Storage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetClass))
+            {
+                query["TargetClass"] = request.TargetClass;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TransformDBInstanceToEcs",
+                Version = "2015-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TransformDBInstanceToEcsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Migrates an instance from the local disk architecture to the cloud disk architecture.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>Only pay-as-you-go instances are supported.</description></item>
+        /// </list>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TransformDBInstanceToEcsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// TransformDBInstanceToEcsResponse
+        /// </returns>
+        public async Task<TransformDBInstanceToEcsResponse> TransformDBInstanceToEcsWithOptionsAsync(TransformDBInstanceToEcsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
+            {
+                query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
+            {
+                query["CouponNo"] = request.CouponNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorageType))
+            {
+                query["DBInstanceStorageType"] = request.DBInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectiveTime))
+            {
+                query["EffectiveTime"] = request.EffectiveTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderType))
+            {
+                query["OrderType"] = request.OrderType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Storage))
+            {
+                query["Storage"] = request.Storage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetClass))
+            {
+                query["TargetClass"] = request.TargetClass;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "TransformDBInstanceToEcs",
+                Version = "2015-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<TransformDBInstanceToEcsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Migrates an instance from the local disk architecture to the cloud disk architecture.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>Only pay-as-you-go instances are supported.</description></item>
+        /// </list>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TransformDBInstanceToEcsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TransformDBInstanceToEcsResponse
+        /// </returns>
+        public TransformDBInstanceToEcsResponse TransformDBInstanceToEcs(TransformDBInstanceToEcsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return TransformDBInstanceToEcsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Migrates an instance from the local disk architecture to the cloud disk architecture.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>Only pay-as-you-go instances are supported.</description></item>
+        /// </list>
+        /// </remarks>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// TransformDBInstanceToEcsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// TransformDBInstanceToEcsResponse
+        /// </returns>
+        public async Task<TransformDBInstanceToEcsResponse> TransformDBInstanceToEcsAsync(TransformDBInstanceToEcsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await TransformDBInstanceToEcsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
         /// When you call this operation, the instance must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The instance status is Running.</description></item>
-        /// <item><description>The instance does not have unpaid orders for billing method transform.</description></item>
-        /// <item><description>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
+        /// <item><description>The instance is in the Running state.</description></item>
+        /// <item><description>The instance does not have unpaid orders for changing the billing method.</description></item>
+        /// <item><description>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
         /// <para>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</para>
         /// </remarks>
         /// </description></item>
@@ -27504,9 +28028,17 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["ChargeType"] = request.ChargeType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
             {
                 query["CouponNo"] = request.CouponNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
@@ -27557,17 +28089,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</para>
+        /// <para>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
         /// When you call this operation, the instance must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The instance status is Running.</description></item>
-        /// <item><description>The instance does not have unpaid orders for billing method transform.</description></item>
-        /// <item><description>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
+        /// <item><description>The instance is in the Running state.</description></item>
+        /// <item><description>The instance does not have unpaid orders for changing the billing method.</description></item>
+        /// <item><description>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
         /// <para>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</para>
         /// </remarks>
         /// </description></item>
@@ -27604,9 +28136,17 @@ namespace AlibabaCloud.SDK.Dds20151201
             {
                 query["ChargeType"] = request.ChargeType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CouponNo))
             {
                 query["CouponNo"] = request.CouponNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
@@ -27657,17 +28197,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</para>
+        /// <para>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
         /// When you call this operation, the instance must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The instance status is Running.</description></item>
-        /// <item><description>The instance does not have unpaid orders for billing method transform.</description></item>
-        /// <item><description>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
+        /// <item><description>The instance is in the Running state.</description></item>
+        /// <item><description>The instance does not have unpaid orders for changing the billing method.</description></item>
+        /// <item><description>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
         /// <para>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</para>
         /// </remarks>
         /// </description></item>
@@ -27689,17 +28229,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</para>
+        /// <para>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+        /// <para>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
         /// When you call this operation, the instance must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The instance status is Running.</description></item>
-        /// <item><description>The instance does not have unpaid orders for billing method transform.</description></item>
-        /// <item><description>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
+        /// <item><description>The instance is in the Running state.</description></item>
+        /// <item><description>The instance does not have unpaid orders for changing the billing method.</description></item>
+        /// <item><description>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<remarks>
         /// <para>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</para>
         /// </remarks>
         /// </description></item>
@@ -28225,20 +28765,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the database version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>When you invoke this operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</para>
-        /// </description></item>
-        /// <item><description><para>You cannot downgrade the MongoDB version of an instance after you upgrade it.</para>
-        /// </description></item>
-        /// <item><description><para>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</para>
-        /// </description></item>
+        /// <item><description>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</description></item>
+        /// <item><description>After you upgrade the database version, you cannot downgrade it.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28257,9 +28794,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
             {
@@ -28306,20 +28851,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the database version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>When you invoke this operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</para>
-        /// </description></item>
-        /// <item><description><para>You cannot downgrade the MongoDB version of an instance after you upgrade it.</para>
-        /// </description></item>
-        /// <item><description><para>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</para>
-        /// </description></item>
+        /// <item><description>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</description></item>
+        /// <item><description>After you upgrade the database version, you cannot downgrade it.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28338,9 +28880,17 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
             {
@@ -28387,20 +28937,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the database version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>When you invoke this operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</para>
-        /// </description></item>
-        /// <item><description><para>You cannot downgrade the MongoDB version of an instance after you upgrade it.</para>
-        /// </description></item>
-        /// <item><description><para>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</para>
-        /// </description></item>
+        /// <item><description>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</description></item>
+        /// <item><description>After you upgrade the database version, you cannot downgrade it.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28420,20 +28967,17 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the database version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance must be in the running state when you call this operation.</para>
+        /// <para>When you invoke this operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</para>
-        /// </description></item>
-        /// <item><description><para>You cannot downgrade the MongoDB version of an instance after you upgrade it.</para>
-        /// </description></item>
-        /// <item><description><para>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</para>
-        /// </description></item>
+        /// <item><description>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</description></item>
+        /// <item><description>After you upgrade the database version, you cannot downgrade it.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28453,16 +28997,16 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the minor database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</para>
+        /// <para>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</description></item>
-        /// <item><description>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</description></item>
+        /// <item><description>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28481,9 +29025,21 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CharacterType))
+            {
+                query["CharacterType"] = request.CharacterType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -28526,16 +29082,16 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the minor database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</para>
+        /// <para>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</description></item>
-        /// <item><description>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</description></item>
+        /// <item><description>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28554,9 +29110,21 @@ namespace AlibabaCloud.SDK.Dds20151201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CharacterType))
+            {
+                query["CharacterType"] = request.CharacterType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
                 query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
             {
@@ -28599,16 +29167,16 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the minor database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</para>
+        /// <para>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</description></item>
-        /// <item><description>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</description></item>
+        /// <item><description>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -28628,16 +29196,16 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the minor version of an ApsaraDB for MongoDB instance.</para>
+        /// <para>Upgrades the minor database version of a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</para>
+        /// <para>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</description></item>
-        /// <item><description>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</description></item>
+        /// <item><description>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</description></item>
+        /// <item><description>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</description></item>
         /// </list>
         /// </remarks>
         /// </description>

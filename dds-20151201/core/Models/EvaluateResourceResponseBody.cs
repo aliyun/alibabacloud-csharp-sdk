@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class EvaluateResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether sufficient resources are available in the current region. Valid values:</para>
+        /// <para>Indicates whether resources are available in the current region. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Sufficient resources are available.</description></item>
-        /// <item><description><b>0</b>: Insufficient resources are available.</description></item>
+        /// <item><description><b>0</b>: Resources are insufficient.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

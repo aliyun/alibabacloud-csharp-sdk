@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribeRenewalPriceRequest : TeaModel {
         /// <summary>
-        /// <para>Additional business information, provided as a JSON string.</para>
+        /// <para>The additional business information parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{“ActivityId&quot;:&quot;000000000&quot;}</para>
@@ -22,10 +22,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>default</b> or <b>null</b> (default): Use a coupon.</para>
-        /// </description></item>
-        /// <item><description><para><b>youhuiquan_promotion_option_id_for_blank</b>: Do not use a coupon.</para>
-        /// </description></item>
+        /// <item><description><b>default</b> or <b>null</b> (default): Uses a coupon.</description></item>
+        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: Does not use a coupon.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The IDs of the O&amp;M tasks. Separate multiple IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You can call the DescribeActiveOperationTasks operation to retrieve the O&amp;M task IDs.</para>
+        /// <para>You can call the DescribeActiveOperationTasks operation to obtain the O&amp;M task IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,11 +26,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to immediately enter the execution scheduling phase. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: No. This is the default value.</description></item>
-        /// <item><description>1: Yes.<remarks>
+        /// <item><description>0: no. This is the default value.</description></item>
+        /// <item><description>1: yes.<remarks>
         /// <list type="bullet">
-        /// <item><description>If this parameter is set to 0, SwitchTime takes effect. If this parameter is set to 1, SwitchTime does not take effect, the task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.</description></item>
-        /// <item><description>Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state, and the switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and check the value of the PrepareInterval response parameter to obtain the preparation time.</description></item>
+        /// <item><description>If you set this parameter to 0, the SwitchTime parameter takes effect. If you set this parameter to 1, the SwitchTime parameter does not take effect. The task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.</description></item>
+        /// <item><description>Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state. The switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.</description></item>
         /// </list>
         /// </remarks>
         /// </description></item>
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The scheduled switchover time to be set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The scheduled switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>The time cannot be later than the latest operation time. You can call the DescribeActiveOperationTasks operation and check the value of the Deadline response parameter to obtain the latest operation time.</para>
+        /// <para>The time cannot be later than the deadline. You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

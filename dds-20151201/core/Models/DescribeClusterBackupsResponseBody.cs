@@ -19,14 +19,14 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// <summary>
             /// <para>The status of the attached log backup. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Init</b>: The attached log backup is being initialized.</description></item>
+            /// <item><description><b>Init</b>: Initialized.</description></item>
             /// <item><description><b>No_Need</b>: No attached log backup is required.</description></item>
             /// <item><description><b>Running</b>: The attached log backup is in progress.</description></item>
-            /// <item><description><b>Ready</b>: The attached log backup is complete.</description></item>
+            /// <item><description><b>Ready</b>: The attached log backup is completed.</description></item>
             /// <item><description><b>Failed</b>: The attached log backup fails.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>When the <b>ClusterBackupStatus</b> parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.</para>
+            /// <para>When the <b>ClusterBackupStatus</b> parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string AttachLogStatus { get; set; }
 
             /// <summary>
-            /// <para>The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+            /// <para>The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</para>
             /// <remarks>
             /// <para>Notice: A value of &quot;9999-01-01T00:00:00Z&quot; indicates long-term retention (LTR).</notice></para>
             /// </remarks>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string BackupExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The backup sets of child nodes in a single cluster backup set.</para>
+            /// <para>The backup sets of the child nodes in a single cluster backup set.</para>
             /// </summary>
             [NameInMap("Backups")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 public string BackupDownloadURL { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+                /// <para>The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-10-16T19:33:20Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 public string BackupId { get; set; }
 
                 /// <summary>
-                /// <para>The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.</para>
+                /// <para>The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://oss.com/xxx">http://oss.com/xxx</a></para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 public string BackupSize { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+                /// <para>The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-10-16T19:33:20Z</para>
@@ -190,6 +190,13 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 }
 
                 /// <summary>
+                /// <para>Indicates whether the shard backup set contains the backup of the Search node.</para>
+                /// </summary>
+                [NameInMap("HasSearchBackup")]
+                [Validation(Required=false)]
+                public bool? HasSearchBackup { get; set; }
+
+                /// <summary>
                 /// <para>The name of the MongoDB shard.</para>
                 /// 
                 /// <b>Example:</b>
@@ -202,8 +209,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 /// <summary>
                 /// <para>Indicates whether the backup set is available. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: unavailable.</description></item>
-                /// <item><description><b>1</b>: available.</description></item>
+                /// <item><description><b>0</b>: Unavailable.</description></item>
+                /// <item><description><b>1</b>: Available.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -216,7 +223,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             }
 
             /// <summary>
-            /// <para>The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-10-16T19:33:20Z</para>
@@ -256,7 +263,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string ClusterBackupSize { get; set; }
 
             /// <summary>
-            /// <para>The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-10-16T19:33:20Z</para>
@@ -274,6 +281,16 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             [NameInMap("ClusterBackupStatus")]
             [Validation(Required=false)]
             public string ClusterBackupStatus { get; set; }
+
+            /// <summary>
+            /// <para>The backup comment.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Backup_Comment</para>
+            /// </summary>
+            [NameInMap("Comment")]
+            [Validation(Required=false)]
+            public string Comment { get; set; }
 
             /// <summary>
             /// <para>The instance version at the time of backup. Valid values:</para>
@@ -341,7 +358,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned for the request.</para>
+        /// <para>The maximum number of entries returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

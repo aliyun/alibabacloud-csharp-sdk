@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region where the cross-region backup resides.</para>
+        /// <para>The region where the geo-redundancy backup resides.</para>
         /// <remarks>
-        /// <para>This parameter is required when you query cross-region backups.</para>
+        /// <para>This parameter is required when you query geo-redundancy backups.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is required when you query the backup sets of a released instance.</description></item>
-        /// <item><description>This parameter is required when you query cross-region backups.</description></item>
+        /// <item><description>This parameter is required when you query geo-redundancy backups.</description></item>
         /// </list>
         /// </remarks>
         /// 

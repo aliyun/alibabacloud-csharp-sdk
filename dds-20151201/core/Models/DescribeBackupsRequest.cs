@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
     public class DescribeBackupsRequest : TeaModel {
         /// <summary>
         /// <para>The instance ID.</para>
-        /// <para>If you set the <b>DBInstanceId</b> parameter to the ID of a sharded cluster instance, the number of instance IDs is the same as the number of shard nodes. Separate multiple instance IDs with commas (,).</para>
+        /// <para>If the <b>DBInstanceId</b> parameter is set to the ID of a sharded cluster instance, the number of instance IDs must be the same as the number of shard nodes. Separate multiple instance IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2072****,2072****,2072****</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string BackupId { get; set; }
 
         /// <summary>
-        /// <para>The backup task ID.</para>
+        /// <para>The backup job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>775051</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>If you set this parameter to the ID of a sharded cluster instance, you must also specify the <b>NodeId</b> parameter.</para>
+        /// <para>If the ID of a sharded cluster instance is specified for this parameter, you must also specify the <b>NodeId</b> parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The region where the backup resides.</para>
         /// <remarks>
-        /// <para>This parameter is required for geo-redundancy backups.</para>
+        /// <para>Required for geo-redundancy.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DestRegion { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</para>
+        /// <para>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is invalid if BackupId is specified.</para>
+        /// <para>This parameter does not take effect if BackupId is specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Instance ID of the shard node in the sharded cluster instance.</para>
         /// <remarks>
-        /// <para>This parameter is required if you set the <b>DBInstanceId</b> parameter to instance ID of a sharded cluster instance.</para>
+        /// <para>This parameter is required if the <b>DBInstanceId</b> parameter is set to instance ID of a sharded cluster instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -138,8 +138,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>The region where the instance resides.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is required to restore a deleted instance.</description></item>
-        /// <item><description>This parameter is required for geo-redundancy backups.</description></item>
+        /// <item><description>Required for restoring deleted instances.</description></item>
+        /// <item><description>Required for geo-redundancy.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -151,9 +151,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string SrcRegion { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</para>
+        /// <para>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is invalid if BackupId is specified.</para>
+        /// <para>This parameter does not take effect if BackupId is specified.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

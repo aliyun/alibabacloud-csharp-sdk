@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The database to which the account belongs.</para>
         /// <list type="bullet">
-        /// <item><description>The name cannot contain the following characters: \0, /, \, ., space, &quot;, and $.</description></item>
+        /// <item><description>The name cannot contain the following characters: \0, /, , ., space, &quot;, and $.</description></item>
         /// <item><description>The name cannot be local.</description></item>
         /// </list>
         /// 

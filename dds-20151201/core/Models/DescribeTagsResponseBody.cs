@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The token used to start the next query.</para>
         /// <remarks>
-        /// <para>If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.</para>
+        /// <para>This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Details about the tags.</para>
+        /// <para>The tag information.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public List<DescribeTagsResponseBodyTags> Tags { get; set; }
         public class DescribeTagsResponseBodyTags : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test group</para>
@@ -50,10 +50,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string TagKey { get; set; }
 
             /// <summary>
-            /// <para>The values of the tags.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>3.4 environment</para>
+            /// <para>The tag values.</para>
             /// </summary>
             [NameInMap("TagValues")]
             [Validation(Required=false)]

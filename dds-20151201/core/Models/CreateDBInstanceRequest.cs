@@ -13,11 +13,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>The password of the root account. The password must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</description></item>
-        /// <item><description>Special characters include !@#$%^&amp;*()_+-=.</description></item>
+        /// <item><description>Special characters include ! @ # $ % ^ &amp; * ( ) _ + - =</description></item>
         /// <item><description>It must be 8 to 32 characters in length.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more information about how to resolve the issue where database connection fails due to special characters in the account password in the connection string, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection to an ApsaraDB for MongoDB instance fails because the username or password in the connection string contains special characters?</a>.</para>
+        /// <para>For more information about how to troubleshoot the issue where the database connection fails because the account password in the connection string contains special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection to an ApsaraDB for MongoDB instance fails because the account password in the connection string contains special characters?</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to enable auto-renewal for the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: enables auto-renewal.</description></item>
-        /// <item><description><b>false</b>: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.</description></item>
+        /// <item><description><b>true</b>: Enables auto-renewal.</description></item>
+        /// <item><description><b>false</b>: Disables auto-renewal. Manual renewal is required. This is the default value.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is valid and optional only when the <b>ChargeType</b> parameter is set to <b>PrePaid</b>.</para>
@@ -45,9 +45,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup set. You can call the <a href="https://help.aliyun.com/document_detail/62172.html">DescribeBackups</a> operation to query the backup set ID.</para>
+        /// <para>The ID of the backup set. You can invoke the <a href="https://help.aliyun.com/document_detail/62172.html">DescribeBackups</a> operation to query the backup set ID.</para>
         /// <remarks>
-        /// <para>This parameter is required only when you call this operation to clone an instance from a backup set. You must also specify the <b>SrcDBInstanceId</b> parameter.</para>
+        /// <para>This parameter is required only when you invoke this operation to clone instance from a backup set. You must also specify the <b>SrcDBInstanceId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -70,8 +70,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PostPaid</b>: pay-as-you-go. This is the default value.</description></item>
-        /// <item><description><b>PrePaid</b>: subscription.</description></item>
+        /// <item><description><b>PostPaid</b>: Pay-as-you-go. This is the default value.</description></item>
+        /// <item><description><b>PrePaid</b>: Subscription.</description></item>
         /// </list>
         /// <remarks>
         /// <para>When this parameter is set to <b>PrePaid</b>, you must also specify the <b>Period</b> parameter.</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ETnLKlblzczshOTUbOCz****</para>
@@ -101,8 +101,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b> or <b>null</b>: uses a coupon. This is the default value.</description></item>
-        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: does not use a coupon.</description></item>
+        /// <item><description><b>default</b> or <b>null</b>: Uses a coupon. This is the default value.</description></item>
+        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: Does not use a coupon.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -124,10 +124,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceClass { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance. The name must meet the following requirements:</para>
+        /// <para>The instance name. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>It must start with a letter or a Chinese character.</description></item>
-        /// <item><description>It can contain digits, letters, Chinese characters, underscores (_), periods (.), and hyphens (-).</description></item>
+        /// <item><description>It can contain letters, digits, Chinese characters, underscores (_), periods (.), and hyphens (-).</description></item>
         /// <item><description>It must be 2 to 256 characters in length.</description></item>
         /// </list>
         /// 
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceDescription { get; set; }
 
         /// <summary>
-        /// <para>The instance storage. Unit: GB.</para>
+        /// <para>The instance storage space. Unit: GB.</para>
         /// <para>The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/311410.html">Replica set instance types</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -151,9 +151,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public int? DBInstanceStorage { get; set; }
 
         /// <summary>
-        /// <para>The name of the database.</para>
+        /// <para>The names of the databases.</para>
         /// <remarks>
-        /// <para>When you call this operation to clone an instance, you can specify this parameter to specify the databases to be cloned. If you do not specify this parameter, all databases of the instance are cloned.</para>
+        /// <para>When you invoke this operation to clone instance, you can specify this parameter to clone specific databases. If you do not specify this parameter, all databases of the instance are cloned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -166,8 +166,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs a dry run without calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false (default): sends a normal request. After the check succeeds, the operation is directly executed.</description></item>
+        /// <item><description>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: Sends the request. If the request passes the check, the operation is performed. Default value: false.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("DryRun")]
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <para>When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>Warning: Versions 3.4 and earlier are no longer available for sale.</para>
+        /// <para>Warning: Versions 3.4 and earlier are no longer available for purchase.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string GlobalSecurityGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The zone where the hidden node resides. You can specify this parameter for multi-zone deployment. Valid values:</para>
+        /// <para>The zone ID of the hidden node. You can specify this parameter to implement multi-zone deployment. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cn-hangzhou-g</b>: Hangzhou Zone G.</description></item>
         /// <item><description><b>cn-hangzhou-h</b>: Hangzhou Zone H.</description></item>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is active only when the instance uses cloud disks.</description></item>
+        /// <item><description>This parameter is active only when the instance uses a cloud disk.</description></item>
         /// <item><description>The value of this parameter cannot be the same as the value of the <b>ZoneId</b> or <b>SecondaryZoneId</b> parameter.</description></item>
         /// </list>
         /// </remarks>
@@ -307,6 +307,13 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         [Validation(Required=false)]
         public string NetworkType { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable the search node.</para>
+        /// </summary>
+        [NameInMap("OpenSearch")]
+        [Validation(Required=false)]
+        public bool? OpenSearch { get; set; }
+
         [NameInMap("OwnerAccount")]
         [Validation(Required=false)]
         public string OwnerAccount { get; set; }
@@ -316,8 +323,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration of the instance. Unit: month.</para>
-        /// <para>Valid values: <b>1</b> to <b>9</b> (integers), <b>12</b>, <b>24</b>, <b>36</b>, and <b>60</b>.</para>
+        /// <para>The subscription duration of the instance. Unit: months.</para>
+        /// <para>Valid values: <b>1</b> to <b>9</b>, <b>12</b>, <b>24</b>, <b>36</b>, and <b>60</b>.</para>
         /// <remarks>
         /// <para>This parameter is required and valid only when the <b>ChargeType</b> parameter is set to <b>PrePaid</b>.</para>
         /// </remarks>
@@ -340,7 +347,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ProvisionedIops { get; set; }
 
         /// <summary>
-        /// <para>The number of <b>read-only nodes</b> in the replica set instance. Valid values: <b>0</b> to <b>5</b> (integers). Default value: <b>0</b>.</para>
+        /// <para>The number of <b>read-only nodes</b> in the replica set instance. Valid values: <b>0</b> to <b>5</b>. Default value: <b>0</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -366,7 +373,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The number of <b>primary and secondary nodes</b> in the replica set instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>3</b> (default)</description></item>
+        /// <item><description><b>3</b>: This is the default value.</description></item>
         /// <item><description><b>5</b></description></item>
         /// <item><description><b>7</b></description></item>
         /// </list>
@@ -394,9 +401,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
+        /// <para>The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is required only when you call this operation to clone an instance to a specific point in time. You must also specify the <b>SrcDBInstanceId</b> parameter.</para>
+        /// <para>This parameter is required only when you invoke this operation to clone instance to a specific point in time. You must also specify the <b>SrcDBInstanceId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -407,12 +414,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RestoreTime { get; set; }
 
         /// <summary>
-        /// <para>The backup restoration type of the instance. Valid values:</para>
+        /// <para>Recover the instance from a backup.</para>
         /// <list type="bullet">
-        /// <item><description>0: restores the instance to a specified backup set</description></item>
-        /// <item><description>1: restores the instance to a specified point in time</description></item>
-        /// <item><description>2: restores a released instance to a specified backup set</description></item>
-        /// <item><description>3: restores the instance to a specified geo-redundancy backup set</description></item>
+        /// <item><description>0: Recover the instance to a specified backup set.</description></item>
+        /// <item><description>1: Recover the instance to a specified point in time.</description></item>
+        /// <item><description>2: Recover a released instance to a specified backup set.</description></item>
+        /// <item><description>3: Recover the instance to a specified geo-redundancy backup set.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -423,7 +430,37 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RestoreType { get; set; }
 
         /// <summary>
-        /// <para>The zone where the secondary node resides. You can specify this parameter for multi-zone deployment. Valid values:</para>
+        /// <para>The node specifications of the search node.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>mdb.shard.2x.large.d</para>
+        /// </summary>
+        [NameInMap("SearchClass")]
+        [Validation(Required=false)]
+        public string SearchClass { get; set; }
+
+        /// <summary>
+        /// <para>The number of search nodes. Default value: 2.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("SearchCount")]
+        [Validation(Required=false)]
+        public int? SearchCount { get; set; }
+
+        /// <summary>
+        /// <para>The storage capacity of the search node. Unit: GB.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>20</para>
+        /// </summary>
+        [NameInMap("SearchStorage")]
+        [Validation(Required=false)]
+        public int? SearchStorage { get; set; }
+
+        /// <summary>
+        /// <para>The zone ID of the secondary node. You can specify this parameter to implement multi-zone deployment. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cn-hangzhou-g</b>: Hangzhou Zone G.</description></item>
         /// <item><description><b>cn-hangzhou-h</b>: Hangzhou Zone H.</description></item>
@@ -446,7 +483,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is active only when the instance uses cloud disks.</description></item>
+        /// <item><description>This parameter is active only when the instance uses a cloud disk.</description></item>
         /// <item><description>The value of this parameter cannot be the same as the value of the <b>ZoneId</b> or <b>HiddenZoneId</b> parameter.</description></item>
         /// </list>
         /// </remarks>
@@ -459,16 +496,16 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string SecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following three formats are supported:</para>
+        /// <para>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:</para>
         /// <list type="bullet">
         /// <item><description>0.0.0.0/0</description></item>
         /// <item><description>IP address format, such as 10.23.12.24.</description></item>
-        /// <item><description>CIDR format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.</description></item>
+        /// <item><description>CIDR block format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You can add up to 1,000 IP addresses or CIDR blocks to each instance. The total number of IP addresses or CIDR blocks in all IP address whitelist groups cannot exceed 1,000.</description></item>
-        /// <item><description>0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Proceed with caution.</description></item>
+        /// <item><description>You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.</description></item>
+        /// <item><description>0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Configure this setting with caution.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -482,7 +519,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The source instance ID.</para>
         /// <remarks>
-        /// <para>When you call this operation to clone an instance, you must specify this parameter and the <b>BackupId</b> or <b>RestoreTime</b> parameter. When you call this operation to restore a revoked instance, you only need to specify this parameter, and you do not need to specify the <b>BackupId</b> or <b>RestoreTime</b> parameter.</para>
+        /// <para>When you invoke this operation to clone instance, you must specify this parameter and the <b>BackupId</b> or <b>RestoreTime</b> parameter. When you invoke this operation to recover a revoked instance, you only need to specify this parameter, and you do not need to specify the <b>BackupId</b> or <b>RestoreTime</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -493,7 +530,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string SrcDBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region where the source instance resides.</para>
+        /// <para>The region of the source instance.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is required when the backup restoration type is 2 or 3.</description></item>
@@ -512,7 +549,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.</description></item>
-        /// <item><description>For more information about the constraints on the selection of storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</description></item>
+        /// <item><description>For more information about the constraints on storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -530,11 +567,11 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <item><description><b>cloud_essd2</b>: PL2 ESSD.</description></item>
         /// <item><description><b>cloud_essd3</b>: PL3 ESSD.</description></item>
         /// <item><description><b>cloud_auto</b>: ESSD AutoPL cloud disk.</description></item>
-        /// <item><description><b>local_ssd</b>: local SSD.</description></item>
+        /// <item><description><b>local_ssd</b>: Local SSD.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you specify cloud_essd1 when you purchase a standalone instance, the instance actually uses a cloud_essd cloud disk.</description></item>
+        /// <item><description>If you purchase a standalone instance and specify cloud_essd1, the instance actually uses an ESSD cloud disk.</description></item>
         /// <item><description>ESSD AutoPL cloud disks are supported only on the Alibaba Cloud China site.</description></item>
         /// <item><description>The default value for instances of version 4.4 and later is <b>cloud_essd1</b>.</description></item>
         /// <item><description>The default value for instances of version 4.2 and earlier is <b>local_ssd</b>.</description></item>

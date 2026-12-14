@@ -77,9 +77,21 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 [Validation(Required=false)]
                 public string BackupType { get; set; }
 
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>Backup_Comment</para>
+                /// </summary>
+                [NameInMap("Comment")]
+                [Validation(Required=false)]
+                public string Comment { get; set; }
+
                 [NameInMap("EngineVersion")]
                 [Validation(Required=false)]
                 public string EngineVersion { get; set; }
+
+                [NameInMap("HasSearchBackup")]
+                [Validation(Required=false)]
+                public bool? HasSearchBackup { get; set; }
 
                 [NameInMap("IsAvail")]
                 [Validation(Required=false)]

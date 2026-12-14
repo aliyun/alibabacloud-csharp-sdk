@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribeAvailableResourceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance type of the instance.</para>
+        /// <para>The instance type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dds.mongo.standard</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceClass { get; set; }
 
         /// <summary>
-        /// <para>The architecture of the instance. Valid values:</para>
+        /// <para>The database type of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>normal</b>: replica set instance</para>
-        /// </description></item>
-        /// <item><description><para><b>sharding</b>: sharded cluster instance</para>
-        /// </description></item>
+        /// <item><description><b>normal</b>: replica set instance.</description></item>
+        /// <item><description><b>sharding</b>: sharded cluster instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DbType { get; set; }
 
         /// <summary>
-        /// <para>The major engine version of the instance.</para>
+        /// <para>The database engine version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5.0</para>
@@ -46,12 +44,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the instance. Valid values:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>PrePaid</b> (default): subscription</para>
-        /// </description></item>
-        /// <item><description><para><b>PostPaid</b>: pay-as-you-go</para>
-        /// </description></item>
+        /// <item><description><b>PrePaid</b> (default): subscription.</description></item>
+        /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,7 +66,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the latest available regions.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +77,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes, only applicable to replica sets.</para>
+        /// <para>The number of nodes. This parameter is applicable only to replica set instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string ReplicationFactor { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmyiu4ekp****</para>
@@ -109,20 +105,15 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The storage type of the instance. Valid values:</para>
+        /// <para>The storage type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>local_ssd: local SSD</para>
-        /// </description></item>
-        /// <item><description><para>cloud_essd1: PL1 enhanced SSD (ESSD)</para>
-        /// </description></item>
-        /// <item><description><para>cloud_essd2: PL2 ESSD</para>
-        /// </description></item>
-        /// <item><description><para>cloud_essd3: PL3 ESSD</para>
-        /// </description></item>
-        /// <item><description><para>cloud_auto: ESSD AutoPL disk</para>
-        /// </description></item>
+        /// <item><description>local_ssd: local SSD.</description></item>
+        /// <item><description>cloud_essd1: PL1 ESSD.</description></item>
+        /// <item><description>cloud_essd2: PL2 ESSD.</description></item>
+        /// <item><description>cloud_essd3: PL3 ESSD.</description></item>
+        /// <item><description>cloud_auto: AutoPL cloud disk.</description></item>
         /// </list>
-        /// <para>This parameter is empty by default, which indicates all types of storage resources are queried.</para>
+        /// <para>Default value: empty, which indicates that all storage types are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>local_ssd</para>
@@ -135,7 +126,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the available zones.</para>
+        /// <para>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available zones.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-h</para>

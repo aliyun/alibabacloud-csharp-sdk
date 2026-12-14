@@ -10,14 +10,12 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class TransformInstanceChargeTypeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether automatic payment is enabled for the order. Valid values:</para>
+        /// <para>Specifies whether the order is automatically paid. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: enables automatic payment for the order.</description></item>
-        /// <item><description><b>false</b>: requires manual payment for the order.</description></item>
+        /// <item><description><b>true</b>: The order is automatically paid.</description></item>
+        /// <item><description><b>false</b>: The order is manually paid.</description></item>
         /// </list>
-        /// <remarks>
         /// <para>Default value: <b>true</b>.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -32,9 +30,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <item><description><b>true</b>: enables auto-renewal.</description></item>
         /// <item><description><b>false</b>: disables auto-renewal.</description></item>
         /// </list>
-        /// <remarks>
         /// <para>Default value: <b>false</b>.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -44,7 +40,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The additional parameter for business information.</para>
+        /// <para>The additional business information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{“ActivityId&quot;:&quot;000000000&quot;}</para>
@@ -69,6 +65,16 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string ChargeType { get; set; }
 
         /// <summary>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwertyui1234567</para>
+        /// </summary>
+        [NameInMap("ClientToken")]
+        [Validation(Required=false)]
+        public string ClientToken { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>default</b> or <b>null</b> (default): uses a coupon.</description></item>
@@ -81,6 +87,17 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         [NameInMap("CouponNo")]
         [Validation(Required=false)]
         public string CouponNo { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</description></item>
+        /// <item><description>false (default): sends the request. If the request passes the dry run, the system performs the operation.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <summary>
         /// <para>The instance ID.</para>
@@ -120,8 +137,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The unit of the subscription duration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Month</b>: months.</description></item>
-        /// <item><description><b>Year</b>: years.</description></item>
+        /// <item><description><b>Month</b>: month.</description></item>
+        /// <item><description><b>Year</b>: year.</description></item>
         /// </list>
         /// <para>Default value: Month.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class ModifyNodeSpecRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.</para>
+        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).</para>
         /// </summary>
         [NameInMap("AlignPrimaryZone")]
         [Validation(Required=false)]
@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): Automatic payment is enabled. Make sure that your account has sufficient balance.</description></item>
-        /// <item><description><b>false</b>: Manual payment is enabled.</description></item>
+        /// <item><description><b>true</b> (default): Enables automatic payment. Make sure that your account has sufficient balance.</description></item>
+        /// <item><description><b>false</b>: Disables automatic payment and requires manual payment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b> or <b>null</b> (default): Use a coupon.</description></item>
-        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: Do not use a coupon.</description></item>
+        /// <item><description><b>default</b> or <b>null</b> (default): Uses a coupon.</description></item>
+        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: Does not use a coupon.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,6 +74,17 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         [NameInMap("DBInstanceId")]
         [Validation(Required=false)]
         public string DBInstanceId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false (default): Sends the normal request and directly performs the operation after the request passes the check.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("DryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <summary>
         /// <para>The effective period of the configuration change. Valid values: </para>
@@ -116,7 +127,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The ID of the shard or mongos node in the sharded cluster instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the node ID.</para>
         /// <remarks>
-        /// <para>If the value is a shard node ID, you must also specify the <b>NodeStorage</b> parameter.</para>
+        /// <para>If you specify a shard node ID, you must also specify the <b>NodeStorage</b> parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -128,10 +139,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The storage space of the shard node. The step size is 10 GB.</para>
+        /// <para>The storage space of the shard node. The step size is 10. Unit: GB.</para>
         /// <list type="bullet">
-        /// <item><description>For local SSDs, valid values: <b>10</b> to <b>2000</b>.</description></item>
-        /// <item><description>For PL1 ESSDs, valid values: <b>20</b> to <b>16000</b>.</description></item>
+        /// <item><description>Local SSD: <b>10</b> to <b>2000</b>.</description></item>
+        /// <item><description>PL1 ESSD: <b>20</b> to <b>16000</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -198,7 +209,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination hidden zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
+        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -211,7 +222,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination secondary zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
+        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -224,7 +235,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The ID of the destination vSwitch for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
+        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -237,7 +248,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination primary zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
+        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

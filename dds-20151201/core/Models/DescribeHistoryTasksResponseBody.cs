@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para><c>{\\&quot;steps\\&quot;:[{\\&quot;action_info\\&quot;:{\\&quot;Waiting\\&quot;:[\\&quot;modifySwitchTime\\&quot;]},\\&quot;step_name\\&quot;:\\&quot;exec_task\\&quot;}]}</c></para>
+            /// <para><c>{\&quot;steps\&quot;:[{\&quot;action_info\&quot;:{\&quot;Waiting\&quot;:[\&quot;modifySwitchTime\&quot;]},\&quot;step_name\&quot;:\&quot;exec_task\&quot;}]}</c></para>
             /// </summary>
             [NameInMap("ActionInfo")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string DbType { get; set; }
 
             /// <summary>
-            /// <para>The end time of the performed O\&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The end time of the performed O&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-16T02:59Z</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public int? RemainTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the performed O\&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The start time of the performed O&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-02-11T02:33Z</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// <para>The details of the task. The task details vary based on the value of the taskType parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;callerUid\&quot;:\&quot;test\&quot;}</para>
+            /// <para>{&quot;callerUid&quot;:&quot;test&quot;}</para>
             /// </summary>
             [NameInMap("TaskDetail")]
             [Validation(Required=false)]

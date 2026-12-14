@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The type of the audit log entries. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>admin</b>: O\&amp;M and management operations</para>
+        /// <item><description><para><b>admin</b>: O&amp;M and management operations</para>
         /// </description></item>
         /// <item><description><para><b>slow</b>: slow query logs</para>
         /// </description></item>

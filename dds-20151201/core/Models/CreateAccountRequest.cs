@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 
         /// <summary>
         /// <para>The database to which the account belongs (authentication database).<br>
-        /// Default value: <c>admin</c>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <c>admin</c>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <c>/</c>, <c>\\</c>, <c>.</c>, spaces, <c>&quot;</c>, or <c>$</c>, and cannot be <c>local</c>. Otherwise, <c>InvalidParameter</c> is returned.</para>
+        /// Default value: <c>admin</c>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <c>admin</c>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <c>/</c>, <c>\</c>, <c>.</c>, spaces, <c>&quot;</c>, or <c>$</c>, and cannot be <c>local</c>. Otherwise, <c>InvalidParameter</c> is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>admin</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public class CreateAccountRequestRoles : TeaModel {
             /// <summary>
             /// <para>The database to which the account belongs (authentication database).<br>
-            /// Default value: <c>admin</c>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <c>admin</c>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <c>/</c>, <c>\\</c>, <c>.</c>, spaces, <c>&quot;</c>, or <c>$</c>, and cannot be <c>local</c>. Otherwise, <c>InvalidParameter</c> is returned.</para>
+            /// Default value: <c>admin</c>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <c>admin</c>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <c>/</c>, <c>\</c>, <c>.</c>, spaces, <c>&quot;</c>, or <c>$</c>, and cannot be <c>local</c>. Otherwise, <c>InvalidParameter</c> is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>admin</para>

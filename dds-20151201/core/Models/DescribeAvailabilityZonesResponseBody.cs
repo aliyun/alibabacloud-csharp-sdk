@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>杭州 可用区H</para>
+            /// <para>Hangzhou Zone H</para>
             /// </summary>
             [NameInMap("ZoneName")]
             [Validation(Required=false)]

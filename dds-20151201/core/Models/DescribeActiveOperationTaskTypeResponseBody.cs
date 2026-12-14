@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The O\&amp;M tasks.</para>
+        /// <para>The O&amp;M tasks.</para>
         /// </summary>
         [NameInMap("TypeList")]
         [Validation(Required=false)]

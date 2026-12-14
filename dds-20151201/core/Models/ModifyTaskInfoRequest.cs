@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;recoverMode\&quot;:\&quot;immediate\&quot;}</para>
+        /// <para>{&quot;recoverMode&quot;:&quot;immediate&quot;}</para>
         /// </summary>
         [NameInMap("ActionParams")]
         [Validation(Required=false)]
