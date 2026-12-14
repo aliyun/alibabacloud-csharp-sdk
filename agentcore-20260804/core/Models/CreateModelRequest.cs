@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateModelRequestBody Body { get; set; }
         public class CreateModelRequestBody : TeaModel {
             /// <summary>
-            /// <para>The model capability configurations.</para>
+            /// <para>The model capability configuration.</para>
             /// </summary>
             [NameInMap("capabilities")]
             [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Document { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke tool calling multiple times in a single response.</para>
+                /// <para>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</para>
                 /// </summary>
                 [NameInMap("multiToolCall")]
                 [Validation(Required=false)]
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Reasoning { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke tool calling in a streaming manner.</para>
+                /// <para>Specifies whether the model is able to invoke streaming tool calling.</para>
                 /// </summary>
                 [NameInMap("streamToolCall")]
                 [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of output tokens supported by the model in a single generation.</para>
+            /// <para>The maximum number of output tokens supported per generation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>131072</para>

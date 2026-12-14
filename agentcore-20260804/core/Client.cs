@@ -1412,12 +1412,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1469,12 +1469,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1526,12 +1526,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1550,12 +1550,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
+        /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2282,13 +2282,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<c>ServiceEndpoint</c>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2346,13 +2345,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<c>ServiceEndpoint</c>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2410,13 +2408,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<c>ServiceEndpoint</c>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2435,13 +2432,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</para>
+        /// <para>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-        /// When you create the channel, it is bound to a publicly accessible service endpoint (<c>ServiceEndpoint</c>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</para>
+        /// <para>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<c>ServiceEndpoint</c>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2793,7 +2789,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</para>
+        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2856,7 +2852,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</para>
+        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2919,7 +2915,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</para>
+        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2943,7 +2939,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</para>
+        /// <para>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5064,21 +5060,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
+        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</para>
-        /// <h3>Prerequisites</h3>
-        /// <para>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-        /// A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</para>
-        /// <h3>How to use the credential after creation</h3>
-        /// <para><b>Step 1:</b> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>A <c>CustomSSO</c> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+        /// A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</para>
+        /// <h3>What to do next</h3>
+        /// <para><b>Step 1:</b> Save the plaintext of the <c>token</c> in the response. The token is returned only when it is created. You can only query the credential summary later.
         /// <b>Step 2:</b> Configure the receiving endpoint and the new token in the enterprise identity system.
-        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-        /// If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
+        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+        /// If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5118,21 +5114,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
+        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</para>
-        /// <h3>Prerequisites</h3>
-        /// <para>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-        /// A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</para>
-        /// <h3>How to use the credential after creation</h3>
-        /// <para><b>Step 1:</b> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>A <c>CustomSSO</c> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+        /// A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</para>
+        /// <h3>What to do next</h3>
+        /// <para><b>Step 1:</b> Save the plaintext of the <c>token</c> in the response. The token is returned only when it is created. You can only query the credential summary later.
         /// <b>Step 2:</b> Configure the receiving endpoint and the new token in the enterprise identity system.
-        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-        /// If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
+        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+        /// If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5172,21 +5168,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
+        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</para>
-        /// <h3>Prerequisites</h3>
-        /// <para>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-        /// A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</para>
-        /// <h3>How to use the credential after creation</h3>
-        /// <para><b>Step 1:</b> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>A <c>CustomSSO</c> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+        /// A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</para>
+        /// <h3>What to do next</h3>
+        /// <para><b>Step 1:</b> Save the plaintext of the <c>token</c> in the response. The token is returned only when it is created. You can only query the credential summary later.
         /// <b>Step 2:</b> Configure the receiving endpoint and the new token in the enterprise identity system.
-        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-        /// If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
+        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+        /// If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5205,21 +5201,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
+        /// <para>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</para>
-        /// <h3>Prerequisites</h3>
-        /// <para>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-        /// A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</para>
-        /// <h3>How to use the credential after creation</h3>
-        /// <para><b>Step 1:</b> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+        /// <para>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+        /// SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</para>
+        /// <h3>Before you begin</h3>
+        /// <para>A <c>CustomSSO</c> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+        /// A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</para>
+        /// <h3>What to do next</h3>
+        /// <para><b>Step 1:</b> Save the plaintext of the <c>token</c> in the response. The token is returned only when it is created. You can only query the credential summary later.
         /// <b>Step 2:</b> Configure the receiving endpoint and the new token in the enterprise identity system.
-        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-        /// If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
+        /// <b>Step 3:</b> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+        /// If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5238,27 +5234,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity provider.</para>
+        /// <para>Initiates a manual synchronization of an identity source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready and no identity provider operations are in progress.</description></item>
+        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
         /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
         /// </list>
-        /// <h3>Steps to synchronize by department</h3>
-        /// <para><b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-        /// <b>Step 2:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <c>syncScope</c>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <h3>Steps for synchronizing by department</h3>
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
         /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
-        /// <b>Step 4:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
+        /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5298,27 +5294,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity provider.</para>
+        /// <para>Initiates a manual synchronization of an identity source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready and no identity provider operations are in progress.</description></item>
+        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
         /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
         /// </list>
-        /// <h3>Steps to synchronize by department</h3>
-        /// <para><b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-        /// <b>Step 2:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <c>syncScope</c>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <h3>Steps for synchronizing by department</h3>
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
         /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
-        /// <b>Step 4:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
+        /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5358,27 +5354,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity provider.</para>
+        /// <para>Initiates a manual synchronization of an identity source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready and no identity provider operations are in progress.</description></item>
+        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
         /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
         /// </list>
-        /// <h3>Steps to synchronize by department</h3>
-        /// <para><b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-        /// <b>Step 2:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <c>syncScope</c>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <h3>Steps for synchronizing by department</h3>
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
         /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
-        /// <b>Step 4:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
+        /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5397,27 +5393,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity provider.</para>
+        /// <para>Initiates a manual synchronization of an identity source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready and no identity provider operations are in progress.</description></item>
+        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
         /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
         /// </list>
-        /// <h3>Steps to synchronize by department</h3>
-        /// <para><b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-        /// <b>Step 2:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <c>syncScope</c>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <h3>Steps for synchronizing by department</h3>
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
         /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
-        /// <b>Step 4:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
+        /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5839,7 +5835,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -5849,15 +5845,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>qwenpaw</td>
-        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+        /// <td><c>qwenpaw</c></td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td><c>qodercli</c></td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -5866,11 +5862,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
+        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
+        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -5880,63 +5876,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
-        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
+        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
-        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
+        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6001,7 +5997,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6011,15 +6007,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>qwenpaw</td>
-        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+        /// <td><c>qwenpaw</c></td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td><c>qodercli</c></td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6028,11 +6024,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
+        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
+        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6042,63 +6038,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
-        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
+        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
-        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
+        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6163,7 +6159,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6173,15 +6169,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>qwenpaw</td>
-        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+        /// <td><c>qwenpaw</c></td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td><c>qodercli</c></td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6190,11 +6186,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
+        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
+        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6204,63 +6200,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
-        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
+        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
-        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
+        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6286,7 +6282,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</para>
         /// <h3>Harness and model</h3>
         /// <table>
         /// <thead>
@@ -6296,15 +6292,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>qwenpaw</td>
-        /// <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+        /// <td><c>qwenpaw</c></td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
         /// </tr>
         /// <tr>
-        /// <td>qodercli</td>
-        /// <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+        /// <td><c>qodercli</c></td>
+        /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6313,11 +6309,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-        /// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-        /// If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</para>
+        /// <para><c>skills</c> uses the skill names in the workspace AI registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
+        /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6327,63 +6323,63 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
         /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
-        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
+        /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
-        /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
+        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-        /// <td></td>
-        /// <td></td>
-        /// </tr>
-        /// <tr>
-        /// <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this parameter for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>If <c>network</c> is provided, you must specify both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Actual access is restricted by the workspace network configurations.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix in a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, the default value is <c>false</c>.</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>environment.variables</c> configures environment variables, and <c>environment.credentialReferences</c> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7102,12 +7098,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7165,12 +7161,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7228,12 +7224,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7252,12 +7248,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</para>
+        /// <para>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8134,13 +8130,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8170,6 +8166,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             {
                 query["clientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["regionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
             {
@@ -8198,13 +8202,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8234,6 +8238,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             {
                 query["clientToken"] = request.ClientToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["regionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
             {
@@ -8262,13 +8274,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8287,13 +8299,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9396,12 +9408,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an agent version.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9447,12 +9459,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an agent version.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9498,12 +9510,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an agent version.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9522,12 +9534,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an agent version.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</para>
+        /// <para>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10510,15 +10522,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
+        /// <para>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-        /// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
+        /// A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
         /// <h3>Usage</h3>
-        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <c>credentialId</c>.
         /// <b>Step 2:</b> If the enterprise identity system is still using the token, configure another valid token for it first.
         /// <b>Step 3:</b> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
         /// This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
@@ -10561,15 +10573,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
+        /// <para>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-        /// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
+        /// A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
         /// <h3>Usage</h3>
-        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <c>credentialId</c>.
         /// <b>Step 2:</b> If the enterprise identity system is still using the token, configure another valid token for it first.
         /// <b>Step 3:</b> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
         /// This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
@@ -10612,15 +10624,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
+        /// <para>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-        /// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
+        /// A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
         /// <h3>Usage</h3>
-        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <c>credentialId</c>.
         /// <b>Step 2:</b> If the enterprise identity system is still using the token, configure another valid token for it first.
         /// <b>Step 3:</b> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
         /// This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
@@ -10642,15 +10654,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
+        /// <para>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-        /// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
+        /// A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</para>
         /// <h3>Usage</h3>
-        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+        /// <para><b>Step 1:</b> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <c>credentialId</c>.
         /// <b>Step 2:</b> If the enterprise identity system is still using the token, configure another valid token for it first.
         /// <b>Step 3:</b> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
         /// This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
@@ -10679,9 +10691,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</para>
         /// <h3>Deletion conditions</h3>
-        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <c>agentCount</c>, <c>canDelete</c>, and <c>deleteBlockReason</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
+        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
         /// <h3>Query results</h3>
-        /// <para>The <c>imageId</c> in the response corresponds to this request. The current implementation of <c>deletionPending</c> returns <c>false</c>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+        /// <para>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
         /// This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</para>
         /// </description>
         /// 
@@ -10739,9 +10751,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</para>
         /// <h3>Deletion conditions</h3>
-        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <c>agentCount</c>, <c>canDelete</c>, and <c>deleteBlockReason</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
+        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
         /// <h3>Query results</h3>
-        /// <para>The <c>imageId</c> in the response corresponds to this request. The current implementation of <c>deletionPending</c> returns <c>false</c>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+        /// <para>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
         /// This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</para>
         /// </description>
         /// 
@@ -10799,9 +10811,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</para>
         /// <h3>Deletion conditions</h3>
-        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <c>agentCount</c>, <c>canDelete</c>, and <c>deleteBlockReason</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
+        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
         /// <h3>Query results</h3>
-        /// <para>The <c>imageId</c> in the response corresponds to this request. The current implementation of <c>deletionPending</c> returns <c>false</c>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+        /// <para>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
         /// This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</para>
         /// </description>
         /// 
@@ -10828,9 +10840,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <description>
         /// <para>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</para>
         /// <h3>Deletion conditions</h3>
-        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <c>agentCount</c>, <c>canDelete</c>, and <c>deleteBlockReason</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
+        /// <para>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</para>
         /// <h3>Query results</h3>
-        /// <para>The <c>imageId</c> in the response corresponds to this request. The current implementation of <c>deletionPending</c> returns <c>false</c>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+        /// <para>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
         /// This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</para>
         /// </description>
         /// 
@@ -12018,12 +12030,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12069,12 +12081,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12120,12 +12132,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12144,12 +12156,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</para>
+        /// <para>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12908,7 +12920,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-        /// If you repeatedly delete the same workspace that is in the <c>Deleting</c> or <c>Deleted</c> state, the API operation processes the request based on idempotence.</para>
+        /// Repeated requests to delete the same workspace in the <c>Deleting</c> or <c>Deleted</c> state are processed idempotently.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12927,9 +12939,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         public DeleteWorkspaceResponse DeleteWorkspaceWithOptions(string workspaceId, DeleteWorkspaceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -12954,7 +12972,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-        /// If you repeatedly delete the same workspace that is in the <c>Deleting</c> or <c>Deleted</c> state, the API operation processes the request based on idempotence.</para>
+        /// Repeated requests to delete the same workspace in the <c>Deleting</c> or <c>Deleted</c> state are processed idempotently.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12973,9 +12991,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         public async Task<DeleteWorkspaceResponse> DeleteWorkspaceWithOptionsAsync(string workspaceId, DeleteWorkspaceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -13000,7 +13024,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-        /// If you repeatedly delete the same workspace that is in the <c>Deleting</c> or <c>Deleted</c> state, the API operation processes the request based on idempotence.</para>
+        /// Repeated requests to delete the same workspace in the <c>Deleting</c> or <c>Deleted</c> state are processed idempotently.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13025,7 +13049,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-        /// If you repeatedly delete the same workspace that is in the <c>Deleting</c> or <c>Deleted</c> state, the API operation processes the request based on idempotence.</para>
+        /// Repeated requests to delete the same workspace in the <c>Deleting</c> or <c>Deleted</c> state are processed idempotently.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13775,10 +13799,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</para>
+        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</para>
         /// <h3>Search scope</h3>
         /// <para>Pass the <c>clientToken</c> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-        /// The preparation task can be retrieved only if the acceptance result of that submission includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
+        /// The preparation task can be retrieved only if the submission result includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
         /// <h3>Query phases</h3>
         /// <table>
         /// <thead>
@@ -13801,11 +13825,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>HEALTH_CHECKING</c></td>
-        /// <td>Waiting for the target version instance to be ready.</td>
+        /// <td>Waiting for the target version instances to be ready.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCEEDED</c></td>
-        /// <td>The target version is deployed successfully.</td>
+        /// <td>The target version deployment succeeded.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -13813,10 +13837,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELLED</c></td>
-        /// <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+        /// <td>The target version was replaced by a subsequent configuration or canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td>After the task is found, you can use the <c>preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+        /// <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -13870,10 +13894,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</para>
+        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</para>
         /// <h3>Search scope</h3>
         /// <para>Pass the <c>clientToken</c> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-        /// The preparation task can be retrieved only if the acceptance result of that submission includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
+        /// The preparation task can be retrieved only if the submission result includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
         /// <h3>Query phases</h3>
         /// <table>
         /// <thead>
@@ -13896,11 +13920,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>HEALTH_CHECKING</c></td>
-        /// <td>Waiting for the target version instance to be ready.</td>
+        /// <td>Waiting for the target version instances to be ready.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCEEDED</c></td>
-        /// <td>The target version is deployed successfully.</td>
+        /// <td>The target version deployment succeeded.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -13908,10 +13932,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELLED</c></td>
-        /// <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+        /// <td>The target version was replaced by a subsequent configuration or canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td>After the task is found, you can use the <c>preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+        /// <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -13965,10 +13989,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</para>
+        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</para>
         /// <h3>Search scope</h3>
         /// <para>Pass the <c>clientToken</c> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-        /// The preparation task can be retrieved only if the acceptance result of that submission includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
+        /// The preparation task can be retrieved only if the submission result includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
         /// <h3>Query phases</h3>
         /// <table>
         /// <thead>
@@ -13991,11 +14015,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>HEALTH_CHECKING</c></td>
-        /// <td>Waiting for the target version instance to be ready.</td>
+        /// <td>Waiting for the target version instances to be ready.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCEEDED</c></td>
-        /// <td>The target version is deployed successfully.</td>
+        /// <td>The target version deployment succeeded.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -14003,10 +14027,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELLED</c></td>
-        /// <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+        /// <td>The target version was replaced by a subsequent configuration or canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td>After the task is found, you can use the <c>preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+        /// <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -14033,10 +14057,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</para>
+        /// <para>Uses the <c>clientToken</c> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</para>
         /// <h3>Search scope</h3>
         /// <para>Pass the <c>clientToken</c> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-        /// The preparation task can be retrieved only if the acceptance result of that submission includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
+        /// The preparation task can be retrieved only if the submission result includes <c>imagePreparation</c>. If no corresponding preparation task exists, a resource not found error is returned.</para>
         /// <h3>Query phases</h3>
         /// <table>
         /// <thead>
@@ -14059,11 +14083,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>HEALTH_CHECKING</c></td>
-        /// <td>Waiting for the target version instance to be ready.</td>
+        /// <td>Waiting for the target version instances to be ready.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCEEDED</c></td>
-        /// <td>The target version is deployed successfully.</td>
+        /// <td>The target version deployment succeeded.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -14071,10 +14095,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELLED</c></td>
-        /// <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+        /// <td>The target version was replaced by a subsequent configuration or canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td>After the task is found, you can use the <c>preparationId</c> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+        /// <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -19365,12 +19389,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Description</th>
+        /// <th>Meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c></td>
-        /// <td>Preparing. Continue querying.</td>
+        /// <td>Preparing. Continue to query.</td>
         /// </tr>
         /// <tr>
         /// <td><c>READY</c></td>
@@ -19394,7 +19418,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Usage and deletion</h3>
-        /// <para><c>agentCount</c> indicates the number of agents that have the cache switch enabled and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+        /// <para><c>agentCount</c> indicates the number of agents that have enabled the cache switch and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
         /// The query scope of this operation is determined by <c>regionId</c>, <c>workspaceId</c>, and <c>imageId</c>.</para>
         /// </description>
         /// 
@@ -19456,12 +19480,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Description</th>
+        /// <th>Meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c></td>
-        /// <td>Preparing. Continue querying.</td>
+        /// <td>Preparing. Continue to query.</td>
         /// </tr>
         /// <tr>
         /// <td><c>READY</c></td>
@@ -19485,7 +19509,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Usage and deletion</h3>
-        /// <para><c>agentCount</c> indicates the number of agents that have the cache switch enabled and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+        /// <para><c>agentCount</c> indicates the number of agents that have enabled the cache switch and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
         /// The query scope of this operation is determined by <c>regionId</c>, <c>workspaceId</c>, and <c>imageId</c>.</para>
         /// </description>
         /// 
@@ -19547,12 +19571,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Description</th>
+        /// <th>Meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c></td>
-        /// <td>Preparing. Continue querying.</td>
+        /// <td>Preparing. Continue to query.</td>
         /// </tr>
         /// <tr>
         /// <td><c>READY</c></td>
@@ -19576,7 +19600,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Usage and deletion</h3>
-        /// <para><c>agentCount</c> indicates the number of agents that have the cache switch enabled and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+        /// <para><c>agentCount</c> indicates the number of agents that have enabled the cache switch and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
         /// The query scope of this operation is determined by <c>regionId</c>, <c>workspaceId</c>, and <c>imageId</c>.</para>
         /// </description>
         /// 
@@ -19607,12 +19631,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Description</th>
+        /// <th>Meaning</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c></td>
-        /// <td>Preparing. Continue querying.</td>
+        /// <td>Preparing. Continue to query.</td>
         /// </tr>
         /// <tr>
         /// <td><c>READY</c></td>
@@ -19636,7 +19660,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Usage and deletion</h3>
-        /// <para><c>agentCount</c> indicates the number of agents that have the cache switch enabled and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+        /// <para><c>agentCount</c> indicates the number of agents that have enabled the cache switch and reference this cache. <c>canDelete</c> and <c>deleteBlockReason</c> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
         /// The query scope of this operation is determined by <c>regionId</c>, <c>workspaceId</c>, and <c>imageId</c>.</para>
         /// </description>
         /// 
@@ -24930,12 +24954,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24997,12 +25021,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25064,12 +25088,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25088,12 +25112,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
+        /// <para>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31863,6 +31887,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             {
                 query["nextToken"] = request.NextToken;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skip))
             {
                 query["skip"] = request.Skip;
@@ -31927,6 +31955,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
                 query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skip))
             {
@@ -41424,6 +41456,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
                 request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["clientToken"] = request.ClientToken;
@@ -41488,6 +41524,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
                 request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["clientToken"] = request.ClientToken;

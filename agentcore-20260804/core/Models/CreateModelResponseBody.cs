@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateModelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. SUCCESS indicates success.</para>
+        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateModelResponseBodyData Data { get; set; }
         public class CreateModelResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The model capability configurations.</para>
+            /// <para>The model capability configuration.</para>
             /// </summary>
             [NameInMap("capabilities")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Document { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke tool calling multiple times in a single response.</para>
+                /// <para>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</para>
                 /// </summary>
                 [NameInMap("multiToolCall")]
                 [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Reasoning { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke tool calling in a streaming manner.</para>
+                /// <para>Specifies whether the model is able to invoke streaming tool calling.</para>
                 /// </summary>
                 [NameInMap("streamToolCall")]
                 [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? ContextSize { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was created, in RFC 3339 UTC format.</para>
+            /// <para>The time when the resource was created. The time is in RFC 3339 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-09T00:00:00Z</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of output tokens supported by the model in a single generation.</para>
+            /// <para>The maximum number of output tokens supported per generation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>131072</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ModelName { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was last updated, in RFC 3339 UTC format.</para>
+            /// <para>The time when the resource was last updated. The time is in RFC 3339 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-09T00:00:00Z</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. 200 indicates success.</para>
+        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateWorkspaceResponseBodyData Data { get; set; }
         public class CreateWorkspaceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</para>
+            /// <para>The AI Registry namespace ID. Returned after related resources are bound; may be empty during initialization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>namespace-0123456789abcdef</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AuthorizationStatus { get; set; }
 
             /// <summary>
-            /// <para>The name of the private OSS bucket.</para>
+            /// <para>The private OSS bucket name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bucket-001</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string BucketName { get; set; }
 
             /// <summary>
-            /// <para>The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</para>
+            /// <para>The Cloud Monitor workspace ID. Returned after related resources are bound; may be empty during initialization. When binding to an existing user CMS workspace, returns the CMS workspace name specified in the creation request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cms-ws-0123456789abcdef</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CmsWorkspaceId { get; set; }
 
             /// <summary>
-            /// <para>The time when the workspace was created. The time is displayed in the ISO 8601 format.</para>
+            /// <para>The workspace creation time in ISO-8601 format.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the workspace.</para>
+            /// <para>The workspace name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>production-agents</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateWorkspaceResponseBodyDataNetworkConfiguration NetworkConfiguration { get; set; }
             public class CreateWorkspaceResponseBodyDataNetworkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>The configuration value for the private network ingress switch.</para>
+                /// <para>The configuration value of the private network ingress switch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PrivateIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.</para>
+                /// <para>Returns the target configuration value; Updating indicates that the change is still in progress, and UpdateFailed indicates that the current round of change has failed. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user&quot;s own VPC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PublicEgressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</para>
+                /// <para>Returns the target configuration value; Updating indicates that the change is in progress, and UpdateFailed indicates that the change has failed. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateWorkspaceResponseBodyDataNetworkConfigurationVpc Vpc { get; set; }
                 public class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable the VPC network.</para>
+                    /// <para>Whether to enable the VPC network.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public List<string> VSwitchIds { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the user VPC.</para>
+                    /// <para>The user VPC ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-bp1234567890</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The region ID of the workspace.</para>
+            /// <para>The region ID where the workspace is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.</para>
+            /// <para>The resource group ID to which the workspace belongs. May not yet be returned when the creation request is accepted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfm1234567890</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.</para>
+            /// <para>Supplementary reason for the current workspace status; used to display the specific reason when initialization fails or authorization is pending. May be empty under normal circumstances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Waiting for OSS RAM authorization</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StatusReason { get; set; }
 
             /// <summary>
-            /// <para>The storage type of the workspace.</para>
+            /// <para>The workspace storage type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PRIVATE</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The list of tags for the workspace. An empty array is returned if no tags are set.</para>
+            /// <para>The workspace tag list. Returns an empty array when no tags are set.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("tags")]
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The ID of the tenant.</para>
+            /// <para>The tenant ID to which the workspace belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tenant-123456</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

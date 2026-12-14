@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateIdentityProviderSCIMCredentialResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business result code. If a failure occurs, handle the error based on the HTTP status code and the message.</para>
+        /// <para>The business result code. If the request fails, handle the error based on the HTTP status code and the message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateIdentityProviderSCIMCredentialResponseBodyData Data { get; set; }
         public class CreateIdentityProviderSCIMCredentialResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation return the actual receiving status and URL.</para>
+            /// <para>The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</para>
             /// </summary>
             [NameInMap("configuration")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string BaseUrl { get; set; }
 
                 /// <summary>
-                /// <para>The receiving status of AgentIdentity. Enabled indicates that SCIM receiving is enabled, and Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.</para>
+                /// <para>The receiving status of AgentIdentity. A value of Enabled indicates that SCIM receiving is enabled. A value of Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Enabled</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The plaintext token. The plaintext is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued and is not written to logs or frontend persistent cache.</para>
+            /// <para>The plaintext token is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued. Do not write the token to logs or persistent frontend caches.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-scim-token</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The processing status of the current request. This status does not indicate the final result of the background task.</para>
+        /// <para>The processing status of the current request. This status is not equivalent to the final result of the background task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request acceptance or error message. You must verify the result of the asynchronous task by calling the corresponding query operation.</para>
+        /// <para>The request acceptance or error message. For asynchronous tasks, you must check the task result by calling the corresponding query operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if a failure occurs.</para>
+        /// <para>The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-example</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task result.</para>
+        /// <para>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task results.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

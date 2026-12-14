@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateWorkspaceRequest : TeaModel {
         /// <summary>
+        /// <para>工作空间所在的地域 ID。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou</para>
+        /// </summary>
+        [NameInMap("RegionId")]
+        [Validation(Required=false)]
+        public string RegionId { get; set; }
+
+        /// <summary>
         /// <para>The update workspace request body.</para>
         /// </summary>
         [NameInMap("body")]

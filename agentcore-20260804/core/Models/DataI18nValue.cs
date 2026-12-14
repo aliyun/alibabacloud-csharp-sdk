@@ -10,16 +10,6 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class DataI18nValue : TeaModel {
         /// <summary>
-        /// <para>The description of the MCP service in the language.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>MCP service for querying knowledge bases</para>
-        /// </summary>
-        [NameInMap("description")]
-        [Validation(Required=false)]
-        public string Description { get; set; }
-
-        /// <summary>
         /// <para>The name of the MCP marketplace template in the language.</para>
         /// 
         /// <b>Example:</b>
@@ -28,6 +18,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// <para>The description of the MCP service in the language.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>MCP service for querying knowledge bases</para>
+        /// </summary>
+        [NameInMap("description")]
+        [Validation(Required=false)]
+        public string Description { get; set; }
 
         /// <summary>
         /// <para>The usage instructions for the MCP marketplace template in the language.</para>

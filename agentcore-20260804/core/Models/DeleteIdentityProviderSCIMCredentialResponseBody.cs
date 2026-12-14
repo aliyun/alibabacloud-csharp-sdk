@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class DeleteIdentityProviderSCIMCredentialResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business result code. If the request fails, use this code together with the HTTP status code and message for troubleshooting.</para>
+        /// <para>The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the request. This does not indicate the final result of the background task.</para>
+        /// <para>The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message indicating whether the request is accepted or an error message. For asynchronous tasks, check the task result by calling the corresponding query operation.</para>
+        /// <para>The message indicating request acceptance or an error. For asynchronous tasks, check the task result by calling the corresponding query operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Retain this ID for troubleshooting if the request fails.</para>
+        /// <para>The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-example</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task result.</para>
+        /// <para>Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must continue to query the task result.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

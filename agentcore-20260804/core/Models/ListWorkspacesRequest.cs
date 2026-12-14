@@ -30,6 +30,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
+        /// <para>指定时仅返回属于该资源组的工作空间。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-acfm1234567890</para>
+        /// </summary>
+        [NameInMap("resourceGroupId")]
+        [Validation(Required=false)]
+        public string ResourceGroupId { get; set; }
+
+        /// <summary>
         /// <para>The number of workspaces to skip.</para>
         /// 
         /// <b>Example:</b>

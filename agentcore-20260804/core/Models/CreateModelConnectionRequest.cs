@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<string> ApiKeys { get; set; }
 
             /// <summary>
-            /// <para>The description of the model connection. The description can be up to 255 characters in length.</para>
+            /// <para>The description of the model connection. The maximum length is 255 characters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>description</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.</para>
+            /// <para>The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateModelConnectionRequestBodyGovernanceFallback Fallback { get; set; }
                 public class CreateModelConnectionRequestBodyGovernanceFallback : TeaModel {
                     /// <summary>
-                    /// <para>The fallback parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</para>
+                    /// <para>The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
                     /// 
                     /// <b>if can be null:</b>
                     /// <c>false</c>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public CreateModelConnectionRequestBodyGovernanceFallbackConfig Config { get; set; }
                     public class CreateModelConnectionRequestBodyGovernanceFallbackConfig : TeaModel {
                         /// <summary>
-                        /// <para>The fallback target. A value of null indicates that the target is cleared, but the switch is retained.</para>
+                        /// <para>The fallback target. A null value indicates that the target is cleared, but the switch is retained.</para>
                         /// 
                         /// <b>if can be null:</b>
                         /// <c>true</c>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.</para>
+                        /// <para>The trigger scope. Valid values: UPSTREAM_ONLY (upstream errors only) and GATEWAY_AND_UPSTREAM (gateway and upstream errors).</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>UPSTREAM_ONLY</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the feature. If the feature is disabled, the parameters are retained. If the feature is enabled and the target is empty, the fallback is not executed.</para>
+                    /// <para>Specifies whether to enable the feature. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateModelConnectionRequestBodyGovernanceRetry Retry { get; set; }
                 public class CreateModelConnectionRequestBodyGovernanceRetry : TeaModel {
                     /// <summary>
-                    /// <para>The basic retry parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</para>
+                    /// <para>The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
                     /// 
                     /// <b>if can be null:</b>
                     /// <c>false</c>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the feature. If this parameter is missing, the original value is retained.</para>
+                    /// <para>Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public CreateModelConnectionRequestBodyGovernanceTimeout Timeout { get; set; }
                 public class CreateModelConnectionRequestBodyGovernanceTimeout : TeaModel {
                     /// <summary>
-                    /// <para>The request timeout parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</para>
+                    /// <para>The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</para>
                     /// 
                     /// <b>if can be null:</b>
                     /// <c>false</c>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public CreateModelConnectionRequestBodyGovernanceTimeoutConfig Config { get; set; }
                     public class CreateModelConnectionRequestBodyGovernanceTimeoutConfig : TeaModel {
                         /// <summary>
-                        /// <para>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.</para>
+                        /// <para>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>60</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the feature. If this parameter is missing, the original value is retained.</para>
+                    /// <para>Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.</para>
+            /// <para>The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</para>
+            /// <para>The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The model provider type. Predefined providers can be queried by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. The custom, anthropic, and gemini types are also supported.</para>
+            /// <para>The model provider type. Predefined providers can be queried by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. In addition, custom, anthropic, and gemini are supported.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

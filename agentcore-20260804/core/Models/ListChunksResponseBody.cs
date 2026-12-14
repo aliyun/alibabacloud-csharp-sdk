@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkSeq { get; set; }
 
             /// <summary>
-            /// <para>The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.</para>
+            /// <para>The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>512</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkSize { get; set; }
 
             /// <summary>
-            /// <para>The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.</para>
+            /// <para>The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
+            /// <para>Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.</para>
+            /// <para>Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p.3</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceLocation { get; set; }
 
             /// <summary>
-            /// <para>The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.</para>
+            /// <para>The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Product Guide &gt; Configuration</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The page size used for this request.</para>
+        /// <para>The page size used for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.</para>
+        /// <para>The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-next-token</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.</para>
+        /// <para>Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
