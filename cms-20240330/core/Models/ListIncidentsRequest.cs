@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>aW5jaWRlbnQtbmV4dC1wYWdlLTI=</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Participant { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup plan.</para>
+        /// <para>The backup plan ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1300000107</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ResourceDomain { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource entity.</para>
+        /// <para>The resource entity ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1234567890abcdef</para>
@@ -170,10 +170,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Severity { get; set; }
 
         /// <summary>
-        /// <para>The Solutions description.</para>
+        /// <para>The solution description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Recovered after restarting the service</para>
+        /// <para>Normal operation is restored after restarting the service</para>
         /// </summary>
         [NameInMap("solution")]
         [Validation(Required=false)]
@@ -193,14 +193,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The collector state.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>triggered</para>
         /// </summary>
         [NameInMap("state")]
         [Validation(Required=false)]
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The array of tags.</para>
+        /// <para>The tag array.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;key&quot;:&quot;biz_line&quot;,&quot;value&quot;:&quot;02 Cloud Payment Gateway&quot;}]</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The name of the workspace.</para>
+        /// <para>The workspace name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

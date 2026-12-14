@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class RenderAlertMetricResponseBody : TeaModel {
         /// <summary>
-        /// <para>The input metric ID used to confirm the request source.</para>
+        /// <para>The input metric ID used to identify the request source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>metric-group-123</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertMetricId { get; set; }
 
         /// <summary>
-        /// <para>The rendered complete query expression that can be directly executed.</para>
+        /// <para>The fully rendered query expression that can be directly executed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>avg(container_cpu_usage_seconds_total{instance=&quot;i-abc123&quot;, region=&quot;cn-hangzhou&quot;}) by (pod)</para>

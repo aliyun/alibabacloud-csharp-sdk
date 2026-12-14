@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetThreadDataRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of session data records to return. Maximum value: 100.</para>
+        /// <para>The maximum number of session data items to return. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination cursor.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>thread-next-page-2</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

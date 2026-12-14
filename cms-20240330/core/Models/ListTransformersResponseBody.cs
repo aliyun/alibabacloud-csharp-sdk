@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListTransformersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>OCAQV0pBqldexv7EidbIZw==</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of event transformers.</para>
+        /// <para>The list of event processing flows.</para>
         /// </summary>
         [NameInMap("transformerList")]
         [Validation(Required=false)]

@@ -10,14 +10,20 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AlertTargetConflictFailure : TeaModel {
         /// <summary>
-        /// <para>检测阶段的安全失败码，不是接口调用错误码。</para>
+        /// <para>The security failure code during the detection phase, which is not an API call error code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DETECTION_READ_TIMEOUT</para>
         /// </summary>
         [NameInMap("code")]
         [Validation(Required=false)]
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>安全通用失败说明，不包含客户配置、SQL、URL 或凭证。</para>
+        /// <para>The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>The detection timed out while reading source data. Try again later</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]

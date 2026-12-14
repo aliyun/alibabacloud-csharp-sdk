@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
     public class SubscriptionDetail : TeaModel {
         /// <summary>
         /// <para>The filter conditions for event content.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{}</para>
         /// </summary>
         [NameInMap("filterSetting")]
         [Validation(Required=false)]
@@ -31,9 +28,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The cross-workspace event routing (global subscription) settings.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{}</para>
         /// </summary>
         [NameInMap("workspaceFilterSetting")]
         [Validation(Required=false)]

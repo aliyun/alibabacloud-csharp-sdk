@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The name of the integration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>IntegrationName</para>
+        /// <para>Integration name</para>
         /// </summary>
         [NameInMap("alertEventIntegrationPolicyName")]
         [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <item><description><b>desc</b>: Descending order.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>A forward query indicates that the results are sorted in ascending order of time.</para>
+        /// <para>A forward query indicates that the results are sorted in ascending chronological order.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>OCAQV0pBqldexv7EidbIZw==</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

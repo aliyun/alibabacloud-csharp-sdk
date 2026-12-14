@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<GetThreadDataResponseBodyDataMessages> Messages { get; set; }
             public class GetThreadDataResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>The list of invoked agents.</para>
+                /// <para>The list of called agents.</para>
                 /// </summary>
                 [NameInMap("agents")]
                 [Validation(Required=false)]
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ParentCallId { get; set; }
 
                 /// <summary>
-                /// <para>The role of the message initiator.</para>
+                /// <para>The role that initiated the message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The request ID of the current message request.
+            /// <para>The ID of the current message request.
             /// The first request ID in the root data.</para>
             /// 
             /// <b>Example:</b>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The trace ID of the current message request.
+            /// <para>The ID of the current message request.
             /// The first trace ID in the root data.</para>
             /// 
             /// <b>Example:</b>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination cursor.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxx</para>
+        /// <para>thread-next-page-2</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

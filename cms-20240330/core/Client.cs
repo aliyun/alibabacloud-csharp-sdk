@@ -31,6 +31,7 @@ namespace AlibabaCloud.SDK.Cms20240330
                 {"ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"},
                 {"ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"},
                 {"ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"},
+                {"ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"},
                 {"ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"},
                 {"ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"},
                 {"ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"},
@@ -43,6 +44,8 @@ namespace AlibabaCloud.SDK.Cms20240330
                 {"cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"},
                 {"cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"},
                 {"cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"},
+                {"cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"},
+                {"cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"},
                 {"cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"},
                 {"cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"},
                 {"cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"},
@@ -50,8 +53,10 @@ namespace AlibabaCloud.SDK.Cms20240330
                 {"us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"},
                 {"eu-west-1", "metrics.eu-west-1.aliyuncs.com"},
                 {"eu-west-2", "metrics.eu-west-2.aliyuncs.com"},
+                {"eu-west-3", "metrics.eu-west-3.aliyuncs.com"},
                 {"eu-central-1", "metrics.eu-central-1.aliyuncs.com"},
                 {"us-east-1", "metrics.us-east-1.aliyuncs.com"},
+                {"sa-east-1", "metrics.sa-east-1.aliyuncs.com"},
                 {"us-west-1", "metrics.us-west-1.aliyuncs.com"},
                 {"na-south-1", "metrics.na-south-1.aliyuncs.com"},
                 {"me-east-1", "metrics.me-east-1.aliyuncs.com"},
@@ -24351,7 +24356,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cached event tag values.</para>
+        /// <para>Queries a list of cached event tag values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24409,7 +24414,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cached event tag values.</para>
+        /// <para>Queries a list of cached event tag values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24467,7 +24472,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cached event tag values.</para>
+        /// <para>Queries a list of cached event tag values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24486,7 +24491,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of cached event tag values.</para>
+        /// <para>Queries a list of cached event tag values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24505,12 +24510,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24644,12 +24649,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24783,12 +24788,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24807,12 +24812,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the incident list.</para>
+        /// <para>Queries the list of incidents.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29285,7 +29290,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries event transformers.</para>
+        /// <para>Queries event processing flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29359,7 +29364,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries event transformers.</para>
+        /// <para>Queries event processing flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29433,7 +29438,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries event transformers.</para>
+        /// <para>Queries event processing flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29452,7 +29457,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries event transformers.</para>
+        /// <para>Queries event processing flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29781,6 +29786,192 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListUserNotifyHistoriesWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListWorkspaceAddonReleasesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceAddonReleasesResponse
+        /// </returns>
+        public ListWorkspaceAddonReleasesResponse ListWorkspaceAddonReleasesWithOptions(string workspace, ListWorkspaceAddonReleasesRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListWorkspaceAddonReleasesShrinkRequest request = new ListWorkspaceAddonReleasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AddonName))
+            {
+                request.AddonNameShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AddonName, "addonName", "simple");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddonNameShrink))
+            {
+                query["addonName"] = request.AddonNameShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvType))
+            {
+                query["envType"] = request.EnvType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceAddonReleases",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/addon-releases",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceAddonReleasesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListWorkspaceAddonReleasesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceAddonReleasesResponse
+        /// </returns>
+        public async Task<ListWorkspaceAddonReleasesResponse> ListWorkspaceAddonReleasesWithOptionsAsync(string workspace, ListWorkspaceAddonReleasesRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListWorkspaceAddonReleasesShrinkRequest request = new ListWorkspaceAddonReleasesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AddonName))
+            {
+                request.AddonNameShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AddonName, "addonName", "simple");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddonNameShrink))
+            {
+                query["addonName"] = request.AddonNameShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvType))
+            {
+                query["envType"] = request.EnvType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListWorkspaceAddonReleases",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspace) + "/addon-releases",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListWorkspaceAddonReleasesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceAddonReleasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceAddonReleasesResponse
+        /// </returns>
+        public ListWorkspaceAddonReleasesResponse ListWorkspaceAddonReleases(string workspace, ListWorkspaceAddonReleasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListWorkspaceAddonReleasesWithOptions(workspace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListWorkspaceAddonReleasesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListWorkspaceAddonReleasesResponse
+        /// </returns>
+        public async Task<ListWorkspaceAddonReleasesResponse> ListWorkspaceAddonReleasesAsync(string workspace, ListWorkspaceAddonReleasesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListWorkspaceAddonReleasesWithOptionsAsync(workspace, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -35239,12 +35430,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改托管 Collector 实例</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35322,12 +35513,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改托管 Collector 实例</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35405,12 +35596,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改托管 Collector 实例</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35429,12 +35620,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改托管 Collector 实例</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteAlertEventIntegrationPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The integration ID.</para>
+        /// <para>The ID of the integration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11ebd9ef8b614829bcb492af2c941a3f</para>

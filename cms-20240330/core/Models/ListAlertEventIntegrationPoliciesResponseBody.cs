@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxx</para>
+        /// <para>OCAQV0pBqldexv7EidbIZw==</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

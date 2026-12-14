@@ -10,9 +10,11 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListTransformersRequest : TeaModel {
         /// <summary>
-        /// <para>The sort order of the returned versions. Valid values:
-        /// asc: Ascending order. 
-        /// desc: Descending order.</para>
+        /// <para>The sort order of the returned versions. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: Ascending order. </description></item>
+        /// <item><description>desc: Descending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -22,7 +24,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the event transformer is enabled.</para>
+        /// <para>Specifies whether the event processing flow is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -32,7 +34,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -45,14 +47,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxxxxxx</para>
+        /// <para>OCAQV0pBqldexv7EidbIZw==</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the results.</para>
+        /// <para>The sort field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>id</para>
@@ -62,7 +64,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The ID of the event transformer.</para>
+        /// <para>The ID of the event processing flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1123123123123</para>
@@ -72,10 +74,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string TransformerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the event transformer.</para>
+        /// <para>The name of the event processing flow.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test event transformer</para>
+        /// <para>Test processing flow</para>
         /// </summary>
         [NameInMap("transformerName")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, used for troubleshooting.</para>
+        /// <para>The unique identifier of the request, which is used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8FDE2569-626B-5176-9844-28877A*****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of all matching tag values.</para>
+        /// <para>The list of all matched tag values.</para>
         /// </summary>
         [NameInMap("values")]
         [Validation(Required=false)]

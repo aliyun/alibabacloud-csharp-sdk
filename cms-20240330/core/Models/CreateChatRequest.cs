@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The ID of the conversation thread.</para>
+        /// <para>The ID of the session thread.</para>
         /// 
         /// <b>Example:</b>
         /// <para>thread_id01</para>

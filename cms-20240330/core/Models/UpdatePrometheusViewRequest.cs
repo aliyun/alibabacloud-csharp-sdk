@@ -9,10 +9,8 @@ using Tea;
 namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdatePrometheusViewRequest : TeaModel {
-        /// <term><b>Obsolete</b></term>
-        /// 
         /// <summary>
-        /// <para>The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.</para>
+        /// <para>The authentication-free read policy, which supports IP address ranges and VPC IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -28,11 +26,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// </summary>
         [NameInMap("authFreeReadPolicy")]
         [Validation(Required=false)]
-        [Obsolete]
         public string AuthFreeReadPolicy { get; set; }
 
-        /// <term><b>Obsolete</b></term>
-        /// 
         /// <summary>
         /// <para>Specifies whether authentication-free read is supported.</para>
         /// 
@@ -41,7 +36,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// </summary>
         [NameInMap("enableAuthFreeRead")]
         [Validation(Required=false)]
-        [Obsolete]
         public bool? EnableAuthFreeRead { get; set; }
 
         /// <summary>
@@ -82,7 +76,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16727123456789</para>

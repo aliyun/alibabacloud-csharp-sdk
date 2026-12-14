@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdatePrometheusViewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the Prometheus view graph instance.</para>
+        /// <para>The graph instance ID of the Prometheus view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rw-xxxxxx</para>
