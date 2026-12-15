@@ -21,18 +21,28 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.</para>
+        /// <para>The display name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Code Review</para>
+        /// </summary>
+        [NameInMap("DisplayName")]
+        [Validation(Required=false)]
+        public string DisplayName { get; set; }
+
+        /// <summary>
+        /// <para>The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;skillMd&quot;:&quot;# Code Review\nCheck code quality, security risks, and coding standards.&quot;}</para>
+        /// <para>{&quot;skillMd&quot;:&quot;# Code Review\nChecks code quality, security risks, and coding standards.&quot;}</para>
         /// </summary>
         [NameInMap("Metadata")]
         [Validation(Required=false)]
         public object Metadata { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</para>
+        /// <para>The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

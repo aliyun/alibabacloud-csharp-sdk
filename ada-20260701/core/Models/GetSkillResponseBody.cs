@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class GetSkillResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the current caller can delete the skill.</para>
+        /// <para>Specifies whether the current caller can delete the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public bool? CanDelete { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current caller can modify the skill.</para>
+        /// <para>Specifies whether the current caller can modify the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public bool? CanModify { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the skill. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the skill was created. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1760000000000</para>
@@ -43,14 +43,24 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         /// <para>The description in the current primary record of the skill.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>A skill for performing code review and risk alerts</para>
+        /// <para>A skill used to perform code reviews and provide risk alerts</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the bundle. This field is returned when the network is specified, an accessible artifact exists, and presigning is successful.</para>
+        /// <para>The display name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Code Review</para>
+        /// </summary>
+        [NameInMap("DisplayName")]
+        [Validation(Required=false)]
+        public string DisplayName { get; set; }
+
+        /// <summary>
+        /// <para>The download URL of the bundle. Returned when the network is specified, an accessible artifact exists, and presigning succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/artifacts/code-review-v2.zip?signature=example">https://example.com/artifacts/code-review-v2.zip?signature=example</a></para>
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the skill is an official skill.</para>
+        /// <para>Specifies whether the skill is an official skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -140,7 +150,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The update time of the skill. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The time when the skill was updated. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1760000300000</para>

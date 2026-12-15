@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of UTF-8 bytes in the configuration content.</para>
+        /// <para>The size of the configuration content in UTF-8 bytes.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

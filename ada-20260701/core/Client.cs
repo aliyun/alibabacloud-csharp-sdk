@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
+        /// <item><description><c>Name</c> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
         /// <item><description>Each agent can be bound to only one knowledge base.</description></item>
         /// </list>
         /// </description>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
+        /// <item><description><c>Name</c> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
         /// <item><description>Each agent can be bound to only one knowledge base.</description></item>
         /// </list>
         /// </description>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
+        /// <item><description><c>Name</c> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
         /// <item><description>Each agent can be bound to only one knowledge base.</description></item>
         /// </list>
         /// </description>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
+        /// <item><description><c>Name</c> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</description></item>
         /// <item><description>Each agent can be bound to only one knowledge base.</description></item>
         /// </list>
         /// </description>
@@ -424,7 +424,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <c>JsonRpcResponse.result.sessionId</c> and use it as <c>Params.sessionId</c> for subsequent operations such as <c>PromptAgentSession</c> and <c>LoadAgentSession</c>.
-        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
+        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -486,7 +486,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <c>JsonRpcResponse.result.sessionId</c> and use it as <c>Params.sessionId</c> for subsequent operations such as <c>PromptAgentSession</c> and <c>LoadAgentSession</c>.
-        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
+        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -548,7 +548,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <c>JsonRpcResponse.result.sessionId</c> and use it as <c>Params.sessionId</c> for subsequent operations such as <c>PromptAgentSession</c> and <c>LoadAgentSession</c>.
-        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
+        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -572,7 +572,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <c>JsonRpcResponse.result.sessionId</c> and use it as <c>Params.sessionId</c> for subsequent operations such as <c>PromptAgentSession</c> and <c>LoadAgentSession</c>.
-        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
+        /// You can set the approval mode during creation. If omitted, the mode defaults to <c>default</c>. The availability of <c>yolo</c> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <c>clientToken</c> and the same business parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -603,7 +603,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description.</description></item>
+        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description respectively.</description></item>
         /// <item><description><c>transitId</c>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
         /// <item><description>Call <c>CreateTransitUploadPolicy</c> and pass in <c>FileShowName</c> to obtain <c>TransitId</c>, <c>FilePath</c>, and <c>PolicyInfo</c>.</description></item>
         /// <item><description>Use <c>PolicyInfo</c> and <c>FilePath</c> to upload the ZIP file to Object Storage Service (OSS).</description></item>
@@ -611,7 +611,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Call <c>CreateSkill</c> and pass the confirmed <c>TransitId</c> in <c>Metadata.transitId</c>.</description></item>
         /// </ol>
         /// </description></item>
-        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</description></item>
+        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -634,6 +634,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["DisplayName"] = request.DisplayName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Metadata))
             {
@@ -681,7 +685,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description.</description></item>
+        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description respectively.</description></item>
         /// <item><description><c>transitId</c>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
         /// <item><description>Call <c>CreateTransitUploadPolicy</c> and pass in <c>FileShowName</c> to obtain <c>TransitId</c>, <c>FilePath</c>, and <c>PolicyInfo</c>.</description></item>
         /// <item><description>Use <c>PolicyInfo</c> and <c>FilePath</c> to upload the ZIP file to Object Storage Service (OSS).</description></item>
@@ -689,7 +693,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Call <c>CreateSkill</c> and pass the confirmed <c>TransitId</c> in <c>Metadata.transitId</c>.</description></item>
         /// </ol>
         /// </description></item>
-        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</description></item>
+        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -712,6 +716,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["DisplayName"] = request.DisplayName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Metadata))
             {
@@ -759,7 +767,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description.</description></item>
+        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description respectively.</description></item>
         /// <item><description><c>transitId</c>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
         /// <item><description>Call <c>CreateTransitUploadPolicy</c> and pass in <c>FileShowName</c> to obtain <c>TransitId</c>, <c>FilePath</c>, and <c>PolicyInfo</c>.</description></item>
         /// <item><description>Use <c>PolicyInfo</c> and <c>FilePath</c> to upload the ZIP file to Object Storage Service (OSS).</description></item>
@@ -767,7 +775,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Call <c>CreateSkill</c> and pass the confirmed <c>TransitId</c> in <c>Metadata.transitId</c>.</description></item>
         /// </ol>
         /// </description></item>
-        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</description></item>
+        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -801,7 +809,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description.</description></item>
+        /// <item><description><c>skillMd</c>: Directly enter the Markdown body. No YAML front matter is required. Use <c>Name</c> and <c>Description</c> for the name and description respectively.</description></item>
         /// <item><description><c>transitId</c>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
         /// <item><description>Call <c>CreateTransitUploadPolicy</c> and pass in <c>FileShowName</c> to obtain <c>TransitId</c>, <c>FilePath</c>, and <c>PolicyInfo</c>.</description></item>
         /// <item><description>Use <c>PolicyInfo</c> and <c>FilePath</c> to upload the ZIP file to Object Storage Service (OSS).</description></item>
@@ -809,7 +817,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Call <c>CreateSkill</c> and pass the confirmed <c>TransitId</c> in <c>Metadata.transitId</c>.</description></item>
         /// </ol>
         /// </description></item>
-        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</description></item>
+        /// <item><description><c>bundleUrl</c>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -2038,15 +2046,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Query target:<list type="bullet">
         /// <item><description>Queries by <c>Name</c>. Querying by <c>SkillId</c> is not supported.</description></item>
-        /// <item><description>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</description></item>
-        /// <item><description>If <c>SkillVersion</c> is omitted, the current skill is returned. This parameter is omitted by default.</description></item>
+        /// <item><description>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</description></item>
+        /// <item><description>Returns the current skill if <c>SkillVersion</c> is omitted. This parameter is omitted by default.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Download URL:<list type="bullet">
         /// <item><description><c>Network</c> supports <c>public</c> and <c>internal</c>. If omitted, no download URL is generated.</description></item>
-        /// <item><description>If the skill has an accessible artifact, a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c> are returned.</description></item>
-        /// <item><description>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</description></item>
-        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and will not be echoed back through this API.</description></item>
+        /// <item><description>If the skill has an accessible artifact, returns a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c>.</description></item>
+        /// <item><description>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</description></item>
+        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and is not returned by this operation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -2107,15 +2115,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Query target:<list type="bullet">
         /// <item><description>Queries by <c>Name</c>. Querying by <c>SkillId</c> is not supported.</description></item>
-        /// <item><description>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</description></item>
-        /// <item><description>If <c>SkillVersion</c> is omitted, the current skill is returned. This parameter is omitted by default.</description></item>
+        /// <item><description>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</description></item>
+        /// <item><description>Returns the current skill if <c>SkillVersion</c> is omitted. This parameter is omitted by default.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Download URL:<list type="bullet">
         /// <item><description><c>Network</c> supports <c>public</c> and <c>internal</c>. If omitted, no download URL is generated.</description></item>
-        /// <item><description>If the skill has an accessible artifact, a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c> are returned.</description></item>
-        /// <item><description>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</description></item>
-        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and will not be echoed back through this API.</description></item>
+        /// <item><description>If the skill has an accessible artifact, returns a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c>.</description></item>
+        /// <item><description>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</description></item>
+        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and is not returned by this operation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -2176,15 +2184,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Query target:<list type="bullet">
         /// <item><description>Queries by <c>Name</c>. Querying by <c>SkillId</c> is not supported.</description></item>
-        /// <item><description>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</description></item>
-        /// <item><description>If <c>SkillVersion</c> is omitted, the current skill is returned. This parameter is omitted by default.</description></item>
+        /// <item><description>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</description></item>
+        /// <item><description>Returns the current skill if <c>SkillVersion</c> is omitted. This parameter is omitted by default.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Download URL:<list type="bullet">
         /// <item><description><c>Network</c> supports <c>public</c> and <c>internal</c>. If omitted, no download URL is generated.</description></item>
-        /// <item><description>If the skill has an accessible artifact, a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c> are returned.</description></item>
-        /// <item><description>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</description></item>
-        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and will not be echoed back through this API.</description></item>
+        /// <item><description>If the skill has an accessible artifact, returns a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c>.</description></item>
+        /// <item><description>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</description></item>
+        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and is not returned by this operation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -2213,15 +2221,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Query target:<list type="bullet">
         /// <item><description>Queries by <c>Name</c>. Querying by <c>SkillId</c> is not supported.</description></item>
-        /// <item><description>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</description></item>
-        /// <item><description>If <c>SkillVersion</c> is omitted, the current skill is returned. This parameter is omitted by default.</description></item>
+        /// <item><description>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</description></item>
+        /// <item><description>Returns the current skill if <c>SkillVersion</c> is omitted. This parameter is omitted by default.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Download URL:<list type="bullet">
         /// <item><description><c>Network</c> supports <c>public</c> and <c>internal</c>. If omitted, no download URL is generated.</description></item>
-        /// <item><description>If the skill has an accessible artifact, a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c> are returned.</description></item>
-        /// <item><description>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</description></item>
-        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and will not be echoed back through this API.</description></item>
+        /// <item><description>If the skill has an accessible artifact, returns a temporary <c>DownloadUrl</c> and the corresponding <c>DownloadUrlNetwork</c>.</description></item>
+        /// <item><description>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</description></item>
+        /// <item><description>The original <c>bundleUrl</c> used during creation is not saved and is not returned by this operation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -2434,12 +2442,12 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global workflow configurations.</para>
+        /// <para>Queries the global workflow configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
+        /// <para>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2473,12 +2481,12 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global workflow configurations.</para>
+        /// <para>Queries the global workflow configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
+        /// <para>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2512,12 +2520,12 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global workflow configurations.</para>
+        /// <para>Queries the global workflow configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
+        /// <para>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2535,12 +2543,12 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global workflow configurations.</para>
+        /// <para>Queries the global workflow configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
+        /// <para>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4532,7 +4540,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description>When replacing the body or bundle, you must choose one and only one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
+        /// <item><description>When replacing the body or bundle, you must choose exactly one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
         /// <item><description>For the field formats of the three sources, the Transit upload confirmation process, and the <c>bundleUrl</c> restrictions, refer to CreateSkill. Pass the selected source in <c>UpdateSkill.Metadata</c>.</description></item>
         /// </list>
         /// </description></item>
@@ -4561,6 +4569,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["DisplayName"] = request.DisplayName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedVersion))
             {
@@ -4614,7 +4626,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description>When replacing the body or bundle, you must choose one and only one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
+        /// <item><description>When replacing the body or bundle, you must choose exactly one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
         /// <item><description>For the field formats of the three sources, the Transit upload confirmation process, and the <c>bundleUrl</c> restrictions, refer to CreateSkill. Pass the selected source in <c>UpdateSkill.Metadata</c>.</description></item>
         /// </list>
         /// </description></item>
@@ -4643,6 +4655,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
             {
                 body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["DisplayName"] = request.DisplayName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedVersion))
             {
@@ -4696,7 +4712,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description>When replacing the body or bundle, you must choose one and only one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
+        /// <item><description>When replacing the body or bundle, you must choose exactly one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
         /// <item><description>For the field formats of the three sources, the Transit upload confirmation process, and the <c>bundleUrl</c> restrictions, refer to CreateSkill. Pass the selected source in <c>UpdateSkill.Metadata</c>.</description></item>
         /// </list>
         /// </description></item>
@@ -4736,7 +4752,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// </list>
         /// </description></item>
         /// <item><description>Content sources:<list type="bullet">
-        /// <item><description>When replacing the body or bundle, you must choose one and only one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
+        /// <item><description>When replacing the body or bundle, you must choose exactly one of <c>skillMd</c>, <c>transitId</c>, or <c>bundleUrl</c>.</description></item>
         /// <item><description>For the field formats of the three sources, the Transit upload confirmation process, and the <c>bundleUrl</c> restrictions, refer to CreateSkill. Pass the selected source in <c>UpdateSkill.Metadata</c>.</description></item>
         /// </list>
         /// </description></item>
