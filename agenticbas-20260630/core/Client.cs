@@ -42,12 +42,12 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance results for each item.</para>
+        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance result for each item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput accepts only VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is validated before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerabilities have been retested or passed verification. Retests are executed asynchronously and may consume credits.</para>
+        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput only accepts VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is verified before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerability retest is completed or the verification is passed. Retests are executed asynchronously and may consume credits.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -99,12 +99,12 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance results for each item.</para>
+        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance result for each item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput accepts only VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is validated before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerabilities have been retested or passed verification. Retests are executed asynchronously and may consume credits.</para>
+        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput only accepts VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is verified before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerability retest is completed or the verification is passed. Retests are executed asynchronously and may consume credits.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -156,12 +156,12 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance results for each item.</para>
+        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance result for each item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput accepts only VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is validated before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerabilities have been retested or passed verification. Retests are executed asynchronously and may consume credits.</para>
+        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput only accepts VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is verified before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerability retest is completed or the verification is passed. Retests are executed asynchronously and may consume credits.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -179,12 +179,12 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance results for each item.</para>
+        /// <para>Submits asynchronous retests in bulk for specified vulnerabilities under the current account and returns the acceptance result for each item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput accepts only VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is validated before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerabilities have been retested or passed verification. Retests are executed asynchronously and may consume credits.</para>
+        /// <para>Submits retests for existing vulnerabilities that the current account has access to. OperationInput only accepts VulnIds. The original array must contain 1 to 100 elements, and duplicate elements are counted. The original length is verified before deduplication. If the limit is exceeded, the entire request is rejected and no verification records are created. Valid vulnerability IDs are processed item by item. A single item failure does not block the remaining items or roll back accepted items. SuccessCount and Results.Success only indicate that the verification records are created and accepted, and do not mean that the vulnerability retest is completed or the verification is passed. Retests are executed asynchronously and may consume credits.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -202,14 +202,14 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.</para>
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-        /// A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+        /// A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
         /// Credentials use an object structure of &quot;identity name -&gt; credential configuration&quot;. The following are synthetic examples. Replace them with authorized test identities in actual calls.</para>
         /// <pre><code class="language-json">{
         ///   &quot;Credentials&quot;: {
@@ -301,14 +301,14 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.</para>
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-        /// A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+        /// A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
         /// Credentials use an object structure of &quot;identity name -&gt; credential configuration&quot;. The following are synthetic examples. Replace them with authorized test identities in actual calls.</para>
         /// <pre><code class="language-json">{
         ///   &quot;Credentials&quot;: {
@@ -400,14 +400,14 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.</para>
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-        /// A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+        /// A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
         /// Credentials use an object structure of &quot;identity name -&gt; credential configuration&quot;. The following are synthetic examples. Replace them with authorized test identities in actual calls.</para>
         /// <pre><code class="language-json">{
         ///   &quot;Credentials&quot;: {
@@ -465,14 +465,14 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.</para>
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-        /// A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+        /// <para>Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+        /// Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+        /// A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
         /// Credentials use an object structure of &quot;identity name -&gt; credential configuration&quot;. The following are synthetic examples. Replace them with authorized test identities in actual calls.</para>
         /// <pre><code class="language-json">{
         ///   &quot;Credentials&quot;: {
@@ -843,7 +843,7 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data, does not create scan or verification tasks, and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway, and you cannot specify other accounts through request parameters.</para>
+        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data. It does not create scan or verification tasks and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway and cannot be specified as another account through request parameters.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -900,7 +900,7 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data, does not create scan or verification tasks, and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway, and you cannot specify other accounts through request parameters.</para>
+        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data. It does not create scan or verification tasks and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway and cannot be specified as another account through request parameters.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -957,7 +957,7 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data, does not create scan or verification tasks, and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway, and you cannot specify other accounts through request parameters.</para>
+        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data. It does not create scan or verification tasks and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway and cannot be specified as another account through request parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -980,7 +980,7 @@ namespace AlibabaCloud.SDK.AgenticBAS20260630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data, does not create scan or verification tasks, and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway, and you cannot specify other accounts through request parameters.</para>
+        /// <para>Queries a specified single vulnerability under the current account by using OperationInput.VulnId and returns a VulnDetail object. This operation only reads existing vulnerability data. It does not create scan or verification tasks and does not support batch queries by using TaskId or VulnIds. You can call DescribePentestVulnList to obtain vulnerability IDs and then query the details of each vulnerability. The caller identity is determined by the gateway and cannot be specified as another account through request parameters.</para>
         /// </description>
         /// 
         /// <param name="request">
