@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAccountsInResourceDirectoryRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageRepoDetailListRequest : TeaModel {
         /// <summary>
-        /// <para>The search conditions for assets. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the search item.</description></item>
-        /// <item><description><b>value</b>: the value of the search item.</description></item>
-        /// <item><description><b>logicalExp</b>: the logical relationship among multiple search item values. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: The search item values are evaluated by using a logical OR.</description></item>
-        /// <item><description><b>AND</b>: The search item values are evaluated by using a logical AND.<remarks>
-        /// <para>Call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</para>
+        /// <item><description><b>name</b>: The search field.</description></item>
+        /// <item><description><b>value</b>: The value of the search field.</description></item>
+        /// <item><description><b>logicalExp</b>: The logical relationship among multiple search field values. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: Indicates an OR relationship among multiple search field values.</description></item>
+        /// <item><description><b>AND</b>: Indicates an AND relationship among multiple search field values.<remarks>
+        /// <para>You can call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the first page to return. Default value: <b>1</b>.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The logical relationship among multiple search conditions. Valid values:</para>
+        /// <para>Specifies the logical relationship among multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The conditions are evaluated by using a logical OR.</description></item>
-        /// <item><description><b>AND</b>: The conditions are evaluated by using a logical AND.</description></item>
+        /// <item><description><b>OR</b>: Indicates an OR relationship among multiple search conditions.</description></item>
+        /// <item><description><b>AND</b>: Indicates an AND relationship among multiple search conditions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</para>
+        /// <para>The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,6 +67,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        /// <summary>
+        /// <para>The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>HAS_RISK_IMAGE_COUNT</para>
+        /// </summary>
+        [NameInMap("SortField")]
+        [Validation(Required=false)]
+        public string SortField { get; set; }
+
+        /// <summary>
+        /// <para>The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DESC</para>
+        /// </summary>
+        [NameInMap("SortOrder")]
+        [Validation(Required=false)]
+        public string SortOrder { get; set; }
 
     }
 

@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the image is deployed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: The image is not deployed.</description></item>
-            /// <item><description><b>1</b>: The image is deployed.</description></item>
+            /// <item><description><b>0</b>: Not deployed.</description></item>
+            /// <item><description><b>1</b>: Deployed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Deployed { get; set; }
 
             /// <summary>
-            /// <para>The digest of the image.</para>
+            /// <para>The digest value of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a5ccdd9b166b67e02954aa9b618fe19b7968bd56a15463d2ad7f2643ba5b****</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HcCount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether baseline risks exist. Valid values:</para>
+            /// <para>The baseline risk status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>NO</b>: No baseline risks exist.</description></item>
             /// <item><description><b>YES</b>: Baseline risks exist.</description></item>
@@ -159,6 +159,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastScanTime { get; set; }
 
             /// <summary>
+            /// <para>The timestamp of the last successful scan. The value is a UNIX timestamp in milliseconds. If no successful scan records exist, this parameter is empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1796083200000</para>
+            /// </summary>
+            [NameInMap("LastSuccessfulScanTime")]
+            [Validation(Required=false)]
+            public long? LastSuccessfulScanTime { get; set; }
+
+            /// <summary>
             /// <para>The region ID of the image.</para>
             /// 
             /// <b>Example:</b>
@@ -171,9 +181,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the image registry. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acr</b>: acr.</description></item>
-            /// <item><description><b>harbor</b>: harbor.</description></item>
-            /// <item><description><b>quay</b>: quay.</description></item>
+            /// <item><description><b>acr</b>: ACR.</description></item>
+            /// <item><description><b>harbor</b>: Harbor.</description></item>
+            /// <item><description><b>quay</b>: Quay.</description></item>
             /// <item><description><b>CI/CD</b>: CI/CD repository.</description></item>
             /// </list>
             /// 
@@ -271,17 +281,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The scan status of the image. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>INIT</b>: The image scan is pending.</description></item>
-            /// <item><description><b>START</b>: The image scan has started.</description></item>
-            /// <item><description><b>MESSAGE_SEND</b>: The image scan message has been sent.</description></item>
-            /// <item><description><b>START_RUN</b>: The image analysis task has started.</description></item>
-            /// <item><description><b>DOWNLOAD</b>: The image has been downloaded for scanning.</description></item>
-            /// <item><description><b>PRE_ANALYZER</b>: The image pre-analysis has started.</description></item>
-            /// <item><description><b>WEB_SHELL_ANALYZER</b>: The image WebShell analysis is complete.</description></item>
-            /// <item><description><b>CVE_ANALYZER</b>: The image CVE analysis is complete.</description></item>
-            /// <item><description><b>BIN_ANALYZER</b>: The image binary analysis is complete.</description></item>
-            /// <item><description><b>OTHER_ANALYZER</b>: The image extended analysis is complete.</description></item>
-            /// <item><description><b>SUCCESS</b>: The image scan is complete.</description></item>
-            /// <item><description><b>PRE_ANALYZER_SUCCESS</b>: The image pre-analysis is complete.</description></item>
+            /// <item><description><b>START</b>: The image scan is started.</description></item>
+            /// <item><description><b>MESSAGE_SEND</b>: The image scan message is sent.</description></item>
+            /// <item><description><b>START_RUN</b>: The image analysis task is started.</description></item>
+            /// <item><description><b>DOWNLOAD</b>: The image is downloaded for scanning.</description></item>
+            /// <item><description><b>PRE_ANALYZER</b>: The image pre-analysis is started.</description></item>
+            /// <item><description><b>WEB_SHELL_ANALYZER</b>: The image webshell analysis is completed.</description></item>
+            /// <item><description><b>CVE_ANALYZER</b>: The image CVE analysis is completed.</description></item>
+            /// <item><description><b>BIN_ANALYZER</b>: The image binary analysis is completed.</description></item>
+            /// <item><description><b>OTHER_ANALYZER</b>: The image extended analysis is completed.</description></item>
+            /// <item><description><b>SUCCESS</b>: The image scan is completed.</description></item>
+            /// <item><description><b>PRE_ANALYZER_SUCCESS</b>: The image pre-analysis is completed.</description></item>
             /// <item><description><b>FAIL</b>: The image scan failed.</description></item>
             /// <item><description><b>TIMEOUT</b>: The image scan timed out.</description></item>
             /// </list>
@@ -294,7 +304,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ScaStatus { get; set; }
 
             /// <summary>
-            /// <para>The tag for the business purpose of the image.</para>
+            /// <para>The business purpose tag of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PAI</para>
@@ -412,7 +422,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request, which is generated by Alibaba Cloud to uniquely identify the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BE120DAB-F4E7-4C53-ADC3-A97578ABF384</para>

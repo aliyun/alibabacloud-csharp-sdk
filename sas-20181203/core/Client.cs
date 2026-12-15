@@ -46196,7 +46196,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the image search criteria.</para>
+        /// <para>Retrieves image search criteria.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46213,6 +46213,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CriteriaScene))
+            {
+                query["CriteriaScene"] = request.CriteriaScene;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
                 query["Value"] = request.Value;
@@ -46238,7 +46242,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the image search criteria.</para>
+        /// <para>Retrieves image search criteria.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46255,6 +46259,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CriteriaScene))
+            {
+                query["CriteriaScene"] = request.CriteriaScene;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
                 query["Value"] = request.Value;
@@ -46280,7 +46288,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the image search criteria.</para>
+        /// <para>Retrieves image search criteria.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46298,7 +46306,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the image search criteria.</para>
+        /// <para>Retrieves image search criteria.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47324,7 +47332,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47361,6 +47369,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Scanned"] = request.Scanned;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -47382,7 +47398,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47419,6 +47435,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Scanned"] = request.Scanned;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -47440,7 +47464,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47458,7 +47482,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of images.</para>
+        /// <para>Queries the list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48385,6 +48409,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -48438,6 +48470,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -82604,7 +82644,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the grayscale status of console feature modules.</para>
+        /// <para>Retrieves the canary release status of console feature modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82629,6 +82669,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Lang"] = request.Lang;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -82650,7 +82694,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the grayscale status of console feature modules.</para>
+        /// <para>Retrieves the canary release status of console feature modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82675,6 +82719,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Lang"] = request.Lang;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -82696,7 +82744,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the grayscale status of console feature modules.</para>
+        /// <para>Retrieves the canary release status of console feature modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82714,7 +82762,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the grayscale status of console feature modules.</para>
+        /// <para>Retrieves the canary release status of console feature modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -109864,7 +109912,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query plugin information of an asset.</para>
+        /// <para>Queries the plug-in information of an asset.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -109916,7 +109964,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query plugin information of an asset.</para>
+        /// <para>Queries the plug-in information of an asset.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -109968,7 +110016,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query plugin information of an asset.</para>
+        /// <para>Queries the plug-in information of an asset.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -109986,7 +110034,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query plugin information of an asset.</para>
+        /// <para>Queries the plug-in information of an asset.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: The search criterion.</description></item>
-        /// <item><description><b>value</b>: The value of the search criterion.</description></item>
-        /// <item><description><b>logicalExp</b>: The logical relationship among multiple search criterion values. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: indicates that the logical relationship among multiple search criterion values is <b>OR</b>.</description></item>
-        /// <item><description><b>AND</b>: indicates that the logical relationship among multiple search criterion values is <b>AND</b>.<remarks>
-        /// <para>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search criteria.</para>
+        /// <item><description><b>name</b>: The search field.</description></item>
+        /// <item><description><b>value</b>: The value of the search field.</description></item>
+        /// <item><description><b>logicalExp</b>: The logical relationship between multiple values of the search field. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: The logical relationship between multiple values is OR.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship between multiple values is AND.<remarks>
+        /// <para>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>Specifies the page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
+        /// <para>The page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies the logical relationship among multiple search criteria. Valid values:</para>
+        /// <para>Sets the logical relationship between multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: indicates that the logical relationship among multiple search criteria is <b>OR</b>.</description></item>
-        /// <item><description><b>AND</b>: indicates that the logical relationship among multiple search criteria is <b>AND</b>.</description></item>
+        /// <item><description><b>OR</b>: The logical relationship between multiple search conditions is OR.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship between multiple search conditions is AND.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,10 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
-        /// <remarks>
-        /// <para>Specify a value for this parameter.</para>
-        /// </remarks>
+        /// <para>The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -71,8 +68,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the image has been scanned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The image has been scanned.</description></item>
-        /// <item><description><b>false</b>: The image has not been scanned.</description></item>
+        /// <item><description><b>true</b>: Scanned.</description></item>
+        /// <item><description><b>false</b>: Not scanned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -81,6 +78,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Scanned")]
         [Validation(Required=false)]
         public bool? Scanned { get; set; }
+
+        /// <summary>
+        /// <para>The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>LAST_SUCCESSFUL_SCAN_TIME</para>
+        /// </summary>
+        [NameInMap("SortField")]
+        [Validation(Required=false)]
+        public string SortField { get; set; }
+
+        /// <summary>
+        /// <para>The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DESC</para>
+        /// </summary>
+        [NameInMap("SortOrder")]
+        [Validation(Required=false)]
+        public string SortOrder { get; set; }
 
     }
 

@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether a Security Center subscription instance is purchased. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Yes.</description></item>
-            /// <item><description><b>false</b>: No.</description></item>
+            /// <item><description><b>true</b>: Yes</description></item>
+            /// <item><description><b>false</b>: No</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? BuySasNew { get; set; }
 
             /// <summary>
-            /// <para>The billing method. Valid values:</para>
+            /// <para>The subscription billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Subscription</description></item>
-            /// <item><description><b>1</b>: Pay-as-you-go</description></item>
+            /// <item><description><b>0</b>: upfront</description></item>
+            /// <item><description><b>1</b>: pay-as-you-go</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The purchase type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Self-purchased</description></item>
-            /// <item><description><b>1</b>: Allocated by multi-account</description></item>
+            /// <item><description><b>0</b>: self-purchased</description></item>
+            /// <item><description><b>1</b>: multi-account allocation</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -104,9 +104,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the account is the management account of the resource directory. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>yes</b>: Yes.</para>
+            /// <item><description><para><b>yes</b>: Yes</para>
             /// </description></item>
-            /// <item><description><para><b>no</b>: No.</para>
+            /// <item><description><para><b>no</b>: No</para>
             /// </description></item>
             /// </list>
             /// 
@@ -128,11 +128,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IsMarked { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the account is a delegated administrator account for Security Center. Valid values:</para>
+            /// <para>Indicates whether the account is a delegated administrator account of Security Center. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>yes</b>: Yes.</para>
+            /// <item><description><para><b>yes</b>: Yes</para>
             /// </description></item>
-            /// <item><description><para><b>no</b>: No.</para>
+            /// <item><description><para><b>no</b>: No</para>
             /// </description></item>
             /// </list>
             /// 
@@ -144,11 +144,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IsSasDaAccount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the account is a management account for Cloud Threat Detection and Response (CTDR). Valid values:</para>
+            /// <para>Indicates whether the account is a management account of Cloud Threat Detection and Response (CTDR). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>yes</b>: Yes.</para>
+            /// <item><description><para><b>yes</b>: Yes</para>
             /// </description></item>
-            /// <item><description><para><b>no</b>: No.</para>
+            /// <item><description><para><b>no</b>: No</para>
             /// </description></item>
             /// </list>
             /// 
@@ -160,11 +160,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IsSiemControlAccount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the account is a delegated administrator account for Cloud Threat Detection and Response (CTDR). Valid values:</para>
+            /// <para>Indicates whether the account is a delegated administrator account of Cloud Threat Detection and Response (CTDR). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>yes</b>: Yes.</para>
+            /// <item><description><para><b>yes</b>: Yes</para>
             /// </description></item>
-            /// <item><description><para><b>no</b>: No.</para>
+            /// <item><description><para><b>no</b>: No</para>
             /// </description></item>
             /// </list>
             /// 
@@ -176,10 +176,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IsSiemDaAccount { get; set; }
 
             /// <summary>
-            /// <para>The status of the pay-as-you-go module switch. Valid values:</para>
+            /// <para>The switch status of the pay-as-you-go module. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Disabled</description></item>
-            /// <item><description><b>1</b>: Enabled</description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -190,20 +190,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PostBasicService { get; set; }
 
             /// <summary>
-            /// <para>The status of the pay-as-you-go module switch, in JSON string format. Valid values:</para>
+            /// <para>The ID of the pay-as-you-go instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>postpay-sas-xxx</para>
+            /// </summary>
+            [NameInMap("PostPaidInstanceId")]
+            [Validation(Required=false)]
+            public string PostPaidInstanceId { get; set; }
+
+            /// <summary>
+            /// <para>The switch status of the pay-as-you-go modules. The value is a JSON string. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Key:<list type="bullet">
-            /// <item><description><b>VUL</b>: Vulnerability fixing module</description></item>
+            /// <item><description><b>VUL</b>: vulnerability fixing module</description></item>
             /// <item><description><b>CSPM</b>: Cloud Security Posture Management (CSPM) module</description></item>
-            /// <item><description><b>AGENTLESS</b>: Agentless detection module</description></item>
+            /// <item><description><b>AGENTLESS</b>: agentless detection module</description></item>
             /// <item><description><b>SERVERLESS</b>: Serverless asset module</description></item>
             /// <item><description><b>CTDR</b>: Cloud Threat Detection and Response (CTDR) module</description></item>
-            /// <item><description><b>RASP</b>: Runtime Application Self-Protection (RASP) module</description></item>
-            /// <item><description><b>SDK</b>: Malicious file detection SDK module</description></item>
-            /// <item><description><b>POST_HOST</b>: Host and container security module</description></item>
+            /// <item><description><b>RASP</b>: application protection module</description></item>
+            /// <item><description><b>SDK</b>: malicious file detection SDK module</description></item>
+            /// <item><description><b>POST_HOST</b>: host and container security module</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>Value: <b>0</b> indicates disabled. <b>1</b> indicates enabled.</description></item>
+            /// <item><description>Value: A value of 0 indicates that the module is disabled, and a value of 1 indicates that the module is enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -243,7 +253,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B7A839E8-70AE-591D-8D9E-C5419A2240DB</para>

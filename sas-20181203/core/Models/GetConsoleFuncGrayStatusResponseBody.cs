@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetConsoleFuncGrayStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The returned results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetConsoleFuncGrayStatusResponseBodyData Data { get; set; }
         public class GetConsoleFuncGrayStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of unmatched APIs.</para>
+            /// <para>The list of APIs that are not hit.</para>
             /// </summary>
             [NameInMap("ExcludeApiList")]
             [Validation(Required=false)]
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the grayscale release is hit.</para>
+            /// <para>Indicates whether the canary release is hit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
