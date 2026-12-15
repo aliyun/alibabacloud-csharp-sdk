@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <para>The key for the configuration. This parameter is required when <c>action</c> is <c>SetOption</c> or <c>RemoveOption</c>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>\&quot;true\&quot;</para>
+        /// <para>&quot;true&quot;</para>
         /// </summary>
         [NameInMap("key")]
         [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <para>The value of the configuration. This parameter is required when <c>action</c> is <c>SetOption</c>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>\&quot;manifest.delete-file-drop-stats\&quot;</para>
+        /// <para>&quot;manifest.delete-file-drop-stats&quot;</para>
         /// </summary>
         [NameInMap("value")]
         [Validation(Required=false)]

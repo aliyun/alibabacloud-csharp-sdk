@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class BatchRevokePermissionsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of permissions to be revoked.</para>
+        /// <para>The list of authorizations to revoke.</para>
         /// </summary>
         [NameInMap("permissions")]
         [Validation(Required=false)]

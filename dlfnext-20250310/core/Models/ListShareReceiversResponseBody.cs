@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListShareReceiversResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token to retrieve the next page of results. If this parameter is null, it indicates that this is the last page of results.</para>
+        /// <para>The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The receivers.</para>
+        /// <para>The list of receivers.</para>
         /// </summary>
         [NameInMap("receivers")]
         [Validation(Required=false)]

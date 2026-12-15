@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListIcebergTableDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token to retrieve the next page of results. If this parameter is null, all results have been returned.</para>
+        /// <para>The pagination token used to retrieve the next page of data. A null value indicates that the current query has reached the last page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>A list of data tables.</para>
+        /// <para>The list of tables.</para>
         /// </summary>
         [NameInMap("tableDetails")]
         [Validation(Required=false)]

@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public IcebergTableMetadata IcebergTableMetadata { get; set; }
 
         /// <summary>
-        /// <para>The table UUID.</para>
+        /// <para>The UUID of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? IsExternal { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>The name of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table_test</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The table owner.</para>
+        /// <para>The owner of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The table path.</para>
+        /// <para>The path of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://clg-paimon-xxx/db-xxx/tbl-xxxx</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public Schema Schema { get; set; }
 
         /// <summary>
-        /// <para>The table schema ID.</para>
+        /// <para>The ID of the table schema information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -124,7 +124,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string StorageAction { get; set; }
 
         /// <summary>
-        /// <para>The storage class transition time.</para>
+        /// <para>The parameters for the storage action.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</para>
+        /// </summary>
+        [NameInMap("storageActionParams")]
+        [Validation(Required=false)]
+        public Dictionary<string, string> StorageActionParams { get; set; }
+
+        /// <summary>
+        /// <para>The time of the storage class transition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1764556155852</para>
@@ -142,6 +152,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [NameInMap("storageClass")]
         [Validation(Required=false)]
         public string StorageClass { get; set; }
+
+        /// <summary>
+        /// <para>The refresh status of the storage class.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CONFIRMED</para>
+        /// </summary>
+        [NameInMap("storageRefreshStatus")]
+        [Validation(Required=false)]
+        public string StorageRefreshStatus { get; set; }
 
         /// <summary>
         /// <para>The type.</para>

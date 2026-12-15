@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class DeleteRoleRequest : TeaModel {
         /// <summary>
-        /// <para>The resource descriptor of the role to delete.</para>
+        /// <para>The resource descriptor of the role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:dlf::[accountId]:role/role_name</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CreateCatalogRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the catalog is a shared data catalog.</para>
+        /// <para>Specifies whether the data catalog is shared.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? IsShared { get; set; }
 
         /// <summary>
-        /// <para>The name of the data catalog.</para>
+        /// <para>The name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>catalog_demo</para>
@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The configuration parameter struct.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;comment&quot;:&quot;Example catalog&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ShareId { get; set; }
 
         /// <summary>
-        /// <para>The type of the data catalog.</para>
+        /// <para>The type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PAIMON</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class AlterTableRequest : TeaModel {
         /// <summary>
-        /// <para>The changes made to the table.</para>
+        /// <para>The list of table change information.</para>
         /// </summary>
         [NameInMap("changes")]
         [Validation(Required=false)]

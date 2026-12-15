@@ -20,7 +20,10 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>Queries for different engines.</para>
+        /// <para>The queries for different engines.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;spark&quot;:&quot;select id from t1;&quot;}</para>
         /// </summary>
         [NameInMap("dialects")]
         [Validation(Required=false)]
@@ -34,7 +37,10 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public List<DataField> Fields { get; set; }
 
         /// <summary>
-        /// <para>The configuration parameters for the view.</para>
+        /// <para>The list of configuration parameters for the view.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;k1&quot;:&quot;t1&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]

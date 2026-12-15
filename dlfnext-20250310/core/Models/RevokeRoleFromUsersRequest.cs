@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class RevokeRoleFromUsersRequest : TeaModel {
         /// <summary>
-        /// <para>The resource descriptor for the DLF role.</para>
+        /// <para>The resource descriptor of the role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:dlf::[accountId]:role/role_name</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string RolePrincipal { get; set; }
 
         /// <summary>
-        /// <para>The resource descriptors for the users.</para>
+        /// <para>The list of resource descriptors for users.</para>
         /// </summary>
         [NameInMap("userPrincipals")]
         [Validation(Required=false)]

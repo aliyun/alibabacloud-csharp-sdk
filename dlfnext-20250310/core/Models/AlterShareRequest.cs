@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the write permission for the share.</para>
+        /// <para>Specifies whether to enable write permissions for the share.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

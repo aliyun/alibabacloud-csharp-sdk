@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class AlterCatalogResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unchanged items.</para>
+        /// <para>The list of missing items.</para>
         /// </summary>
         [NameInMap("missing")]
         [Validation(Required=false)]
         public List<string> Missing { get; set; }
 
         /// <summary>
-        /// <para>The deleted items.</para>
+        /// <para>The list of removals.</para>
         /// </summary>
         [NameInMap("removed")]
         [Validation(Required=false)]
         public List<string> Removed { get; set; }
 
         /// <summary>
-        /// <para>The updated items.</para>
+        /// <para>The list of updates.</para>
         /// </summary>
         [NameInMap("updated")]
         [Validation(Required=false)]

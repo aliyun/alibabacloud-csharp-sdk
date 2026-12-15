@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogId { get; set; }
 
         /// <summary>
-        /// <para>The number of files with completed cache loading.</para>
+        /// <para>The number of files for which cache loading is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -61,13 +61,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The additional parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</para>
         /// </summary>
         [NameInMap("extraOptions")]
         [Validation(Required=false)]
         public Dictionary<string, string> ExtraOptions { get; set; }
 
         /// <summary>
-        /// <para>The number of files with failed cache loading.</para>
+        /// <para>The number of files for which cache loading failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -77,7 +80,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? FailedFiles { get; set; }
 
         /// <summary>
-        /// <para>The most recent error message, which is empty when the status is normal.</para>
+        /// <para>The most recent error message, which is empty when the task runs normally.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -147,7 +150,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The task update time, in milliseconds.</para>
+        /// <para>The time when the task was updated, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1790576746926</para>

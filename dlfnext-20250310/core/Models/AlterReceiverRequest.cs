@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The name of the sink.</para>
+        /// <para>The name of the receiver.</para>
         /// 
         /// <b>Example:</b>
         /// <para>receiver_name</para>

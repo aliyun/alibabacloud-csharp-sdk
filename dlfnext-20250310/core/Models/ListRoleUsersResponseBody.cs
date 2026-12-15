@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListRoleUsersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token to retrieve the next page of results. If null is returned, all results have been retrieved.</para>
+        /// <para>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E8ABEB1C3DB893D16576269017992F57</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The users.</para>
+        /// <para>The list of user information.</para>
         /// </summary>
         [NameInMap("users")]
         [Validation(Required=false)]

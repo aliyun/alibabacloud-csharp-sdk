@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListProvidedSharesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token to retrieve the next page of results. A null value indicates that this is the last page.</para>
+        /// <para>The pagination token that is used to retrieve the next page of results. A null value indicates that the last page of results is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The shares.</para>
+        /// <para>The list of shares.</para>
         /// </summary>
         [NameInMap("shares")]
         [Validation(Required=false)]

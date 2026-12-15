@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListViewDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records to return in a single request.</para>
+        /// <para>The maximum number of records to retrieve at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</para>
+        /// <para>The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string PageToken { get; set; }
 
         /// <summary>
-        /// <para>A pattern to filter view names.</para>
+        /// <para>The fuzzy match pattern for the view name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>view%</para>

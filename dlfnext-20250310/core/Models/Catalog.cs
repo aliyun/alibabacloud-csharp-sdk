@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Catalog : TeaModel {
         /// <summary>
-        /// <para>The time when the catalog was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The user who created the catalog.</para>
+        /// <para>The creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>The ID of the catalog.</para>
+        /// <para>The ID of the data catalog.</para>
         /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-xxxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>Whether the data catalog is shared.</para>
+        /// <para>Indicates whether the data catalog is shared.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? IsShared { get; set; }
 
         /// <summary>
-        /// <para>The name of the catalog.</para>
+        /// <para>The name of the data catalog.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_catalog</para>
@@ -60,14 +60,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The extension options.</para>
+        /// <para>The extended options.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;comment&quot;:&quot;Example catalog&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
         public Dictionary<string, string> Options { get; set; }
 
         /// <summary>
-        /// <para>The catalog owner.</para>
+        /// <para>The owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -77,7 +80,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>Share ID.</para>
+        /// <para>The share ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>share-xxxx</para>
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ShareId { get; set; }
 
         /// <summary>
-        /// <para>The status of the catalog.</para>
+        /// <para>The status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NEW
@@ -105,7 +108,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Type.</para>
+        /// <para>The type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PAIMON</para>
@@ -115,7 +118,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The time when the catalog was last modified.</para>
+        /// <para>The last update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -125,7 +128,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The user who last modified the catalog.</para>
+        /// <para>The last updater.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>

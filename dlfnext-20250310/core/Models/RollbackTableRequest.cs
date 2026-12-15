@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class RollbackTableRequest : TeaModel {
         /// <summary>
-        /// <para>The details of the instance.</para>
+        /// <para>The rollback instance information.</para>
         /// </summary>
         [NameInMap("instant")]
         [Validation(Required=false)]

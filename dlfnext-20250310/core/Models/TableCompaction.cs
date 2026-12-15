@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class TableCompaction : TeaModel {
         /// <summary>
-        /// <para>The catalog ID.</para>
+        /// <para>The data catalog ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-xxx</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The time when the last file was compacted.</para>
+        /// <para>The time of the last compacted file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1759111660075</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? LastCompactedFileTime { get; set; }
 
         /// <summary>
-        /// <para>The earliest creation time of uncompacted files.</para>
+        /// <para>The earliestCreationTime of the currently uncompacted files.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1760321763633</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The number of Level 0 files.</para>
+        /// <para>The number of Level0 files.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

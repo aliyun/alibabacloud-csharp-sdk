@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CreateDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the database.</para>
+        /// <para>The database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>database_name</para>
@@ -20,7 +20,10 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The configuration options.</para>
+        /// <para>The list of configuration parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;comment&quot;:&quot;Created by test&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]

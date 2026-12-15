@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public List<IcebergNestedField> Fields { get; set; }
 
         /// <summary>
-        /// <para>The list of field IDs for the Iceberg identifier fields. The array elements are the integer IDs of the identifier fields in the Iceberg schema.</para>
+        /// <para>The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.</para>
         /// </summary>
         [NameInMap("identifierFieldIds")]
         [Validation(Required=false)]
@@ -39,6 +39,9 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The properties.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;write.format.default&quot;:&quot;parquet&quot;}</para>
         /// </summary>
         [NameInMap("properties")]
         [Validation(Required=false)]

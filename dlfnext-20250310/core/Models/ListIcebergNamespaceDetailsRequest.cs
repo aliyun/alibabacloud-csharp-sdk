@@ -10,9 +10,11 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListIcebergNamespaceDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries to return on each page.
-        /// Default value: 1000.
-        /// Maximum value: 1000.</para>
+        /// <para>The page size.
+        /// Default value:
+        ///     1000
+        /// Maximum value:
+        ///     1000</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -22,7 +24,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The namespace name pattern. Supports right-hand fuzzy matching with the percent sign (%).</para>
+        /// <para>The SQL-style right fuzzy match pattern for databases. The percent sign (%) is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>namespace%</para>
@@ -32,7 +34,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NamespaceNamePattern { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</para>
+        /// <para>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>

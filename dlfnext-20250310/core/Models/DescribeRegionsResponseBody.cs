@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class DescribeRegionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The regions.</para>
+        /// <para>The list of regions.</para>
         /// </summary>
         [NameInMap("regions")]
         [Validation(Required=false)]
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>华东 1</para>
+            /// <para>East China 1</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             /// <para>The display name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>华东1（杭州）</para>
+            /// <para>China (Hangzhou)</para>
             /// </summary>
             [NameInMap("showName")]
             [Validation(Required=false)]

@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? LatestSnapshotDataSizeInBytes { get; set; }
 
         /// <summary>
-        /// <para>The storage size of archive data files.</para>
+        /// <para>The storage size of archived data files.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10240</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? ObjTypeColdArchiveSize { get; set; }
 
         /// <summary>
-        /// <para>The storage size of infrequent access data files.</para>
+        /// <para>The storage size of infrequently accessed data files.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10240</para>
@@ -131,13 +131,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The storage action parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("storageActionParams")]
         [Validation(Required=false)]
         public Dictionary<string, string> StorageActionParams { get; set; }
 
         /// <summary>
-        /// <para>The storage class transition time.</para>
+        /// <para>The storage class conversion time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1767491579459</para>
@@ -217,7 +220,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? TotalFileCount { get; set; }
 
         /// <summary>
-        /// <para>The table storage capacity, in bytes.</para>
+        /// <para>The storage capacity of the table, in bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024</para>
@@ -247,7 +250,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? TotalMetaSizeInBytes { get; set; }
 
         /// <summary>
-        /// <para>The number of standard or infrequent access partitions that have not been accessed in the last 180 days.</para>
+        /// <para>The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

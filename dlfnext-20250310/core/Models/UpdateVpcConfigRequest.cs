@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class UpdateVpcConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The list of VPC IDs to delete.</para>
+        /// <para>The list of VPC IDs to remove.</para>
         /// </summary>
         [NameInMap("removals")]
         [Validation(Required=false)]
@@ -25,13 +25,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public class UpdateVpcConfigRequestUpdates : TeaModel {
             /// <summary>
             /// <para>The list of configuration items.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</para>
             /// </summary>
             [NameInMap("extendedOptions")]
             [Validation(Required=false)]
             public Dictionary<string, string> ExtendedOptions { get; set; }
 
             /// <summary>
-            /// <para>VPC ID。</para>
+            /// <para>The VPC ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-uf67xxxx</para>

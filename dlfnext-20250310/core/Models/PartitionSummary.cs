@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class PartitionSummary : TeaModel {
         /// <summary>
-        /// <para>The partition creation time.</para>
+        /// <para>The creation time of the partition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The last data access time.</para>
+        /// <para>The time when the data was last accessed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string LastRequester { get; set; }
 
         /// <summary>
-        /// <para>The partition name.</para>
+        /// <para>The name of the partition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hh=18</para>
@@ -61,13 +61,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The storage action parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("storageActionParams")]
         [Validation(Required=false)]
         public Dictionary<string, string> StorageActionParams { get; set; }
 
         /// <summary>
-        /// <para>The storage class transition time.</para>
+        /// <para>The time when the storage class was changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1764556155852</para>
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string StorageClass { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
+        /// <para>The name of the table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table_name</para>

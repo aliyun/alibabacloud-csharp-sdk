@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class AlterDatabaseRequest : TeaModel {
         /// <summary>
-        /// <para>The items to delete.</para>
+        /// <para>The list of removals.</para>
         /// </summary>
         [NameInMap("removals")]
         [Validation(Required=false)]
         public List<string> Removals { get; set; }
 
         /// <summary>
-        /// <para>The items to update.</para>
+        /// <para>The list of updates.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;comment&quot;:&quot;Updated comment&quot;}</para>
         /// </summary>
         [NameInMap("updates")]
         [Validation(Required=false)]

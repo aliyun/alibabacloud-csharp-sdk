@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? EnableWrite { get; set; }
 
         /// <summary>
-        /// <para>The share name.</para>
+        /// <para>The name of the share.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

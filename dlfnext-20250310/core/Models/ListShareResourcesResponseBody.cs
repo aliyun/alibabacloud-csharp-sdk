@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListShareResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the catalog.</para>
+        /// <para>The ID of the data catalog.</para>
         /// 
         /// <b>Example:</b>
         /// <para>clg-paimon-xxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CatalogId { get; set; }
 
         /// <summary>
-        /// <para>The token used to page through results. A null value indicates that this is the last page.</para>
+        /// <para>The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>The shared resources.</para>
+        /// <para>The list of shared resources.</para>
         /// </summary>
         [NameInMap("shareResources")]
         [Validation(Required=false)]

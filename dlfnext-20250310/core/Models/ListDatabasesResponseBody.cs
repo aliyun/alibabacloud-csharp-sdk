@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListDatabasesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The databases.</para>
+        /// <para>The list of databases.</para>
         /// </summary>
         [NameInMap("databases")]
         [Validation(Required=false)]
         public List<string> Databases { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of results. A null value indicates that this is the last page.</para>
+        /// <para>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E8ABEB1C3DB893D16576269017992F57</para>

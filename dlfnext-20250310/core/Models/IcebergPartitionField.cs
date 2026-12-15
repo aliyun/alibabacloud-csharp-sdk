@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The source ID.</para>
+        /// <para>The ID of the corresponding column.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? SourceId { get; set; }
 
         /// <summary>
-        /// <para>The transformation rule.</para>
+        /// <para>The transform rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>day</para>

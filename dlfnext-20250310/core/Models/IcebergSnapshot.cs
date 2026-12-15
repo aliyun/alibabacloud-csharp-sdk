@@ -91,6 +91,9 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The summary.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;operation&quot;:&quot;append&quot;,&quot;total-records&quot;:&quot;3&quot;}</para>
         /// </summary>
         [NameInMap("summary")]
         [Validation(Required=false)]

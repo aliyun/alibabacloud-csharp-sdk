@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class CacheCluster : TeaModel {
         /// <summary>
-        /// <para>Cluster ID</para>
+        /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dc-wqewqr*****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>Cluster name</para>
+        /// <para>The cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cluster_name</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>Creation time</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1744970111419</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>Creator name</para>
+        /// <para>The name of the creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>Version of the deployed instance</para>
+        /// <para>The deployed instance version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0.0</para>
@@ -60,17 +60,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string DeployInstanceVersion { get; set; }
 
         /// <summary>
-        /// <para>Deployed options version</para>
+        /// <para>The deployed options version.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1.0.0</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("deployOptionsVersion")]
         [Validation(Required=false)]
         public long? DeployOptionsVersion { get; set; }
 
         /// <summary>
-        /// <para>Milvus Version</para>
+        /// <para>The instance version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0.0</para>
@@ -80,33 +80,38 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string InstanceVersion { get; set; }
 
         /// <summary>
-        /// <para>Cache cluster configuration</para>
+        /// <para>The cache cluster configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;worker.replicas&quot;:&quot;2&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
         public Dictionary<string, string> Options { get; set; }
 
         /// <summary>
-        /// <para>Options version</para>
+        /// <para>The options version.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1.0.0</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("optionsVersion")]
         [Validation(Required=false)]
         public long? OptionsVersion { get; set; }
 
         /// <summary>
-        /// <para>Cache cluster status. Valid values:
-        /// ● NEW: Newly created and not started.
-        /// ● STARTING: Starting.
-        /// ● START_FAILED: Start failed.
-        /// ● RUNNING: Running.
-        /// ● PENDING_RESTART: Pending restart.
-        /// ● PENDING_TERMINATE: Pending termination.
-        /// ● TERMINATING: Terminating.
-        /// ● TERMINATE_FAILED: Termination failed.
-        /// ● TERMINATED: Terminated.</para>
+        /// <para>The cache cluster status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>NEW: The cluster is created but not started.</description></item>
+        /// <item><description>STARTING: The cluster is starting.</description></item>
+        /// <item><description>START_FAILED: The cluster failed to start.</description></item>
+        /// <item><description>RUNNING: The cluster is running.</description></item>
+        /// <item><description>PENDING_RESTART: The cluster is pending a restart.</description></item>
+        /// <item><description>PENDING_TERMINATE: The cluster is pending termination.</description></item>
+        /// <item><description>TERMINATING: The cluster is being terminated.</description></item>
+        /// <item><description>TERMINATE_FAILED: The cluster failed to terminate.</description></item>
+        /// <item><description>TERMINATED: The cluster is terminated.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -116,7 +121,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Update time</para>
+        /// <para>The update time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1764555848748</para>
@@ -126,7 +131,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>Updater name</para>
+        /// <para>The name of the updater.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::[accountId]:root</para>
@@ -136,14 +141,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string UpdatedBy { get; set; }
 
         /// <summary>
-        /// <para>vSwitch list</para>
+        /// <para>The list of vSwitches.</para>
         /// </summary>
         [NameInMap("vSwitches")]
         [Validation(Required=false)]
         public List<CacheClusterVSwitches> VSwitches { get; set; }
         public class CacheClusterVSwitches : TeaModel {
             /// <summary>
-            /// <para>vSwitch ID</para>
+            /// <para>The vSwitch ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-bp1thxw8sgypzj2j*****</para>
@@ -153,7 +158,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
             public string VSwitchId { get; set; }
 
             /// <summary>
-            /// <para>Instance zone</para>
+            /// <para>The zone of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-e</para>

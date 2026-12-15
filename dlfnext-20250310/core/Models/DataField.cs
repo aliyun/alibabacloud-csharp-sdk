@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class DataField : TeaModel {
         /// <summary>
-        /// <para>The column description.</para>
+        /// <para>The description of the table field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>description</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The column ID.</para>
+        /// <para>The ID of the table field.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
         public int? Id { get; set; }
 
         /// <summary>
-        /// <para>The column name.</para>
+        /// <para>The name of the table field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>order_id</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The column type.</para>
+        /// <para>The type of the table field.</para>
         /// </summary>
         [NameInMap("type")]
         [Validation(Required=false)]

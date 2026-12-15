@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public List<Catalog> Catalogs { get; set; }
 
         /// <summary>
-        /// <para>The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.</para>
+        /// <para>The pagination token used to retrieve the next page of results. A null value indicates that the last page of results has been reached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E8ABEB1C3DB893D16576269017992F57</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the tagging is complete.</para>
+        /// <para>Indicates whether the marking is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? FileSizeInBytes { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the latest file.</para>
+        /// <para>The latest file creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1741701564261</para>
@@ -70,7 +70,10 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? LastFileCreationTime { get; set; }
 
         /// <summary>
-        /// <para>The extension options.</para>
+        /// <para>The extended options.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? RecordCount { get; set; }
 
         /// <summary>
-        /// <para>The key-value pairs of the partition values.</para>
+        /// <para>The key-value pairs of partition values.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;year&quot;:&quot;2025&quot;}</para>
@@ -97,7 +100,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public Dictionary<string, object> Spec { get; set; }
 
         /// <summary>
-        /// <para>The storage type conversion status.</para>
+        /// <para>The storage class transition status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>COMPLETE</para>
@@ -107,7 +110,17 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string StorageAction { get; set; }
 
         /// <summary>
-        /// <para>The storage type conversion time.</para>
+        /// <para>The storage action parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</para>
+        /// </summary>
+        [NameInMap("storageActionParams")]
+        [Validation(Required=false)]
+        public Dictionary<string, string> StorageActionParams { get; set; }
+
+        /// <summary>
+        /// <para>The storage class transition time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1758189669915</para>
@@ -117,7 +130,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? StorageActionTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The storage type.</para>
+        /// <para>The storage class.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>
@@ -125,6 +138,16 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         [NameInMap("storageClass")]
         [Validation(Required=false)]
         public string StorageClass { get; set; }
+
+        /// <summary>
+        /// <para>The storage class refresh status.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CONFIRMED</para>
+        /// </summary>
+        [NameInMap("storageRefreshStatus")]
+        [Validation(Required=false)]
+        public string StorageRefreshStatus { get; set; }
 
         /// <summary>
         /// <para>The total number of buckets.</para>

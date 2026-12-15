@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class ListViewDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next page of results. If null is returned, all results have been retrieved.</para>
+        /// <para>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string NextPageToken { get; set; }
 
         /// <summary>
-        /// <para>A list of views.</para>
+        /// <para>The list of views.</para>
         /// </summary>
         [NameInMap("viewDetails")]
         [Validation(Required=false)]

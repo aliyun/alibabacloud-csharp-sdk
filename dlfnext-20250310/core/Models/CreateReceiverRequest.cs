@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>客户A。</para>
+        /// <para>Customer A.</para>
         /// </summary>
         [NameInMap("comment")]
         [Validation(Required=false)]
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The name of the receiver.</para>
+        /// <para>The name of the recipient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>receiver_name</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string ReceiverName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the receiver\&quot;s account.</para>
+        /// <para>The account ID of the recipient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1111</para>

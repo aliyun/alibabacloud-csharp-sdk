@@ -21,6 +21,13 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///   &quot;phone&quot;: {
+        ///     &quot;expression&quot;: &quot;CONCAT(&quot;<em><b>-</b>-</em>***&quot;)&quot;
+        ///   }
+        /// }</para>
         /// </summary>
         [NameInMap("columnMasking")]
         [Validation(Required=false)]

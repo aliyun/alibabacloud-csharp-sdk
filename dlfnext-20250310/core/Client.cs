@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "DlfNext";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("dlfnext", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a catalog.</para>
+        /// <para>Updates the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -89,7 +92,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a catalog.</para>
+        /// <para>Updates the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -139,7 +142,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a catalog.</para>
+        /// <para>Updates the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -158,7 +161,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a catalog.</para>
+        /// <para>Updates the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -315,7 +318,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a sink.</para>
+        /// <para>Updates a receiver.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -365,7 +368,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a sink.</para>
+        /// <para>Updates a receiver.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -415,7 +418,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a sink.</para>
+        /// <para>Updates a receiver.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -434,7 +437,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a sink.</para>
+        /// <para>Updates a receiver.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -599,7 +602,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the receivers of a share.</para>
+        /// <para>Updates the receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -649,7 +652,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the receivers of a share.</para>
+        /// <para>Updates the receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -699,7 +702,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the receivers of a share.</para>
+        /// <para>Updates the receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -718,7 +721,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the receivers of a share.</para>
+        /// <para>Updates the receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -875,7 +878,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a table.</para>
+        /// <para>Updates table information in the data lake by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -921,7 +924,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a table.</para>
+        /// <para>Updates table information in the data lake by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -967,7 +970,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a table.</para>
+        /// <para>Updates table information in the data lake by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -986,7 +989,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a table.</para>
+        /// <para>Updates table information in the data lake by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1265,7 +1268,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes permissions in batches.</para>
+        /// <para>Revokes authorizations in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1311,7 +1314,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes permissions in batches.</para>
+        /// <para>Revokes authorizations in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1357,7 +1360,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes permissions in batches.</para>
+        /// <para>Revokes authorizations in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1376,7 +1379,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes permissions in batches.</para>
+        /// <para>Revokes authorizations in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1695,7 +1698,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a receiver.</para>
+        /// <para>Creates a recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1749,7 +1752,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a receiver.</para>
+        /// <para>Creates a recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1803,7 +1806,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a receiver.</para>
+        /// <para>Creates a recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1822,7 +1825,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a receiver.</para>
+        /// <para>Creates a recipient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1841,7 +1844,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DLF role.</para>
+        /// <para>Creates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1895,7 +1898,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DLF role.</para>
+        /// <para>Creates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1949,7 +1952,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DLF role.</para>
+        /// <para>Creates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1968,7 +1971,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DLF role.</para>
+        /// <para>Creates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2133,7 +2136,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table.</para>
+        /// <para>Creates a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2183,7 +2186,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table.</para>
+        /// <para>Creates a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2233,7 +2236,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table.</para>
+        /// <para>Creates a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2252,7 +2255,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a table.</para>
+        /// <para>Creates a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2271,7 +2274,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF role.</para>
+        /// <para>Deletes a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2317,7 +2320,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF role.</para>
+        /// <para>Deletes a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2363,7 +2366,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF role.</para>
+        /// <para>Deletes a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2382,7 +2385,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF role.</para>
+        /// <para>Deletes a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2401,7 +2404,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions where DLF is activated.</para>
+        /// <para>Queries the regions where DLF is activated.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2437,7 +2440,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions where DLF is activated.</para>
+        /// <para>Queries the regions where DLF is activated.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2473,7 +2476,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions where DLF is activated.</para>
+        /// <para>Queries the regions where DLF is activated.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2488,7 +2491,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions where DLF is activated.</para>
+        /// <para>Queries the regions where DLF is activated.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2503,7 +2506,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</para>
+        /// <para>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2539,7 +2542,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</para>
+        /// <para>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2575,7 +2578,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</para>
+        /// <para>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2590,7 +2593,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</para>
+        /// <para>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2605,7 +2608,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a database.</para>
+        /// <para>Deletes a database in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2641,7 +2644,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a database.</para>
+        /// <para>Deletes a database in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2677,7 +2680,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a database.</para>
+        /// <para>Deletes a database in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2692,7 +2695,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a database.</para>
+        /// <para>Deletes a database in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2707,7 +2710,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a receiver.</para>
+        /// <para>Deletes a recipient.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2743,7 +2746,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a receiver.</para>
+        /// <para>Deletes a recipient.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2779,7 +2782,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a receiver.</para>
+        /// <para>Deletes a recipient.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2794,7 +2797,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a receiver.</para>
+        /// <para>Deletes a recipient.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2911,7 +2914,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a table.</para>
+        /// <para>Deletes a table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2947,7 +2950,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a table.</para>
+        /// <para>Deletes a table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2983,7 +2986,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a table.</para>
+        /// <para>Deletes a table in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2998,7 +3001,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Drops a table.</para>
+        /// <para>Deletes a table in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3013,7 +3016,125 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAccessControlSettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAccessControlSettingsResponse
+        /// </returns>
+        public GetAccessControlSettingsResponse GetAccessControlSettingsWithOptions(GetAccessControlSettingsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAccessControlSettings",
+                Version = "2025-03-10",
+                Protocol = "HTTPS",
+                Pathname = "/dlf/v1/auth/access-control-settings",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAccessControlSettingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAccessControlSettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAccessControlSettingsResponse
+        /// </returns>
+        public async Task<GetAccessControlSettingsResponse> GetAccessControlSettingsWithOptionsAsync(GetAccessControlSettingsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAccessControlSettings",
+                Version = "2025-03-10",
+                Protocol = "HTTPS",
+                Pathname = "/dlf/v1/auth/access-control-settings",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAccessControlSettingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAccessControlSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAccessControlSettingsResponse
+        /// </returns>
+        public GetAccessControlSettingsResponse GetAccessControlSettings(GetAccessControlSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAccessControlSettingsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAccessControlSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAccessControlSettingsResponse
+        /// </returns>
+        public async Task<GetAccessControlSettingsResponse> GetAccessControlSettingsAsync(GetAccessControlSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAccessControlSettingsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3049,7 +3170,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of the data catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3085,7 +3206,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of the data catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3100,7 +3221,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of the data catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3115,7 +3236,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3151,7 +3272,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3187,7 +3308,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of a data catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3202,7 +3323,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a catalog.</para>
+        /// <para>Retrieves the details of a data catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3485,7 +3606,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage overview trends of the data catalog.</para>
+        /// <para>Retrieves the storage overview trends of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3535,7 +3656,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage overview trends of the data catalog.</para>
+        /// <para>Retrieves the storage overview trends of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3585,7 +3706,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage overview trends of the data catalog.</para>
+        /// <para>Retrieves the storage overview trends of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3604,7 +3725,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage overview trends of the data catalog.</para>
+        /// <para>Retrieves the storage overview trends of a data catalog.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3623,7 +3744,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential (token) for a catalog.</para>
+        /// <para>Obtains temporary access credentials for a data lake catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3659,7 +3780,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential (token) for a catalog.</para>
+        /// <para>Obtains temporary access credentials for a data lake catalog.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3695,7 +3816,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential (token) for a catalog.</para>
+        /// <para>Obtains temporary access credentials for a data lake catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3710,7 +3831,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential (token) for a catalog.</para>
+        /// <para>Obtains temporary access credentials for a data lake catalog.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3957,7 +4078,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an Iceberg database.</para>
+        /// <para>Queries the Iceberg database.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3993,7 +4114,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an Iceberg database.</para>
+        /// <para>Queries the Iceberg database.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4029,7 +4150,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an Iceberg database.</para>
+        /// <para>Queries the Iceberg database.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4044,7 +4165,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an Iceberg database.</para>
+        /// <para>Queries the Iceberg database.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4613,7 +4734,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a share.</para>
+        /// <para>Retrieves a share.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4649,7 +4770,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a share.</para>
+        /// <para>Retrieves a share.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4685,7 +4806,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a share.</para>
+        /// <para>Retrieves a share.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4700,7 +4821,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a share.</para>
+        /// <para>Retrieves a share.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4715,7 +4836,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a table in a data lake.</para>
+        /// <para>Retrieves the details of a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4751,7 +4872,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a table in a data lake.</para>
+        /// <para>Retrieves the details of a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4787,7 +4908,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a table in a data lake.</para>
+        /// <para>Retrieves the details of a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4802,7 +4923,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a table in a data lake.</para>
+        /// <para>Retrieves the details of a data table in a data lake.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4817,7 +4938,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the compaction details of a table.</para>
+        /// <para>Queries the compaction details of a table.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4853,7 +4974,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the compaction details of a table.</para>
+        /// <para>Queries the compaction details of a table.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4889,7 +5010,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the compaction details of a table.</para>
+        /// <para>Queries the compaction details of a table.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4904,7 +5025,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the compaction details of a table.</para>
+        /// <para>Queries the compaction details of a table.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4919,7 +5040,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a table snapshot.</para>
+        /// <para>Retrieves a table snapshot.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4955,7 +5076,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a table snapshot.</para>
+        /// <para>Retrieves a table snapshot.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4991,7 +5112,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a table snapshot.</para>
+        /// <para>Retrieves a table snapshot.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5006,7 +5127,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a table snapshot.</para>
+        /// <para>Retrieves a table snapshot.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5151,7 +5272,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential for a data lake table.</para>
+        /// <para>Obtains temporary access credentials for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5197,7 +5318,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential for a data lake table.</para>
+        /// <para>Obtains temporary access credentials for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5243,7 +5364,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential for a data lake table.</para>
+        /// <para>Obtains temporary access credentials for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5262,7 +5383,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a temporary access credential for a data lake table.</para>
+        /// <para>Obtains temporary access credentials for a data lake table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5411,7 +5532,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the VPC configuration.</para>
+        /// <para>Retrieves the VPC configuration.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5447,7 +5568,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the VPC configuration.</para>
+        /// <para>Retrieves the VPC configuration.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5483,7 +5604,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the VPC configuration.</para>
+        /// <para>Retrieves the VPC configuration.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5498,7 +5619,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain the VPC configuration.</para>
+        /// <para>Retrieves the VPC configuration.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5513,7 +5634,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a role to one or more users.</para>
+        /// <para>Grants role permissions to users in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5563,7 +5684,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a role to one or more users.</para>
+        /// <para>Grants role permissions to users in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5613,7 +5734,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a role to one or more users.</para>
+        /// <para>Grants role permissions to users in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5632,7 +5753,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants a role to one or more users.</para>
+        /// <para>Grants role permissions to users in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5651,7 +5772,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of catalogs.</para>
+        /// <para>Lists data catalogs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5705,7 +5826,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of catalogs.</para>
+        /// <para>Lists data catalogs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5759,7 +5880,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of catalogs.</para>
+        /// <para>Lists data catalogs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5778,7 +5899,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of catalogs.</para>
+        /// <para>Lists data catalogs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5797,12 +5918,12 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake by using a paged query with paging.</para>
+        /// <para>Performs a paged query to retrieve the list of databases in the data lake by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
+        /// <para>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5860,12 +5981,12 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake by using a paged query with paging.</para>
+        /// <para>Performs a paged query to retrieve the list of databases in the data lake by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
+        /// <para>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5923,12 +6044,12 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake by using a paged query with paging.</para>
+        /// <para>Performs a paged query to retrieve the list of databases in the data lake by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
+        /// <para>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5947,12 +6068,12 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of databases in the data lake by using a paged query with paging.</para>
+        /// <para>Performs a paged query to retrieve the list of databases in the data lake by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
+        /// <para>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5971,7 +6092,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves databases.</para>
+        /// <para>Lists databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6025,7 +6146,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves databases.</para>
+        /// <para>Lists databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6079,7 +6200,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves databases.</para>
+        /// <para>Lists databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6098,7 +6219,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves databases.</para>
+        /// <para>Lists databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6263,7 +6384,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Iceberg namespaces.</para>
+        /// <para>Queries the list of Iceberg databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6317,7 +6438,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Iceberg namespaces.</para>
+        /// <para>Queries the list of Iceberg databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6371,7 +6492,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Iceberg namespaces.</para>
+        /// <para>Queries the list of Iceberg databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6390,7 +6511,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists Iceberg namespaces.</para>
+        /// <para>Queries the list of Iceberg databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6547,7 +6668,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of Iceberg tables.</para>
+        /// <para>Queries the details of Iceberg tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6601,7 +6722,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of Iceberg tables.</para>
+        /// <para>Queries the details of Iceberg tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6655,7 +6776,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of Iceberg tables.</para>
+        /// <para>Queries the details of Iceberg tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6674,7 +6795,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of Iceberg tables.</para>
+        /// <para>Queries the details of Iceberg tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6839,7 +6960,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions of a data table.</para>
+        /// <para>Retrieves the list of partitions for a data table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6893,7 +7014,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions of a data table.</para>
+        /// <para>Retrieves the list of partitions for a data table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6947,7 +7068,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions of a data table.</para>
+        /// <para>Retrieves the list of partitions for a data table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6966,7 +7087,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions of a data table.</para>
+        /// <para>Retrieves the list of partitions for a data table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6985,7 +7106,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of partitions by their names.</para>
+        /// <para>Retrieves a list of partitions by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7031,7 +7152,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of partitions by their names.</para>
+        /// <para>Retrieves a list of partitions by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7077,7 +7198,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of partitions by their names.</para>
+        /// <para>Retrieves a list of partitions by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7096,7 +7217,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of partitions by their names.</para>
+        /// <para>Retrieves a list of partitions by name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7115,7 +7236,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the permission information of a specified resource or a specified principal.</para>
+        /// <para>Retrieves the permissions for a specified resource or principal.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7189,7 +7310,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the permission information of a specified resource or a specified principal.</para>
+        /// <para>Retrieves the permissions for a specified resource or principal.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7263,7 +7384,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the permission information of a specified resource or a specified principal.</para>
+        /// <para>Retrieves the permissions for a specified resource or principal.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7282,7 +7403,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the permission information of a specified resource or a specified principal.</para>
+        /// <para>Retrieves the permissions for a specified resource or principal.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7301,7 +7422,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shares.</para>
+        /// <para>Retrieves a list of provided shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7351,7 +7472,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shares.</para>
+        /// <para>Retrieves a list of provided shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7401,7 +7522,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shares.</para>
+        /// <para>Retrieves a list of provided shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7420,7 +7541,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shares.</para>
+        /// <para>Retrieves a list of provided shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7439,7 +7560,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves received shares.</para>
+        /// <para>Retrieves the list of accepted shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7489,7 +7610,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves received shares.</para>
+        /// <para>Retrieves the list of accepted shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7539,7 +7660,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves received shares.</para>
+        /// <para>Retrieves the list of accepted shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7558,7 +7679,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves received shares.</para>
+        /// <para>Retrieves the list of accepted shares.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7577,7 +7698,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of receivers.</para>
+        /// <para>Retrieves a list of recipients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7631,7 +7752,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of receivers.</para>
+        /// <para>Retrieves a list of recipients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7685,7 +7806,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of receivers.</para>
+        /// <para>Retrieves a list of recipients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7704,7 +7825,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of receivers.</para>
+        /// <para>Retrieves a list of recipients.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7723,7 +7844,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the users for a role.</para>
+        /// <para>Retrieves the list of users for a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7777,7 +7898,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the users for a role.</para>
+        /// <para>Retrieves the list of users for a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7831,7 +7952,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the users for a role.</para>
+        /// <para>Retrieves the list of users for a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7850,7 +7971,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the users for a role.</para>
+        /// <para>Retrieves the list of users for a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7869,7 +7990,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves roles.</para>
+        /// <para>Retrieves a list of roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7923,7 +8044,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves roles.</para>
+        /// <para>Retrieves a list of roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7977,7 +8098,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves roles.</para>
+        /// <para>Retrieves a list of roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7996,7 +8117,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves roles.</para>
+        /// <para>Retrieves a list of roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8015,7 +8136,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the receivers of a share.</para>
+        /// <para>Retrieves the list of receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8065,7 +8186,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the receivers of a share.</para>
+        /// <para>Retrieves the list of receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8115,7 +8236,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the receivers of a share.</para>
+        /// <para>Retrieves the list of receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8134,7 +8255,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Gets the receivers of a share.</para>
+        /// <para>Retrieves the list of receivers in a share.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8153,7 +8274,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shared resources.</para>
+        /// <para>Retrieves a list of shared resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8203,7 +8324,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shared resources.</para>
+        /// <para>Retrieves a list of shared resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8253,7 +8374,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shared resources.</para>
+        /// <para>Retrieves a list of shared resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8272,7 +8393,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves shared resources.</para>
+        /// <para>Retrieves a list of shared resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8291,7 +8412,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a list of table snapshots.</para>
+        /// <para>Lists the snapshots of a table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8341,7 +8462,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a list of table snapshots.</para>
+        /// <para>Lists the snapshots of a table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8391,7 +8512,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a list of table snapshots.</para>
+        /// <para>Lists the snapshots of a table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8410,7 +8531,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns a list of table snapshots.</para>
+        /// <para>Lists the snapshots of a table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8429,7 +8550,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of tables.</para>
+        /// <para>Retrieves a list of table details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8491,7 +8612,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of tables.</para>
+        /// <para>Retrieves a list of table details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8553,7 +8674,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of tables.</para>
+        /// <para>Retrieves a list of table details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8572,7 +8693,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of tables.</para>
+        /// <para>Retrieves a list of table details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8591,7 +8712,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tables.</para>
+        /// <para>Retrieves a list of tables in the data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8645,7 +8766,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tables.</para>
+        /// <para>Retrieves a list of tables in the data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8699,7 +8820,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tables.</para>
+        /// <para>Retrieves a list of tables in the data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8718,7 +8839,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tables.</para>
+        /// <para>Retrieves a list of tables in the data lake.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8737,7 +8858,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the roles assigned to a user.</para>
+        /// <para>Retrieves a list of user roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8791,7 +8912,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the roles assigned to a user.</para>
+        /// <para>Retrieves a list of user roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8845,7 +8966,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the roles assigned to a user.</para>
+        /// <para>Retrieves a list of user roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8864,7 +8985,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the roles assigned to a user.</para>
+        /// <para>Retrieves a list of user roles.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9037,7 +9158,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of one or more views.</para>
+        /// <para>Retrieves a list of view details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9091,7 +9212,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of one or more views.</para>
+        /// <para>Retrieves a list of view details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9145,7 +9266,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of one or more views.</para>
+        /// <para>Retrieves a list of view details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9164,7 +9285,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the details of one or more views.</para>
+        /// <para>Retrieves a list of view details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9183,7 +9304,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the names of views.</para>
+        /// <para>Retrieves the list of view names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9237,7 +9358,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the names of views.</para>
+        /// <para>Retrieves the list of view names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9291,7 +9412,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the names of views.</para>
+        /// <para>Retrieves the list of view names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9310,7 +9431,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the names of views.</para>
+        /// <para>Retrieves the list of view names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9431,7 +9552,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a role from one or more users.</para>
+        /// <para>Removes multiple users from a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9481,7 +9602,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a role from one or more users.</para>
+        /// <para>Removes multiple users from a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9531,7 +9652,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a role from one or more users.</para>
+        /// <para>Removes multiple users from a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9550,7 +9671,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a role from one or more users.</para>
+        /// <para>Removes multiple users from a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10137,7 +10258,137 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DLF role.</para>
+        /// <para>Updates the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAccessControlSettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAccessControlSettingsResponse
+        /// </returns>
+        public UpdateAccessControlSettingsResponse UpdateAccessControlSettingsWithOptions(UpdateAccessControlSettingsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CatalogVisibilityEnabled))
+            {
+                body["catalogVisibilityEnabled"] = request.CatalogVisibilityEnabled;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAccessControlSettings",
+                Version = "2025-03-10",
+                Protocol = "HTTPS",
+                Pathname = "/dlf/v1/auth/access-control-settings",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<UpdateAccessControlSettingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAccessControlSettingsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAccessControlSettingsResponse
+        /// </returns>
+        public async Task<UpdateAccessControlSettingsResponse> UpdateAccessControlSettingsWithOptionsAsync(UpdateAccessControlSettingsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CatalogVisibilityEnabled))
+            {
+                body["catalogVisibilityEnabled"] = request.CatalogVisibilityEnabled;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAccessControlSettings",
+                Version = "2025-03-10",
+                Protocol = "HTTPS",
+                Pathname = "/dlf/v1/auth/access-control-settings",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "none",
+            };
+            return TeaModel.ToObject<UpdateAccessControlSettingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAccessControlSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAccessControlSettingsResponse
+        /// </returns>
+        public UpdateAccessControlSettingsResponse UpdateAccessControlSettings(UpdateAccessControlSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateAccessControlSettingsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the tenant access control settings.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAccessControlSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAccessControlSettingsResponse
+        /// </returns>
+        public async Task<UpdateAccessControlSettingsResponse> UpdateAccessControlSettingsAsync(UpdateAccessControlSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateAccessControlSettingsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10191,7 +10442,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DLF role.</para>
+        /// <para>Updates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10245,7 +10496,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DLF role.</para>
+        /// <para>Updates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10264,7 +10515,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a DLF role.</para>
+        /// <para>Updates a role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10283,7 +10534,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the users for a role.</para>
+        /// <para>Updates role users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10333,7 +10584,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the users for a role.</para>
+        /// <para>Updates role users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10383,7 +10634,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the users for a role.</para>
+        /// <para>Updates role users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10402,7 +10653,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the users for a role.</para>
+        /// <para>Updates role users.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class IcebergNestedField : TeaModel {
         /// <summary>
-        /// <para>The comment for the field.</para>
+        /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Doc { get; set; }
 
         /// <summary>
-        /// <para>The field ID.</para>
+        /// <para>id</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The field name.</para>
+        /// <para>The column name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>col1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the field is optional.</para>
+        /// <para>Specifies whether the column is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public bool? Optional { get; set; }
 
         /// <summary>
-        /// <para>The field type.</para>
+        /// <para>The type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>string</para>

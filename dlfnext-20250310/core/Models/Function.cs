@@ -41,6 +41,14 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The function metadata definitions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///   &quot;star_rocks&quot;: {
+        ///     &quot;type&quot;: &quot;sql&quot;,
+        ///     &quot;definition&quot;: &quot;x * y&quot;
+        ///   }
+        /// }</para>
         /// </summary>
         [NameInMap("definitions")]
         [Validation(Required=false)]
@@ -67,7 +75,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The field input parameters.</para>
+        /// <para>The input parameters.</para>
         /// </summary>
         [NameInMap("inputParams")]
         [Validation(Required=false)]
@@ -85,6 +93,9 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 
         /// <summary>
         /// <para>The extension options.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;version&quot;:&quot;1.0&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]

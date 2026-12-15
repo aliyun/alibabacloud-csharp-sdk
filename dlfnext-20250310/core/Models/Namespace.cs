@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
 {
     public class Namespace : TeaModel {
         /// <summary>
-        /// <para>The creation time, represented as a UNIX timestamp in milliseconds.</para>
+        /// <para>The creation time, specified as a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1741266704867</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The user who created the namespace.</para>
+        /// <para>The creator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram:1234567:root</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The storage path of the namespace.</para>
+        /// <para>The namespace storage path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://example-bucket/example-namespace/</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The name of the namespace.</para>
+        /// <para>The namespace name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -60,7 +60,10 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The extension options for the namespace.</para>
+        /// <para>The namespace extension options.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;owner&quot;:&quot;root&quot;}</para>
         /// </summary>
         [NameInMap("options")]
         [Validation(Required=false)]
@@ -77,7 +80,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The update time, represented as a UNIX timestamp in milliseconds.</para>
+        /// <para>The update time, specified as a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1741266704867</para>
@@ -87,7 +90,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         public long? UpdatedAt { get; set; }
 
         /// <summary>
-        /// <para>The user who updated the namespace.</para>
+        /// <para>The updater.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram:1045689747920334:root</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.DlfNext20250310.Models
         /// <para>The column masking expression.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CONCAT(\&quot;<em><b>-</b>-</em>***\&quot;)</para>
+        /// <para>CONCAT(&quot;<em><b>-</b>-</em>***&quot;)</para>
         /// </summary>
         [NameInMap("expression")]
         [Validation(Required=false)]
