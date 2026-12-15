@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListElasticsearchIngestionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of Elasticsearch/OpenSearch import jobs returned in the current request.</para>
+        /// <para>The number of ES/OpenSearch import tasks listed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The list of Elasticsearch/OpenSearch import jobs.</para>
+        /// <para>The list of ES/OpenSearch import tasks.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<ESIngestion> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of Elasticsearch/OpenSearch import jobs in the project.</para>
+        /// <para>The total number of ES/OpenSearch import tasks in the specified project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>

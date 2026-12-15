@@ -10,11 +10,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateLogtailPipelineConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The list of aggregator plug-ins.</para>
+        /// <para>The list of aggregator plugins.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Valid only when extended processing plugins are used. A maximum of one aggregator plugin is allowed.</para>
         /// </remarks>
-        /// <para>This parameter is valid only when you use an extension processing plug-in. You can use a maximum of one aggregator plug-in.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[
+        ///     {
+        ///       &quot;type&quot;: &quot;aggregator_context&quot;
+        ///     }
+        /// ]</para>
         /// </summary>
         [NameInMap("aggregators")]
         [Validation(Required=false)]
@@ -23,9 +29,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The name of the configuration.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Must be consistent with the outer configName parameter.</para>
         /// </remarks>
-        /// <para>The name must be the same as the value of the configName parameter in the request path.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,11 +41,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ConfigName { get; set; }
 
         /// <summary>
-        /// <para>The list of output plug-ins.</para>
+        /// <para>The list of output plugins.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Currently, only one Simple Log Service output plugin is allowed.</para>
         /// </remarks>
-        /// <para>Currently, you can add only one SLS output plug-in.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("flushers")]
@@ -49,17 +53,23 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The global configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;topicType&quot;: &quot;filepath&quot;,
+        ///     &quot;topicFormat&quot;: &quot;/var/log/(.*).log&quot;,
+        ///     &quot;enableTimestampNanosecond&quot;: false
+        ///   }</para>
         /// </summary>
         [NameInMap("global")]
         [Validation(Required=false)]
         public Dictionary<string, object> Global { get; set; }
 
         /// <summary>
-        /// <para>The list of input plug-ins.</para>
+        /// <para>The list of input plugins.</para>
         /// <remarks>
-        /// <para>Notice: </para>
+        /// <para>Notice: Currently, only one input plugin can be configured.</para>
         /// </remarks>
-        /// <para>Currently, you can configure only one input plug-in.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("inputs")]
@@ -67,7 +77,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<Dictionary<string, object>> Inputs { get; set; }
 
         /// <summary>
-        /// <para>A sample log. Multiple logs are supported.</para>
+        /// <para>The log sample. Multiple logs are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-06-14 11:13:29.796 | DEBUG    | <b>main</b>:<module>:1 - hello world</para>
@@ -77,25 +87,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string LogSample { get; set; }
 
         /// <summary>
-        /// <para>The list of processing plug-ins.</para>
+        /// <para>The list of processing plugins.</para>
         /// <remarks>
-        /// <para>Processing plug-ins are classified into native processing plug-ins and extension processing plug-ins. For more information, see <a href="https://help.aliyun.com/document_detail/64957.html">Processing plug-ins</a>.</para>
+        /// <para>Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to <a href="https://help.aliyun.com/document_detail/64957.html">Processing plugins</a>.</para>
         /// </remarks>
         /// <remarks>
         /// <para>Notice: </para>
         /// </remarks>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>Native plug-ins can be used only to collect text logs.</para>
-        /// </description></item>
-        /// <item><description><para>You cannot add native plug-ins and extension plug-ins at the same time.</para>
-        /// </description></item>
-        /// <item><description><para>When you use native plug-ins, the following requirements must be met:</para>
-        /// <list type="bullet">
-        /// <item><description><para>The first processing plug-in must be a regular expression-based parsing plug-in, a separator-based parsing plug-in, a JSON-based parsing plug-in, an NGINX-based parsing plug-in, an Apache-based parsing plug-in, or an IIS-based parsing plug-in.</para>
-        /// </description></item>
-        /// <item><description><para>After the first processing plug-in, you can add only one time parsing plug-in, one filter plug-in, and multiple data masking plug-ins.</para>
-        /// </description></item>
+        /// <item><description>Native plugins can only be used to collect text logs.</description></item>
+        /// <item><description>Adding native plugins and extended plugins at the same time is not supported.</description></item>
+        /// <item><description>When using native plugins, the following requirements must be met:<list type="bullet">
+        /// <item><description>The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.</description></item>
+        /// <item><description>Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -105,6 +110,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public List<Dictionary<string, object>> Processors { get; set; }
 
+        /// <summary>
+        /// <para>The task configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;taskId&quot;:&quot;xxxxxxxxx&quot;}</para>
+        /// </summary>
         [NameInMap("task")]
         [Validation(Required=false)]
         public Dictionary<string, object> Task { get; set; }

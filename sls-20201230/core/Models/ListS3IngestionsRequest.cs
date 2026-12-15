@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The starting position of the results to return. The default value is 0.</para>
+        /// <para>The offset of the returned results in the entire centralized data storage. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page for a paged query.</para>
+        /// <para>The number of rows per page set in the Settings for paging during a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

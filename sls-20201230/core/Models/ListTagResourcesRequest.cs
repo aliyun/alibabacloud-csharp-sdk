@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<ListTagResourcesRequestTags> Tags { get; set; }
         public class ListTagResourcesRequestTags : TeaModel {
             /// <summary>
-            /// <para>The key of the tag that you want to use to filter resources. For example, if you set the key to <c>&quot;test-key&quot;</c>, only resources to which the key is added are returned.\<c>\\</c></para>
+            /// <para>The key of the tag that you want to use to filter resources. For example, if you set the key to <c>&quot;test-key&quot;</c>, only resources to which the key is added are returned.``</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

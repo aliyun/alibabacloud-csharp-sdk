@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateAgentInstanceConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The process that the configuration applies to.</para>
+        /// <para>The ownership of the process-level configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;workspace&quot;: &quot;test-workspace&quot;,
+        ///     &quot;service&quot;: &quot;test-service&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
@@ -28,7 +34,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The type of the process-level configuration.</para>
+        /// <para>The process-level configuration type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

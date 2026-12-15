@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class MLDataParamAnnotationsValue : TeaModel {
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the annotator.</para>
+        /// <para>The aliuid of the annotator.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>3423423543524523412</para>
         /// </summary>
         [NameInMap("annotatedBy")]
         [Validation(Required=false)]
         public string AnnotatedBy { get; set; }
 
         /// <summary>
-        /// <para>The update time. The value is a UNIX timestamp.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1694761550</para>
@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The annotation results.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;}]</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]

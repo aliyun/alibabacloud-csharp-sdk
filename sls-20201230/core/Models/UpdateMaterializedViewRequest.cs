@@ -10,28 +10,42 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateMaterializedViewRequest : TeaModel {
         /// <summary>
-        /// <para>The refresh interval of the materialized view, in minutes.</para>
+        /// <para>The aggregation interval for the results of the materialized view, in minutes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("aggIntervalMins")]
         [Validation(Required=false)]
         public int? AggIntervalMins { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically refresh the materialized view.</para>
+        /// <para>Specifies whether to enable the materialized view.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("enable")]
         [Validation(Required=false)]
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The new SQL query for the materialized view. Updating the query rebuilds the view.</para>
+        /// <para>The original SQL query statement executed by the materialized view.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <list type="bullet">
+        /// <item><description>| select count(*) from log</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("originalSql")]
         [Validation(Required=false)]
         public string OriginalSql { get; set; }
 
         /// <summary>
-        /// <para>The data retention period (TTL) of the materialized view, in days.</para>
+        /// <para>The retention period, in days.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>30</para>
         /// </summary>
         [NameInMap("ttl")]
         [Validation(Required=false)]

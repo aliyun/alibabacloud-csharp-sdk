@@ -18,10 +18,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public OSSIngestionConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The job description.</para>
+        /// <para>The description of the job.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Task description</para>
+        /// <para>Job description</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -32,22 +32,19 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>OSS import</para>
+        /// <para>OSS Import</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job name. The naming conventions are as follows:</para>
-        /// <para>The job name must be unique within the project.</para>
+        /// <para>The name of the job. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description><para>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>The name must start and end with a lowercase letter or a digit.</para>
-        /// </description></item>
-        /// <item><description><para>The name must be 2 to 64 characters in length.</para>
-        /// </description></item>
+        /// <item><description>The name must be unique within the same project.</description></item>
+        /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must be 4 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -59,7 +56,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The scheduling configuration. This parameter is optional. To meet specific timing requirements, such as importing data at 8:00 AM every Monday, use a cron expression.</para>
+        /// <para>The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.</para>
         /// </summary>
         [NameInMap("schedule")]
         [Validation(Required=false)]

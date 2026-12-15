@@ -10,11 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetMLServiceResultsRequest : TeaModel {
         /// <summary>
+        /// <para>Specifies whether the request is allowed to use system built-in services. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request can use a built-in system service.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request cannot use a built-in system service.</para>
-        /// </description></item>
+        /// <item><description>true: The request is allowed to use system built-in services.</description></item>
+        /// <item><description>false: The request is not allowed to use system built-in services.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,6 +30,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public MLServiceAnalysisParam Body { get; set; }
 
+        /// <summary>
+        /// <para>The version number of the algorithm. Different versions correspond to different algorithms.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>v1</para>
+        /// </summary>
         [NameInMap("version")]
         [Validation(Required=false)]
         public string Version { get; set; }

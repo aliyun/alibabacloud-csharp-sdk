@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The status of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;test&quot;:&quot;success&quot;}</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateAnnotationDataSetRequest : TeaModel {
         /// <summary>
-        /// <para>The request body.</para>
+        /// <para>The request struct for the dataset.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

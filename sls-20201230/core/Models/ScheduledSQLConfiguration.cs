@@ -136,8 +136,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>{
         ///   addLabels: &quot;{}&quot;,
         ///   hashLabels: &quot;[]&quot;,
-        ///   labelKeys: &quot;[\&quot;your label1\&quot;,\&quot;your label2\&quot;]&quot;,
-        ///   metricKeys: &quot;[\&quot;your Indicator1\&quot;,\&quot;your Indicator2\&quot;]&quot;,
+        ///   labelKeys: &quot;[&quot;your label1&quot;,&quot;your label2&quot;]&quot;,
+        ///   metricKeys: &quot;[&quot;your Indicator1&quot;,&quot;your Indicator2&quot;]&quot;,
         ///   metricName: &quot;&quot;,
         ///   timeKey: &quot;&quot;
         /// }</para>

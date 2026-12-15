@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class SubmitAsyncSqlRequest : TeaModel {
         /// <summary>
-        /// <para>The format of the response parameters. The value is \<c>protobuf\\</c>.</para>
+        /// <para>The format of the response parameters. The value is `protobuf`.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

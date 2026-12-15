@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public GetDownloadJobResponseBodyConfiguration Configuration { get; set; }
         public class GetDownloadJobResponseBodyConfiguration : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to allow downloading incomplete data.</para>
+            /// <para>Indicates whether incomplete data can be downloaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,7 +27,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? AllowInComplete { get; set; }
 
             /// <summary>
-            /// <para>The start timestamp, in seconds.</para>
+            /// <para>The start timestamp.</para>
+            /// <para>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1722409860</para>
@@ -106,7 +107,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string ContentType { get; set; }
 
                 /// <summary>
-                /// <para>The file prefix used when downloading logs to the user\&quot;s OSS bucket.</para>
+                /// <para>The file prefix used when logs are downloaded to the user bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>download/</para>
@@ -116,7 +117,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string Prefix { get; set; }
 
                 /// <summary>
-                /// <para>The ARN of the RAM role used for the download.</para>
+                /// <para>The ARN of the role used for the download.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ram::0123456789:role/aliyunlogdefaultrole</para>
@@ -126,7 +127,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string RoleArn { get; set; }
 
                 /// <summary>
-                /// <para>Fixed value: AliyunOSS.</para>
+                /// <para>The value is fixed to AliyunOSS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AliyunOSS</para>
@@ -138,7 +139,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>The end timestamp, in seconds.</para>
+            /// <para>The end timestamp.</para>
+            /// <para>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1722411060</para>
@@ -151,6 +153,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The creation time.</para>
+        /// <para>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1722411060</para>
@@ -207,7 +210,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The execution time of the download.</para>
+            /// <para>The execution time of the download, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -217,7 +220,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public long? ExecuteTime { get; set; }
 
             /// <summary>
-            /// <para>The download result link.</para>
+            /// <para>The URL of the download result.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxx.csv.zst?xxx">https://xxx.csv.zst?xxx</a></para>
@@ -269,7 +272,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The name of the download task.</para>
+        /// <para>The name of the download job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>download-123</para>
@@ -279,7 +282,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The status of the download task.</para>
+        /// <para>The status of the download job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STARTING、RUNNING、SUCCEEDED、ERROR</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListOSSExportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of OSS shipping jobs returned.</para>
+        /// <para>The number of OSS data shipping jobs listed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The list of OSS shipping jobs.</para>
+        /// <para>The list of OSS data shipping jobs.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<OSSExport> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of OSS shipping jobs in the project.</para>
+        /// <para>The total number of OSS data shipping jobs under the specified project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListMachinesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of machines that are returned on the current page.</para>
+        /// <para>The number of machines returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The machines that are returned.</para>
+        /// <para>The list of machine information returned.</para>
         /// </summary>
         [NameInMap("machines")]
         [Validation(Required=false)]

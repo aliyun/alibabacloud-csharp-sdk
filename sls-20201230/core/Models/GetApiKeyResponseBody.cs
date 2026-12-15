@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetApiKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of Logstores that allow writes.</para>
+        /// <para>The list of logstores that allow write operations.</para>
         /// </summary>
         [NameInMap("allowedStores")]
         [Validation(Required=false)]
         public List<string> AllowedStores { get; set; }
 
         /// <summary>
-        /// <para>The API key in plaintext.</para>
+        /// <para>The plaintext API key.</para>
         /// 
         /// <b>Example:</b>
         /// <apiKey-plaintext>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ApiKey { get; set; }
 
         /// <summary>
-        /// <para>The API key name.</para>
+        /// <para>The name of the API key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-apikey-001</para>
@@ -38,6 +38,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The creation time.</para>
+        /// <para>The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1788420000</para>
@@ -47,7 +48,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the API key.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -57,7 +58,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The status of the API key.</para>
+        /// <para>The status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enabled / Disabled</para>
@@ -68,6 +69,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The update time.</para>
+        /// <para>The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1788420000</para>

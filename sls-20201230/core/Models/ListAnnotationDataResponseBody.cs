@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAnnotationDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of data records.</para>
+        /// <para>The list of returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateApiKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The list of Logstores to which data can be written.</para>
+        /// <para>The list of Logstores that allow write operations.</para>
         /// </summary>
         [NameInMap("allowedStores")]
         [Validation(Required=false)]

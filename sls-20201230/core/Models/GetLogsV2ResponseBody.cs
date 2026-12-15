@@ -10,21 +10,29 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetLogsV2ResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The returned result.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{
+        ///     &quot;remote_addr&quot;: &quot;198.51.XXX.XXX&quot;,
+        ///     &quot;pv&quot;: &quot;1&quot;,
+        ///     &quot;<b>source</b>&quot;: &quot;&quot;,
+        ///     &quot;<b>time</b>&quot;: &quot;1649902984&quot;
+        /// }]</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<Dictionary<string, string>> Data { get; set; }
 
         /// <summary>
-        /// <para>The metadata of the response.</para>
+        /// <para>The metadata of the response data.</para>
         /// </summary>
         [NameInMap("meta")]
         [Validation(Required=false)]
         public GetLogsV2ResponseBodyMeta Meta { get; set; }
         public class GetLogsV2ResponseBodyMeta : TeaModel {
             /// <summary>
-            /// <para>The SQL part after the pipe (|) in the query statement.</para>
+            /// <para>The SQL part after the vertical bar (|) in the query statement.</para>
             /// 
             /// <b>Example:</b>
             /// <para>select *</para>
@@ -41,7 +49,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public List<string> ColumnTypes { get; set; }
 
             /// <summary>
-            /// <para>The number of log entries returned in this query request.</para>
+            /// <para>The number of log lines returned by this query request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -61,7 +69,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public int? CpuCores { get; set; }
 
             /// <summary>
-            /// <para>The core-hour consumed by Dedicated SQL.</para>
+            /// <para>The core-hours consumed by Dedicated SQL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.002</para>
@@ -92,13 +100,16 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
             /// <summary>
             /// <para>The highlighted content.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;remote_addr&quot;:&quot;<em>198.51.XXX.XXX</em>&quot;,&quot;request_method&quot;:&quot;<em>GET</em>&quot;,&quot;status&quot;:&quot;<em>500</em>&quot;}]</para>
             /// </summary>
             [NameInMap("highlights")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Highlights { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable nanosecond-precision ordering.</para>
+            /// <para>Specifies whether to enable nanosecond-level ordering.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -108,14 +119,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? IsAccurate { get; set; }
 
             /// <summary>
-            /// <para>All keys in the query results.</para>
+            /// <para>All keys in the query result.</para>
             /// </summary>
             [NameInMap("keys")]
             [Validation(Required=false)]
             public List<string> Keys { get; set; }
 
             /// <summary>
-            /// <para>The limit on the number of rows. Returned when the SQL statement does not contain a LIMIT clause.</para>
+            /// <para>The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -127,10 +138,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             /// <summary>
             /// <para>The query mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: standard query (including SQL)</description></item>
-            /// <item><description>1: phrase query</description></item>
-            /// <item><description>2: SCAN</description></item>
-            /// <item><description>3: SCAN SQL</description></item>
+            /// <item><description>0: Standard query, including SQL queries.</description></item>
+            /// <item><description>1: Phrase query.</description></item>
+            /// <item><description>2: Scan.</description></item>
+            /// <item><description>3: Scan SQL.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -148,7 +159,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public GetLogsV2ResponseBodyMetaPhraseQueryInfo PhraseQueryInfo { get; set; }
             public class GetLogsV2ResponseBodyMetaPhraseQueryInfo : TeaModel {
                 /// <summary>
-                /// <para>The start offset of the scan results after index filtering.</para>
+                /// <para>The start offset after index filtering for the current scan result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -158,7 +169,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public long? BeginOffset { get; set; }
 
                 /// <summary>
-                /// <para>The end offset of the scan results after index filtering.</para>
+                /// <para>The end offset after index filtering for the current scan result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -168,10 +179,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public long? EndOffset { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the scan results after index filtering.</para>
+                /// <para>The end time after index filtering for the current scan result.</para>
+                /// <para>The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1</para>
+                /// <para>1760530000000</para>
                 /// </summary>
                 [NameInMap("endTime")]
                 [Validation(Required=false)]
@@ -190,7 +202,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>The volume of logs processed by the query, in bytes.</para>
+            /// <para>The volume of logs processed by the query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -210,10 +222,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public long? ProcessedRows { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the query results are complete. Valid values:</para>
+            /// <para>Indicates whether the query result is complete. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Complete: The query is complete and the results are complete.</description></item>
-            /// <item><description>Incomplete: The query is complete but the results are incomplete. Repeat the request to obtain complete results.</description></item>
+            /// <item><description>Complete: The query is complete and the returned result is complete.</description></item>
+            /// <item><description>Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -224,7 +236,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The amount of data scanned during the scan, in bytes.</para>
+            /// <para>The amount of scanned data returned during a scan, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024</para>
@@ -251,12 +263,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public List<Dictionary<string, object>> Terms { get; set; }
 
             /// <summary>
-            /// <para>The part before the pipe (|) in the query statement.</para>
+            /// <para>The part before the vertical bar (|) in the query statement.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>status: 200 and request_method: GET</para>
             /// </summary>
             [NameInMap("whereQuery")]
             [Validation(Required=false)]

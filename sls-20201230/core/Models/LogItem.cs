@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class LogItem : TeaModel {
         /// <summary>
-        /// <para>A list of log fields.</para>
+        /// <para>The list of log fields.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Contents")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<LogContent> Contents { get; set; }
 
         /// <summary>
-        /// <para>The time of the log, formatted as a Unix timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
+        /// <para>The log time in UNIX timestamp format, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,6 +29,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Time { get; set; }
 
         /// <summary>
+        /// <para>The nanosecond part of the log time. Valid values: 0 to 999999999.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
         /// </summary>

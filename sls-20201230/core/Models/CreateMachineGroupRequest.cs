@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateMachineGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The attributes of the machine group.</para>
+        /// <para>The attributes of the machine group. For more information, see the groupAttribute parameter description in the following table.</para>
         /// </summary>
         [NameInMap("groupAttribute")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string ExternalName { get; set; }
 
             /// <summary>
-            /// <para>The log topic of the machine group.</para>
+            /// <para>The topic of the machine group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testtopic</para>
@@ -39,16 +39,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The name of the machine group. The name must meet the following requirements:</para>
+        /// <para>The name of the machine group. The naming rules are as follows:</para>
         /// <list type="bullet">
-        /// <item><description><para>The name of each machine group in a project must be unique.</para>
-        /// </description></item>
-        /// <item><description><para>It can contain only lowercase letters, digits, hyphens (-), and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>It must start and end with a lowercase letter or a digit.</para>
-        /// </description></item>
-        /// <item><description><para>It must be 3 to 128 characters in length.</para>
-        /// </description></item>
+        /// <item><description>The name must be unique within the same project.</description></item>
+        /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must be 3 to 128 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -60,7 +56,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The type of the machine group. The parameter can be left empty.</para>
+        /// <para>The type of the machine group. This parameter is optional and empty by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>
@@ -70,12 +66,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string GroupType { get; set; }
 
         /// <summary>
-        /// <para>The type of the machine group identifier. Valid values:</para>
+        /// <para>The type of the machine identifier. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ip: The machine group uses IP addresses as identifiers.</para>
-        /// </description></item>
-        /// <item><description><para>userdefined: The machine group uses custom identifiers.</para>
-        /// </description></item>
+        /// <item><description>ip: IP-based machine group.</description></item>
+        /// <item><description>userdefined: custom identifier-based machine group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -87,12 +81,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string MachineIdentifyType { get; set; }
 
         /// <summary>
-        /// <para>The identifiers of machine group.</para>
+        /// <para>The identifier information of the machine group.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you set machineIdentifyType to ip, enter the IP address of the machine.</para>
-        /// </description></item>
-        /// <item><description><para>If you set machineIdentifyType to userdefined, enter a custom identifier.</para>
-        /// </description></item>
+        /// <item><description>If machineIdentifyType is set to ip, enter the IP addresses of the servers.</description></item>
+        /// <item><description>If machineIdentifyType is set to userdefined, enter the custom identifiers.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// </summary>

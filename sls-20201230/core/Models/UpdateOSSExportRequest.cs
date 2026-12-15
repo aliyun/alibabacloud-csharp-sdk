@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateOSSExportRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration details of the job.</para>
+        /// <para>The job configuration.</para>
         /// </summary>
         [NameInMap("configuration")]
         [Validation(Required=false)]
         public OSSExportConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the job.</para>
+        /// <para>The job description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Update OSS delivery task</para>
+        /// <para>Update OSS data shipping job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]

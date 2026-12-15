@@ -11,13 +11,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
     public class UpdateDashboardRequest : TeaModel {
         /// <summary>
         /// <para>The attribute values of the dashboard.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;key&quot;: &quot;yyy&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("attribute")]
         [Validation(Required=false)]
         public Dictionary<string, string> Attribute { get; set; }
 
         /// <summary>
-        /// <para>The charts on the dashboard.</para>
+        /// <para>The charts included in the dashboard.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("charts")]

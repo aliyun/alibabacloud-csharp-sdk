@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string ConfigName { get; set; }
 
+        /// <summary>
+        /// <para>Specifies the type of configuration to query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>audit</para>
+        /// </summary>
         [NameInMap("configType")]
         [Validation(Required=false)]
         public string ConfigType { get; set; }
@@ -34,7 +40,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string LogstoreName { get; set; }
 
         /// <summary>
-        /// <para>The line from which to start the query.</para>
+        /// <para>The offset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -44,7 +50,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? Offset { get; set; }
 
         /// <summary>
-        /// <para>The number of pipeline configurations to return on each page.</para>
+        /// <para>The number of pipeline configurations per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

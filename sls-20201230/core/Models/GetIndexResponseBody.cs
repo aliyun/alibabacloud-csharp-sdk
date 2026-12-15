@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetIndexResponseBody : TeaModel {
         /// <summary>
-        /// <para>The type of the index.</para>
+        /// <para>The index type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v2</para>
@@ -20,14 +20,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string IndexMode { get; set; }
 
         /// <summary>
-        /// <para>The configurations of field indexes. A field index is in the key-value format in which the key specifies the name of the field and the value specifies the index configuration of the field.</para>
+        /// <para>The field index configurations. The key is the field name, and the value is the index configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key1&quot;:{&quot;alias&quot;:&quot;test&quot;}}</para>
         /// </summary>
         [NameInMap("keys")]
         [Validation(Required=false)]
         public Dictionary<string, IndexKey> Keys { get; set; }
 
         /// <summary>
-        /// <para>The time when the index configurations were last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The last time when the index was updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1524155379</para>
@@ -37,19 +40,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? LastModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The configurations of full-text indexes.</para>
+        /// <para>The full-text index configurations.</para>
         /// </summary>
         [NameInMap("line")]
         [Validation(Required=false)]
         public GetIndexResponseBodyLine Line { get; set; }
         public class GetIndexResponseBodyLine : TeaModel {
             /// <summary>
-            /// <para>Indicates whether case sensitivity is enabled. Valid values:</para>
+            /// <para>Specifies whether the index is case-sensitive. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true</para>
-            /// </description></item>
-            /// <item><description><para>false</para>
-            /// </description></item>
+            /// <item><description>true: The index is case-sensitive.</description></item>
+            /// <item><description>false: The index is not case-sensitive.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,12 +61,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? CaseSensitive { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Chinese characters are included. Valid values:</para>
+            /// <para>Specifies whether the index contains Chinese characters. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true</para>
-            /// </description></item>
-            /// <item><description><para>false</para>
-            /// </description></item>
+            /// <item><description>true: The index contains Chinese characters.</description></item>
+            /// <item><description>false: The index does not contain Chinese characters.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -76,21 +75,21 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? Chn { get; set; }
 
             /// <summary>
-            /// <para>The excluded fields.</para>
+            /// <para>The list of excluded fields. This parameter cannot be specified at the same time as include_keys.</para>
             /// </summary>
             [NameInMap("exclude_keys")]
             [Validation(Required=false)]
             public List<string> ExcludeKeys { get; set; }
 
             /// <summary>
-            /// <para>The included fields.</para>
+            /// <para>The list of included fields. This parameter cannot be specified at the same time as exclude_keys.</para>
             /// </summary>
             [NameInMap("include_keys")]
             [Validation(Required=false)]
             public List<string> IncludeKeys { get; set; }
 
             /// <summary>
-            /// <para>The delimiters.</para>
+            /// <para>The list of delimiters.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("token")]
@@ -100,7 +99,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the log clustering feature is enabled.</para>
+        /// <para>Specifies whether LogReduce is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -110,21 +109,21 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? LogReduce { get; set; }
 
         /// <summary>
-        /// <para>The fields in the blacklist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.</para>
+        /// <para>The blacklist of fields filtered out by LogReduce. This parameter takes effect only when LogReduce is enabled.</para>
         /// </summary>
         [NameInMap("log_reduce_black_list")]
         [Validation(Required=false)]
         public List<string> LogReduceBlackList { get; set; }
 
         /// <summary>
-        /// <para>The fields in the whitelist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.</para>
+        /// <para>The whitelist of fields filtered by LogReduce. This parameter takes effect only when LogReduce is enabled.</para>
         /// </summary>
         [NameInMap("log_reduce_white_list")]
         [Validation(Required=false)]
         public List<string> LogReduceWhiteList { get; set; }
 
         /// <summary>
-        /// <para>The maximum length of a field value that can be retained. Default value: 2048. Unit: bytes. The default value is equal to 2 KB. You can change the value of the max_text_len parameter. Valid values: 64 to 16384. Unit: bytes.</para>
+        /// <para>The default maximum length of a field value in Simple Log Service is 2,048 bytes, which is 2 KB. To modify the maximum length of a field value, you can set the maximum length of a statistical field (text). Valid values: 64 to 16384. Unit: bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2048</para>
@@ -144,7 +143,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Storage { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: day.</para>
+        /// <para>The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: days.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

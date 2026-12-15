@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public S3IngestionConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The task description.</para>
+        /// <para>The description of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -38,12 +38,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job name. The naming rules are as follows:</para>
-        /// <para>Job names must be unique within the same project.</para>
+        /// <para>The name of the job. The naming rules are as follows:</para>
+        /// <para>The job name must be unique within the same project.</para>
         /// <list type="bullet">
-        /// <item><description>Can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
-        /// <item><description>Must start and end with a lowercase letter or digit.</description></item>
-        /// <item><description>Must be 2 to 64 characters in length.</description></item>
+        /// <item><description>It can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>It must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>It must be 4 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

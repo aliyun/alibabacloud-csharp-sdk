@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateMachineGroupMachineRequest : TeaModel {
         /// <summary>
-        /// <para>The operation on the machine. Valid values: add and delete. A value of add specifies to add the machine to the machine group. A value of delete specifies to remove the machine from the machine group.</para>
+        /// <para>The action to perform. Valid values:</para>
         /// 
         /// <b>Example:</b>
         /// <para>add</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The machines to be added or removed.</para>
+        /// <para>The request struct. The list of machines to add or remove.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

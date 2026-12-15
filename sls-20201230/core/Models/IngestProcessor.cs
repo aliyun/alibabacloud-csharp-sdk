@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class IngestProcessor : TeaModel {
         /// <summary>
+        /// <para>The configuration details of the bulk writer.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -17,6 +18,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public IngestProcessorConfiguration Configuration { get; set; }
 
         /// <summary>
+        /// <para>The time when the bulk writer was created.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1717171200</para>
         /// </summary>
@@ -25,24 +28,28 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
+        /// <para>The description of the bulk writer.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>过滤content字段</para>
+        /// <para>Filter the content field</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The display name of the bulk writer.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>字段过滤处理</para>
+        /// <para>Field filtering processing</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
+        /// <para>The identifier of the bulk writer.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,6 +60,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ProcessorName { get; set; }
 
         /// <summary>
+        /// <para>The time when the bulk writer was last updated.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1717171200</para>
         /// </summary>

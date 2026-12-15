@@ -10,14 +10,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class Dashboard : TeaModel {
         /// <summary>
-        /// <para>The properties of the dashboard.</para>
+        /// <para>The attribute values of the dashboard.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;theme&quot;: &quot;dark&quot;,
+        ///     &quot;autoRefresh&quot;: &quot;30s&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("attribute")]
         [Validation(Required=false)]
         public Dictionary<string, string> Attribute { get; set; }
 
         /// <summary>
-        /// <para>The charts in the dashboard.</para>
+        /// <para>The charts included in the dashboard.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("charts")]

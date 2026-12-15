@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class MLDataSetParam : TeaModel {
         /// <summary>
-        /// <para>The creator.</para>
+        /// <para>The creator of the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sls-console</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The type of the data.</para>
+        /// <para>The data type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Metric</para>
@@ -53,14 +53,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The description of the dataset.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>数据集A</para>
+        /// <para>Dataset A</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tag system that corresponds to the dataset.</para>
+        /// <para>The ID of the label system corresponding to the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a191ae4ca615b0ccb93c211fc8a998af</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The configuration type of the tag table.</para>
+        /// <para>The configuration type of the label table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Metric.ShapeClassification.AnomalyDetection</para>

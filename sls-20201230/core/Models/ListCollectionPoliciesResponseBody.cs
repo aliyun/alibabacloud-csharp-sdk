@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListCollectionPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of collection rules returned on the current page.</para>
+        /// <para>The number of entries on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? CurrentCount { get; set; }
 
         /// <summary>
-        /// <para>The collection rules that are returned on the current page.</para>
+        /// <para>The rule data returned based on the pagination settings for the current query conditions.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<ListCollectionPoliciesResponseBodyData> Data { get; set; }
         public class ListCollectionPoliciesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration for centralized data shipping.</para>
+            /// <para>The centralized delivery configuration.</para>
             /// </summary>
             [NameInMap("centralizeConfig")]
             [Validation(Required=false)]
             public ListCollectionPoliciesResponseBodyDataCentralizeConfig CentralizeConfig { get; set; }
             public class ListCollectionPoliciesResponseBodyDataCentralizeConfig : TeaModel {
                 /// <summary>
-                /// <para>The destination Logstore for centralized data shipping.</para>
+                /// <para>The destination Logstore for centralized delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>your-sls-logstore-in-beijing</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string DestLogstore { get; set; }
 
                 /// <summary>
-                /// <para>The destination project for centralized data shipping.</para>
+                /// <para>The destination project for centralized delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>your-sls-project-in-beijing</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string DestProject { get; set; }
 
                 /// <summary>
-                /// <para>The destination region for centralized data shipping.</para>
+                /// <para>The destination region for centralized delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-beijing</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string DestRegion { get; set; }
 
                 /// <summary>
-                /// <para>The data retention period of the destination Logstore for centralized data shipping. Unit: days.</para>
+                /// <para>The data retention period in days for the centralized delivery destination.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether centralized data shipping is enabled.</para>
+            /// <para>Indicates whether centralized delivery is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? CentralizeEnabled { get; set; }
 
             /// <summary>
-            /// <para>The code of the log type.</para>
+            /// <para>The log type code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>access_log</para>
@@ -95,14 +95,29 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             [Validation(Required=false)]
             public string DataCode { get; set; }
 
+            /// <summary>
+            /// <para>The data configuration. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.</para>
+            /// </summary>
             [NameInMap("dataConfig")]
             [Validation(Required=false)]
             public ListCollectionPoliciesResponseBodyDataDataConfig DataConfig { get; set; }
             public class ListCollectionPoliciesResponseBodyDataDataConfig : TeaModel {
+                /// <summary>
+                /// <para>The data project. This parameter takes effect only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>&quot;&quot;</para>
+                /// </summary>
                 [NameInMap("dataProject")]
                 [Validation(Required=false)]
                 public string DataProject { get; set; }
 
+                /// <summary>
+                /// <para>The data region. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-hangzhou</para>
+                /// </summary>
                 [NameInMap("dataRegion")]
                 [Validation(Required=false)]
                 public string DataRegion { get; set; }
@@ -110,7 +125,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the collection rule is enabled.</para>
+            /// <para>Indicates whether the rule is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -119,26 +134,32 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             [Validation(Required=false)]
             public bool? Enabled { get; set; }
 
+            /// <summary>
+            /// <para>Indicates whether the rule is a built-in policy. Built-in rules cannot be modified or deleted.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
             [NameInMap("internalPolicy")]
             [Validation(Required=false)]
             public bool? InternalPolicy { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the collection rule.</para>
+            /// <para>The collection rule configuration.</para>
             /// </summary>
             [NameInMap("policyConfig")]
             [Validation(Required=false)]
             public ListCollectionPoliciesResponseBodyDataPolicyConfig PolicyConfig { get; set; }
             public class ListCollectionPoliciesResponseBodyDataPolicyConfig : TeaModel {
                 /// <summary>
-                /// <para>The IDs of the instances.</para>
+                /// <para>The list of instance IDs.</para>
                 /// </summary>
                 [NameInMap("instanceIds")]
                 [Validation(Required=false)]
                 public List<string> InstanceIds { get; set; }
 
                 /// <summary>
-                /// <para>The regions to which the instances belong.</para>
+                /// <para>The list of regions to which the instances belong.</para>
                 /// </summary>
                 [NameInMap("regions")]
                 [Validation(Required=false)]
@@ -167,7 +188,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>The name of the collection rule.</para>
+            /// <para>The rule name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>your_log_policy</para>
@@ -176,12 +197,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             [Validation(Required=false)]
             public string PolicyName { get; set; }
 
+            /// <summary>
+            /// <para>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>148***********50</para>
+            /// </summary>
             [NameInMap("policyUid")]
             [Validation(Required=false)]
             public string PolicyUid { get; set; }
 
             /// <summary>
-            /// <para>The code of the Alibaba Cloud service.</para>
+            /// <para>The product code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss</para>
@@ -190,14 +217,26 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             [Validation(Required=false)]
             public string ProductCode { get; set; }
 
+            /// <summary>
+            /// <para>The resource directory configuration. This parameter is empty if no configuration exists.</para>
+            /// </summary>
             [NameInMap("resourceDirectory")]
             [Validation(Required=false)]
             public ListCollectionPoliciesResponseBodyDataResourceDirectory ResourceDirectory { get; set; }
             public class ListCollectionPoliciesResponseBodyDataResourceDirectory : TeaModel {
+                /// <summary>
+                /// <para>The account group type in the resource directory. Valid values: all and custom.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>all,custom</para>
+                /// </summary>
                 [NameInMap("accountGroupType")]
                 [Validation(Required=false)]
                 public string AccountGroupType { get; set; }
 
+                /// <summary>
+                /// <para>The list of member accounts when the resource directory configuration is set to custom mode.</para>
+                /// </summary>
                 [NameInMap("members")]
                 [Validation(Required=false)]
                 public List<string> Members { get; set; }
@@ -206,24 +245,48 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         }
 
+        /// <summary>
+        /// <para>The statistics returned for the current query conditions.</para>
+        /// </summary>
         [NameInMap("statistics")]
         [Validation(Required=false)]
         public List<ListCollectionPoliciesResponseBodyStatistics> Statistics { get; set; }
         public class ListCollectionPoliciesResponseBodyStatistics : TeaModel {
+            /// <summary>
+            /// <para>The list of rule sources.</para>
+            /// </summary>
             [NameInMap("policySourceList")]
             [Validation(Required=false)]
             public List<ListCollectionPoliciesResponseBodyStatisticsPolicySourceList> PolicySourceList { get; set; }
             public class ListCollectionPoliciesResponseBodyStatisticsPolicySourceList : TeaModel {
+                /// <summary>
+                /// <para>The rule name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>policy_name1_from148</para>
+                /// </summary>
                 [NameInMap("policyName")]
                 [Validation(Required=false)]
                 public string PolicyName { get; set; }
 
+                /// <summary>
+                /// <para>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>148***********50</para>
+                /// </summary>
                 [NameInMap("policyUid")]
                 [Validation(Required=false)]
                 public string PolicyUid { get; set; }
 
             }
 
+            /// <summary>
+            /// <para>The product code.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>oss</para>
+            /// </summary>
             [NameInMap("productCode")]
             [Validation(Required=false)]
             public string ProductCode { get; set; }
@@ -231,7 +294,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The total number of collection rules.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

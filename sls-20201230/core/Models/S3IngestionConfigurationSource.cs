@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class S3IngestionConfigurationSource : TeaModel {
+        /// <summary>
+        /// <para>The advanced parameter settings.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;: &quot;value&quot;}</para>
+        /// </summary>
         [NameInMap("advancedParameters")]
         [Validation(Required=false)]
         public Dictionary<string, object> AdvancedParameters { get; set; }
 
         /// <summary>
-        /// <para>Amazon Web Services (AWS) access key ID</para>
+        /// <para>aws access key</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +31,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string AwsAccessKey { get; set; }
 
         /// <summary>
-        /// <para>Amazon Web Services (AWS) secret access key</para>
+        /// <para>aws access key secret</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +42,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string AwsAccessKeySecret { get; set; }
 
         /// <summary>
-        /// <para>Amazon S3 region</para>
+        /// <para>s3 region</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +53,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string AwsRegion { get; set; }
 
         /// <summary>
-        /// <para>Amazon SQS queue URL</para>
+        /// <para>sqs queue url</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan">https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan</a></para>
@@ -67,7 +73,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? AwsUseSQS { get; set; }
 
         /// <summary>
-        /// <para>Amazon S3 bucket name</para>
+        /// <para>s3 bucket</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,7 +84,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Bucket { get; set; }
 
         /// <summary>
-        /// <para>The endpoint for the CloudFront distribution.</para>
+        /// <para>cloudFront endpoint</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtfsb7voqy76q.cloudfront.net</para>
@@ -88,7 +94,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string CloudFrontEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The authentication token for accessing the CloudFront endpoint.</para>
+        /// <para>token</para>
         /// 
         /// <b>Example:</b>
         /// <para>@test-s3-access/ABS</para>
@@ -98,7 +104,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string CloudFrontToken { get; set; }
 
         /// <summary>
-        /// <para>Compression codec. Valid values: none, snappy, gzip</para>
+        /// <para>The compression type. Valid values: none, snappy, and gzip.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,7 +115,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string CompressionCodec { get; set; }
 
         /// <summary>
-        /// <para>Character encoding</para>
+        /// <para>The encoding type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -120,7 +126,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Encoding { get; set; }
 
         /// <summary>
-        /// <para>Include only files modified before this Unix timestamp</para>
+        /// <para>The files modified before a specific time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714360481</para>
@@ -130,7 +136,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>Amazon S3 endpoint</para>
+        /// <para>s3 endpoint</para>
         /// 
         /// <b>Example:</b>
         /// <para>s3.us-east-1.amazonaws.com</para>
@@ -140,15 +146,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Endpoint { get; set; }
 
         /// <summary>
-        /// <para>Format</para>
+        /// <para>The format.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;type&quot;: &quot;line&quot;}</para>
         /// </summary>
         [NameInMap("format")]
         [Validation(Required=false)]
         public Dictionary<string, object> Format { get; set; }
 
         /// <summary>
-        /// <para>Polling interval for new files</para>
+        /// <para>The interval for checking new files.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -159,7 +168,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Interval { get; set; }
 
         /// <summary>
-        /// <para>Regular expression to filter file paths</para>
+        /// <para>The regex filter for file paths.</para>
         /// 
         /// <b>Example:</b>
         /// <para>.*</para>
@@ -169,7 +178,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Pattern { get; set; }
 
         /// <summary>
-        /// <para>Prefix to filter file paths</para>
+        /// <para>The prefix filter for file paths.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prefix</para>
@@ -179,7 +188,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>Ingest processor ID</para>
+        /// <para>The ID of the write processor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ingest-processor-1756802123-953901</para>
@@ -189,7 +198,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ProcessorId { get; set; }
 
         /// <summary>
-        /// <para>Include only files modified after this Unix timestamp</para>
+        /// <para>The files modified after a specific time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1714274081</para>
@@ -199,7 +208,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>Enable context browsing</para>
+        /// <para>Specifies whether contextual browsing is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -209,7 +218,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? TagPackId { get; set; }
 
         /// <summary>
-        /// <para>Name of the field that contains event timestamps</para>
+        /// <para>The time field to extract.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b>time</b></para>
@@ -219,7 +228,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeField { get; set; }
 
         /// <summary>
-        /// <para>Timestamp format in the time field</para>
+        /// <para>The format of the time field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yyyy-MM-dd HH:mm:ss</para>
@@ -229,17 +238,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeFormat { get; set; }
 
         /// <summary>
-        /// <para>Regular expression to extract timestamps from file names or content</para>
+        /// <para>The regex used to extract the time.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+</para>
+        /// <para>[0-9]{0,2}/[0-9a-zA-Z]+/[0-9:,]+</para>
         /// </summary>
         [NameInMap("timePattern")]
         [Validation(Required=false)]
         public string TimePattern { get; set; }
 
         /// <summary>
-        /// <para>Time zone for the time field</para>
+        /// <para>The partition of the time field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GMT+08:00</para>
@@ -249,7 +258,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeZone { get; set; }
 
         /// <summary>
-        /// <para>Use only Amazon SQS to detect new files</para>
+        /// <para>Specifies whether to use only SQS to fetch new files.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -259,7 +268,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? UseAwsSQSOnly { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to access S3 through a CloudFront distribution.</para>
+        /// <para>Specifies whether to use CloudFront.</para>
         /// </summary>
         [NameInMap("useCloudFront")]
         [Validation(Required=false)]

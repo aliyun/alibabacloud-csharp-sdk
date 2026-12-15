@@ -40,16 +40,28 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string Description { get; set; }
 
+        /// <summary>
+        /// <para>The internal endpoint.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou-intranet.log.aliyuncs.com</para>
+        /// </summary>
         [NameInMap("internalEndpoint")]
         [Validation(Required=false)]
         public string InternalEndpoint { get; set; }
 
+        /// <summary>
+        /// <para>The public network access endpoint.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou.log.aliyuncs.com</para>
+        /// </summary>
         [NameInMap("internetEndpoint")]
         [Validation(Required=false)]
         public string InternetEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The time when the project was last modified.</para>
+        /// <para>The time when the project was last updated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-04-18 13:30:19</para>
@@ -80,14 +92,19 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The project quota.</para>
+        /// <para>project quota</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;key&quot;: &quot;project quota&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("quota")]
         [Validation(Required=false)]
         public Dictionary<string, object> Quota { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the recycle bin is enabled.</para>
+        /// <para>Specifies whether the recycle bin is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -117,10 +134,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The status of the project. Valid values:</para>
+        /// <para>The status of the project.</para>
         /// <list type="bullet">
-        /// <item><description>Normal: Normal.</description></item>
-        /// <item><description>Disable: Disabled.</description></item>
+        /// <item><description>Normal: normal</description></item>
+        /// <item><description>Disable: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

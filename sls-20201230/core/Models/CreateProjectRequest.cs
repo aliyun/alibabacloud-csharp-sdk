@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The disaster recovery type. Valid values:</para>
+        /// <para>The data redundancy type.</para>
         /// <list type="bullet">
-        /// <item><description><para>LRS: locally redundant storage</para>
+        /// <item><description><para>LRS: locally redundant storage.</para>
         /// </description></item>
-        /// <item><description><para>ZRS: zone-redundant storage</para>
+        /// <item><description><para>ZRS: zone-redundant storage.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,16 +37,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:</para>
+        /// <para>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:</para>
         /// <list type="bullet">
-        /// <item><description><para>The name must be globally unique.</para>
-        /// </description></item>
-        /// <item><description><para>The name can contain only lowercase letters, digits, and hyphens (-).</para>
-        /// </description></item>
-        /// <item><description><para>The name must start and end with a lowercase letter or a digit.</para>
-        /// </description></item>
-        /// <item><description><para>The name must be 3 to 63 characters in length.</para>
-        /// </description></item>
+        /// <item><description>The project name must be globally unique.</description></item>
+        /// <item><description>The name can contain only lowercase letters, digits, and hyphens (-).</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must be 3 to 63 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -57,6 +53,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string ProjectName { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable the recycle bin.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("recycleBinEnabled")]
         [Validation(Required=false)]
         public bool? RecycleBinEnabled { get; set; }

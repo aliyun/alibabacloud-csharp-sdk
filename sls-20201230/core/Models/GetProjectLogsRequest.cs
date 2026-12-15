@@ -10,14 +10,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetProjectLogsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the Dedicated SQL feature. For more information, see <a href="https://help.aliyun.com/document_detail/223777.html">Enable Dedicated SQL</a>. Valid values:</para>
+        /// <para>Specifies whether to use Dedicated SQL. For more information, see <a href="https://help.aliyun.com/document_detail/223777.html">Enable Dedicated SQL</a>.</para>
         /// <list type="bullet">
-        /// <item><description><para>true</para>
-        /// </description></item>
-        /// <item><description><para>false (default): enables the Standard SQL feature.</para>
-        /// </description></item>
+        /// <item><description>true: Dedicated SQL is used.</description></item>
+        /// <item><description>false (default): Standard SQL is used.</description></item>
         /// </list>
-        /// <para>You can use the powerSql or <b>query</b> parameter to configure Dedicated SQL.</para>
+        /// <para>In addition to configuring Dedicated SQL by using the powerSql parameter settings, you can also use the <b>query</b> parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -27,7 +25,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? PowerSql { get; set; }
 
         /// <summary>
-        /// <para>The standard SQL statement. In this example, the SQL statement queries the number of page views (PVs) from 2022-03-01 10:41:40 to 2022-03-01 10:56:40 in a Logstore whose name is nginx-moni.</para>
+        /// <para>The standard SQL statement. For example, if the Logstore is named nginx-moni, you can query the number of visits between 2022-03-01 10:41:40 and 2022-03-01 10:56:40.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

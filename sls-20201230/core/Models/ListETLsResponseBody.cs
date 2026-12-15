@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>A list of data transformation results.</para>
+        /// <para>The list of data transformation results.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]

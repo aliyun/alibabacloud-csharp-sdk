@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateMetricStoreRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to record the public IP address of the client. The default value is false.</para>
+        /// <para>Specifies whether to record public IP addresses. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Records the public IP address.</para>
-        /// </description></item>
-        /// <item><description><para>false: Does not record the public IP address.</para>
-        /// </description></item>
+        /// <item><description>true: Records public IP addresses.</description></item>
+        /// <item><description>false: Does not record public IP addresses.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? AppendMeta { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic shard splitting.</para>
+        /// <para>Specifies whether to enable automatic sharding.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -36,8 +34,94 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? AutoSplit { get; set; }
 
         /// <summary>
-        /// <para>The period for which data is stored in the hot tier. Unit: days. The value must be at least 7 and cannot be greater than the value of ttl. If you set this parameter to -1, all data is stored in the hot tier for the duration specified by ttl.</para>
-        /// <para>When the hot storage period ends, the data is moved to the IA storage class. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Tiered Storage of Hot and Cold Data</a>.</para>
+        /// <para>The data encryption configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;enable&quot;: &quot;true&quot;,
+        ///     &quot;encryptType&quot;: &quot;default&quot;,
+        ///     &quot;userCmkInfo&quot;: {
+        ///         &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+        ///         &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+        ///         &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+        ///     }
+        /// }</para>
+        /// </summary>
+        [NameInMap("encryptConf")]
+        [Validation(Required=false)]
+        public CreateMetricStoreRequestEncryptConf EncryptConf { get; set; }
+        public class CreateMetricStoreRequestEncryptConf : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to enable data encryption.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("enable")]
+            [Validation(Required=false)]
+            public bool? Enable { get; set; }
+
+            /// <summary>
+            /// <para>The encryption algorithm.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>default</para>
+            /// </summary>
+            [NameInMap("encryptType")]
+            [Validation(Required=false)]
+            public string EncryptType { get; set; }
+
+            /// <summary>
+            /// <para>The bring your own key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///     &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+            ///     &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+            ///     &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+            /// }</para>
+            /// </summary>
+            [NameInMap("userCmkInfo")]
+            [Validation(Required=false)]
+            public CreateMetricStoreRequestEncryptConfUserCmkInfo UserCmkInfo { get; set; }
+            public class CreateMetricStoreRequestEncryptConfUserCmkInfo : TeaModel {
+                /// <summary>
+                /// <para>The ARN of the RAM role.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>acs:ram::13234:role/logsource</para>
+                /// </summary>
+                [NameInMap("arn")]
+                [Validation(Required=false)]
+                public string Arn { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the customer master key (CMK).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>f5136b95-2420-ab31-xxxxxxxxx</para>
+                /// </summary>
+                [NameInMap("cmkKeyId")]
+                [Validation(Required=false)]
+                public string CmkKeyId { get; set; }
+
+                /// <summary>
+                /// <para>The region where the customer master key (CMK) resides.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cn-hangzhou</para>
+                /// </summary>
+                [NameInMap("regionId")]
+                [Validation(Required=false)]
+                public string RegionId { get; set; }
+
+            }
+
+        }
+
+        /// <summary>
+        /// <para>The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The value cannot exceed the value of ttl. A value of -1 indicates that all data is stored in the hot tier within the ttl retention period.</para>
+        /// <para>When the storage duration of data exceeds the configured retention period of the hot tier, the data is transferred to the infrequent access (IA) tier. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Intelligent tiering</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -47,7 +131,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? HotTtl { get; set; }
 
         /// <summary>
-        /// <para>The retention period of data in the IA storage class. Unit: days. The minimum value is 30. After this period, data is moved to Archive Storage.</para>
+        /// <para>The retention period of data in the infrequent access (IA) tier. No minimum retention period is required, but data must be retained for at least 30 days before it is transferred to the archive tier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -57,7 +141,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? InfrequentAccessTTL { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of shards into which a shard can be split. This parameter is valid only if autoSplit is set to true.</para>
+        /// <para>The maximum number of shards for automatic sharding. This parameter takes effect only when autoSplit is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>64</para>
@@ -67,7 +151,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? MaxSplitShard { get; set; }
 
         /// <summary>
-        /// <para>The type of the Metricstore. Only prometheus is supported. The default value is prometheus.</para>
+        /// <para>The metric type of the Metricstore. Only prometheus is supported. Default value: prometheus.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prometheus</para>
@@ -77,7 +161,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string MetricType { get; set; }
 
         /// <summary>
-        /// <para>The type of the Metricstore. Only standard is supported. The default value is standard.</para>
+        /// <para>The type of the Metricstore. Only standard is supported. Default value: standard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>standard</para>
@@ -98,7 +182,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of <a href="https://help.aliyun.com/document_detail/28976.html">shards</a> for the Metricstore.</para>
+        /// <para>The number of <a href="https://help.aliyun.com/document_detail/28976.html">shards</a> in the Metricstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,7 +193,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? ShardCount { get; set; }
 
         /// <summary>
-        /// <para>The write hashing configuration.</para>
+        /// <para>The hash-based write configuration.</para>
         /// </summary>
         [NameInMap("shardingPolicy")]
         [Validation(Required=false)]

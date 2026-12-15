@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateAgentInstanceConfigShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The attributes that specify the scope of the process-level configuration.</para>
+        /// <para>The process-level configuration ownership.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;workspace&quot;: &quot;test-workspace&quot;,
+        ///     &quot;service&quot;: &quot;test-service&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
@@ -28,7 +34,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The configurations for the canary release environment.</para>
+        /// <para>The grayscale configurations.</para>
         /// </summary>
         [NameInMap("grayConfigs")]
         [Validation(Required=false)]

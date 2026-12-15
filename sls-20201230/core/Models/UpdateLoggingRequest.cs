@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateLoggingRequest : TeaModel {
         /// <summary>
-        /// <para>The configurations of service logs.</para>
+        /// <para>The list of service log configurations.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("loggingDetails")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<UpdateLoggingRequestLoggingDetails> LoggingDetails { get; set; }
         public class UpdateLoggingRequestLoggingDetails : TeaModel {
             /// <summary>
-            /// <para>The name of the Logstore to which you want to save service logs.</para>
+            /// <para>The name of the Logstore where this type of service log is stored.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,24 +29,16 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Logstore { get; set; }
 
             /// <summary>
-            /// <para>The type of service logs. Valid values:</para>
+            /// <para>The type of the service log. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>consumergroup_log: the consumption delay logs of consumer groups.</para>
-            /// </description></item>
-            /// <item><description><para>logtail_alarm: the alert logs of Logtail.</para>
-            /// </description></item>
-            /// <item><description><para>operation_log: the operation logs.</para>
-            /// </description></item>
-            /// <item><description><para>logtail_profile: the collection logs of Logtail.</para>
-            /// </description></item>
-            /// <item><description><para>metering: the metering logs.</para>
-            /// </description></item>
-            /// <item><description><para>logtail_status: the status logs of Logtail.</para>
-            /// </description></item>
-            /// <item><description><para>scheduledsqlalert: the operational logs of Scheduled SQL jobs.</para>
-            /// </description></item>
-            /// <item><description><para>etl_alert: the operational logs of data transformation jobs.</para>
-            /// </description></item>
+            /// <item><description>consumergroup_log: consumer group latency log</description></item>
+            /// <item><description>logtail_alarm: consumer group latency log</description></item>
+            /// <item><description>operation_log: Operation logs</description></item>
+            /// <item><description>logtail_profile: Logtail collection log</description></item>
+            /// <item><description>metering: metering log</description></item>
+            /// <item><description>logtail_status: Logtail status log</description></item>
+            /// <item><description>scheduled_sql_alert: Scheduled SQL job operational log</description></item>
+            /// <item><description>etl_alert: data transformation job operational log</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -60,7 +52,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The name of the project to which you want to save service logs.</para>
+        /// <para>The name of the project where service logs are stored.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

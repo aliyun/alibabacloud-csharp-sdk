@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class OSSExport : TeaModel {
         /// <summary>
-        /// <para>The OSS export configuration.</para>
+        /// <para>Oss Export Configuration</para>
         /// </summary>
         [NameInMap("configuration")]
         [Validation(Required=false)]
         public OSSExportConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The time when the OSS data shipping job was created.</para>
+        /// <para>The time when the job was created.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456789</para>
+        /// <para>1718787534</para>
         /// </summary>
         [NameInMap("createTime")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The description of the OSS data shipping job.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This is a oss export</para>
+        /// <para>my-oss-job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -41,17 +41,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This is a oss export</para>
+        /// <para>my-oss-job</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The time when the OSS data shipping job was last modified.</para>
+        /// <para>The time when the job was last modified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123456789</para>
+        /// <para>1718787681</para>
         /// </summary>
         [NameInMap("lastModifiedTime")]
         [Validation(Required=false)]
@@ -62,14 +62,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>myossexportjob</para>
+        /// <para>export-oss-1234567890-123456</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the OSS data shipping job.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c7f01719d9feb105fc9d8df92af62010</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ScheduleId { get; set; }
 
         /// <summary>
-        /// <para>The status of the OSS data shipping job.</para>
+        /// <para>The status of the data shipping job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>

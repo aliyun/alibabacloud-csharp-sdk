@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetMaterializedViewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The aggregation interval of the materialized view results, in minutes.</para>
+        /// <para>The result aggregation interval of the materialized view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -21,6 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The time when the materialized view was created.</para>
+        /// <para>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1722411060</para>
@@ -30,7 +31,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the materialized view is enabled.</para>
+        /// <para>Indicates whether the materialized view is activated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +41,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The Logstore from which the materialized view sources its data.</para>
+        /// <para>The Logstore that serves as the data source for the materialized view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ali-test-logstore</para>
@@ -72,7 +73,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string OriginalSql { get; set; }
 
         /// <summary>
-        /// <para>The number of shards used by the Logstore that stores the materialized view data.</para>
+        /// <para>The number of shards used by the Logstore that stores the materialized view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -82,7 +83,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? ShardCount { get; set; }
 
         /// <summary>
-        /// <para>The time from which the materialized view starts processing data.</para>
+        /// <para>The time point from which the materialized view starts processing data.</para>
+        /// <para>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1448748198</para>
@@ -102,17 +104,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public GetMaterializedViewResponseBodyStatus Status { get; set; }
         public class GetMaterializedViewResponseBodyStatus : TeaModel {
             /// <summary>
-            /// <para>The error message from the last execution of the materialized view.</para>
+            /// <para>The last error that occurred during the execution of the materialized view.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>column \&quot;value\&quot; not defined</para>
+            /// <para>column &quot;value&quot; not defined</para>
             /// </summary>
             [NameInMap("lastRunError")]
             [Validation(Required=false)]
             public string LastRunError { get; set; }
 
             /// <summary>
-            /// <para>The time when the materialized view was last executed.</para>
+            /// <para>The last time the materialized view was executed.</para>
+            /// <para>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1787647228</para>
@@ -122,7 +125,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public long? LastRunTime { get; set; }
 
             /// <summary>
-            /// <para>The latest position up to which the materialized view has processed data.</para>
+            /// <para>The latest position of the data processed by the materialized view.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1787647228</para>
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public long? Hits { get; set; }
 
                 /// <summary>
-                /// <para>The top 3 most frequently accelerated SQL statements by the materialized view.</para>
+                /// <para>The top three SQL statements that are most frequently accelerated by the materialized view.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[]</para>
@@ -166,7 +169,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The number of days that the materialized view results are retained.</para>
+        /// <para>The retention period of the materialized view results, in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

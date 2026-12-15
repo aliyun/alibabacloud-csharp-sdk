@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <list type="bullet">
         /// <item><description><para>true</para>
         /// <list type="bullet">
-        /// <item><description><para>In a shard, data is consumed in ascending order based on the value of the \<em>\</em><b>tag</b>:<b>receive_time</b>\<em>\</em> field.</para>
+        /// <item><description><para>In a shard, data is consumed in ascending order based on the value of the **<b>tag</b>:<b>receive_time</b>** field.</para>
         /// </description></item>
         /// <item><description><para>If a shard is split, data in the original shard is consumed first. Then, data in the new shards is consumed at the same time.</para>
         /// </description></item>

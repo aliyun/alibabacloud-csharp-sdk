@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class LogGroupList : TeaModel {
         /// <summary>
+        /// <para>The LogGroup list.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("logGroupList")]

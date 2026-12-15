@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListDownloadJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of log download tasks returned in the current request.</para>
+        /// <para>The number of log download tasks listed in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The list of log download tasks.</para>
+        /// <para>The array of returned log download tasks.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string AllowInComplete { get; set; }
 
                 /// <summary>
-                /// <para>The start timestamp, in seconds.</para>
+                /// <para>The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1722409260</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string Logstore { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether PowerSQL is enabled.</para>
+                /// <para>Specifies whether PowerSQL is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string Query { get; set; }
 
                 /// <summary>
-                /// <para>The log download task configuration.</para>
+                /// <para>The export configuration for the log download task.</para>
                 /// </summary>
                 [NameInMap("sink")]
                 [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                     public string CompressionType { get; set; }
 
                     /// <summary>
-                    /// <para>The download file format.</para>
+                    /// <para>The format of the downloaded file.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>csv</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                     public string ContentType { get; set; }
 
                     /// <summary>
-                    /// <para>The file prefix used when downloading to the user\&quot;s OSS bucket.</para>
+                    /// <para>The file prefix used when downloading files to the user&quot;s OSS bucket.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>download/</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                     public string Prefix { get; set; }
 
                     /// <summary>
-                    /// <para>The ARN of the RAM role used for the download.</para>
+                    /// <para>The ARN of the role used for downloading.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:ram::123456:role/aliyunlogimportossrole</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                     public string RoleArn { get; set; }
 
                     /// <summary>
-                    /// <para>Fixed value: AliyunOSS.</para>
+                    /// <para>The destination type. Fixed value: AliyunOSS.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AliyunOSS</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 }
 
                 /// <summary>
-                /// <para>The end timestamp, in seconds.</para>
+                /// <para>The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1722411060</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>The creation time of the log download task.</para>
+            /// <para>The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1722411060</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public ListDownloadJobsResponseBodyResultsExecutionDetails ExecutionDetails { get; set; }
             public class ListDownloadJobsResponseBodyResultsExecutionDetails : TeaModel {
                 /// <summary>
-                /// <para>The file ETag.</para>
+                /// <para>The ETag of the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ETASFGASDASQWDasd</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string CheckSum { get; set; }
 
                 /// <summary>
-                /// <para>The download error message.</para>
+                /// <para>The error message of the download.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>timeout</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The download execution time.</para>
+                /// <para>The execution time of the download. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public long? ExecuteTime { get; set; }
 
                 /// <summary>
-                /// <para>The download result link.</para>
+                /// <para>The URL of the download result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://sls-downloaded-xxxx.csv.gzip?Expiresxxx">https://sls-downloaded-xxxx.csv.gzip?Expiresxxx</a></para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string FilePath { get; set; }
 
                 /// <summary>
-                /// <para>The download file size.</para>
+                /// <para>The size of the downloaded file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public long? LogCount { get; set; }
 
                 /// <summary>
-                /// <para>The notification information.</para>
+                /// <para>The notification message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The task status.</para>
+            /// <para>The status of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>STARTING、RUNNING、SUCCEEDED、ERROR</para>

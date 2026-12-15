@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GroupConfiguration : TeaModel {
         /// <summary>
-        /// <para>The group evaluation fields.</para>
+        /// <para>The evaluation by group fields.</para>
         /// </summary>
         [NameInMap("fields")]
         [Validation(Required=false)]
         public List<string> Fields { get; set; }
 
         /// <summary>
-        /// <para>The group evaluation type.</para>
+        /// <para>The evaluation by group type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

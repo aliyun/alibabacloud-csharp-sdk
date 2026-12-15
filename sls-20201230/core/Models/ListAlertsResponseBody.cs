@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAlertsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of alerts returned in the current response.</para>
+        /// <para>The number of alert rules returned in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<Alert> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of alerts in the project.</para>
+        /// <para>The total number of alert rules in the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>

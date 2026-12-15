@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class IndexKey : TeaModel {
         /// <summary>
-        /// <para>The alias of the field.</para>
+        /// <para>The alias.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myAlias</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? Chn { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable statistics for the field.</para>
+        /// <para>Specifies whether statistics collection is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -49,12 +49,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public bool? DocValue { get; set; }
 
+        /// <summary>
+        /// <para>The name of the embedding model used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sls-multilang-v3</para>
+        /// </summary>
         [NameInMap("embedding")]
         [Validation(Required=false)]
         public string Embedding { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically create an index for all text fields in the JSON object.</para>
+        /// <para>Specifies whether auto index is enabled for all text fields in the JSON object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -64,7 +70,24 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? IndexAll { get; set; }
 
         /// <summary>
-        /// <para>The JSON key.</para>
+        /// <para>json key</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;sub_field1&quot;: {
+        ///         &quot;alias&quot;: &quot;&quot;,
+        ///         &quot;caseSensitive&quot;: false,
+        ///         &quot;chn&quot;: false,
+        ///         &quot;doc_value&quot;: true,
+        ///         &quot;token&quot;: [&quot;,&quot;, &quot; &quot;, &quot;&quot;&quot;, &quot;&quot;&quot;],
+        ///         &quot;type&quot;: &quot;text&quot;
+        ///     },
+        ///     &quot;sub_field2&quot;: {
+        ///         &quot;alias&quot;: &quot;&quot;,
+        ///         &quot;doc_value&quot;: true,
+        ///         &quot;type&quot;: &quot;long&quot;
+        ///     }
+        /// }</para>
         /// </summary>
         [NameInMap("json_keys")]
         [Validation(Required=false)]
@@ -72,20 +95,23 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The maximum depth.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("max_depth")]
         [Validation(Required=false)]
         public long? MaxDepth { get; set; }
 
         /// <summary>
-        /// <para>The delimiters used for tokenization.</para>
+        /// <para>The delimiter.</para>
         /// </summary>
         [NameInMap("token")]
         [Validation(Required=false)]
         public List<string> Token { get; set; }
 
         /// <summary>
-        /// <para>The type of the field.</para>
+        /// <para>The field type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -95,6 +121,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string Type { get; set; }
 
+        /// <summary>
+        /// <para>The vector index configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>high_recall</para>
+        /// </summary>
         [NameInMap("vector_index")]
         [Validation(Required=false)]
         public string VectorIndex { get; set; }

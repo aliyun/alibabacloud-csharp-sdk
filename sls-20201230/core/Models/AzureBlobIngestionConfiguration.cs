@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class AzureBlobIngestionConfiguration : TeaModel {
         /// <summary>
+        /// <para>logstore</para>
+        /// 
         /// <b>Example:</b>
         /// <para>myLogstore</para>
         /// </summary>
@@ -17,6 +19,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string Logstore { get; set; }
 
+        /// <summary>
+        /// <para>The datasource config for the Azure Blob import node.</para>
+        /// </summary>
         [NameInMap("source")]
         [Validation(Required=false)]
         public AzureBlobIngestionConfigurationSource Source { get; set; }

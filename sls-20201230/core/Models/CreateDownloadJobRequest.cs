@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public CreateDownloadJobRequestConfiguration Configuration { get; set; }
         public class CreateDownloadJobRequestConfiguration : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to allow downloading inexact results. Valid values: true, false.</para>
+            /// <para>Specifies whether to allow downloading incomplete results. Valid values: true and false.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public bool? AllowInComplete { get; set; }
 
             /// <summary>
-            /// <para>The start timestamp, in seconds.</para>
+            /// <para>The start timestamp, accurate to seconds.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Logstore { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable PowerSQL. Valid values: true, false.</para>
+            /// <para>Specifies whether to enable PowerSQL. Valid values: true and false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The compression format. Valid values: zstd, lz4, gzip, none.</para>
+                /// <para>The compression format. Valid values: zstd, lz4, gzip, and none.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string CompressionType { get; set; }
 
                 /// <summary>
-                /// <para>The download file format. Valid values: csv, json.</para>
+                /// <para>The format of the downloaded file. Valid values: csv and json.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string ContentType { get; set; }
 
                 /// <summary>
-                /// <para>The path prefix in the OSS bucket to which data is downloaded.</para>
+                /// <para>The path prefix in the OSS bucket for the downloaded data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>download/</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string Prefix { get; set; }
 
                 /// <summary>
-                /// <para>The Alibaba Cloud Resource Name (ARN) of the RAM role used for the download.</para>
+                /// <para>The role ARN used for downloading.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ram::0123456789:role/aliyunlogdefaultrole</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
                 public string RoleArn { get; set; }
 
                 /// <summary>
-                /// <para>Fixed value: AliyunOSS.</para>
+                /// <para>Set the value to AliyunOSS.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             }
 
             /// <summary>
-            /// <para>The end timestamp, in seconds.</para>
+            /// <para>The end timestamp, accurate to seconds.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -181,11 +181,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job name. The following naming rules apply:</para>
-        /// <para>Job names must be unique within the same project.</para>
+        /// <para>The name of the job. The naming rules are as follows:</para>
+        /// <para>The job name must be unique within the same project.</para>
         /// <list type="bullet">
         /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
-        /// <item><description>The name must start and end with a lowercase letter or digit.</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
         /// <item><description>The name must be 2 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>

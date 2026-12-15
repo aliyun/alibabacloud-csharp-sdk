@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListMaxComputeExportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of MaxCompute delivery tasks that are returned.</para>
+        /// <para>The number of MaxCompute data shipping jobs returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The list of MaxCompute delivery tasks.</para>
+        /// <para>The list of MaxCompute data shipping jobs.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<MaxComputeExport> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of MaxCompute delivery tasks in the project.</para>
+        /// <para>The total number of MaxCompute data shipping jobs in the specified project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

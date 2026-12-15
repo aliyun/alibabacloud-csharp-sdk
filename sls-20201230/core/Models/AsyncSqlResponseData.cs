@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>If the SQL query fails to execute, this parameter contains the specific error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>line 37:14: Column \&quot;xyz\&quot; cannot be resolved</para>
+        /// <para>line 37:14: Column &quot;xyz&quot; cannot be resolved</para>
         /// </summary>
         [NameInMap("error_message")]
         [Validation(Required=false)]

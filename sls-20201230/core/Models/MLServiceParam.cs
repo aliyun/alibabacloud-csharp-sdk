@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The microservice description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SampleService</para>
+        /// <para>Sample service</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The model configuration that the microservice depends on.</para>
+        /// <para>The model configuration required by the microservice.</para>
         /// </summary>
         [NameInMap("model")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             /// <para>The model resource ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>dwef32423dfa</para>
             /// </summary>
             [NameInMap("modelResourceId")]
             [Validation(Required=false)]
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The microservice EPS resource configuration.</para>
+        /// <para>The EPS resource configuration for the microservice.</para>
         /// </summary>
         [NameInMap("resource")]
         [Validation(Required=false)]
         public MLServiceParamResource Resource { get; set; }
         public class MLServiceParamResource : TeaModel {
             /// <summary>
-            /// <para>The maximum CPU resource limit.</para>
+            /// <para>The CPU resource limit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public int? Gpu { get; set; }
 
             /// <summary>
-            /// <para>The maximum memory resources limit.</para>
+            /// <para>The memory resources limit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>64</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public int? MemoryLimit { get; set; }
 
             /// <summary>
-            /// <para>The number of microservice replicas.</para>
+            /// <para>The number of replicas for the microservice.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The microservice update time.</para>
+        /// <para>The update time of the microservice.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1695090077</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ETL : TeaModel {
         /// <summary>
-        /// <para>The configurations of the data transformation job.</para>
+        /// <para>The data transformation configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>job description</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ETL</para>
+        /// <para>Data transformation job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ETL</para>
+        /// <para>etljob</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ETL</para>
+        /// <para>etl-20240426</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the scheduler.</para>
+        /// <para>The schedule ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f0eb655e501a8780808d1970ef6d04c4</para>
@@ -82,13 +82,13 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The status of the data transformation job. Valid values:</para>
         /// <ol>
-        /// <item><description>RUNNING</description></item>
-        /// <item><description>STOPPING</description></item>
-        /// <item><description>STOPPED</description></item>
-        /// <item><description>SUCCEEDED</description></item>
-        /// <item><description>FAILED</description></item>
-        /// <item><description>STARTING</description></item>
-        /// <item><description>RESTARTING</description></item>
+        /// <item><description>RUNNING: Running.</description></item>
+        /// <item><description>STOPPING: Stopping.</description></item>
+        /// <item><description>STOPPED: Stopped.</description></item>
+        /// <item><description>SUCCEEDED: Succeeded.</description></item>
+        /// <item><description>FAILED: Failed.</description></item>
+        /// <item><description>STARTING: Starting.</description></item>
+        /// <item><description>RESTARTING: Restarting.</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>

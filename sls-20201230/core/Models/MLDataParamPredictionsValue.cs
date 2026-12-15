@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class MLDataParamPredictionsValue : TeaModel {
         /// <summary>
-        /// <para>The annotator.</para>
+        /// <para>The annotation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>3423423543524523412</para>
         /// </summary>
         [NameInMap("annotatedBy")]
         [Validation(Required=false)]
@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The results.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;}]</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]

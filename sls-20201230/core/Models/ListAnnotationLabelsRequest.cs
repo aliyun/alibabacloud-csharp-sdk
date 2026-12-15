@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAnnotationLabelsRequest : TeaModel {
         /// <summary>
-        /// <para>The starting line of the query.</para>
+        /// <para>The starting row for the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The paging Settings for the number of rows per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

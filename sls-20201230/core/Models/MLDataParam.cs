@@ -20,14 +20,30 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string AnnotationdataId { get; set; }
 
         /// <summary>
-        /// <para>The annotations of the data.</para>
+        /// <para>The annotation information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;annotatedBy&quot;: &quot;xxxx&quot;,
+        ///     &quot;updateTime&quot;: 1694761550,
+        ///     &quot;results&quot;: [
+        ///       {
+        ///         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+        ///       }
+        ///     ]
+        ///   }</para>
         /// </summary>
         [NameInMap("annotations")]
         [Validation(Required=false)]
         public Dictionary<string, MLDataParamAnnotationsValue> Annotations { get; set; }
 
         /// <summary>
-        /// <para>The configurations of the data.</para>
+        /// <para>The configuration information of the data.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;key&quot;: &quot;simulator-nginx-demo&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
@@ -44,7 +60,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The hash value of the data.</para>
+        /// <para>The hash value of the data content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>59db060bd89468245d76416a68a510ac</para>
@@ -74,7 +90,16 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? LastModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The model preview results.</para>
+        /// <para>The model preview result information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;annotatedBy&quot;: &quot;xxx&quot;,
+        ///     &quot;updateTime&quot;: 1694761550,
+        ///     &quot;results&quot;: [{
+        ///         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+        ///     }]
+        /// }</para>
         /// </summary>
         [NameInMap("predictions")]
         [Validation(Required=false)]
@@ -91,7 +116,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Value { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source.</para>
+        /// <para>The data source format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss</para>

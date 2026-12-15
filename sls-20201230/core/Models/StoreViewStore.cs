@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class StoreViewStore : TeaModel {
         /// <summary>
-        /// <para>The name of the project.</para>
+        /// <para>The Alibaba Cloud account ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1033492918376035</para>
+        /// </summary>
+        [NameInMap("accountId")]
+        [Validation(Required=false)]
+        public string AccountId { get; set; }
+
+        /// <summary>
+        /// <para>The project name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +31,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>The query filter statement.</para>
+        /// <para>The query and filter statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>job: IT | select name, age, gender from log</para>
@@ -31,7 +41,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>The name of the LogStore or MetricStore.</para>
+        /// <para>The Logstore or Metricstore name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

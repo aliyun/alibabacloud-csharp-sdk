@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The details of the task configurations.</para>
+        /// <para>The detailed task configurations.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<S3Ingestion> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that match the query.</para>
+        /// <para>The total number of tasks that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

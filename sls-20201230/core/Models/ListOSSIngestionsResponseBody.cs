@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListOSSIngestionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of OSS import tasks returned in this response.</para>
+        /// <para>The number of OSS import jobs returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>A list of OSS import tasks.</para>
+        /// <para>The list of OSS import jobs.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<OSSIngestion> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of OSS import tasks in the Project.</para>
+        /// <para>The total number of OSS import jobs in the specified project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>

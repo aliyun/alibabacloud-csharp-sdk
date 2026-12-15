@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListOSSIngestionsRequest : TeaModel {
+        /// <summary>
+        /// <para>The name of the Logstore.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ali-test-logstore</para>
+        /// </summary>
         [NameInMap("logstore")]
         [Validation(Required=false)]
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to skip for pagination. The default value is 0.</para>
+        /// <para>The starting row of the query. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -24,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of OSS import tasks to return in a single request.</para>
+        /// <para>The number of entries to return. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

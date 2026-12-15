@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateAzureBlobIngestionRequest : TeaModel {
         /// <summary>
-        /// <para>The updated configuration for the Azure Blob ingestion task.</para>
+        /// <para>The Azure Blob ingestion configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,22 +18,28 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public AzureBlobIngestionConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The updated description for the Azure Blob ingestion task.</para>
+        /// <para>The description of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The updated display name for the Azure Blob ingestion task.</para>
+        /// <para>The display name of the Azure Blob task.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>my-azure-blob-job</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The updated ingestion schedule.</para>
+        /// <para>The scheduling type. This parameter is not required by default.</para>
         /// </summary>
         [NameInMap("schedule")]
         [Validation(Required=false)]

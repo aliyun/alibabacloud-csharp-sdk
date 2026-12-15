@@ -26,11 +26,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The type of the storeview. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>metricstore: storeview for Metricstore.</description></item>
-        /// <item><description>logstore: storeview for Logstore.</description></item>
-        /// </list>
+        /// <para>The type of the storeview. Two types are supported. Set storeType to metricstore when you create a storeview for a Metricstore, and to logstore when you create a storeview for a Logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -14,6 +14,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
+        /// <para>The compression method.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>lz4</para>
         /// </summary>

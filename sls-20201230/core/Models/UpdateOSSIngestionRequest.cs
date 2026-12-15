@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateOSSIngestionRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration of the OSS import task.</para>
+        /// <para>The OSS import configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public OSSIngestionConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the OSS import task.</para>
+        /// <para>The description of the OSS import job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS import</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name of the OSS import task.</para>
+        /// <para>The display name of the OSS import job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The schedule of the task. This parameter is optional. To run the task at a fixed time, such as 08:00 every Monday, use a cron expression.</para>
+        /// <para>The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.</para>
         /// </summary>
         [NameInMap("schedule")]
         [Validation(Required=false)]

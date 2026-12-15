@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<ListApiKeysResponseBodyApiKeys> ApiKeys { get; set; }
         public class ListApiKeysResponseBodyApiKeys : TeaModel {
             /// <summary>
-            /// <para>The list of Logstores that the API key is allowed to write to.</para>
+            /// <para>The list of Logstores to which write access is allowed.</para>
             /// </summary>
             [NameInMap("allowedStores")]
             [Validation(Required=false)]
@@ -44,7 +44,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string ApiKeyName { get; set; }
 
             /// <summary>
-            /// <para>The time when the API key was created.</para>
+            /// <para>The creation time.</para>
+            /// <para>The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1788420000</para>
@@ -54,7 +55,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public int? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the API key.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -64,7 +65,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The status of the API key.</para>
+            /// <para>The status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Enabled</para>
@@ -74,7 +75,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the API key was last updated.</para>
+            /// <para>The update time.</para>
+            /// <para>The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1788420000</para>

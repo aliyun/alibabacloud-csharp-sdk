@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class AlertQuery : TeaModel {
         /// <summary>
-        /// <para>Chart name</para>
+        /// <para>The chart title.</para>
         /// 
         /// <b>Example:</b>
         /// <para>chartExmaple</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ChartTitle { get; set; }
 
         /// <summary>
-        /// <para>Dashboard ID</para>
+        /// <para>The dashboard ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dashboardExample</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>End time</para>
+        /// <para>The end time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string End { get; set; }
 
         /// <summary>
-        /// <para>Whether to enable Dedicated SQL</para>
+        /// <para>Specifies whether Dedicated SQL is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>auto</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string PowerSqlMode { get; set; }
 
         /// <summary>
-        /// <para>Project name</para>
+        /// <para>The project name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>Query and analysis statement</para>
+        /// <para>The query and analysis statement.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>Region</para>
+        /// <para>The region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -86,14 +86,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>Role ARN</para>
+        /// <para>The role ARN.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>acs:ram::1000000033065:role/aliyunfcserverlessdevsrole</para>
         /// </summary>
         [NameInMap("roleArn")]
         [Validation(Required=false)]
         public string RoleArn { get; set; }
 
         /// <summary>
-        /// <para>Start time</para>
+        /// <para>The start time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Start { get; set; }
 
         /// <summary>
-        /// <para>Store name</para>
+        /// <para>The store name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,7 +118,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Store { get; set; }
 
         /// <summary>
-        /// <para>Store type</para>
+        /// <para>The store type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -126,7 +129,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string StoreType { get; set; }
 
         /// <summary>
-        /// <para>Time span type</para>
+        /// <para>The time slice type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -137,7 +140,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeSpanType { get; set; }
 
         /// <summary>
-        /// <para>Used by the frontend for specific-scenario alerts</para>
+        /// <para>The frontend configuration for scenario-specific alerts.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;{&quot;title&quot;:&quot;Business monitoring and alerting&quot;}&quot;</para>
         /// </summary>
         [NameInMap("ui")]
         [Validation(Required=false)]

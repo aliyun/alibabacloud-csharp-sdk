@@ -10,8 +10,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ConsumerGroupHeartBeatRequest : TeaModel {
         /// <summary>
-        /// <para>The list of shard IDs that are being consumed.</para>
+        /// <para>The list of shard IDs being consumed.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[0]</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

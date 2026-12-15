@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateMachineGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The attribute of the machine group. This parameter is empty by default.</para>
+        /// <para>The attributes of the machine group. Default value: empty.</para>
         /// </summary>
         [NameInMap("groupAttribute")]
         [Validation(Required=false)]
         public UpdateMachineGroupRequestGroupAttribute GroupAttribute { get; set; }
         public class UpdateMachineGroupRequestGroupAttribute : TeaModel {
             /// <summary>
-            /// <para>The identifier of the external management system on which the machine group depends. This parameter is empty by default.</para>
+            /// <para>The identifier of the external management system on which the machine group depends. Default value: empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testgroup2</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string ExternalName { get; set; }
 
             /// <summary>
-            /// <para>The topic of the machine group. This parameter is empty by default.</para>
+            /// <para>The topic of the machine group. Default value: empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testtopic2</para>
@@ -62,10 +62,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The identifier type of the machine group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ip: The machine group uses IP addresses as identifiers.</para>
-        /// </description></item>
-        /// <item><description><para>userdefined: The machine group uses custom identifiers.</para>
-        /// </description></item>
+        /// <item><description>ip: IP-based machine group.</description></item>
+        /// <item><description>userdefined: custom identifier-based machine group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -77,17 +75,15 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string MachineIdentifyType { get; set; }
 
         /// <summary>
-        /// <para>The identifiers of the machines in the machine group.</para>
+        /// <para>The identifier information of the machine group.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you set machineIdentifyType to ip, enter the IP addresses of the machines.</para>
-        /// </description></item>
-        /// <item><description><para>If you set machineIdentifyType to userdefined, enter a custom identifier.</para>
-        /// </description></item>
+        /// <item><description>If machineIdentifyType is set to ip, specify the IP addresses of the servers.</description></item>
+        /// <item><description>If machineIdentifyType is set to userdefined, specify the custom identifiers.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[uu_id_1，uu_id_2]</para>
+        /// <para>[&quot;uu_id_1&quot;,&quot;uu_id_2&quot;]</para>
         /// </summary>
         [NameInMap("machineList")]
         [Validation(Required=false)]

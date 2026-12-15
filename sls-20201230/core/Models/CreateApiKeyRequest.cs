@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateApiKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The list of Logstores that the API key is allowed to write to.</para>
+        /// <para>The list of Logstores to which data can be written.</para>
         /// </summary>
         [NameInMap("allowedStores")]
         [Validation(Required=false)]
         public List<string> AllowedStores { get; set; }
 
         /// <summary>
-        /// <para>The API key name.</para>
+        /// <para>The name of the API key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-apikey-001</para>

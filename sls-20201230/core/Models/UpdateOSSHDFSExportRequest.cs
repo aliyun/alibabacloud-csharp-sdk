@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateOSSHDFSExportRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration details of the job.</para>
+        /// <para>The job configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,10 +18,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public OSSExportConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the job.</para>
+        /// <para>The job description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Update OSS-HDFS delivery task</para>
+        /// <para>Update the OSS-HDFS data shipping job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]

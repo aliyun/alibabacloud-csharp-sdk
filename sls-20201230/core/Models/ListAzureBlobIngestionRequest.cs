@@ -10,21 +10,30 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAzureBlobIngestionRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the logstore. If specified, the operation returns only tasks from this logstore.</para>
+        /// <para>The name of the Logstore.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ali-test-logstore</para>
         /// </summary>
         [NameInMap("logstore")]
         [Validation(Required=false)]
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The number of tasks to skip before returning results. Default: 0.</para>
+        /// <para>The starting row for the query. Default value: 0.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("offset")]
         [Validation(Required=false)]
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The number of tasks to return per page. Range: 0 to 500. Default: 100.</para>
+        /// <para>Specifies the number of items to query. Default value: 100.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>100</para>
         /// </summary>
         [NameInMap("size")]
         [Validation(Required=false)]

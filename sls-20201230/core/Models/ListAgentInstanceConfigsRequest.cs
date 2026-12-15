@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAgentInstanceConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the process-level configuration.</para>
+        /// <para>The type of process-level configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apm_trace</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ConfigType { get; set; }
 
         /// <summary>
-        /// <para>The start row of the query. Default value: 0.</para>
+        /// <para>The starting row of the query. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

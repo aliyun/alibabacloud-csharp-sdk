@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class PutLogStoreConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies a list of header keys from which to extract the client IP address during log ingestion. Simple Log Service (SLS) searches these headers in the specified order and uses the first valid IP address that it finds. The key names are case-insensitive, but their order is significant. To use this feature, you must also enable the <c>appendMeta</c> setting for the Logstore. This setting adds the extracted IP address as a log tag.</para>
+        /// <para>The header keys used to extract the source IP address when writing to the Logstore. The order of the keys is sensitive, but the case is insensitive. After configuration, you must enable the appendMeta feature of the Logstore to record the source public IP address for the configuration to take effect. The IP address is extracted from the request headers based on the configured keys and added to the log tags.</para>
         /// </summary>
         [NameInMap("clientIpHeaders")]
         [Validation(Required=false)]

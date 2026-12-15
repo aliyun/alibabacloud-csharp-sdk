@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>加工作业</para>
+        /// <para>Data transformation job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The task name.</para>
+        /// <para>The job name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alimm_onebp_dtc_scs_prod_m_i_1561_p_x_1</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string JobName { get; set; }
 
         /// <summary>
-        /// <para>The scheduled task ID.</para>
+        /// <para>The scheduled job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5a4093d6cb4ed7e8bca3745b221af4c8</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? ScheduleTimeInMillis { get; set; }
 
         /// <summary>
-        /// <para>The current execution status.</para>
+        /// <para>The current execution state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FAILED</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The schedule title.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;pubNet\&quot;:0,\&quot;queryId\&quot;:\&quot;6A565F1DD71457AD541DEC77_76\&quot;,\&quot;shipBytes\&quot;:0,\&quot;shipLines\&quot;:0,\&quot;sqlCPUMillis\&quot;:0,\&quot;sqlCostMillis\&quot;:0,\&quot;sqlFromTime\&quot;:1784041200,\&quot;sqlProcessedBytes\&quot;:0,\&quot;sqlProcessedLines\&quot;:0,\&quot;sqlProgress\&quot;:\&quot;\&quot;,\&quot;sqlResultLines\&quot;:0,\&quot;sqlState\&quot;:\&quot;FAILED\&quot;,\&quot;sqlToTime\&quot;:1784044800,\&quot;userInfo\&quot;:\&quot;\&quot;}</para>
+        /// <para>{&quot;pubNet&quot;:0,&quot;queryId&quot;:&quot;6A565F1DD71457AD541DEC77_76&quot;,&quot;shipBytes&quot;:0,&quot;shipLines&quot;:0,&quot;sqlCPUMillis&quot;:0,&quot;sqlCostMillis&quot;:0,&quot;sqlFromTime&quot;:1784041200,&quot;sqlProcessedBytes&quot;:0,&quot;sqlProcessedLines&quot;:0,&quot;sqlProgress&quot;:&quot;&quot;,&quot;sqlResultLines&quot;:0,&quot;sqlState&quot;:&quot;FAILED&quot;,&quot;sqlToTime&quot;:1784044800,&quot;userInfo&quot;:&quot;&quot;}</para>
         /// </summary>
         [NameInMap("summary")]
         [Validation(Required=false)]

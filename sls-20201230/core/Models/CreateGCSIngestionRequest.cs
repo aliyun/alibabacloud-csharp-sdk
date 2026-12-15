@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateGCSIngestionRequest : TeaModel {
         /// <summary>
-        /// <para>The ingestion configuration.</para>
+        /// <para>The configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public GCSIngestionConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The task description.</para>
+        /// <para>The job description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -39,14 +39,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job name. Must be unique within the same project. Naming rules:</para>
+        /// <para>The job name. The naming rules are as follows:</para>
+        /// <para>The job name must be unique within the same project.</para>
         /// <list type="bullet">
-        /// <item><description><para>Can contain only lowercase letters, digits, hyphens (-), and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>Must start and end with a lowercase letter or digit.</para>
-        /// </description></item>
-        /// <item><description><para>Must be 2 to 64 characters in length.</para>
-        /// </description></item>
+        /// <item><description>It can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>It must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>It must be 4 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

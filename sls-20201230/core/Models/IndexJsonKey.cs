@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class IndexJsonKey : TeaModel {
         /// <summary>
-        /// <para>The alias of the field.</para>
+        /// <para>The alias.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myAlias</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Alias { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether queries on this field are case-sensitive.</para>
+        /// <para>The case sensitivity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? CaseSensitive { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Chinese tokenization for the field.</para>
+        /// <para>The inclusion of Chinese characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? Chn { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable doc_value for the field. This enables sorting, aggregation, and statistical analysis on the field.</para>
+        /// <para>The statistics collection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? DocValue { get; set; }
 
         /// <summary>
-        /// <para>The delimiters used for tokenization.</para>
+        /// <para>The delimiter.</para>
         /// </summary>
         [NameInMap("token")]
         [Validation(Required=false)]
         public List<string> Token { get; set; }
 
         /// <summary>
-        /// <para>Specifies the field type.</para>
+        /// <para>The field type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

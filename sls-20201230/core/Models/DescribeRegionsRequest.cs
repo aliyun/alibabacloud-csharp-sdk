@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class DescribeRegionsRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the returned <c>localName</c> value.</para>
+        /// <para>The language for the localName parameter in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>

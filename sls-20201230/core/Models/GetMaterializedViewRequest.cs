@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetMaterializedViewRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return the materialized view status information.</para>
+        /// <para>Specifies whether to return the status information of the materialized view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

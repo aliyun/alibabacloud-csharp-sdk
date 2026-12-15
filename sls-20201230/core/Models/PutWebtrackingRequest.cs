@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class PutWebtrackingRequest : TeaModel {
         /// <summary>
-        /// <para>The logs. Each element is a JSON object that indicates a log.</para>
+        /// <para>The list of log entries. Each element is a JSON object that represents a log entry.</para>
         /// <remarks>
-        /// <para><b>Note</b>: The time in a log that is collected by using the web tracking feature is the time at which Simple Log Service receives the log. You do not need to configure the <b>time</b> field for each log. If this field exists, it is overwritten by the time at which Simple Log Service receives the log.</para>
+        /// <para><b>Note</b> The time of a log entry collected by Web Tracking is the time when the log entry reaches the server. You do not need to specify the <b>time</b> field in each log entry. If this field exists, it is overwritten by the server with the arrival time of the log entry.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<Dictionary<string, string>> Logs { get; set; }
 
         /// <summary>
-        /// <para>The source of the logs.</para>
+        /// <para>The source of the log.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,14 +32,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The tags of the logs.</para>
+        /// <para>The tags.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;tag1&quot;: &quot;value1&quot;,
+        ///     &quot;tag2&quot;: &quot;value2&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("__tags__")]
         [Validation(Required=false)]
         public Dictionary<string, string> Tags { get; set; }
 
         /// <summary>
-        /// <para>The topic of the logs.</para>
+        /// <para>The topic of the log.</para>
         /// 
         /// <b>Example:</b>
         /// <para>topic</para>

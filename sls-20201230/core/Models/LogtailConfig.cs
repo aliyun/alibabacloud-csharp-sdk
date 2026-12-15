@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class LogtailConfig : TeaModel {
         /// <summary>
-        /// <para>The name of the Logtail configuration. The name must be unique in the project to which the Logtail configuration belongs. After the Logtail configuration is created, you cannot change the name of the Logtail configuration. The name must meet the following requirements:</para>
+        /// <para>The name of the Logtail configuration. The name must be unique within the project to which the configuration belongs. The name cannot be modified after the Logtail configuration is created. Naming rules:</para>
         /// <list type="bullet">
         /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
-        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or digit.</description></item>
         /// <item><description>The name must be 2 to 128 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ConfigName { get; set; }
 
         /// <summary>
-        /// <para>The time at which the Logtail configuration was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The time when the Logtail configuration was created. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1655176807</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The detailed settings of the data source. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">inputDetail</a>.</para>
+        /// <para>The configuration of the log input. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">inputDetail parameter description</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,10 +47,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public Dictionary<string, object> InputDetail { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source. Valid values:</para>
+        /// <para>The method of log input. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>plugin</b>: Logs such as MySQL binary logs are collected by using Logtail plug-ins.</description></item>
-        /// <item><description><b>file</b>: Logs from text files are collected by using existing modes, including the full regex mode and delimiter mode.</description></item>
+        /// <item><description><b>plugin</b>: Collects logs such as MySQL Binlog by using Logtail plugins.</description></item>
+        /// <item><description><b>file</b>: Collects logs from text files by using fixed modes such as regex mode and separator mode.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string InputType { get; set; }
 
         /// <summary>
-        /// <para>The time at which the Logtail configuration was last modified. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The time when the Logtail configuration was last updated. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1655176807</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? LastModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The sample log.</para>
+        /// <para>The log sample.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-06-14 11:13:29.796 | DEBUG    | <b>main</b>:<module>:1 - hello world</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string LogSample { get; set; }
 
         /// <summary>
-        /// <para>The detailed settings of the data destination. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">outputDetail</a>.</para>
+        /// <para>The configuration of the log output. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">outputDetail parameter description</a>.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("outputDetail")]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The name of the Logstore.</para>
+            /// <para>The Logstore name.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string LogstoreName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region.</para>
+            /// <para>The region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -122,6 +122,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Region { get; set; }
 
             /// <summary>
+            /// <para>The observable data type of the destination Logstore.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>logs</para>
             /// </summary>
@@ -132,7 +134,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The type of the data destination. Set the value to LogService. Collected logs can be uploaded to only Simple Log Service.</para>
+        /// <para>The method of log output. Only LogService is supported, which means data can only be uploaded to Simple Log Service.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

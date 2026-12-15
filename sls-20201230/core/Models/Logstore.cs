@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class Logstore : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to include the client\&quot;s public IP address in the log data. The default is false.</para>
+        /// <para>Specifies whether to record public IP addresses. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Records the public IP address.</para>
-        /// </description></item>
-        /// <item><description><para>false: Does not record the public IP address.</para>
-        /// </description></item>
+        /// <item><description>true: records public IP addresses.</description></item>
+        /// <item><description>false: does not record public IP addresses.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,12 +24,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? AppendMeta { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable auto split.</para>
+        /// <para>Specifies whether to enable automatic sharding.</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables auto split.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables auto split.</para>
-        /// </description></item>
+        /// <item><description>true: Enables automatic sharding.</description></item>
+        /// <item><description>false: Disables automatic sharding.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +38,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? AutoSplit { get; set; }
 
         /// <summary>
-        /// <para>The creation time of the Logstore, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).</para>
+        /// <para>The time when the Logstore was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1453949705</para>
@@ -51,17 +47,21 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public int? CreateTime { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to enable the log modification and deletion feature.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("enableModify")]
         [Validation(Required=false)]
         public bool? EnableModify { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable WebTracking. The default value is false.</para>
+        /// <para>Specifies whether to enable the WebTracking feature. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Enables WebTracking.</para>
-        /// </description></item>
-        /// <item><description><para>false: Disables WebTracking.</para>
-        /// </description></item>
+        /// <item><description>true: enables WebTracking.</description></item>
+        /// <item><description>false: disables WebTracking.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public EncryptConf EncryptConf { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain data in the hot storage tier. The minimum value is 30.</para>
+        /// <para>The retention period of data in the hot tier of the Logstore. Minimum value: 30. Unit: days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? HotTtl { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain data in the infrequent access storage tier.</para>
+        /// <para>The retention period of data in the infrequent access (IA) tier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? InfrequentAccessTTL { get; set; }
 
         /// <summary>
-        /// <para>The time the Logstore was last modified, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).</para>
+        /// <para>The time when the Logstore was last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1524155379</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string LogstoreName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of shards that an auto split can create. Valid values: 1 to 64.</para>
+        /// <para>The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 64.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -130,12 +130,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? MaxSplitShard { get; set; }
 
         /// <summary>
-        /// <para>Log Service provides two types of Logstores: Standard and Query.</para>
+        /// <para>Simple Log Service provides two types of Logstores: Standard and Query.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Standard</b>: Supports the full suite of Log Service data analysis features. This mode is ideal for real-time monitoring, interactive analysis, and building complete observability solutions.</para>
-        /// </description></item>
-        /// <item><description><para><b>Query</b>: Optimized for high-performance queries with indexing traffic costs that are approximately half those of the Standard mode. This mode does not support SQL analysis and is best for use cases involving large data volumes and long retention periods, where complex log analysis is not a requirement.</para>
-        /// </description></item>
+        /// <item><description><b>standard</b>: supports the all-in-one data analytics feature of Simple Log Service and is suitable for scenarios such as real-time monitoring, interactive analysis, and building full-stack observability systems.</description></item>
+        /// <item><description><b>query</b>: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long retention periods (weeks or months), and no log analysis requirements.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -146,14 +144,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The IngestProcessor ID.</para>
+        /// <para>IngestProcessor ID</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ingest-processor-1756802123-953901</para>
         /// </summary>
         [NameInMap("processorId")]
         [Validation(Required=false)]
         public string ProcessorId { get; set; }
 
         /// <summary>
-        /// <para>The product type of the logs.</para>
+        /// <para>The product type to which the logs belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun</para>
@@ -162,12 +163,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public string ProductType { get; set; }
 
+        /// <summary>
+        /// <para>The resource group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-acf******sq</para>
+        /// </summary>
         [NameInMap("resourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The number of shards in the Logstore.</para>
+        /// <para>The number of shards.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -177,17 +184,18 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         [Validation(Required=false)]
         public int? ShardCount { get; set; }
 
+        /// <summary>
+        /// <para>The hash-based write configuration.</para>
+        /// </summary>
         [NameInMap("shardingPolicy")]
         [Validation(Required=false)]
         public ShardingPolicy ShardingPolicy { get; set; }
 
         /// <summary>
-        /// <para>The type of log data. Valid values:</para>
+        /// <para>The log type to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Metrics: The Logstore is optimized for time-series storage.</para>
-        /// </description></item>
-        /// <item><description><para>None: The Logstore uses standard storage for logs.</para>
-        /// </description></item>
+        /// <item><description>Metrics: time series storage.</description></item>
+        /// <item><description>None: non-time series storage.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -198,7 +206,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TelemetryType { get; set; }
 
         /// <summary>
-        /// <para>The data retention period in days. Valid values: 1 to 3,650. A value of 3,650 indicates permanent storage.</para>
+        /// <para>The data retention period, in days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class Ticket : TeaModel {
         /// <summary>
-        /// <para>The UID of the caller when the ticket was created.</para>
+        /// <para>The UID at the time of ticket creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CallerUid { get; set; }
 
         /// <summary>
-        /// <para>The time when the ticket was created.</para>
+        /// <para>The ticket creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-09-06 14:57:07</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string CreateDate { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the ticket, in seconds.</para>
+        /// <para>The ticket expiration time in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? ExpirationTime { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the ticket.</para>
+        /// <para>The ticket expiration time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-09-06 14:58:07</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of times the ticket can be used.</para>
+        /// <para>The maximum ticket usage count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Number { get; set; }
 
         /// <summary>
-        /// <para>The target to which the ticket is shared.</para>
+        /// <para>The sharing target.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;aliyun&quot;,&quot;ids&quot;:[1,2]}</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>ticket</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>test1111</para>
         /// </summary>
         [NameInMap("ticket")]
         [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The unique ID of the ticket.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>dasdqwf3213</para>
         /// </summary>
         [NameInMap("ticketId")]
         [Validation(Required=false)]
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? UsedNumber { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the ticket is disabled.</para>
+        /// <para>Indicates whether the ticket is prohibited.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The content type of the response. Simple Log Service supports application/json and application/x-protobuf response types.</para>
+        /// <para>The response content type. Currently, the Simple Log Service server supports two response types: application/json and application/x-protobuf.</para>
         /// 
         /// <b>Example:</b>
         /// <para>application/json</para>

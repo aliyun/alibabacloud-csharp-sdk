@@ -28,6 +28,15 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The raw log data.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[
+        ///         {
+        ///             &quot;time&quot;: &quot;1694761550&quot;,
+        ///             &quot;cnt&quot;: &quot;45416&quot;,
+        ///             &quot;cnt2&quot;: &quot;12454&quot;
+        ///         }
+        /// ]</para>
         /// </summary>
         [NameInMap("rawLog")]
         [Validation(Required=false)]

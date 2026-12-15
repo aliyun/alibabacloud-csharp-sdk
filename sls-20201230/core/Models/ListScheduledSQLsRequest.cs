@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The start row of the query. Default value: 0.</para>
+        /// <para>The starting row for the query. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

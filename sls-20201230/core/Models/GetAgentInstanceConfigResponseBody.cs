@@ -10,14 +10,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetAgentInstanceConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The owner of the configuration for the process.</para>
+        /// <para>The process-level configuration ownership.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;workspace&quot;: &quot;test-workspace&quot;,
+        ///     &quot;service&quot;: &quot;test-service&quot;
+        /// }</para>
         /// </summary>
         [NameInMap("attributes")]
         [Validation(Required=false)]
         public Dictionary<string, string> Attributes { get; set; }
 
         /// <summary>
-        /// <para>The default configuration.</para>
+        /// <para>The default configurations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -27,7 +33,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The type of the process-level configuration.</para>
+        /// <para>The process-level configuration type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apm_biz_trace</para>
@@ -37,7 +43,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ConfigType { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration was created.</para>
+        /// <para>The creation time.</para>
+        /// <para>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1749543828</para>
@@ -47,14 +54,15 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The canary release configurations.</para>
+        /// <para>The grayscale configuration.</para>
         /// </summary>
         [NameInMap("grayConfigs")]
         [Validation(Required=false)]
         public List<AgentInstanceConfigGrayConfigs> GrayConfigs { get; set; }
 
         /// <summary>
-        /// <para>The time when the configuration was last modified.</para>
+        /// <para>The modification time.</para>
+        /// <para>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1749543828</para>

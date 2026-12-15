@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class PullLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of LogGroups to return. The value must be an integer from 1 to 1000.</para>
+        /// <para>The maximum number of log groups to return. Minimum value: 1. Maximum value: 1000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The cursor that specifies the start position from which to read data.</para>
+        /// <para>The cursor that indicates the start position from which to read data.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Cursor { get; set; }
 
         /// <summary>
-        /// <para>The cursor that specifies the end position at which to stop reading data.</para>
+        /// <para>The end cursor that indicates the position at which to stop reading data. The data at this position is not included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MTU1NzA1NzQwMTEwMjEzMDkwCg</para>
@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string EndCursor { get; set; }
 
         /// <summary>
-        /// <para>The filter statement in the Structured Process Language (SPL) syntax. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</para>
+        /// <para>The filter statement in SPL syntax. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
-        /// <item><description>| where userId=\&quot;123\&quot;</description></item>
+        /// <item><description>| where userId=&quot;123&quot;</description></item>
         /// </list>
         /// </summary>
         [NameInMap("query")]

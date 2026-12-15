@@ -10,21 +10,27 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAzureBlobIngestionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of tasks returned on the current page.</para>
+        /// <para>The number of Azure Blob import jobs currently listed.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("count")]
         [Validation(Required=false)]
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>A list of Azure Blob ingestion tasks.</para>
+        /// <para>The list of Azure Blob import jobs.</para>
         /// </summary>
         [NameInMap("results")]
         [Validation(Required=false)]
         public List<AzureBlobIngestion> Results { get; set; }
 
         /// <summary>
-        /// <para>The total number of tasks that match the query.</para>
+        /// <para>The total number of Azure Blob import jobs in the specified project.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>20</para>
         /// </summary>
         [NameInMap("total")]
         [Validation(Required=false)]

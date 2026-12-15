@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class GetCollectionPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The code for the log type.</para>
+        /// <para>The log type code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>access_log</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DataCode { get; set; }
 
         /// <summary>
-        /// <para>The code of the product.</para>
+        /// <para>The product code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss</para>

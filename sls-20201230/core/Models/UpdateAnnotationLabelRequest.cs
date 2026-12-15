@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateAnnotationLabelRequest : TeaModel {
         /// <summary>
-        /// <para>The struct of the label table.</para>
+        /// <para>The tag table struct in the request.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

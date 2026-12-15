@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The total number of Logtail pipeline configurations in the project.</para>
+        /// <para>The total number of Logtail pipeline configurations in the current project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class PutIngestProcessorRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration of the ingest processor.</para>
+        /// <para>The configuration details of the write processor.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,17 +18,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public IngestProcessorConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the ingest processor.</para>
+        /// <para>The description of the write processor.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Extract fields from Nginx logs using regex.</para>
+        /// <para>Extract fields from Nginx logs by using regular expressions</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name of the ingest processor.</para>
+        /// <para>The display name of the write processor.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

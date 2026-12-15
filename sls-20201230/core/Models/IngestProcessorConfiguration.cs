@@ -10,6 +10,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class IngestProcessorConfiguration : TeaModel {
         /// <summary>
+        /// <para>The behavior when SPL processing fails. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>drop: Discards the raw data.</description></item>
+        /// <item><description>keep: Retains the raw data.</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>keep</para>
         /// </summary>
@@ -18,6 +24,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ParseFail { get; set; }
 
         /// <summary>
+        /// <para>The SPL statement.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

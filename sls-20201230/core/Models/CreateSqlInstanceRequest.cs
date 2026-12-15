@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public int? Cu { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to \<c>true\\</c>, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.</para>
+        /// <para>Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to `true`, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("useAsDefault")]

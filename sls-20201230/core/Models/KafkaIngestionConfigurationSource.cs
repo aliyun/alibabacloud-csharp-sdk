@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class KafkaIngestionConfigurationSource : TeaModel {
         /// <summary>
-        /// <para>A list of bootstrap servers for the Kafka cluster, formatted as <c>host1:port1,host2:port2</c>.</para>
+        /// <para>The bootstrap servers.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string BootstrapServers { get; set; }
 
         /// <summary>
-        /// <para>The authentication and communication protocol settings in JSON format. For example, you can use this parameter to configure SASL authentication.</para>
+        /// <para>The communication protocol.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;protocol&quot;:&quot;SASL_PLAINTEXT&quot;,      &quot;sasl&quot;:{         &quot;mechanism&quot;:&quot;PLAIN&quot;,         &quot;username&quot;:&quot;用户名&quot;,         &quot;password&quot;:&quot;密码&quot;     } }</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Communication { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Kafka consumer group.</para>
+        /// <para>The consumer group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>consumer</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ConsumerGroup { get; set; }
 
         /// <summary>
-        /// <para>The default time source to use if timestamp extraction from the log data fails. Valid values are <c>system</c> (the time of the ingestion server) and <c>kafka</c> (the timestamp from the Kafka message).</para>
+        /// <para>The default time source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>system,kafka</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DefaultTimeSource { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to add Simple Log Service (SLS) context fields, such as <c>__topic__</c> and <c>__partition__</c>, to each log entry.</para>
+        /// <para>Specifies whether to enable the log context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -61,14 +61,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? EnableSlsContext { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable NAT for VPC connections. Set this to <c>true</c> if your Kafka cluster is in a VPC and requires NAT for access.</para>
+        /// <para>Specifies whether to use VPC NAT.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("enableVpcNat")]
         [Validation(Required=false)]
         public bool? EnableVpcNat { get; set; }
 
         /// <summary>
-        /// <para>The character encoding of the message. This parameter applies only when <c>valueType</c> is <c>text</c>.</para>
+        /// <para>The encoding format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,14 +82,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Encoding { get; set; }
 
         /// <summary>
-        /// <para>The data format configuration.</para>
+        /// <para>The format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;type&quot;: &quot;line&quot;}</para>
         /// </summary>
         [NameInMap("format")]
         [Validation(Required=false)]
         public Dictionary<string, object> Format { get; set; }
 
         /// <summary>
-        /// <para>The starting position for data consumption. Valid values: <c>earliest</c> and <c>latest</c>.</para>
+        /// <para>The start position.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -97,7 +103,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string FromPosition { get; set; }
 
         /// <summary>
-        /// <para>Custom DNS resolutions in JSON format. Use this parameter to map hostnames to IP addresses.</para>
+        /// <para>The private domain resolution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;hostname&quot;: &quot;192.168.1.28&quot;}</para>
@@ -107,7 +113,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string NameResolutions { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to parse a message as a JSON array. If <c>true</c>, each element in the array becomes a separate log entry. This parameter applies only when <c>valueType</c> is <c>json</c>.</para>
+        /// <para>Specifies whether to parse array elements.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -118,7 +124,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? ParseArray { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ingestion processor.</para>
+        /// <para>The write processor ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ingest-processor-1756802123-953901</para>
@@ -128,14 +134,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ProcessorId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the security group to associate with the ingestion source. This parameter is required when connecting to a Kafka cluster in a VPC. Separate multiple IDs with a comma (<c>,</c>).</para>
+        /// <para>The security groups.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sg-bp1a2b3c4d5e6f7g8h9i</para>
         /// </summary>
         [NameInMap("securityGroups")]
         [Validation(Required=false)]
         public string SecurityGroups { get; set; }
 
         /// <summary>
-        /// <para>The field that contains the log timestamp. This parameter applies only when <c>valueType</c> is <c>json</c>.</para>
+        /// <para>The time field.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b>time</b></para>
@@ -145,7 +154,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeField { get; set; }
 
         /// <summary>
-        /// <para>The format of the timestamp. For example, you can set this to <c>epoch</c> for a Unix timestamp.</para>
+        /// <para>The time field format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>epoch</para>
@@ -155,7 +164,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeFormat { get; set; }
 
         /// <summary>
-        /// <para>The regular expression for extracting the timestamp from the field specified by <c>timeField</c>.</para>
+        /// <para>The regular expression for time extraction.</para>
         /// 
         /// <b>Example:</b>
         /// <para>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}</para>
@@ -165,7 +174,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimePattern { get; set; }
 
         /// <summary>
-        /// <para>The time zone of the timestamp, such as <c>+0800</c>.</para>
+        /// <para>The time zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>+0800</para>
@@ -175,7 +184,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string TimeZone { get; set; }
 
         /// <summary>
-        /// <para>The Kafka topics to subscribe to. Separate multiple topics with a comma (<c>,</c>).</para>
+        /// <para>The topic list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -186,7 +195,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Topics { get; set; }
 
         /// <summary>
-        /// <para>The format of the message value. Valid values: <c>text</c> and <c>json</c>.</para>
+        /// <para>The data format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -197,14 +206,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ValueType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC that contains the Kafka cluster.</para>
+        /// <para>vpcId</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>vpc-bp178xadwc8rhkdby155r</para>
         /// </summary>
         [NameInMap("vpcId")]
         [Validation(Required=false)]
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VSwitch in the specified VPC. This parameter is required when connecting to a Kafka cluster in a VPC.</para>
+        /// <para>Vswitch Id</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>vsw-bp1a2b3c4d5e6f7g8h9i</para>
         /// </summary>
         [NameInMap("vswitchId")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateScheduledSQLRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration of the job.</para>
+        /// <para>The job configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,10 +18,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public ScheduledSQLConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the job.</para>
+        /// <para>The job description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Create a scheduled SQL task</para>
+        /// <para>Create a scheduled SQL job</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The name of the job. The naming rules are as follows:</para>
-        /// <para>Job names must be unique within the same project.</para>
+        /// <para>The job name must be unique within the same project.</para>
         /// <list type="bullet">
         /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
-        /// <item><description>The name must start and end with a lowercase letter or digit.</description></item>
-        /// <item><description>The name must be 2 to 64 characters in length.</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must be 4 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

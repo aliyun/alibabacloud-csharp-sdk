@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class OSSIngestionConfiguration : TeaModel {
         /// <summary>
-        /// <para>The Logstore.</para>
+        /// <para>logstore</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The source that you specify for the configurations of the OSS data import job.</para>
+        /// <para>The OSS import configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("source")]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class CreateAlertRequest : TeaModel {
         /// <summary>
-        /// <para>The detailed configurations of the alert rule.</para>
+        /// <para>The detailed configuration of the alert rule.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the alert rule. Make sure that the name is unique in a project.</para>
+        /// <para>The name of the alert rule. The name must be unique within the project.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The scheduling configurations of the alert rule.</para>
+        /// <para>The scheduling configuration of the alert rule.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("schedule")]

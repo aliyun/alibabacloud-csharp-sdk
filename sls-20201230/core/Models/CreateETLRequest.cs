@@ -39,15 +39,12 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The job name. The naming convention is as follows:</para>
-        /// <para>The job name must be unique within the project.</para>
+        /// <para>The name of the job. The name must meet the following requirements:</para>
+        /// <para>The name must be unique within the same project.</para>
         /// <list type="bullet">
-        /// <item><description><para>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>The name must start and end with a lowercase letter or a digit.</para>
-        /// </description></item>
-        /// <item><description><para>The length must be 2 to 64 characters.</para>
-        /// </description></item>
+        /// <item><description>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</description></item>
+        /// <item><description>The name must start and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>The name must be 4 to 64 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateStoreViewRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the storeview.</para>
+        /// <para>The storeview type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

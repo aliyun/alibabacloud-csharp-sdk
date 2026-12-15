@@ -16,9 +16,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The compression method for the response content. SDK users do not need to specify this parameter because the SDK automatically handles compression and decompression.</para>
         /// <list type="bullet">
-        /// <item><description><para>Java, Python, and Go currently support lz4 and gzip decompression.</para>
+        /// <item><description><para>Java, Python, and Go currently support LZ4 and GZIP decompression.</para>
         /// </description></item>
-        /// <item><description><para>php, JavaScript, and C# currently support only gzip decompression.</para>
+        /// <item><description><para>php, JavaScript, and C# currently support only GZIP decompression.</para>
         /// </description></item>
         /// </list>
         /// 

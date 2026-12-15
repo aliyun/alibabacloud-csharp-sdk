@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class Machine : TeaModel {
         /// <summary>
+        /// <para>The host ID of the machine.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test</para>
         /// </summary>
@@ -28,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The time of the last heartbeat. The value is a UNIX timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</para>
+        /// <para>The last heartbeat time. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1447182247</para>
@@ -41,17 +43,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The unique identifier of the machine.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>3B70F4F1-80F7-46C4-A6C1-100***CEE647</para>
+        /// <para>3B70F4F1-80F7-46C4-A6C1-100****EE647</para>
         /// </summary>
         [NameInMap("machine-uniqueid")]
         [Validation(Required=false)]
         public string MachineUniqueid { get; set; }
 
         /// <summary>
-        /// <para>The custom identifier of the machine. This parameter is valid only when the identity type of the machine group is set to custom.</para>
+        /// <para>The custom identifier of the machine. This parameter is valid only when the machine group identifier type is set to custom identifier.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("userdefined-id")]
         [Validation(Required=false)]

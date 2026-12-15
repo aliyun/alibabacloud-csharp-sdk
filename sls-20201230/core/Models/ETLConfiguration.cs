@@ -12,7 +12,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The AccessKey ID that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.</para>
+        /// <para>The AccessKey ID authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>W1exxxxxxxxxiEv9QHtuwfkP</para>
         /// </summary>
         [NameInMap("accessKeyId")]
         [Validation(Required=false)]
@@ -22,7 +25,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The AccessKey secret that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.</para>
+        /// <para>The AccessKey Secret authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>xxxxxxxxxxx</para>
         /// </summary>
         [NameInMap("accessKeySecret")]
         [Validation(Required=false)]
@@ -30,7 +36,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string AccessKeySecret { get; set; }
 
         /// <summary>
-        /// <para>The start time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To start the data transformation from the earliest log in the source Logstore, set this parameter to 0.</para>
+        /// <para>The start timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to start consumption from the earliest log received in the source Logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +47,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public long? FromTime { get; set; }
 
         /// <summary>
+        /// <para>The data transformation syntax type.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>SPL</para>
         /// </summary>
@@ -60,17 +68,17 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>Advanced parameters.</para>
+        /// <para>The advanced parameter settings.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>config.vpc.vpc_id.test1:vpc-uf6mskb0b****n9yj</para>
+        /// <para>config.vpc.vpc_id.test1：vpc-uf6mskb0b****n9yj</para>
         /// </summary>
         [NameInMap("parameters")]
         [Validation(Required=false)]
         public Dictionary<string, object> Parameters { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the RAM role that is authorized to read data from the source Logstore.</para>
+        /// <para>The ARN of the role authorized to read the source Logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,18 +89,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string RoleArn { get; set; }
 
         /// <summary>
-        /// <para>The data transformation script.</para>
+        /// <para>The transformation script.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>e_set(&quot;key&quot;,&quot;value&quot;)</para>
+        /// <list type="bullet">
+        /// <item><description>| extend key=&quot;value&quot;</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("script")]
         [Validation(Required=false)]
         public string Script { get; set; }
 
         /// <summary>
-        /// <para>The output destinations of the data transformation.</para>
+        /// <para>The list of destinations for transformation results.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("sinks")]
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public List<ETLConfigurationSink> Sinks { get; set; }
 
         /// <summary>
-        /// <para>The end time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To continuously perform the data transformation until you manually stop it, set this parameter to 0.</para>
+        /// <para>The end timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to continue consumption until it is manually stopped.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

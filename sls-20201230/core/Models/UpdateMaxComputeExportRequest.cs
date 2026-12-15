@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateMaxComputeExportRequest : TeaModel {
         /// <summary>
-        /// <para>The setting of the MaxCompute data shipping job.</para>
+        /// <para>The job configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public MaxComputeExportConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The description of the MaxCompute data shipping job.</para>
+        /// <para>The job description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Update MaxCompute delivery task</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name of the MaxCompute data shipping job.</para>
+        /// <para>The display name of the job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

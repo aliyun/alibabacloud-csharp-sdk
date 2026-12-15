@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The project description, used for filtering.</para>
+        /// <para>The description of the project, used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abc</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to retrieve the project quota information.</para>
+        /// <para>Specifies whether to obtain the quota information of the project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? FetchQuota { get; set; }
 
         /// <summary>
-        /// <para>The line from which the query starts. Default value: 0.</para>
+        /// <para>The starting row for the query. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekzf******sxby</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Default value: 100. A maximum of 500 project entries can be returned.</para>
+        /// <para>The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

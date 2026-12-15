@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListDownloadJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The Logstore name.</para>
+        /// <para>The name of the Logstore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ali-test-logstore</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The start row of the query. Default value: 0.</para>
+        /// <para>The starting line number for the query. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

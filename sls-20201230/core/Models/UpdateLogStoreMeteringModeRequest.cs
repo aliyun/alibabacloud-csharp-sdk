@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UpdateLogStoreMeteringModeRequest : TeaModel {
         /// <summary>
-        /// <para>The billing mode. Valid values: ChargeByFunction and ChargeByDataIngest. Default value: ChargeByFunction. The value ChargeByFunction specifies the pay-by-feature billing mode. The value ChargeByDataIngest specifies the pay-by-ingested-data billing mode.</para>
+        /// <para>The metering mode. ChargeByFunction is the default metering mode, and ChargeByDataIngest is the traffic mode.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

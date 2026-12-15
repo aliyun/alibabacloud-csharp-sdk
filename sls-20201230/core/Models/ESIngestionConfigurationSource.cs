@@ -10,16 +10,22 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ESIngestionConfigurationSource : TeaModel {
         /// <summary>
-        /// <para>The URL of the service instance.</para>
+        /// <para>The service instance URL.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="http://es-cluster.example.com:9200">http://es-cluster.example.com:9200</a></para>
         /// </summary>
         [NameInMap("BootstrapServers")]
         [Validation(Required=false)]
         public string BootstrapServers { get; set; }
 
         /// <summary>
-        /// <para>The import mode.</para>
+        /// <para>The import mode. Valid values: historical and incremental.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>incremental</para>
         /// </summary>
         [NameInMap("ConnectorMode")]
         [Validation(Required=false)]
@@ -27,14 +33,20 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The end time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1742032800000</para>
         /// </summary>
         [NameInMap("EndTime")]
         [Validation(Required=false)]
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of ES indexes.</para>
+        /// <para>The Elasticsearch index list.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>my_application_logs</para>
         /// </summary>
         [NameInMap("Index")]
         [Validation(Required=false)]
@@ -43,29 +55,41 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The maximum data delay in seconds.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>300</para>
         /// </summary>
         [NameInMap("MaxDataDelaySec")]
         [Validation(Required=false)]
         public long? MaxDataDelaySec { get; set; }
 
         /// <summary>
-        /// <para>The interval in seconds for checking new data.</para>
+        /// <para>The interval for checking new data, in seconds.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>3600</para>
         /// </summary>
         [NameInMap("MinFragRangeSec")]
         [Validation(Required=false)]
         public long? MinFragRangeSec { get; set; }
 
         /// <summary>
-        /// <para>The password for the ES user.</para>
+        /// <para>The Elasticsearch password.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Password</para>
         /// </summary>
         [NameInMap("Password")]
         [Validation(Required=false)]
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The ES query.</para>
+        /// <para>The Elasticsearch query.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>&quot;{&quot;match_all&quot;: {}}&quot;</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]
@@ -73,6 +97,9 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The start time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1736666800000</para>
         /// </summary>
         [NameInMap("StartTime")]
         [Validation(Required=false)]
@@ -80,13 +107,19 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The time field.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>@timestamp</para>
         /// </summary>
         [NameInMap("TimeFieldName")]
         [Validation(Required=false)]
         public string TimeFieldName { get; set; }
 
         /// <summary>
-        /// <para>The format of the time field.</para>
+        /// <para>The time field format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>epochMillis</para>
         /// </summary>
         [NameInMap("TimeFormat")]
         [Validation(Required=false)]
@@ -94,20 +127,29 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 
         /// <summary>
         /// <para>The time zone of the time field.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>GMT+08:00</para>
         /// </summary>
         [NameInMap("TimeZone")]
         [Validation(Required=false)]
         public string TimeZone { get; set; }
 
         /// <summary>
-        /// <para>The username for ES.</para>
+        /// <para>The Elasticsearch username.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>yourUsername</para>
         /// </summary>
         [NameInMap("Username")]
         [Validation(Required=false)]
         public string Username { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC instance.</para>
+        /// <para>The VPC-connected instance ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>vpc-nn5xxxxx</para>
         /// </summary>
         [NameInMap("VpcId")]
         [Validation(Required=false)]

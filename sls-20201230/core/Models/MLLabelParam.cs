@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The description of the tag table.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>默认表</para>
+        /// <para>Default table</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -53,21 +53,21 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>The name of the tag table.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>标签表</para>
+        /// <para>Tag table</para>
         /// </summary>
         [NameInMap("name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The configurations of the tag tables.</para>
+        /// <para>The settings of the tag table.</para>
         /// </summary>
         [NameInMap("settings")]
         [Validation(Required=false)]
         public List<MLLabelParamSettings> Settings { get; set; }
         public class MLLabelParamSettings : TeaModel {
             /// <summary>
-            /// <para>The details of the configuration.</para>
+            /// <para>The configuration details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;&quot;</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The mode of the configuration.</para>
+            /// <para>The configuration mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>builtin</para>
@@ -109,10 +109,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         }
 
         /// <summary>
-        /// <para>The type of the tag table.</para>
+        /// <para>The type of the tag table. Valid values: Log, Metric, Trace, and LLM.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Log</para>
         /// </summary>
         [NameInMap("type")]
         [Validation(Required=false)]

@@ -10,14 +10,19 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class TemplateConfiguration : TeaModel {
         /// <summary>
-        /// <para>The annotations of the template.</para>
+        /// <para>The template annotations.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;key&quot;: &quot;value&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("aonotations")]
         [Validation(Required=false)]
         public Dictionary<string, object> Aonotations { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template.</para>
+        /// <para>The template ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,7 +33,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The language of the template.</para>
+        /// <para>The template language.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn</para>
@@ -38,14 +43,19 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The tokens that are carried by the template.</para>
+        /// <para>The tokens included in the template.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{
+        ///     &quot;key&quot;: &quot;value&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("tokens")]
         [Validation(Required=false)]
         public Dictionary<string, object> Tokens { get; set; }
 
         /// <summary>
-        /// <para>The type of the template.</para>
+        /// <para>The templatetype.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The version of the template.</para>
+        /// <para>The template version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

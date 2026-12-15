@@ -12,7 +12,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The AccessKey ID used to write to the destination Logstore.</para>
+        /// <para>The AccessKey ID authorized to write to the destination logstore.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>NWzSovGxxxxxxxZoMDTmPndT</para>
         /// </summary>
         [NameInMap("accessKeyId")]
         [Validation(Required=false)]
@@ -22,26 +25,35 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The AccessKey Secret used to write to the destination Logstore.</para>
+        /// <para>The AccessKey Secret authorized to write to the destination logstore.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>xxxxxxxxxxxxxx</para>
         /// </summary>
         [NameInMap("accessKeySecret")]
         [Validation(Required=false)]
         [Obsolete]
         public string AccessKeySecret { get; set; }
 
+        /// <summary>
+        /// <para>The result sets to write.</para>
+        /// </summary>
         [NameInMap("datasets")]
         [Validation(Required=false)]
         public List<string> Datasets { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of the destination Project\&quot;s region.</para>
+        /// <para>The endpoint of the region where the destination project is located.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou.log.aliyuncs.com</para>
         /// </summary>
         [NameInMap("endpoint")]
         [Validation(Required=false)]
         public string Endpoint { get; set; }
 
         /// <summary>
-        /// <para>The destination Logstore name.</para>
+        /// <para>The destination logstore name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +64,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Logstore { get; set; }
 
         /// <summary>
-        /// <para>The sink name.</para>
+        /// <para>The output destination name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +75,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The destination Project name.</para>
+        /// <para>The destination project name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +86,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>The role ARN used to write to the destination Logstore.</para>
+        /// <para>The ARN of the role authorized to write to the destination logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class ListAnnotationLabelsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of annotation label table structs.</para>
+        /// <para>The list of tag table structs returned.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

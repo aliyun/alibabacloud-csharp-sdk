@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to unbind all tags. Default value: false. Valid values:</para>
+        /// <para>Specifies whether to remove all tags. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>false: unbinds only the tags that match the value of tags.</para>
-        /// </description></item>
-        /// <item><description><para>true: unbinds all tags that are bound to the resource.</para>
-        /// </description></item>
+        /// <item><description>false: removes only the tags specified in the tags list.</description></item>
+        /// <item><description>true: removes all tags that are bound to the resource.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,11 +24,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The resource IDs. Each time you call this operation, you can unbind tags only from a single resource. Therefore, you can enter only one resource ID.</para>
+        /// <para>The list of resource IDs. You can remove tags from only one resource at a time. Therefore, you can specify only one resource ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ali-test-project</para>
+        /// <para>[&quot;ali-test-project&quot;]</para>
         /// </summary>
         [NameInMap("resourceId")]
         [Validation(Required=false)]
@@ -39,16 +37,11 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <summary>
         /// <para>The type of the resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>project</para>
-        /// </description></item>
-        /// <item><description><para>logstore</para>
-        /// </description></item>
-        /// <item><description><para>dashboard</para>
-        /// </description></item>
-        /// <item><description><para>machinegroup</para>
-        /// </description></item>
-        /// <item><description><para>logtailconfig</para>
-        /// </description></item>
+        /// <item><description>project: project.</description></item>
+        /// <item><description>logstore: Logstore.</description></item>
+        /// <item><description>dashboard: dashboard.</description></item>
+        /// <item><description>machinegroup: machine group.</description></item>
+        /// <item><description>logtailconfig: Logtail configuration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +52,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag keys. If you set all to false, only the tags that match the value of this parameter are unbound.</para>
+        /// <para>The list of tag keys. When all is set to false, only the tags in this list are removed.</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

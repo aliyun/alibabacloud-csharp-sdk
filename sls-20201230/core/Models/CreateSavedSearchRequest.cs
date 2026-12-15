@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para><em>|select date_format(<b>time</b>-<b>time</b>%60, \&quot;%H:%i:%s\&quot;) as time, COUNT(</em>) as pv group by time</para>
+        /// <para><em>|select date_format(<b>time</b>-<b>time</b>%60, &quot;%H:%i:%s&quot;) as time, COUNT(</em>) as pv group by time</para>
         /// </summary>
         [NameInMap("searchQuery")]
         [Validation(Required=false)]

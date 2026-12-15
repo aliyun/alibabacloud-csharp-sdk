@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
 {
     public class MaxComputeExport : TeaModel {
         /// <summary>
-        /// <para>The setting of the MaxCompute data shipping job.</para>
+        /// <para>The MaxCompute data shipping configuration.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("configuration")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public MaxComputeExportConfiguration Configuration { get; set; }
 
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The time when the job was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718787534</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The last modification time.</para>
+        /// <para>The time when the job was last modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718787681</para>
@@ -70,6 +70,8 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The job ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>c7f01719d9feb105fc9d8df92af62010</para>
         /// </summary>
@@ -78,7 +80,7 @@ namespace AlibabaCloud.SDK.Sls20201230.Models
         public string ScheduleId { get; set; }
 
         /// <summary>
-        /// <para>The status of the MaxCompute data shipping job.</para>
+        /// <para>The status of the data shipping job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
