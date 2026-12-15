@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ConfigName { get; set; }
 
         /// <summary>
-        /// <para>The current page number. This parameter is available only when pagination by page number is used.</para>
+        /// <para>The current page number when page-based pagination is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Current { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 10.</para>
+        /// <para>The number of entries to return per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

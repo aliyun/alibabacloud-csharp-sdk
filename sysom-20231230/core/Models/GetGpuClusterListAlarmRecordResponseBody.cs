@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<GetGpuClusterListAlarmRecordResponseBodyData> Data { get; set; }
         public class GetGpuClusterListAlarmRecordResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The cluster where the alert is triggered.</para>
+            /// <para>The cluster where the alert occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cluster1</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string AlarmTask { get; set; }
 
             /// <summary>
-            /// <para>The date and time when the alert is triggered.</para>
+            /// <para>The time when the alert was triggered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-22 18:16:25</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             ///             &quot;style&quot;: {
             ///               &quot;opacity&quot;: &quot;0.1&quot;,
             ///               &quot;lineWidth&quot;: &quot;1&quot;,
-            ///               &quot;selectedStyle&quot;: &quot;\&quot;{\\\&quot;opacity\\\&quot;: 1, \\\&quot;lineWidth\\\&quot;: 1}\&quot;\n&quot;,
+            ///               &quot;selectedStyle&quot;: &quot;&quot;{\&quot;opacity\&quot;: 1, \&quot;lineWidth\&quot;: 1}&quot;\n&quot;,
             ///               &quot;stroke&quot;: &quot;#e94242&quot;
             ///             },
             ///             &quot;type&quot;: &quot;GPU&quot;
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the cloud account.</para>
+            /// <para>The UUID of the Alibaba Cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234123412352311</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The error message returned when the code is not Success.</para>
+        /// <para>The error message returned when the response code is not Success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>server error</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The status code.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault message.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string ModuleName { get; set; }
 
                 /// <summary>
-                /// <para>The list of published packages that meet the kernel conditions.</para>
+                /// <para>The list of published packages that meet the kernel requirements.</para>
                 /// </summary>
                 [NameInMap("packages")]
                 [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string Arch { get; set; }
 
                     /// <summary>
-                    /// <para>The distribution. The value is null if the distribution is not registered.</para>
+                    /// <para>The distribution. This value is null if the distribution is not registered.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>alinux3</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string Distro { get; set; }
 
                     /// <summary>
-                    /// <para>The adapted full kernel version.</para>
+                    /// <para>The compatible full kernel version.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5.10.134-18.al8.x86_64</para>

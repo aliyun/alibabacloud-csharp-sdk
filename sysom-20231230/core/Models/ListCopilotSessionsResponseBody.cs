@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListCopilotSessionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.</para>
+        /// <para>The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public ListCopilotSessionsResponseBodyData Data { get; set; }
         public class ListCopilotSessionsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page size used for the current request.</para>
+            /// <para>The number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public long? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token for the next page. Pass this value back as is in the next request. An empty value indicates that no more pages are available.</para>
+            /// <para>The pagination token for the next page. Pass this token as is in the next request. If this field is empty, no more pages exist.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The session list.</para>
+            /// <para>The sessions.</para>
             /// </summary>
             [NameInMap("sessions")]
             [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public ListCopilotSessionsResponseBodyDataSessionsActiveTurn ActiveTurn { get; set; }
                 public class ListCopilotSessionsResponseBodyDataSessionsActiveTurn : TeaModel {
                     /// <summary>
-                    /// <para>The Agent ID bound to the current execution round.</para>
+                    /// <para>The agent ID bound to the current execution turn.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sysagent</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string AgentId { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the current execution round was created, in ISO 8601 format.</para>
+                    /// <para>The time when the current execution turn was created, in ISO 8601 format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T09:00:00+08:00</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string FinishedAt { get; set; }
 
                     /// <summary>
-                    /// <para>The cumulative number of input tokens in the current round, which is not the incremental usage of the current event.</para>
+                    /// <para>The cumulative number of input tokens for the current turn. This is not the incremental usage of the current event.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1200</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public long? InputTokens { get; set; }
 
                     /// <summary>
-                    /// <para>The cumulative number of output tokens in the current round.</para>
+                    /// <para>The cumulative number of output tokens for the current turn.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public long? OutputTokens { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the form that is currently waiting for the user to fill out. This field is used when user input is submitted. This field is empty when no form needs to be filled out.</para>
+                    /// <para>The ID of the form that is waiting for user input. Use this ID when submitting user input. This field is empty if no form is pending.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>iso-boot-validation</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     /// <item><description>completed: The execution is completed.</description></item>
                     /// <item><description>failed: The execution failed.</description></item>
                     /// <item><description>cancelled: The execution is canceled.</description></item>
-                    /// <item><description>outcome_unknown: The result is unknown, and the session may still be occupied. The execution should not be automatically rerun.</description></item>
+                    /// <item><description>outcome_unknown: The outcome is unknown. The execution may still occupy the session and should not be automatically rerun.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the current execution round, which is used to submit user input, reconnect, or stop the execution.</para>
+                    /// <para>The ID of the current execution turn. Use this ID to submit user input, reconnect, or stop the execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>t001</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string TurnId { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the current execution round was last updated, in ISO 8601 format.</para>
+                    /// <para>The time when the current execution turn was last updated, in ISO 8601 format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T09:02:00+08:00</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the execution that currently occupies the session. This field is empty when no active execution exists.</para>
+                /// <para>The ID of the execution that currently occupies the session. This field is empty if no active execution exists.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>t001</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string ActiveTurnId { get; set; }
 
                 /// <summary>
-                /// <para>The Agent tag of the session. The current executor is subject to activeTurn.agentId.</para>
+                /// <para>The agent ID of the session. For the current executor, refer to activeTurn.agentId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sysagent</para>
@@ -212,14 +212,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources.</para>
+                /// <para>The snapshot information when the scheduled task is triggered. This field is returned only for sessions created by scheduled tasks and is empty for sessions from other sources.</para>
                 /// </summary>
                 [NameInMap("scheduledTask")]
                 [Validation(Required=false)]
                 public ListCopilotSessionsResponseBodyDataSessionsScheduledTask ScheduledTask { get; set; }
                 public class ListCopilotSessionsResponseBodyDataSessionsScheduledTask : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the current scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.</para>
+                    /// <para>The ID of this scheduled execution. Different triggers of the same scheduled task use different runIds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>run-example-001</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string RunId { get; set; }
 
                     /// <summary>
-                    /// <para>The scheduled trigger time, in ISO 8601 format with time zone. This field is empty when no record exists.</para>
+                    /// <para>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T01:00:00+00:00</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string ScheduledAt { get; set; }
 
                     /// <summary>
-                    /// <para>The time when Copilot started processing the current schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.</para>
+                    /// <para>The time when Copilot started processing this scheduled execution, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T01:00:03+00:00</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public long? TaskId { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the scheduled task at the time of this trigger.</para>
+                    /// <para>The name of the scheduled task when this trigger occurred.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Daily inspection</para>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 }
 
                 /// <summary>
-                /// <para>The session ID. Use this value when you send questions, query history, and delete sessions later.</para>
+                /// <para>The session ID. Use this value to send questions, query history, and delete the session in subsequent operations.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>s001</para>
@@ -291,14 +291,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string SessionId { get; set; }
 
                 /// <summary>
-                /// <para>The source from which the session was created. Valid values:</para>
+                /// <para>The source of the session. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>openapi: API call.</description></item>
                 /// <item><description>cron: Scheduled task.</description></item>
                 /// <item><description>im_dingtalk: DingTalk.</description></item>
                 /// <item><description>im_feishu: Lark.</description></item>
                 /// <item><description>alert: Alert.
-                /// This value is determined by the server and is not changed by subsequent follow-up questions.</description></item>
+                /// The server determines this value, and subsequent follow-up questions do not change the source.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string UpdatedAt { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.</para>
+                /// <para>The ID of the user who owns the session. The server determines this value based on the caller identity. Do not use this parameter to specify the identity on the client side.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10001</para>
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The page size used for the current request.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

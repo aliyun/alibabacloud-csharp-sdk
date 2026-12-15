@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ConfigType { get; set; }
 
         /// <summary>
-        /// <para>The entity ID. Default value: &quot;default&quot;.</para>
+        /// <para>The entity ID. Default value: default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bptest</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string EntityId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a global UID.</para>
+        /// <para>Specifies whether to use the global UID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

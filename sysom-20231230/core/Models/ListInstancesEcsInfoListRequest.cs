@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string InfoType { get; set; }
 
         /// <summary>
-        /// <para>Specifies the instance ID to filter the Agent installation status of the specified instance.</para>
+        /// <para>Filters the agent installation status for the specified instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp118piqcio9tiwgh84b</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ManagedType { get; set; }
 
         /// <summary>
-        /// <para>Specifies the component ID to filter the instance information list for the corresponding component.</para>
+        /// <para>Filters the list of instance information for the specified component.</para>
         /// 
         /// <b>Example:</b>
         /// <para>74a86327-3170-412c-8e67-da3389ec56a9</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string PluginId { get; set; }
 
         /// <summary>
-        /// <para>The region used to filter instances.</para>
+        /// <para>Filters instances by region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

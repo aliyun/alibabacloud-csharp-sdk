@@ -63,11 +63,11 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Table { get; set; }
 
         /// <summary>
-        /// <para>The identifier flag.</para>
+        /// <para>The flag.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The default value must be &quot;flag&quot;, which specifies the field to query</para>
+        /// <para>The default value must be &quot;flag&quot;, which is the field to query</para>
         /// </summary>
         [NameInMap("uniq")]
         [Validation(Required=false)]

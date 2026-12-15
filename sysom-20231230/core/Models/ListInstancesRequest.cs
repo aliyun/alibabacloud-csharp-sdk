@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>12345678-abcd-4abc-8def-1234567890ab</para>
         /// </summary>
         [NameInMap("cluster_id")]
         [Validation(Required=false)]
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The current page number. This field is present when pagination is used.</para>
+        /// <para>The current page number for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Current { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance ID used to filter results.</para>
+        /// <para>The ECS instance ID used to filter instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-8vbfd3g9vs32sfuvv38h</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Filters instances by region.</para>
+        /// <para>The region used to filter instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shenzhen</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>Filters instances by status.</para>
+        /// <para>The instance status used to filter instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>

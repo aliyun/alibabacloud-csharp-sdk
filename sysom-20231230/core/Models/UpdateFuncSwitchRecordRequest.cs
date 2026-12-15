@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public UpdateFuncSwitchRecordRequestParamsArgs Args { get; set; }
             public class UpdateFuncSwitchRecordRequestParamsArgs : TeaModel {
                 /// <summary>
-                /// <para>The configuration process.</para>
+                /// <para>The process to configure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>java</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string AddCmd { get; set; }
 
                 /// <summary>
-                /// <para>The ONCPU tracing switch.</para>
+                /// <para>The on-CPU tracing switch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Cpu { get; set; }
 
                 /// <summary>
-                /// <para>The start duration, in seconds (s).</para>
+                /// <para>The duration, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3600</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Locks { get; set; }
 
                 /// <summary>
-                /// <para>The tracing cycle.</para>
+                /// <para>The tracing period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>-1</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Mem { get; set; }
 
                 /// <summary>
-                /// <para>The process PID.</para>
+                /// <para>The process ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1243</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListVmcoreDiagnosisTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The number of past days for which to query tasks. Maximum value: 30.</para>
+        /// <para>The number of past days for which tasks are queried. The maximum value is 30.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

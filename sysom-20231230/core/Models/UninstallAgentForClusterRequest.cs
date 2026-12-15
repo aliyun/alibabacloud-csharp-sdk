@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>This parameter must be set to the ID of an ACK cluster.</para>
+        /// <para>You must specify the ID of an ACK cluster.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

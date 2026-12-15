@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed error message.</description></item>
+        /// <item><description><c>code == Success</c>: The authorization is successful.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,18 +24,48 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetHotSpotUniqListResponseBodyData Data { get; set; }
         public class GetHotSpotUniqListResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The name of the queried pod.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</para>
+            /// </summary>
+            [NameInMap("cgroup")]
+            [Validation(Required=false)]
+            public string Cgroup { get; set; }
+
+            /// <summary>
             /// <para>The list of data names.</para>
             /// </summary>
             [NameInMap("columns")]
             [Validation(Required=false)]
             public List<string> Columns { get; set; }
+
+            /// <summary>
+            /// <para>The scope of the queried pods.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>all</para>
+            /// </summary>
+            [NameInMap("podScope")]
+            [Validation(Required=false)]
+            public string PodScope { get; set; }
+
+            /// <summary>
+            /// <para>The name of the queried table.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>prof_atp_java</para>
+            /// </summary>
+            [NameInMap("table")]
+            [Validation(Required=false)]
+            public string Table { get; set; }
 
             /// <summary>
             /// <para>The list of data values.</para>
@@ -47,7 +77,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -67,11 +97,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: The API call is successful.</description></item>
-        /// <item><description>false: The API call failed.</description></item>
-        /// </list>
+        /// <para>Indicates whether the API call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

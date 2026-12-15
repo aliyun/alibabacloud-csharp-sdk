@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetAifgUrlResponseBodyData Data { get; set; }
         public class GetAifgUrlResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The URL for diagnostic details.</para>
+            /// <para>The URL of the diagnostic details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/diagnose/detail/qe3Z34sa</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class GetGpuClusterTopologyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.</para>
+        /// <para>The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Fail/Success</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 ///           &quot;style&quot;: {
                 ///             &quot;lineWidth&quot;: &quot;0.01&quot;,
                 ///             &quot;opacity&quot;: &quot;1&quot;,
-                ///             &quot;selectedStyle&quot;: &quot;\&quot;{\\\&quot;opacity\\\&quot;: 1, \\\&quot;lineWidth\\\&quot;: 1}\&quot;&quot;,
+                ///             &quot;selectedStyle&quot;: &quot;&quot;{\&quot;opacity\&quot;: 1, \&quot;lineWidth\&quot;: 1}&quot;&quot;,
                 ///             &quot;stroke&quot;: &quot;#e94242\n&quot;
                 ///           }
                 ///         }
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public object Edges { get; set; }
 
                 /// <summary>
-                /// <para>The node data in the topology structure.</para>
+                /// <para>The node data in the topology data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;nodes&quot;: [

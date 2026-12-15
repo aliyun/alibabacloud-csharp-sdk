@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class UpdateInstanceAgentConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the component whose configuration is to be updated.</para>
+        /// <para>The ID of the agent corresponding to the configuration to update.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the component configuration to be applied to the instance.</para>
+        /// <para>The ID of the component configuration to apply to the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

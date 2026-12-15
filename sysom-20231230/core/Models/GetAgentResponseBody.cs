@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class GetAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID, which can be used for end-to-end diagnostics.</para>
+        /// <para>The request ID. You can use this ID for end-to-end diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-14T20:46:08</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The description of the component.</para>
+            /// <para>The component description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SysOM Agent</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The name of the component.</para>
+            /// <para>The component name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SysOM</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The supported architecture.</para>
+            /// <para>The supported architectures.</para>
             /// 
             /// <b>Example:</b>
             /// <para>x86</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The time when the component was last updated.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-09-14T20:46:08</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>The version information of the component.</para>
+            /// <para>The component version information.</para>
             /// </summary>
             [NameInMap("versions")]
             [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string CreatedAt { get; set; }
 
                 /// <summary>
-                /// <para>The installation script for this agent version.</para>
+                /// <para>The installation script for the agent version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sysom.sh install</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string InstallScript { get; set; }
 
                 /// <summary>
-                /// <para>The uninstallation script for this agent version.</para>
+                /// <para>The uninstallation script for the agent version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sysom.sh uninstall</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string UninstallScript { get; set; }
 
                 /// <summary>
-                /// <para>The time when the agent version was last updated.</para>
+                /// <para>The time when the agent version was updated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-14T20:46:08</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string UpdatedAt { get; set; }
 
                 /// <summary>
-                /// <para>The upgrade script for this agent version.</para>
+                /// <para>The update script for the agent version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sysom.sh upgrade</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string UpgradeScript { get; set; }
 
                 /// <summary>
-                /// <para>The version number of the agent.</para>
+                /// <para>The agent version number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3.4.0-1</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The error message.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the error information of the request.</description></item>
+        /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

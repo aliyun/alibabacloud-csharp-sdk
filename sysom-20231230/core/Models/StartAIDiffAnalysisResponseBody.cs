@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description>If code is Success, the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code == Success</c>, the authorization succeeds.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The AI differential analysis result data.</para>
+        /// <para>The result data of the AI differential analysis.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;[
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         ///       before_time_perc: &quot;80%&quot;, # Total time percentage of the former
         ///       after_time_perc: &quot;23%&quot;, # Total time percentage of the latter
         ///       time_perc_diff: &quot;-54%&quot;,  # Time percentage difference
-        ///       before_count: 1, # Total call count of the former
-        ///       after_count: 2,  # Total call count of the latter
-        ///       count_diff: 1,   # Call count difference
+        ///       before_count: 1, # Total calls of the former
+        ///       after_count: 2,  # Total calls of the latter
+        ///       count_diff: 1,   # Call difference
         ///       before_count_perc: &quot;56%&quot;, # Total call percentage of the former
         ///       after_count_perc: &quot;32%&quot;,  # Total call percentage of the latter
         ///       count_perc_diff: &quot;44%&quot;,   # Call percentage difference
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The error code description. This field is empty if no error occurs.</para>
+        /// <para>The error code description. This field is empty if no errors occur.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>

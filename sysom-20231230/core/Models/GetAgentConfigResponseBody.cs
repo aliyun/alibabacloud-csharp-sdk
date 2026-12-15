@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string ConfigName { get; set; }
 
             /// <summary>
-            /// <para>The type of the configuration.</para>
+            /// <para>The configuration type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Custom</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The text of the chat content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The specific content of the copilot reply</para>
+            /// <para>The specific content of the Copilot reply</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The error message.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the error message of the request.</description></item>
+        /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

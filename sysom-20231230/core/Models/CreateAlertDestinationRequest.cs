@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class CreateAlertDestinationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the IM bot.</para>
+        /// <para>The ID of the IM chatbot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0ab724ba952448eab4b5ed7ebe1d51ab</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>The secret key of the IM bot.</para>
+        /// <para>The secret key of the IM chatbot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cmxjamd2a2MwbzAweHgqZ2U4TH55RjNOP0RUOy8tVVo</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string AppSecret { get; set; }
 
         /// <summary>
-        /// <para>The ID of the group.</para>
+        /// <para>The group ID.</para>
         /// </summary>
         [NameInMap("group_id")]
         [Validation(Required=false)]
         public List<string> GroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the IM bot is enabled.</para>
+        /// <para>Specifies whether the IM chatbot is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Phone { get; set; }
 
             /// <summary>
-            /// <para>The secret key of the bot.</para>
+            /// <para>The secret key of the chatbot.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SECxxx</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Sec { get; set; }
 
             /// <summary>
-            /// <para>The webhook URL of the bot.</para>
+            /// <para>The webhook URL of the chatbot.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://oapi.dingtalk.com/robot/send?access_token=xxx">https://oapi.dingtalk.com/robot/send?access_token=xxx</a></para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The push target. Currently, only DingTalk bots are supported.</para>
+        /// <para>The push target. Currently, only DingTalk chatbots are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dingtalk</para>

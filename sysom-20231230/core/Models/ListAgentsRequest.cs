@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListAgentsRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number. Pages start from page 1.</para>
+        /// <para>The current page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Current { get; set; }
 
         /// <summary>
-        /// <para>Filters plug-ins by plug-in name.</para>
+        /// <para>Filters plugins by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SysOM</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.</para>
+        /// <para>Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.</para>
         /// 
         /// <b>Example:</b>
         /// <para>control</para>

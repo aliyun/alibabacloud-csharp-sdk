@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The first parameter in the root data.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;key1\&quot;: \&quot;value1\&quot;}</para>
+            /// <para>{&quot;key1&quot;: &quot;value1&quot;}</para>
             /// </summary>
             [NameInMap("params")]
             [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string SubStatus { get; set; }
 
             /// <summary>
-            /// <para>The time when the data was submitted.</para>
+            /// <para>The data submission time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-01 12:00:00</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Indicates the read position returned by the current call. An empty value indicates that all data has been read.</para>
+        /// <para>The position returned by the current call. An empty value indicates that all data has been read.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -150,7 +150,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. A non-empty value indicates that more data is available.</para>
+        /// <para>The pagination cursor.</para>
+        /// <remarks>
+        /// <para>A non-empty value indicates that more data is available.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>U+w1wv2R4ZWR5oZLXD0+Dp4dD+2BRJj42DLT6GrZysw=</para>

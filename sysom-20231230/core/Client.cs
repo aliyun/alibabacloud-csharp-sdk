@@ -42,19 +42,19 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</para>
+        /// <para>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-        /// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</para>
+        /// <para>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+        /// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</description></item>
-        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
-        /// <item><description>When you invoke this operation to authorize diagnostics on a specific instance, the label <c>sysom:diagnosis</c> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</description></item>
+        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</description></item>
+        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
+        /// <item><description>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <c>sysom:diagnosis</c> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -109,19 +109,19 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</para>
+        /// <para>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-        /// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</para>
+        /// <para>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+        /// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</description></item>
-        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
-        /// <item><description>When you invoke this operation to authorize diagnostics on a specific instance, the label <c>sysom:diagnosis</c> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</description></item>
+        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</description></item>
+        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
+        /// <item><description>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <c>sysom:diagnosis</c> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -176,19 +176,19 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</para>
+        /// <para>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-        /// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</para>
+        /// <para>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+        /// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</description></item>
-        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
-        /// <item><description>When you invoke this operation to authorize diagnostics on a specific instance, the label <c>sysom:diagnosis</c> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</description></item>
+        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</description></item>
+        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
+        /// <item><description>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <c>sysom:diagnosis</c> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -208,19 +208,19 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</para>
+        /// <para>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-        /// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</para>
+        /// <para>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+        /// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</description></item>
-        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
-        /// <item><description>When you invoke this operation to authorize diagnostics on a specific instance, the label <c>sysom:diagnosis</c> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</description></item>
+        /// <item><description>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</description></item>
+        /// <item><description>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <c>ram:CreateServiceLinkedRole</c> permission.</description></item>
+        /// <item><description>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <c>sysom:diagnosis</c> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether resources such as clusters and nodes support the current configuration.</para>
+        /// <para>Checks whether resources (clusters and nodes) support the current configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether resources such as clusters and nodes support the current configuration.</para>
+        /// <para>Checks whether resources (clusters and nodes) support the current configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether resources such as clusters and nodes support the current configuration.</para>
+        /// <para>Checks whether resources (clusters and nodes) support the current configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -406,7 +406,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether resources such as clusters and nodes support the current configuration.</para>
+        /// <para>Checks whether resources (clusters and nodes) support the current configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -430,12 +430,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether target instances are supported by SysOM.</para>
+        /// <para>Checks whether the target instance is supported by SysOM.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -485,12 +485,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether target instances are supported by SysOM.</para>
+        /// <para>Checks whether the target instance is supported by SysOM.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -540,12 +540,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether target instances are supported by SysOM.</para>
+        /// <para>Checks whether the target instance is supported by SysOM.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -564,12 +564,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether target instances are supported by SysOM.</para>
+        /// <para>Checks whether the target instance is supported by SysOM.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -588,7 +588,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CPU high agent streaming SSE interface.</para>
+        /// <para>Streams responses from the high CPU agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -634,7 +634,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CPU high agent streaming SSE interface.</para>
+        /// <para>Streams responses from the high CPU agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -680,7 +680,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CPU high agent streaming SSE interface.</para>
+        /// <para>Streams responses from the high CPU agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -699,7 +699,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CPU high agent streaming SSE interface.</para>
+        /// <para>Streams responses from the high CPU agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1210,8 +1210,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
-        /// <item><description>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</description></item>
         /// <item><description>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</description></item>
         /// </list>
         /// </description>
@@ -1273,8 +1273,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
-        /// <item><description>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</description></item>
         /// <item><description>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</description></item>
         /// </list>
         /// </description>
@@ -1336,8 +1336,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
-        /// <item><description>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</description></item>
         /// <item><description>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</description></item>
         /// </list>
         /// </description>
@@ -1364,8 +1364,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
-        /// <item><description>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</description></item>
         /// <item><description>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</description></item>
         /// </list>
         /// </description>
@@ -1718,7 +1718,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</para>
+        /// <para>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1780,7 +1780,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</para>
+        /// <para>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1842,7 +1842,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</para>
+        /// <para>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1861,7 +1861,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</para>
+        /// <para>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2148,7 +2148,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an alert policy for push alerting.</para>
+        /// <para>Deletes an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2194,7 +2194,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an alert policy for push alerting.</para>
+        /// <para>Deletes an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2240,7 +2240,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an alert policy for push alerting.</para>
+        /// <para>Deletes an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2259,7 +2259,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an alert policy for push alerting.</para>
+        /// <para>Deletes an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2284,11 +2284,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete only the sessions of the current user.</description></item>
-        /// <item><description>You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.</description></item>
-        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.</description></item>
-        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.</description></item>
-        /// <item><description>Deleting a session does not roll back executed operations or delete the scheduled task that created the session.</description></item>
+        /// <item><description>You can only delete sessions that belong to the current user.</description></item>
+        /// <item><description>You cannot delete a session if it has an ongoing execution. Send <c>action=stop</c> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</description></item>
+        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</description></item>
+        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</description></item>
+        /// <item><description>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2345,11 +2345,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete only the sessions of the current user.</description></item>
-        /// <item><description>You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.</description></item>
-        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.</description></item>
-        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.</description></item>
-        /// <item><description>Deleting a session does not roll back executed operations or delete the scheduled task that created the session.</description></item>
+        /// <item><description>You can only delete sessions that belong to the current user.</description></item>
+        /// <item><description>You cannot delete a session if it has an ongoing execution. Send <c>action=stop</c> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</description></item>
+        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</description></item>
+        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</description></item>
+        /// <item><description>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2406,11 +2406,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete only the sessions of the current user.</description></item>
-        /// <item><description>You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.</description></item>
-        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.</description></item>
-        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.</description></item>
-        /// <item><description>Deleting a session does not roll back executed operations or delete the scheduled task that created the session.</description></item>
+        /// <item><description>You can only delete sessions that belong to the current user.</description></item>
+        /// <item><description>You cannot delete a session if it has an ongoing execution. Send <c>action=stop</c> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</description></item>
+        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</description></item>
+        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</description></item>
+        /// <item><description>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2436,11 +2436,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can delete only the sessions of the current user.</description></item>
-        /// <item><description>You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.</description></item>
-        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.</description></item>
-        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.</description></item>
-        /// <item><description>Deleting a session does not roll back executed operations or delete the scheduled task that created the session.</description></item>
+        /// <item><description>You can only delete sessions that belong to the current user.</description></item>
+        /// <item><description>You cannot delete a session if it has an ongoing execution. Send <c>action=stop</c> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</description></item>
+        /// <item><description>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</description></item>
+        /// <item><description>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</description></item>
+        /// <item><description>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2460,12 +2460,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data.</para>
+        /// <para>Queries metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2523,12 +2523,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data.</para>
+        /// <para>Queries metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2586,12 +2586,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data.</para>
+        /// <para>Queries metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2610,12 +2610,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data.</para>
+        /// <para>Queries metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2634,14 +2634,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the response result from the Copilot service.</para>
+        /// <para>Retrieves the response from the Copilot service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2688,14 +2688,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the response result from the Copilot service.</para>
+        /// <para>Retrieves the response from the Copilot service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2742,14 +2742,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the response result from the Copilot service.</para>
+        /// <para>Retrieves the response from the Copilot service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2769,14 +2769,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the response result from the Copilot service.</para>
+        /// <para>Retrieves the response from the Copilot service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2796,15 +2796,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a streaming SSE interface for the OS Copilot service.</para>
+        /// <para>Calls the streaming Copilot service API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</description></item>
         /// <item><description>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2851,15 +2851,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a streaming SSE interface for the OS Copilot service.</para>
+        /// <para>Calls the streaming Copilot service API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</description></item>
         /// <item><description>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2906,15 +2906,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a streaming SSE interface for the OS Copilot service.</para>
+        /// <para>Calls the streaming Copilot service API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</description></item>
         /// <item><description>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2934,15 +2934,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides a streaming SSE interface for the OS Copilot service.</para>
+        /// <para>Calls the streaming Copilot service API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</description></item>
+        /// <item><description>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</description></item>
         /// <item><description>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2962,7 +2962,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI Infra analysis results.</para>
+        /// <para>Retrieves the AI Infra analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3008,7 +3008,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI Infra analysis results.</para>
+        /// <para>Retrieves the AI Infra analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3054,7 +3054,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI Infra analysis results.</para>
+        /// <para>Retrieves the AI Infra analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3073,7 +3073,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI Infra analysis results.</para>
+        /// <para>Retrieves the AI Infra analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3092,7 +3092,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</para>
+        /// <para>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3166,7 +3166,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</para>
+        /// <para>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3240,7 +3240,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</para>
+        /// <para>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3259,7 +3259,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</para>
+        /// <para>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3858,12 +3858,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the URL for diagnostic results.</para>
+        /// <para>Retrieves the URL of the diagnostic result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status</c> is <c>Success</c>, the diagnosis is successful, and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status == Success</c>, the diagnosis is successful, and you can read the diagnostic result from <c>data.result</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3909,12 +3909,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the URL for diagnostic results.</para>
+        /// <para>Retrieves the URL of the diagnostic result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status</c> is <c>Success</c>, the diagnosis is successful, and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status == Success</c>, the diagnosis is successful, and you can read the diagnostic result from <c>data.result</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3960,12 +3960,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the URL for diagnostic results.</para>
+        /// <para>Retrieves the URL of the diagnostic result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status</c> is <c>Success</c>, the diagnosis is successful, and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status == Success</c>, the diagnosis is successful, and you can read the diagnostic result from <c>data.result</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3984,12 +3984,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the URL for diagnostic results.</para>
+        /// <para>Retrieves the URL of the diagnostic result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status</c> is <c>Success</c>, the diagnosis is successful, and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <c>data.status</c> field in the response to determine the status. If <c>data.status == Success</c>, the diagnosis is successful, and you can read the diagnostic result from <c>data.result</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4008,7 +4008,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information of a specified alert contact.</para>
+        /// <para>Retrieves the information about a specified alert contact.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4054,7 +4054,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information of a specified alert contact.</para>
+        /// <para>Retrieves the information about a specified alert contact.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4100,7 +4100,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information of a specified alert contact.</para>
+        /// <para>Retrieves the information about a specified alert contact.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4119,7 +4119,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the information of a specified alert contact.</para>
+        /// <para>Retrieves the information about a specified alert contact.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4138,7 +4138,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a user alert based on the policy ID.</para>
+        /// <para>Retrieves an alert policy for a user based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4184,7 +4184,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a user alert based on the policy ID.</para>
+        /// <para>Retrieves an alert policy for a user based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4230,7 +4230,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a user alert based on the policy ID.</para>
+        /// <para>Retrieves an alert policy for a user based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4249,7 +4249,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a user alert based on the policy ID.</para>
+        /// <para>Retrieves an alert policy for a user based on the policy ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4268,7 +4268,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves configuration information by configuration name.</para>
+        /// <para>Retrieves the configuration information based on the configuration name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4330,7 +4330,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves configuration information by configuration name.</para>
+        /// <para>Retrieves the configuration information based on the configuration name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4392,7 +4392,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves configuration information by configuration name.</para>
+        /// <para>Retrieves the configuration information based on the configuration name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4411,7 +4411,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves configuration information by configuration name.</para>
+        /// <para>Retrieves the configuration information based on the configuration name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4566,10 +4566,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user, one session at a time.</description></item>
-        /// <item><description>Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
-        /// <item><description>The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.</description></item>
-        /// <item><description>lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
+        /// <item><description>You can only query sessions of the current user, one session at a time.</description></item>
+        /// <item><description>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
+        /// <item><description>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</description></item>
+        /// <item><description>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
         /// <item><description>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</description></item>
         /// </list>
         /// </description>
@@ -4617,10 +4617,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user, one session at a time.</description></item>
-        /// <item><description>Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
-        /// <item><description>The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.</description></item>
-        /// <item><description>lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
+        /// <item><description>You can only query sessions of the current user, one session at a time.</description></item>
+        /// <item><description>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
+        /// <item><description>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</description></item>
+        /// <item><description>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
         /// <item><description>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</description></item>
         /// </list>
         /// </description>
@@ -4668,10 +4668,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user, one session at a time.</description></item>
-        /// <item><description>Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
-        /// <item><description>The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.</description></item>
-        /// <item><description>lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
+        /// <item><description>You can only query sessions of the current user, one session at a time.</description></item>
+        /// <item><description>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
+        /// <item><description>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</description></item>
+        /// <item><description>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
         /// <item><description>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</description></item>
         /// </list>
         /// </description>
@@ -4698,10 +4698,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user, one session at a time.</description></item>
-        /// <item><description>Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
-        /// <item><description>The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.</description></item>
-        /// <item><description>lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
+        /// <item><description>You can only query sessions of the current user, one session at a time.</description></item>
+        /// <item><description>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</description></item>
+        /// <item><description>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</description></item>
+        /// <item><description>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</description></item>
         /// <item><description>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</description></item>
         /// </list>
         /// </description>
@@ -4722,12 +4722,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries hotfixes and compatible packages for CVEs.</para>
+        /// <para>Queries the hotfixes and compatible packages for CVEs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.</para>
+        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4777,12 +4777,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries hotfixes and compatible packages for CVEs.</para>
+        /// <para>Queries the hotfixes and compatible packages for CVEs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.</para>
+        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4832,12 +4832,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries hotfixes and compatible packages for CVEs.</para>
+        /// <para>Queries the hotfixes and compatible packages for CVEs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.</para>
+        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4856,12 +4856,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries hotfixes and compatible packages for CVEs.</para>
+        /// <para>Queries the hotfixes and compatible packages for CVEs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.</para>
+        /// <para>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4880,12 +4880,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves diagnostic results.</para>
+        /// <para>Retrieves the diagnostic results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <c>data.status</c> field in the response to determine the status. When <c>data.status == Success</c>, the diagnosis is complete and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4931,12 +4931,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves diagnostic results.</para>
+        /// <para>Retrieves the diagnostic results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <c>data.status</c> field in the response to determine the status. When <c>data.status == Success</c>, the diagnosis is complete and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4982,12 +4982,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves diagnostic results.</para>
+        /// <para>Retrieves the diagnostic results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <c>data.status</c> field in the response to determine the status. When <c>data.status == Success</c>, the diagnosis is complete and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5006,12 +5006,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves diagnostic results.</para>
+        /// <para>Retrieves the diagnostic results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <c>data.status</c> field in the response to determine the status. When <c>data.status == Success</c>, the diagnosis is complete and you can read the diagnostic results from <c>data.result</c>.</para>
+        /// <para>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5035,10 +5035,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5094,10 +5094,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5153,10 +5153,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5181,10 +5181,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5204,15 +5204,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of GPU cluster alerts.</para>
+        /// <para>Retrieves a list of GPU cluster alerts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</description></item>
+        /// <item><description>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5287,15 +5287,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of GPU cluster alerts.</para>
+        /// <para>Retrieves a list of GPU cluster alerts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</description></item>
+        /// <item><description>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5370,15 +5370,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of GPU cluster alerts.</para>
+        /// <para>Retrieves a list of GPU cluster alerts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</description></item>
+        /// <item><description>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5398,15 +5398,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of GPU cluster alerts.</para>
+        /// <para>Retrieves a list of GPU cluster alerts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <para>After the component is installed for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</description></item>
+        /// <item><description>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -5433,7 +5433,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
         /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
@@ -5516,7 +5516,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
         /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
@@ -5599,7 +5599,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
         /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
@@ -5627,7 +5627,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
         /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
@@ -5648,7 +5648,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status distribution of nodes or pods over a specified time period.</para>
+        /// <para>Retrieves the proportion of node and Pod health statuses over a specified period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5706,7 +5706,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status distribution of nodes or pods over a specified time period.</para>
+        /// <para>Retrieves the proportion of node and Pod health statuses over a specified period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5764,7 +5764,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status distribution of nodes or pods over a specified time period.</para>
+        /// <para>Retrieves the proportion of node and Pod health statuses over a specified period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5783,7 +5783,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status distribution of nodes or pods over a specified time period.</para>
+        /// <para>Retrieves the proportion of node and Pod health statuses over a specified period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5802,7 +5802,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of nodes or node Pods in a cluster.</para>
+        /// <para>Retrieves the number of nodes or pods in a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5860,7 +5860,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of nodes or node Pods in a cluster.</para>
+        /// <para>Retrieves the number of nodes or pods in a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5918,7 +5918,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of nodes or node Pods in a cluster.</para>
+        /// <para>Retrieves the number of nodes or pods in a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5937,7 +5937,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the number of nodes or node Pods in a cluster.</para>
+        /// <para>Retrieves the number of nodes or pods in a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5956,7 +5956,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of a specific field under an instance.</para>
+        /// <para>Retrieves a list of fields for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6022,7 +6022,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of a specific field under an instance.</para>
+        /// <para>Retrieves a list of fields for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6088,7 +6088,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of a specific field under an instance.</para>
+        /// <para>Retrieves a list of fields for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6107,7 +6107,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of a specific field under an instance.</para>
+        /// <para>Retrieves a list of fields for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6276,7 +6276,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves hot spot analysis results.</para>
+        /// <para>Retrieves hotspot analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6342,7 +6342,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves hot spot analysis results.</para>
+        /// <para>Retrieves hotspot analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6408,7 +6408,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves hot spot analysis results.</para>
+        /// <para>Retrieves hotspot analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6427,7 +6427,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves hot spot analysis results.</para>
+        /// <para>Retrieves hotspot analysis results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6446,7 +6446,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a hot spot comparison trace.</para>
+        /// <para>Retrieves the hot spot comparison tracking results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6528,7 +6528,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a hot spot comparison trace.</para>
+        /// <para>Retrieves the hot spot comparison tracking results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6610,7 +6610,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a hot spot comparison trace.</para>
+        /// <para>Retrieves the hot spot comparison tracking results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6629,7 +6629,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the results of a hot spot comparison trace.</para>
+        /// <para>Retrieves the hot spot comparison tracking results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6648,7 +6648,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of hot spot instances.</para>
+        /// <para>Retrieves a list of hot spot instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6702,7 +6702,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of hot spot instances.</para>
+        /// <para>Retrieves a list of hot spot instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6756,7 +6756,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of hot spot instances.</para>
+        /// <para>Retrieves a list of hot spot instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6775,7 +6775,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of hot spot instances.</para>
+        /// <para>Retrieves a list of hot spot instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6794,7 +6794,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the PID list of a specified instance.</para>
+        /// <para>Retrieves the list of PIDs for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6852,7 +6852,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the PID list of a specified instance.</para>
+        /// <para>Retrieves the list of PIDs for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6910,7 +6910,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the PID list of a specified instance.</para>
+        /// <para>Retrieves the list of PIDs for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6929,7 +6929,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the PID list of a specified instance.</para>
+        /// <para>Retrieves the list of PIDs for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7118,7 +7118,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a SysOM inspection report.</para>
+        /// <para>Retrieves the SysOM inspection report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7164,7 +7164,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a SysOM inspection report.</para>
+        /// <para>Retrieves the SysOM inspection report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7210,7 +7210,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a SysOM inspection report.</para>
+        /// <para>Retrieves the SysOM inspection report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7229,7 +7229,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a SysOM inspection report.</para>
+        /// <para>Retrieves the SysOM inspection report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7386,15 +7386,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of GPU clusters.</para>
+        /// <para>Retrieves a list of GPU clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install components for the target ACK cluster:</para>
+        /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7445,15 +7445,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of GPU clusters.</para>
+        /// <para>Retrieves a list of GPU clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install components for the target ACK cluster:</para>
+        /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7504,15 +7504,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of GPU clusters.</para>
+        /// <para>Retrieves a list of GPU clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install components for the target ACK cluster:</para>
+        /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7532,15 +7532,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of GPU clusters.</para>
+        /// <para>Retrieves a list of GPU clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install components for the target ACK cluster:</para>
+        /// <para>After you install the component for the target ACK cluster:</para>
         /// <ol>
-        /// <item><description>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</description></item>
-        /// <item><description>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7562,6 +7562,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <summary>
         /// <para>Retrieves a list of AI Infra analysis records.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <ol>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetListRecordRequest
@@ -7625,6 +7634,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Retrieves a list of AI Infra analysis records.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <ol>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetListRecordRequest
         /// </param>
@@ -7687,6 +7705,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Retrieves a list of AI Infra analysis records.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <ol>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetListRecordRequest
         /// </param>
@@ -7706,6 +7733,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Retrieves a list of AI Infra analysis records.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After you install the component for the target ACK cluster:</para>
+        /// <ol>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GetListRecordRequest
         /// </param>
@@ -7722,7 +7758,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</para>
+        /// <para>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7780,7 +7816,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</para>
+        /// <para>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7838,7 +7874,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</para>
+        /// <para>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7857,7 +7893,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</para>
+        /// <para>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8176,7 +8212,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature module configuration.</para>
+        /// <para>Retrieves the configuration of feature modules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8241,7 +8277,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature module configuration.</para>
+        /// <para>Retrieves the configuration of feature modules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8306,7 +8342,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature module configuration.</para>
+        /// <para>Retrieves the configuration of feature modules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8330,7 +8366,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the feature module configuration.</para>
+        /// <para>Retrieves the configuration of feature modules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8354,7 +8390,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status and diagnostic result of a diagnostic task by task ID.</para>
+        /// <para>Queries the execution status and diagnostic results of a task based on the task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8400,7 +8436,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status and diagnostic result of a diagnostic task by task ID.</para>
+        /// <para>Queries the execution status and diagnostic results of a task based on the task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8446,7 +8482,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status and diagnostic result of a diagnostic task by task ID.</para>
+        /// <para>Queries the execution status and diagnostic results of a task based on the task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8465,7 +8501,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status and diagnostic result of a diagnostic task by task ID.</para>
+        /// <para>Queries the execution status and diagnostic results of a task based on the task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8489,10 +8525,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</para>
+        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</para>
         /// <list type="bullet">
-        /// <item><description><c>check_only</c>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<remarks>
-        /// <para>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</para>
+        /// <item><description><c>check_only</c>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<remarks>
+        /// <para>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -8550,10 +8586,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</para>
+        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</para>
         /// <list type="bullet">
-        /// <item><description><c>check_only</c>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<remarks>
-        /// <para>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</para>
+        /// <item><description><c>check_only</c>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<remarks>
+        /// <para>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -8611,10 +8647,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</para>
+        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</para>
         /// <list type="bullet">
-        /// <item><description><c>check_only</c>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<remarks>
-        /// <para>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</para>
+        /// <item><description><c>check_only</c>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<remarks>
+        /// <para>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -8641,10 +8677,10 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</para>
+        /// <para>Some SysOM API operations require role assumption based on the <c>AliyunServiceRoleForSysom</c> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</para>
         /// <list type="bullet">
-        /// <item><description><c>check_only</c>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<remarks>
-        /// <para>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</para>
+        /// <item><description><c>check_only</c>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<remarks>
+        /// <para>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -8666,12 +8702,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs an agent on a specified instance.</para>
+        /// <para>Installs an agent on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
+        /// <para>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8729,12 +8765,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs an agent on a specified instance.</para>
+        /// <para>Installs an agent on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
+        /// <para>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8792,12 +8828,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs an agent on a specified instance.</para>
+        /// <para>Installs an agent on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
+        /// <para>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8816,12 +8852,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs an agent on a specified instance.</para>
+        /// <para>Installs an agent on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
+        /// <para>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8840,15 +8876,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs a component on an ACK cluster.</para>
+        /// <para>Installs a component for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install a component on the target ACK cluster:</para>
+        /// <para>After you install a component for a target ACK cluster:</para>
         /// <ol>
-        /// <item><description>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</description></item>
-        /// <item><description>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -8911,15 +8947,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs a component on an ACK cluster.</para>
+        /// <para>Installs a component for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install a component on the target ACK cluster:</para>
+        /// <para>After you install a component for a target ACK cluster:</para>
         /// <ol>
-        /// <item><description>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</description></item>
-        /// <item><description>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -8982,15 +9018,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs a component on an ACK cluster.</para>
+        /// <para>Installs a component for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install a component on the target ACK cluster:</para>
+        /// <para>After you install a component for a target ACK cluster:</para>
         /// <ol>
-        /// <item><description>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</description></item>
-        /// <item><description>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9010,15 +9046,15 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs a component on an ACK cluster.</para>
+        /// <para>Installs a component for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you install a component on the target ACK cluster:</para>
+        /// <para>After you install a component for a target ACK cluster:</para>
         /// <ol>
-        /// <item><description>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</description></item>
-        /// <item><description>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
+        /// <item><description>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</description></item>
+        /// <item><description>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -9043,7 +9079,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.</para>
+        /// <para>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9114,7 +9150,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.</para>
+        /// <para>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9185,7 +9221,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.</para>
+        /// <para>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9209,7 +9245,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.</para>
+        /// <para>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9228,12 +9264,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs CVE hotfixes asynchronously on the specified instances.</para>
+        /// <para>Installs CVE hotfixes asynchronously on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9283,12 +9319,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs CVE hotfixes asynchronously on the specified instances.</para>
+        /// <para>Installs CVE hotfixes asynchronously on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9338,12 +9374,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs CVE hotfixes asynchronously on the specified instances.</para>
+        /// <para>Installs CVE hotfixes asynchronously on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9362,12 +9398,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs CVE hotfixes asynchronously on the specified instances.</para>
+        /// <para>Installs CVE hotfixes asynchronously on specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9386,7 +9422,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an anomaly diagnosis.</para>
+        /// <para>Initiates diagnostics for exception items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9432,7 +9468,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an anomaly diagnosis.</para>
+        /// <para>Initiates diagnostics for exception items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9478,7 +9514,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an anomaly diagnosis.</para>
+        /// <para>Initiates diagnostics for exception items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9497,7 +9533,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates an anomaly diagnosis.</para>
+        /// <para>Initiates diagnostics for exception items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9516,17 +9552,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a diagnostic task.</para>
+        /// <para>Initiates a diagnosis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following requirements must be met to diagnose a target ECS instance:</para>
+        /// <para>The following requirements apply to diagnosing a target ECS instance:</para>
         /// <list type="bullet">
-        /// <item><description>The target ECS instance status must be Running.</description></item>
-        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</description></item>
-        /// <item><description>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
-        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</description></item>
+        /// <item><description>The target ECS instance must be in the Running state.</description></item>
+        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</description></item>
+        /// <item><description>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
+        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9581,17 +9617,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a diagnostic task.</para>
+        /// <para>Initiates a diagnosis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following requirements must be met to diagnose a target ECS instance:</para>
+        /// <para>The following requirements apply to diagnosing a target ECS instance:</para>
         /// <list type="bullet">
-        /// <item><description>The target ECS instance status must be Running.</description></item>
-        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</description></item>
-        /// <item><description>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
-        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</description></item>
+        /// <item><description>The target ECS instance must be in the Running state.</description></item>
+        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</description></item>
+        /// <item><description>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
+        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9646,17 +9682,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a diagnostic task.</para>
+        /// <para>Initiates a diagnosis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following requirements must be met to diagnose a target ECS instance:</para>
+        /// <para>The following requirements apply to diagnosing a target ECS instance:</para>
         /// <list type="bullet">
-        /// <item><description>The target ECS instance status must be Running.</description></item>
-        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</description></item>
-        /// <item><description>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
-        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</description></item>
+        /// <item><description>The target ECS instance must be in the Running state.</description></item>
+        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</description></item>
+        /// <item><description>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
+        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9676,17 +9712,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a diagnostic task.</para>
+        /// <para>Initiates a diagnosis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The following requirements must be met to diagnose a target ECS instance:</para>
+        /// <para>The following requirements apply to diagnosing a target ECS instance:</para>
         /// <list type="bullet">
-        /// <item><description>The target ECS instance status must be Running.</description></item>
-        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</description></item>
-        /// <item><description>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
-        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</description></item>
+        /// <item><description>The target ECS instance must be in the Running state.</description></item>
+        /// <item><description>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</description></item>
+        /// <item><description>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</description></item>
+        /// <item><description>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9706,7 +9742,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</para>
+        /// <para>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9792,7 +9828,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</para>
+        /// <para>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9878,7 +9914,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</para>
+        /// <para>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9897,7 +9933,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</para>
+        /// <para>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9916,7 +9952,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the installation records of an Agent.</para>
+        /// <para>Lists the installation records of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9986,7 +10022,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the installation records of an Agent.</para>
+        /// <para>Lists the installation records of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10056,7 +10092,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the installation records of an Agent.</para>
+        /// <para>Lists the installation records of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10075,7 +10111,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the installation records of an Agent.</para>
+        /// <para>Lists the installation records of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10094,7 +10130,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Agents.</para>
+        /// <para>Retrieves a list of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10152,7 +10188,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Agents.</para>
+        /// <para>Retrieves a list of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10210,7 +10246,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Agents.</para>
+        /// <para>Retrieves a list of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10229,7 +10265,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of Agents.</para>
+        /// <para>Retrieves a list of agents.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10248,12 +10284,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of diagnostic tasks.</para>
+        /// <para>Queries a list of diagnostic tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10319,12 +10355,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of diagnostic tasks.</para>
+        /// <para>Queries a list of diagnostic tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10390,12 +10426,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of diagnostic tasks.</para>
+        /// <para>Queries a list of diagnostic tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10414,12 +10450,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of diagnostic tasks.</para>
+        /// <para>Queries a list of diagnostic tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10438,7 +10474,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert contacts.</para>
+        /// <para>Retrieves the list of alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10500,7 +10536,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert contacts.</para>
+        /// <para>Retrieves the list of alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10562,7 +10598,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert contacts.</para>
+        /// <para>Retrieves the list of alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10581,7 +10617,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of alert contacts.</para>
+        /// <para>Retrieves the list of alert contacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10702,7 +10738,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all alert policies for pushing alerts.</para>
+        /// <para>Retrieves all alert notification policies for the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10764,7 +10800,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all alert policies for pushing alerts.</para>
+        /// <para>Retrieves all alert notification policies for the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10826,7 +10862,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all alert policies for pushing alerts.</para>
+        /// <para>Retrieves all alert notification policies for the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10845,7 +10881,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all alert policies for pushing alerts.</para>
+        /// <para>Retrieves all alert notification policies for the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10864,7 +10900,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of managed and unmanaged instances along with their details.</para>
+        /// <para>Retrieves a list of managed and unmanaged instances along with their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10942,7 +10978,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of managed and unmanaged instances along with their details.</para>
+        /// <para>Retrieves a list of managed and unmanaged instances along with their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11020,7 +11056,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of managed and unmanaged instances along with their details.</para>
+        /// <para>Retrieves a list of managed and unmanaged instances along with their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11039,7 +11075,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of managed and unmanaged instances along with their details.</para>
+        /// <para>Retrieves a list of managed and unmanaged instances along with their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11228,7 +11264,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all managed clusters for the current user.</para>
+        /// <para>Queries all managed clusters of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11298,7 +11334,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all managed clusters for the current user.</para>
+        /// <para>Queries all managed clusters of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11368,7 +11404,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all managed clusters for the current user.</para>
+        /// <para>Queries all managed clusters of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11387,7 +11423,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all managed clusters for the current user.</para>
+        /// <para>Queries all managed clusters of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11406,14 +11442,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the persisted history messages and events in a specified session with paging.</para>
+        /// <para>Performs a paging query for the persisted historical messages and events in a specified session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user.</description></item>
-        /// <item><description>History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.</description></item>
+        /// <item><description>Only sessions of the current user are supported.</description></item>
+        /// <item><description>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11480,14 +11516,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the persisted history messages and events in a specified session with paging.</para>
+        /// <para>Performs a paging query for the persisted historical messages and events in a specified session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user.</description></item>
-        /// <item><description>History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.</description></item>
+        /// <item><description>Only sessions of the current user are supported.</description></item>
+        /// <item><description>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11554,14 +11590,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the persisted history messages and events in a specified session with paging.</para>
+        /// <para>Performs a paging query for the persisted historical messages and events in a specified session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user.</description></item>
-        /// <item><description>History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.</description></item>
+        /// <item><description>Only sessions of the current user are supported.</description></item>
+        /// <item><description>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11581,14 +11617,14 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the persisted history messages and events in a specified session with paging.</para>
+        /// <para>Performs a paging query for the persisted historical messages and events in a specified session.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query only the sessions of the current user.</description></item>
-        /// <item><description>History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.</description></item>
+        /// <item><description>Only sessions of the current user are supported.</description></item>
+        /// <item><description>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11608,17 +11644,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sessions of the current user and supports filtering by session source or scheduled task.</para>
+        /// <para>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</description></item>
-        /// <item><description>If agentId is not specified, the aggregated session list of the current user is queried.</description></item>
-        /// <item><description>Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.</description></item>
-        /// <item><description>The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
-        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.</description></item>
+        /// <item><description>If agentId is not specified, the system queries the aggregated sessions of the current user.</description></item>
+        /// <item><description>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</description></item>
+        /// <item><description>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
+        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11681,17 +11717,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sessions of the current user and supports filtering by session source or scheduled task.</para>
+        /// <para>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</description></item>
-        /// <item><description>If agentId is not specified, the aggregated session list of the current user is queried.</description></item>
-        /// <item><description>Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.</description></item>
-        /// <item><description>The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
-        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.</description></item>
+        /// <item><description>If agentId is not specified, the system queries the aggregated sessions of the current user.</description></item>
+        /// <item><description>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</description></item>
+        /// <item><description>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
+        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11754,17 +11790,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sessions of the current user and supports filtering by session source or scheduled task.</para>
+        /// <para>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</description></item>
-        /// <item><description>If agentId is not specified, the aggregated session list of the current user is queried.</description></item>
-        /// <item><description>Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.</description></item>
-        /// <item><description>The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
-        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.</description></item>
+        /// <item><description>If agentId is not specified, the system queries the aggregated sessions of the current user.</description></item>
+        /// <item><description>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</description></item>
+        /// <item><description>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
+        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11784,17 +11820,17 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sessions of the current user and supports filtering by session source or scheduled task.</para>
+        /// <para>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</description></item>
-        /// <item><description>If agentId is not specified, the aggregated session list of the current user is queried.</description></item>
-        /// <item><description>Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.</description></item>
-        /// <item><description>The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
-        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.</description></item>
+        /// <item><description>If agentId is not specified, the system queries the aggregated sessions of the current user.</description></item>
+        /// <item><description>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</description></item>
+        /// <item><description>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</description></item>
+        /// <item><description>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11976,7 +12012,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status list of cluster nodes or pods within a specified time range.</para>
+        /// <para>Retrieves the health status list of cluster nodes and pods within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12042,7 +12078,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status list of cluster nodes or pods within a specified time range.</para>
+        /// <para>Retrieves the health status list of cluster nodes and pods within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12108,7 +12144,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status list of cluster nodes or pods within a specified time range.</para>
+        /// <para>Retrieves the health status list of cluster nodes and pods within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12127,7 +12163,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the health status list of cluster nodes or pods within a specified time range.</para>
+        /// <para>Retrieves the health status list of cluster nodes and pods within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12146,7 +12182,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all values of a specific type of instance information.</para>
+        /// <para>Retrieves all values of a specified instance information type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12216,7 +12252,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all values of a specific type of instance information.</para>
+        /// <para>Retrieves all values of a specified instance information type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12286,7 +12322,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all values of a specific type of instance information.</para>
+        /// <para>Retrieves all values of a specified instance information type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12305,7 +12341,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all values of a specific type of instance information.</para>
+        /// <para>Retrieves all values of a specified instance information type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12329,7 +12365,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the list of machines managed by SysOM.</para>
+        /// <para>This operation retrieves the list of machines managed by SysOM.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12396,7 +12432,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the list of machines managed by SysOM.</para>
+        /// <para>This operation retrieves the list of machines managed by SysOM.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12463,7 +12499,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the list of machines managed by SysOM.</para>
+        /// <para>This operation retrieves the list of machines managed by SysOM.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12487,7 +12523,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the list of machines managed by SysOM.</para>
+        /// <para>This operation retrieves the list of machines managed by SysOM.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12506,12 +12542,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of managed instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12577,12 +12613,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of managed instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12648,12 +12684,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of managed instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12672,12 +12708,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of managed instances.</para>
+        /// <para>Retrieves a list of instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12696,12 +12732,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</para>
+        /// <para>Retrieves a list of ECS information, such as tags and public IP addresses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12763,12 +12799,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</para>
+        /// <para>Retrieves a list of ECS information, such as tags and public IP addresses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12830,12 +12866,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</para>
+        /// <para>Retrieves a list of ECS information, such as tags and public IP addresses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12854,12 +12890,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</para>
+        /// <para>Retrieves a list of ECS information, such as tags and public IP addresses.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12876,14 +12912,18 @@ namespace AlibabaCloud.SDK.SysOM20231230
             return await ListInstancesEcsInfoListWithOptionsAsync(request, headers, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI ListInstancesWithEcsInfo is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about managed and unmanaged instances, including ECS information.</para>
+        /// <para>Retrieves information about managed and unmanaged instances, including ECS instance details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12899,6 +12939,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <returns>
         /// ListInstancesWithEcsInfoResponse
         /// </returns>
+        [Obsolete("OpenAPI ListInstancesWithEcsInfo is deprecated")]
+        // Deprecated
         public ListInstancesWithEcsInfoResponse ListInstancesWithEcsInfoWithOptions(ListInstancesWithEcsInfoRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
@@ -12989,14 +13031,18 @@ namespace AlibabaCloud.SDK.SysOM20231230
             return TeaModel.ToObject<ListInstancesWithEcsInfoResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI ListInstancesWithEcsInfo is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about managed and unmanaged instances, including ECS information.</para>
+        /// <para>Retrieves information about managed and unmanaged instances, including ECS instance details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -13012,6 +13058,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <returns>
         /// ListInstancesWithEcsInfoResponse
         /// </returns>
+        [Obsolete("OpenAPI ListInstancesWithEcsInfo is deprecated")]
+        // Deprecated
         public async Task<ListInstancesWithEcsInfoResponse> ListInstancesWithEcsInfoWithOptionsAsync(ListInstancesWithEcsInfoRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
@@ -13102,14 +13150,18 @@ namespace AlibabaCloud.SDK.SysOM20231230
             return TeaModel.ToObject<ListInstancesWithEcsInfoResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI ListInstancesWithEcsInfo is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about managed and unmanaged instances, including ECS information.</para>
+        /// <para>Retrieves information about managed and unmanaged instances, including ECS instance details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13119,6 +13171,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <returns>
         /// ListInstancesWithEcsInfoResponse
         /// </returns>
+        [Obsolete("OpenAPI ListInstancesWithEcsInfo is deprecated")]
+        // Deprecated
         public ListInstancesWithEcsInfoResponse ListInstancesWithEcsInfo(ListInstancesWithEcsInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
@@ -13126,14 +13180,18 @@ namespace AlibabaCloud.SDK.SysOM20231230
             return ListInstancesWithEcsInfoWithOptions(request, headers, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI ListInstancesWithEcsInfo is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about managed and unmanaged instances, including ECS information.</para>
+        /// <para>Retrieves information about managed and unmanaged instances, including ECS instance details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13143,6 +13201,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <returns>
         /// ListInstancesWithEcsInfoResponse
         /// </returns>
+        [Obsolete("OpenAPI ListInstancesWithEcsInfo is deprecated")]
+        // Deprecated
         public async Task<ListInstancesWithEcsInfoResponse> ListInstancesWithEcsInfoAsync(ListInstancesWithEcsInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
@@ -13152,12 +13212,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances for plug-in installation, update, or uninstallation.</para>
+        /// <para>Queries the list of instances for plugin installation, update, or uninstallation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13227,12 +13287,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances for plug-in installation, update, or uninstallation.</para>
+        /// <para>Queries the list of instances for plugin installation, update, or uninstallation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13302,12 +13362,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances for plug-in installation, update, or uninstallation.</para>
+        /// <para>Queries the list of instances for plugin installation, update, or uninstallation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13326,12 +13386,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances for plug-in installation, update, or uninstallation.</para>
+        /// <para>Queries the list of instances for plugin installation, update, or uninstallation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
+        /// <para>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13350,7 +13410,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pods in a cluster or instance.</para>
+        /// <para>Queries the pods in a cluster or an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13408,7 +13468,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pods in a cluster or instance.</para>
+        /// <para>Queries the pods in a cluster or an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13466,7 +13526,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pods in a cluster or instance.</para>
+        /// <para>Queries the pods in a cluster or an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13485,7 +13545,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pods in a cluster or instance.</para>
+        /// <para>Queries the pods in a cluster or an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13509,7 +13569,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -13550,7 +13610,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -13591,7 +13651,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
         /// </description>
         /// 
         /// <returns>
@@ -13611,7 +13671,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
+        /// <para>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</para>
         /// </description>
         /// 
         /// <returns>
@@ -13626,7 +13686,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical down diagnosis tasks.</para>
+        /// <para>Queries the list of historical downtime diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13672,7 +13732,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical down diagnosis tasks.</para>
+        /// <para>Queries the list of historical downtime diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13718,7 +13778,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical down diagnosis tasks.</para>
+        /// <para>Queries the list of historical downtime diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13737,7 +13797,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical down diagnosis tasks.</para>
+        /// <para>Queries the list of historical downtime diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13761,7 +13821,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13816,7 +13876,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13871,7 +13931,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13895,7 +13955,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
+        /// <para>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14148,12 +14208,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an AI Infra differential analysis.</para>
+        /// <para>Initiates AI Infra differential analysis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</para>
+        /// <para>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14203,12 +14263,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an AI Infra differential analysis.</para>
+        /// <para>Initiates AI Infra differential analysis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</para>
+        /// <para>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14258,12 +14318,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an AI Infra differential analysis.</para>
+        /// <para>Initiates AI Infra differential analysis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</para>
+        /// <para>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14282,12 +14342,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an AI Infra differential analysis.</para>
+        /// <para>Initiates AI Infra differential analysis.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</para>
+        /// <para>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14480,12 +14540,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls a component of a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14539,12 +14599,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls a component of a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14598,12 +14658,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls a component of a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14622,12 +14682,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls a component of a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14792,12 +14852,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls the specified version of a component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14855,12 +14915,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls the specified version of a component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14918,12 +14978,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls the specified version of a component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14942,12 +15002,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a specified version of a component.</para>
+        /// <para>Uninstalls the specified version of a component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14966,12 +15026,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously uninstalls a CVE hotfix from a specified instance.</para>
+        /// <para>Asynchronously uninstalls CVE hotfixes from specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</para>
+        /// <para>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15021,12 +15081,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously uninstalls a CVE hotfix from a specified instance.</para>
+        /// <para>Asynchronously uninstalls CVE hotfixes from specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</para>
+        /// <para>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15076,12 +15136,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously uninstalls a CVE hotfix from a specified instance.</para>
+        /// <para>Asynchronously uninstalls CVE hotfixes from specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</para>
+        /// <para>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15100,12 +15160,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously uninstalls a CVE hotfix from a specified instance.</para>
+        /// <para>Asynchronously uninstalls CVE hotfixes from specified instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</para>
+        /// <para>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15124,12 +15184,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a component.</para>
+        /// <para>Updates the component configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</para>
+        /// <para>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15183,12 +15243,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a component.</para>
+        /// <para>Updates the component configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</para>
+        /// <para>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15242,12 +15302,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a component.</para>
+        /// <para>Updates the component configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</para>
+        /// <para>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15266,12 +15326,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a component.</para>
+        /// <para>Updates the component configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</para>
+        /// <para>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15292,6 +15352,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <summary>
         /// <para>Updates an alert contact.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>、</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateAlertDestinationRequest
@@ -15371,6 +15436,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Updates an alert contact.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>、</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateAlertDestinationRequest
         /// </param>
@@ -15449,6 +15519,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Updates an alert contact.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>、</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateAlertDestinationRequest
         /// </param>
@@ -15468,6 +15543,11 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <para>Updates an alert contact.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>、</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateAlertDestinationRequest
         /// </param>
@@ -15484,7 +15564,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of a push alert policy.</para>
+        /// <para>Updates the status of an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15534,7 +15614,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of a push alert policy.</para>
+        /// <para>Updates the status of an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15584,7 +15664,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of a push alert policy.</para>
+        /// <para>Updates the status of an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15603,7 +15683,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of a push alert policy.</para>
+        /// <para>Updates the status of an alert push policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15937,7 +16017,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only sessions of the current user can be modified.</description></item>
-        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.</description></item>
+        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</description></item>
         /// <item><description>You can modify the title when an active execution is in progress, but you cannot modify the session status.</description></item>
         /// <item><description>Archiving retains the history. After a session is restored, you can continue to send messages.</description></item>
         /// </list>
@@ -15997,7 +16077,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only sessions of the current user can be modified.</description></item>
-        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.</description></item>
+        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</description></item>
         /// <item><description>You can modify the title when an active execution is in progress, but you cannot modify the session status.</description></item>
         /// <item><description>Archiving retains the history. After a session is restored, you can continue to send messages.</description></item>
         /// </list>
@@ -16057,7 +16137,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only sessions of the current user can be modified.</description></item>
-        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.</description></item>
+        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</description></item>
         /// <item><description>You can modify the title when an active execution is in progress, but you cannot modify the session status.</description></item>
         /// <item><description>Archiving retains the history. After a session is restored, you can continue to send messages.</description></item>
         /// </list>
@@ -16086,7 +16166,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <description>
         /// <list type="bullet">
         /// <item><description>Only sessions of the current user can be modified.</description></item>
-        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.</description></item>
+        /// <item><description>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</description></item>
         /// <item><description>You can modify the title when an active execution is in progress, but you cannot modify the session status.</description></item>
         /// <item><description>Archiving retains the history. After a session is restored, you can continue to send messages.</description></item>
         /// </list>
@@ -16108,7 +16188,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</para>
+        /// <para>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16162,7 +16242,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</para>
+        /// <para>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16216,7 +16296,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</para>
+        /// <para>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16235,7 +16315,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</para>
+        /// <para>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16260,8 +16340,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16328,8 +16408,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16396,8 +16476,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16423,8 +16503,8 @@ namespace AlibabaCloud.SDK.SysOM20231230
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</description></item>
-        /// <item><description>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</description></item>
+        /// <item><description>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</description></item>
+        /// <item><description>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16444,7 +16524,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the component configurations of an instance.</para>
+        /// <para>Updates the component configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16498,7 +16578,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the component configurations of an instance.</para>
+        /// <para>Updates the component configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16552,7 +16632,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the component configurations of an instance.</para>
+        /// <para>Updates the component configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16571,7 +16651,7 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the component configurations of an instance.</para>
+        /// <para>Updates the component configuration of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16590,12 +16670,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16649,12 +16729,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16708,12 +16788,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16732,12 +16812,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to a specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16902,12 +16982,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to the specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16965,12 +17045,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to the specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17028,12 +17108,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to the specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17052,12 +17132,12 @@ namespace AlibabaCloud.SDK.SysOM20231230
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the version of an installed component to a specified version.</para>
+        /// <para>Updates the version of an installed component to the specified version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</para>
+        /// <para>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</para>
         /// </description>
         /// 
         /// <param name="request">

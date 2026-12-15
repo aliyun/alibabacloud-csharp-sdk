@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<string> Instances { get; set; }
 
         /// <summary>
-        /// <para>The region to which the instances belong. Make sure that all instance IDs specified in instances belong to the same region.</para>
+        /// <para>The region to which the instance belongs. Make sure that all instance IDs passed in the instances parameter belong to the same region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

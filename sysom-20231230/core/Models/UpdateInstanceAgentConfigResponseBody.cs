@@ -27,8 +27,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public UpdateInstanceAgentConfigResponseBodyData Data { get; set; }
         public class UpdateInstanceAgentConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The task ID.</para>
-            /// <para>You can use this task ID to call the GetAgentTask operation to check the task execution status.</para>
+            /// <para>The task ID. You can call the GetAgentTask operation with this task ID to check the execution status of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bbe94a98-4192-4172-b856-95777e0a55d7</para>
@@ -48,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// 
         /// <b>Example:</b>
         /// <para>Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-        /// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \&quot;56dae746-ef55-4f77-8373-cb3594c41457\&quot; \&quot;[\&quot;93811\&quot;]\&quot;!</para>
+        /// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for &quot;56dae746-ef55-4f77-8373-cb3594c41457&quot; &quot;[&quot;93811&quot;]&quot;!</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]

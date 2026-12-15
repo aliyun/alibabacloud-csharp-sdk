@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class GetCopilotHistoryRequest : TeaModel {
         /// <summary>
-        /// <para>The number of historical chat records to request, generally fewer than 100.</para>
+        /// <para>The number of historical chat records to request. Typically, this value is less than 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

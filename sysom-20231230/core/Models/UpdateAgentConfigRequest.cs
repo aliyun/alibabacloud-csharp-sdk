@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the component configuration to update.</para>
+        /// <para>The ID of the component configuration to be updated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

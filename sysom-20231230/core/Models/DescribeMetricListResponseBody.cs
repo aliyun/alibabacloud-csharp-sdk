@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The status code.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed error message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,17 +31,17 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<DescribeMetricListResponseBodyData> Data { get; set; }
         public class DescribeMetricListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The metric labels.</para>
+            /// <para>The labels of the metric.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;taskExecName\&quot;: \&quot;build-and-deploy\&quot;, \&quot;pipelineName\&quot;: \&quot;pipeline-run-1722909642357\&quot;}</para>
+            /// <para>{&quot;taskExecName&quot;: &quot;build-and-deploy&quot;, &quot;pipelineName&quot;: &quot;pipeline-run-1722909642357&quot;}</para>
             /// </summary>
             [NameInMap("labels")]
             [Validation(Required=false)]
             public string Labels { get; set; }
 
             /// <summary>
-            /// <para>The metric name.</para>
+            /// <para>The name of the metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sysom_cpu_usage_idle</para>
@@ -62,13 +62,13 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the request error information.</description></item>
+        /// <item><description>If the value of code is Success, this field is empty.</description></item>
+        /// <item><description>Otherwise, this field contains the error message of the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-        /// Analysis failed for machine i-bp164ns76pzirbwv0snt. Failure reason: Not get GPU trace data for \&quot;56dae746-ef55-4f77-8373-cb3594c41457\&quot; \&quot;[\&quot;93811\&quot;]\&quot;!</para>
+        /// The analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for &quot;56dae746-ef55-4f77-8373-cb3594c41457&quot; &quot;[&quot;93811&quot;]&quot;!</para>
         /// </summary>
         [NameInMap("message")]
         [Validation(Required=false)]

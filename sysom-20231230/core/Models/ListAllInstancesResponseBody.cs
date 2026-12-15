@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The resource group name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>Sample resource group</para>
             /// </summary>
             [NameInMap("resourceGroupName")]
             [Validation(Required=false)]
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The error message.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the request error message.</description></item>
+        /// <item><description>Otherwise, this field contains the error message of the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -309,9 +309,9 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor.</para>
+        /// <para>The pagination token.</para>
         /// <remarks>
-        /// <para>A non-empty value indicates that more data is available.</para>
+        /// <para>If this parameter is not empty, more data is available.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string AnalysisTime { get; set; }
 
             /// <summary>
-            /// <para>The parameters for the AI job analysis.</para>
+            /// <para>The analysis parameters for the AI job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>timeout=2000 ms</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The analysis failure log.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for \&quot;e59ce870-dbd4-4c44-a814-174ac6ab5bcf\&quot; \&quot;[\&quot;118534\&quot;]\&quot;!</para>
+            /// <para>Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for &quot;e59ce870-dbd4-4c44-a814-174ac6ab5bcf&quot; &quot;[&quot;118534&quot;]&quot;!</para>
             /// </summary>
             [NameInMap("failedLog")]
             [Validation(Required=false)]
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The status code description.</para>
+        /// <para>The description of the status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;&quot;</para>

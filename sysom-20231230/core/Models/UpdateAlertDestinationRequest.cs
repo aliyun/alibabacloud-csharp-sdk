@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the contact is an IM chatbot.</para>
+        /// <para>Specifies whether the chatbot is an IM chatbot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Phone { get; set; }
 
             /// <summary>
-            /// <para>The secret of the chatbot.</para>
+            /// <para>The chatbot secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SECxxx</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListDiagnosisResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID, which can be used for end-to-end diagnostics.</para>
+        /// <para>The request ID. It can be used for end-to-end diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>44841312-7227-55C9-AE03-D59729BFAE38</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code</c> is <c>Success</c>, the authorization is successful.</description></item>
+        /// <item><description>Any other status code indicates that the authorization failed. If the authorization failed, check the <c>message</c> field for the detailed error message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<ListDiagnosisResponseBodyData> Data { get; set; }
         public class ListDiagnosisResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The diagnostic error code. A value of 0 indicates no error.</para>
+            /// <para>The diagnostic error code. A value of 0 indicates no errors.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -348,8 +348,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string ServiceName { get; set; }
 
             /// <summary>
-            /// <para>The execution status of the diagnostic task.</para>
-            /// <para>Valid values:</para>
+            /// <para>The execution status of the diagnostic task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Ready</b>: Ready.</description></item>
             /// <item><description><b>Running</b>: Running.</description></item>
@@ -385,7 +384,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>The URL of the diagnostic details.</para>
+            /// <para>The URL for diagnostic details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/diagnose/detail/qe3Z34sa</para>
@@ -399,8 +398,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the request error information.</description></item>
+        /// <item><description>If <c>code</c> is <c>Success</c>, this field is empty.</description></item>
+        /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -412,7 +411,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>319</para>

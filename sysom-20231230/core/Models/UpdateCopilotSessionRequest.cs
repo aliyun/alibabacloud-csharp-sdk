@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class UpdateCopilotSessionRequest : TeaModel {
         /// <summary>
-        /// <para>The session title. The length is 1 to 255 characters.</para>
+        /// <para>The session title. The title must be 1 to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CPU load analysis record</para>

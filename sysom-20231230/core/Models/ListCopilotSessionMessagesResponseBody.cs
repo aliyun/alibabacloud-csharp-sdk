@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListCopilotSessionMessagesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.</para>
+        /// <para>The returned status code. A value of Success indicates that the request was successful. Other values indicate that the request failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public ListCopilotSessionMessagesResponseBodyData Data { get; set; }
         public class ListCopilotSessionMessagesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a round of execution has finished.</para>
+            /// <para>The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a turn of execution has finished.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Cursor { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether there are subsequent historical events. Valid values:</para>
+            /// <para>Indicates whether there are more historical events. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Yes.</description></item>
             /// <item><description>false: No.</description></item>
@@ -58,14 +58,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public long? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The history event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a chunk of text or a tool calling (invoke) event.</para>
+            /// <para>The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a text chunk or a fragment used to invoke a tool.</para>
             /// </summary>
             [NameInMap("messages")]
             [Validation(Required=false)]
             public List<ListCopilotSessionMessagesResponseBodyDataMessages> Messages { get; set; }
             public class ListCopilotSessionMessagesResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>The human-readable content summary of the event. To restore the complete interactive interface, use the original event in metadata.</para>
+                /// <para>The human-readable content summary of the event. To restore the complete interactive interface, use the original event in the metadata.</para>
                 /// </summary>
                 [NameInMap("content")]
                 [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string EventId { get; set; }
 
                 /// <summary>
-                /// <para>Currently, an empty string is returned. This field is not used to determine whether the execution has finished.</para>
+                /// <para>Currently returns an empty string. Do not use this field to determine whether the execution has finished.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;&quot;</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for further JSON string parsing.</para>
+                /// <para>The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for additional JSON string parsing.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;type&quot;:&quot;TEXT_MESSAGE_CONTENT&quot;,&quot;messageId&quot;:&quot;m001&quot;,&quot;delta&quot;:&quot;Checking.&quot;}</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public object Metadata { get; set; }
 
                 /// <summary>
-                /// <para>Currently, an empty string is returned. This field is not used to identify the event type.</para>
+                /// <para>Currently returns an empty string. Do not use this field to identify the event type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;&quot;</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The role in the original event. An empty string is returned if the event does not contain a role.</para>
+                /// <para>The role in the original event. Returns an empty string if the event does not contain a role.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Role { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated execution. This field is empty if there is no associated execution.</para>
+                /// <para>The ID of the associated turn. This field is empty if there is no associated turn.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>t001</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             }
 
             /// <summary>
-            /// <para>The token for the next page. Pass this value back as is in the next request. An empty value indicates that there is no next page.</para>
+            /// <para>The token for the next page. Pass this value back as-is in the next request. An empty value indicates that there are no more pages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -196,14 +196,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The session summary of the current user. This object does not contain the active execution summary. To query the execution status, call GetCopilotSession.</para>
+            /// <para>The session summary of the current user. This object does not contain the active turn summary. To query the execution status, call GetCopilotSession.</para>
             /// </summary>
             [NameInMap("session")]
             [Validation(Required=false)]
             public ListCopilotSessionMessagesResponseBodyDataSession Session { get; set; }
             public class ListCopilotSessionMessagesResponseBodyDataSession : TeaModel {
                 /// <summary>
-                /// <para>The agent identifier in the session summary, which does not represent the current executor. The current executor is subject to activeTurn.agentId.</para>
+                /// <para>The agent identifier in the session summary. This does not represent the current executor. The current executor is determined by activeTurn.agentId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sysagent</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string CreatedAt { get; set; }
 
                 /// <summary>
-                /// <para>The session ID, which is the same as sessionId. We recommend using sessionId to initiate subsequent requests.</para>
+                /// <para>The session ID, which is the same as sessionId. Use sessionId to initiate subsequent requests.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>s001</para>
@@ -243,14 +243,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.</para>
+                /// <para>The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.</para>
                 /// </summary>
                 [NameInMap("scheduledTask")]
                 [Validation(Required=false)]
                 public ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask ScheduledTask { get; set; }
                 public class ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask : TeaModel {
                     /// <summary>
-                    /// <para>The ID of this scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.</para>
+                    /// <para>The ID of this scheduled execution. Multiple triggers of the same scheduled task use different runIds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>run-example-001</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string RunId { get; set; }
 
                     /// <summary>
-                    /// <para>The scheduled trigger time, in ISO 8601 format with time zone. This field is empty if there is no record.</para>
+                    /// <para>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T01:00:00+00:00</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string ScheduledAt { get; set; }
 
                     /// <summary>
-                    /// <para>The time when Copilot started processing this schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.</para>
+                    /// <para>The time when Copilot started processing this scheduled task, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-09T01:00:03+00:00</para>
@@ -312,7 +312,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 }
 
                 /// <summary>
-                /// <para>The session ID. Use this value when you send follow-up questions, query history, or delete the session.</para>
+                /// <para>The session ID. Use this value when sending subsequent questions, querying history, and deleting the session.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>s001</para>
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 /// <item><description>im_dingtalk: DingTalk.</description></item>
                 /// <item><description>im_feishu: Lark.</description></item>
                 /// <item><description>alert: Alert.
-                /// This value is determined by the server and is not changed by follow-up questions.</description></item>
+                /// This value is determined by the server and remains unchanged for subsequent follow-up questions.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string UpdatedAt { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.</para>
+                /// <para>The ID of the user to whom the session belongs. This value is determined by the server based on the calling identity and is not used as a parameter for the client to specify the identity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10001</para>
@@ -364,7 +364,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>A field retained for historical compatibility, which may be omitted. Use data.maxResults instead.</para>
+        /// <para>A backward-compatible field that may be omitted. Use data.maxResults instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.</para>
+        /// <para>The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Service temporarily unavailable</para>

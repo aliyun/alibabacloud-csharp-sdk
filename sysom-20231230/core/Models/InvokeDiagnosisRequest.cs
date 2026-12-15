@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class InvokeDiagnosisRequest : TeaModel {
         /// <summary>
-        /// <para>The diagnostic channel. Currently fixed to the ECS channel.</para>
+        /// <para>The diagnosis channel. Currently, this parameter is fixed to the ECS channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Channel { get; set; }
 
         /// <summary>
-        /// <para>The diagnostic parameters. Different diagnostic types require different parameters. For the parameters required by each diagnostic type, see the supplementary description of request parameters below.</para>
+        /// <para>The diagnosis parameters. Different types of diagnoses require different parameters. For the parameters required by each diagnosis type, refer to the supplementary description of request parameters below.</para>
         /// <remarks>
-        /// <para>Notice: Pass a JSON-formatted string.</para>
+        /// <para>Notice: Pass a JSON-formatted string.</notice></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The diagnostic type. Specifies the type of diagnostic to perform.</para>
+        /// <para>The diagnosis type, which is used to distinguish between different types of diagnoses.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

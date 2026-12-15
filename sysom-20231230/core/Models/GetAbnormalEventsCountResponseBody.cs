@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<GetAbnormalEventsCountResponseBodyData> Data { get; set; }
         public class GetAbnormalEventsCountResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of abnormal events.</para>
+            /// <para>The list of anomaly events.</para>
             /// </summary>
             [NameInMap("eventList")]
             [Validation(Required=false)]
             public List<string> EventList { get; set; }
 
             /// <summary>
-            /// <para>The type of the abnormality.</para>
+            /// <para>The anomaly type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>health</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The number of abnormalities of this type.</para>
+            /// <para>The number of anomalies of the type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The business error message. This parameter is not empty when success is false.</para>
+        /// <para>The business error message. This value is not empty when success is false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>result: code=1 msg=(Request failed, status_code != 200)</para>

@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string AnalysisId { get; set; }
 
             /// <summary>
-            /// <para>The PIDs of AI job processes. You can specify multiple PIDs separated by commas.</para>
+            /// <para>The process IDs of the AI job. You can specify multiple IDs separated by commas.</para>
             /// </summary>
             [NameInMap("pids")]
             [Validation(Required=false)]
             public List<string> Pids { get; set; }
 
             /// <summary>
-            /// <para>The step end time, calculated based on the selected step number.</para>
+            /// <para>The end time of the step, calculated based on the selected step number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4660551334179.955</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public float? StepEnd { get; set; }
 
             /// <summary>
-            /// <para>The step start time, calculated based on the selected step number.</para>
+            /// <para>The start time of the step, calculated based on the selected step number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4660550379415.497</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>task2 parameters. Currently, only comparison with the same analysisId and PID is supported</para>
+        /// <para>task2 parameters. Currently, only comparisons with the same analysisId and PID are supported</para>
         /// </summary>
         [NameInMap("task2")]
         [Validation(Required=false)]
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string AnalysisId { get; set; }
 
             /// <summary>
-            /// <para>The PIDs of AI job processes. You can specify multiple PIDs separated by commas.</para>
+            /// <para>The process IDs of the AI job. You can specify multiple IDs separated by commas.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public List<string> Pids { get; set; }
 
             /// <summary>
-            /// <para>The step end time, calculated based on the selected step number.</para>
+            /// <para>The end time of the step, calculated based on the selected step number.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public float? StepEnd { get; set; }
 
             /// <summary>
-            /// <para>The step start time, calculated based on the selected step number.</para>
+            /// <para>The start time of the step, calculated based on the selected step number.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

@@ -1,3 +1,15 @@
+2026-12-15 Version: 3.3.2
+- Update API GetHotSpotUniqList: add response parameters Body.data.cgroup.
+- Update API GetHotSpotUniqList: add response parameters Body.data.podScope.
+- Update API GetHotSpotUniqList: add response parameters Body.data.table.
+- Update API GetHotspotPidList: add response parameters Body.data.cgroup.
+- Update API GetHotspotPidList: add response parameters Body.data.podScope.
+- Update API GetHotspotPidList: add response parameters Body.data.table.
+- Update API GetHotspotTracking: add response parameters Body.data.cgroup.
+- Update API GetHotspotTracking: add response parameters Body.data.podScope.
+- Update API GetHotspotTracking: add response parameters Body.data.table.
+
+
 2026-11-11 Version: 3.3.1
 - Update API CreateAlertStrategy: add request parameters body.strategy.levels.
 - Update API GetAlertStrategy: add response parameters Body.data.strategy.levels.

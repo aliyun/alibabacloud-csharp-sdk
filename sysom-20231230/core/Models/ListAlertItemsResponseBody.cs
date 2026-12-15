@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The status code.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate authorization failure. If authorization fails, check the <c>message</c> field for detailed error messages.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization failed, check the <c>message</c> field to obtain the detailed fault message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -30,15 +30,15 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>{
         ///     &quot;NODE&quot;: {
         ///       &quot;Saturation&quot;: [
-        ///         &quot;Node CPU utilization detection&quot;,
-        ///         &quot;Node kernel-mode CPU utilization detection&quot;,
-        ///         &quot;Node softirq CPU utilization detection&quot;,
+        ///         &quot;Node CPU usage detection&quot;,
+        ///         &quot;Node kernel-mode CPU usage detection&quot;,
+        ///         &quot;Node softirq CPU usage detection&quot;,
         ///         &quot;Node memory usage detection&quot;,
         ///         &quot;Node kernel memory usage detection&quot;,
         ///         &quot;Node file descriptor usage detection&quot;,
         ///         &quot;Node root file system usage detection&quot;,
         ///         &quot;Node cgroup leak detection&quot;,
-        ///         &quot;Node socket usage detection&quot;,
+        ///         &quot;Node sockets usage detection&quot;,
         ///         &quot;Node TCP memory usage detection&quot;
         ///       ],
         ///       &quot;Latency&quot;: [
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         ///     &quot;POD&quot;: {
         ///       &quot;Saturation&quot;: [
         ///         &quot;Pod memory usage detection&quot;,
-        ///         &quot;Pod CPU utilization detection&quot;
+        ///         &quot;Pod CPU usage detection&quot;
         ///       ],
         ///       &quot;Errors&quot;: [
         ///         &quot;Pod CPU throttling detection&quot;,
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
+        /// <item><description>If <c>code</c> is <c>Success</c>, this field is empty.</description></item>
         /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// 

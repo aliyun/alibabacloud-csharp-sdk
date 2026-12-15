@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public GetAifgResultResponseBodyData Data { get; set; }
         public class GetAifgResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The diagnostic results.</para>
+            /// <para>The diagnostic result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The root data status.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>success</para>
+            /// <para>Success</para>
             /// </summary>
             [NameInMap("status")]
             [Validation(Required=false)]

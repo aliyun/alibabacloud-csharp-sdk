@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListClustersRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster ID used to filter clusters.</para>
+        /// <para>Filters clusters by cluster ID.</para>
         /// <remarks>
-        /// <para>This cluster ID is not the ACK cluster ID. It is the <c>id</c> field returned by this operation.</para>
+        /// <para>This cluster ID is not the ACK cluster ID, but the id field in the data returned by this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,6 +23,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ClusterId { get; set; }
 
         /// <summary>
+        /// <para>The cluster status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>Running</c>: The cluster is managed normally.</description></item>
         /// <item><description><c>Installing</c>: An installation task is in progress for the cluster.</description></item>
@@ -39,9 +40,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ClusterStatus { get; set; }
 
         /// <summary>
+        /// <para>The cluster type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><c>ACK</c>: ACK cluster.</description></item>
-        /// <item><description><c>CUSTOM</c>: Custom cluster. The default cluster belongs to the custom cluster type.</description></item>
+        /// <item><description><c>CUSTOM</c>: Custom cluster. Default clusters are custom clusters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +54,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>The current page number (starting from page 1).</para>
+        /// <para>The current page number, starting from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -62,7 +64,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Current { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use the cluster_id parameter to filter clusters.</para>
+        /// <para><b>[Deprecated]</b> This field is deprecated. Use the cluster_id parameter to filter data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cb7d4cc26c8f845fb8a8255ffd394820e</para>
@@ -72,7 +74,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the plug-in used to filter plug-ins.</para>
+        /// <para>Filters clusters by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>proxy-next-upstream</para>

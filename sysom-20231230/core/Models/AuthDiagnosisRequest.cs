@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class AuthDiagnosisRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable automatic creation of the service-linked role.</para>
+        /// <para>Specifies whether to automatically create the service-linked role.</para>
         /// </summary>
         [NameInMap("autoCreateRole")]
         [Validation(Required=false)]
         public bool? AutoCreateRole { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically install the latest version of the agent if it is not already installed.</para>
+        /// <para>Specifies whether to automatically install the latest version of the agent if the agent is not installed.</para>
         /// </summary>
         [NameInMap("autoInstallAgent")]
         [Validation(Required=false)]
         public bool? AutoInstallAgent { get; set; }
 
         /// <summary>
-        /// <para>The list of instances authorized for diagnostics.</para>
+        /// <para>The list of instances to authorize for diagnosis.</para>
         /// </summary>
         [NameInMap("instances")]
         [Validation(Required=false)]

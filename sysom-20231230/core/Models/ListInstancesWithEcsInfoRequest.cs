@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListInstancesWithEcsInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The page number for pagination. This field indicates the current page.</para>
+        /// <para>The current page number for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string HealthStatus { get; set; }
 
         /// <summary>
-        /// <para>Specifies the instance ID to filter the Agent installation status of the specified instance.</para>
+        /// <para>Filters the Agent installation status of a specified instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp118piqcio9tiwgh84b</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string InstanceIdName { get; set; }
 
         /// <summary>
-        /// <para>The name of the component instance.</para>
+        /// <para>The instance name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>block-load-balancer-hjdm9</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>Filters instances by managed status.</para>
+        /// <para>Filters instances by management status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

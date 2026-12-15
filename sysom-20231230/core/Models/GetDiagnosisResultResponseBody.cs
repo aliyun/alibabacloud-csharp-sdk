@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization was successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code</c> is <c>Success</c>, the authorization is successful.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public object Result { get; set; }
 
             /// <summary>
-            /// <para>The diagnostic type.</para>
+            /// <para>The diagnosis type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>memgraph</para>
@@ -338,13 +338,12 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string ServiceName { get; set; }
 
             /// <summary>
-            /// <para>The execution status of the diagnostic task.</para>
-            /// <para>Valid values:</para>
+            /// <para>The execution status of the diagnostic task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Ready</b>: Ready.</description></item>
-            /// <item><description><b>Running</b>: Running.</description></item>
-            /// <item><description><b>Success</b>: Succeeded.</description></item>
-            /// <item><description><b>Fail</b>: Failed.</description></item>
+            /// <item><description><b>Ready</b>: ready</description></item>
+            /// <item><description><b>Running</b>: running</description></item>
+            /// <item><description><b>Success</b>: successful</description></item>
+            /// <item><description><b>Fail</b>: failed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -355,7 +354,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>grcuU21a</para>
@@ -375,7 +374,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>The URL of the diagnostic details.</para>
+            /// <para>The URL for diagnostic details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/diagnose/detail/qe3Z34sa</para>
@@ -389,8 +388,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the request error information.</description></item>
+        /// <item><description>If code is Success, this field is empty.</description></item>
+        /// <item><description>Otherwise, this field contains the error message of the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

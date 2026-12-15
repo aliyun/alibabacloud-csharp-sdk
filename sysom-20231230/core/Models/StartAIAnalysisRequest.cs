@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class StartAIAnalysisRequest : TeaModel {
         /// <summary>
-        /// <para>The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.</para>
+        /// <para>The analysis tool. This parameter is not required when you call the operation by using OpenAPI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gp/pyki/analysis</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string AnalysisTool { get; set; }
 
         /// <summary>
-        /// <para>The data richness.</para>
+        /// <para>The data enrichment.</para>
         /// </summary>
         [NameInMap("analysis_params")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Channel { get; set; }
 
         /// <summary>
-        /// <para>The process name. This parameter is optional.</para>
+        /// <para>The process names. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>python_test</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Comms { get; set; }
 
         /// <summary>
-        /// <para>The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.</para>
+        /// <para>The creator. This parameter is not required when you call the operation by using OpenAPI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>445333</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance { get; set; }
 
         /// <summary>
-        /// <para>The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.</para>
+        /// <para>The instance type. This parameter is not required when you call the operation by using OpenAPI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ip/sn/hostname</para>
@@ -97,14 +97,17 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string IterationMod { get; set; }
 
         /// <summary>
-        /// <para>The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.</para>
+        /// <para>The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[5,14]</para>
         /// </summary>
         [NameInMap("iteration_range")]
         [Validation(Required=false)]
         public List<int?> IterationRange { get; set; }
 
         /// <summary>
-        /// <para>The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).</para>
+        /// <para>The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2421,36547,10043</para>
@@ -124,9 +127,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The AI Infra analysis duration.
-        /// Unit: milliseconds.
-        /// Default value: 2000.</para>
+        /// <para>The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000</para>
@@ -136,7 +137,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? Timeout { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.</para>
+        /// <para>The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123423414</para>

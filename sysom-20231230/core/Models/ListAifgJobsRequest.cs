@@ -31,7 +31,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. A non-empty value indicates that more data is available.</para>
+        /// <para>The pagination cursor.</para>
+        /// <remarks>
+        /// <para>A non-empty value indicates that more data is available.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>c2f78a783f49457caba6bace6f6f79e4</para>

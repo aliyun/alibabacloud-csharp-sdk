@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Pass the ID of the ACK cluster for this parameter.</para>
+        /// <para>You must specify the ID of an ACK cluster.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The canary release environment.</para>
+        /// <para>The grayscale configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;numeric&quot;,&quot;config&quot;:{&quot;value&quot;:2}}</para>

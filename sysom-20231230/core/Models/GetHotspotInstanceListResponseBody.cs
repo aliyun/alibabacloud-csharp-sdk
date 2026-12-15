@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public GetHotspotInstanceListResponseBodyData Data { get; set; }
         public class GetHotspotInstanceListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The field names.</para>
+            /// <para>The column names.</para>
             /// </summary>
             [NameInMap("columns")]
             [Validation(Required=false)]
             public List<string> Columns { get; set; }
 
             /// <summary>
-            /// <para>The instance list.</para>
+            /// <para>The list of instances.</para>
             /// </summary>
             [NameInMap("values")]
             [Validation(Required=false)]

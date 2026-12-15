@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class CreateClusterVpcEndpointConnectionRequest : TeaModel {
         /// <summary>
-        /// <para>The ACK cluster ID.</para>
+        /// <para>The ID of the ACK cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

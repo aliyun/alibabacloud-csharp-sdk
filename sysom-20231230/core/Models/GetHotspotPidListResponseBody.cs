@@ -27,11 +27,41 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public GetHotspotPidListResponseBodyData Data { get; set; }
         public class GetHotspotPidListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of field names.</para>
+            /// <para>The name of the pod to query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</para>
+            /// </summary>
+            [NameInMap("cgroup")]
+            [Validation(Required=false)]
+            public string Cgroup { get; set; }
+
+            /// <summary>
+            /// <para>The list of column names.</para>
             /// </summary>
             [NameInMap("columns")]
             [Validation(Required=false)]
             public List<string> Columns { get; set; }
+
+            /// <summary>
+            /// <para>The scope of the pod query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>all</para>
+            /// </summary>
+            [NameInMap("podScope")]
+            [Validation(Required=false)]
+            public string PodScope { get; set; }
+
+            /// <summary>
+            /// <para>The name of the table to query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>prof_atp_java</para>
+            /// </summary>
+            [NameInMap("table")]
+            [Validation(Required=false)]
+            public string Table { get; set; }
 
             /// <summary>
             /// <para>The list of process information.</para>

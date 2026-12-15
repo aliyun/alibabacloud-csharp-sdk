@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Phone { get; set; }
 
                 /// <summary>
-                /// <para>The secret key of the bot.</para>
+                /// <para>The secret key of the chatbot.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SECxxx</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Sec { get; set; }
 
                 /// <summary>
-                /// <para>The webhook URL of the bot.</para>
+                /// <para>The webhook URL of the chatbot.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://oapi.dingtalk.com/robot/send?access_token=xxx">https://oapi.dingtalk.com/robot/send?access_token=xxx</a></para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The push target. Currently, only DingTalk bots are supported.</para>
+            /// <para>The push target. Currently, only DingTalk chatbots are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dingtalk</para>

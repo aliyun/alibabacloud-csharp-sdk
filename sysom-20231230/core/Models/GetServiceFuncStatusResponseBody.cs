@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, the authorization succeeds.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault message.</description></item>
+        /// <item><description>If <c>code == Success</c>, the authorization succeeded.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization failed, check the <c>message</c> field for the detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string AddCmd { get; set; }
 
                 /// <summary>
-                /// <para>The ONCPU tracing switch.</para>
+                /// <para>The on-CPU tracing switch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public string Locks { get; set; }
 
                 /// <summary>
-                /// <para>The tracing interval.</para>
+                /// <para>The tracing cycle.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>-1</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If code is Success, this field is empty.</description></item>
+        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
         /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// 

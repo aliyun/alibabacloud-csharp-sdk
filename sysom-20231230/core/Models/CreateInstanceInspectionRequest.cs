@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance { get; set; }
 
         /// <summary>
-        /// <para>The anomaly items.</para>
+        /// <para>The exception items.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]

@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance { get; set; }
 
         /// <summary>
-        /// <para>The process PID.</para>
+        /// <para>The process ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1657494</para>

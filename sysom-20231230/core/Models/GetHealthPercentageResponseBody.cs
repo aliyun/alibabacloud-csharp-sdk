@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization was successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field to obtain the detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public List<GetHealthPercentageResponseBodyData> Data { get; set; }
         public class GetHealthPercentageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The health level of the node or pod.</para>
+            /// <para>The health level of the node or Pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>health</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The quantity.</para>
+            /// <para>The count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

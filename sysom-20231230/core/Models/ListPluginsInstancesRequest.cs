@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListPluginsInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number for paginated queries. This field indicates the current page.</para>
+        /// <para>The current page number. This field is available when page number-based pagination is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string InstanceTag { get; set; }
 
         /// <summary>
-        /// <para>Filters instances by plug-in installation status.</para>
+        /// <para>Filters instances by the plugin installation status.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies the agent ID to filter the instance list for the specified agent.</para>
+        /// <para>Filters instances by the specified agent.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

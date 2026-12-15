@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public bool? K8sLabel { get; set; }
 
         /// <summary>
-        /// <para>The alert policy name.</para>
+        /// <para>The Policy Name of the alerting policy.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public CreateAlertStrategyRequestStrategy Strategy { get; set; }
         public class CreateAlertStrategyRequestStrategy : TeaModel {
             /// <summary>
-            /// <para>The list of clusters that receive alerts.</para>
+            /// <para>The collection of clusters that receive alerts.</para>
             /// </summary>
             [NameInMap("clusters")]
             [Validation(Required=false)]
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public List<int?> Destinations { get; set; }
 
             /// <summary>
-            /// <para>The list of exception items that receive alerts.</para>
+            /// <para>The collection of anomaly metrics that trigger alerts.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<string> Items { get; set; }
 
             /// <summary>
-            /// <para>The list of alert levels.</para>
+            /// <para>The collection of alert levels.</para>
             /// </summary>
             [NameInMap("levels")]
             [Validation(Required=false)]

@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance { get; set; }
 
         /// <summary>
-        /// <para>The severity level of the abnormal event.</para>
+        /// <para>The level of the anomaly events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>potential</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the pod.</para>
+        /// <para>The namespace where the pod resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Pod { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to display abnormal events of the pod.</para>
+        /// <para>Specifies whether to display anomaly events for pods.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class ListCopilotSessionsRequest : TeaModel {
         /// <summary>
-        /// <para>The Agent ID. If this parameter is not specified, all Agent sessions of the current user are queried.</para>
+        /// <para>The agent ID. If you do not specify this parameter, the system queries all agent sessions of the current user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sysagent</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. Do not specify this parameter for the first query.</para>
+        /// <para>The pagination token for the next page. Do not specify this parameter in the first request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The scheduled task ID, which must be a positive integer. If this parameter is specified, sessionType must be omitted or set to cron.</para>
+        /// <para>The scheduled task ID, which must be a positive integer. If you specify this parameter, sessionType must be omitted or set to cron.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? ScheduledTaskId { get; set; }
 
         /// <summary>
-        /// <para>The session source. If this parameter is not specified, sessions are not filtered by source.</para>
+        /// <para>The session source. If you do not specify this parameter, sessions are not filtered by source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>openapi</para>

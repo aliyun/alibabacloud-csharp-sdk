@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The status code.</para>
         /// <list type="bullet">
         /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for the detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,8 +44,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             /// <para>The actual cluster ID.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>For <c>ACK</c> clusters, this cluster ID is the ACK cluster ID.</description></item>
-            /// <item><description>For <c>CUSTOM</c> clusters, this cluster ID serves as a unique identifier and has no additional meaning.</description></item>
+            /// <item><description>For <c>ACK</c> clusters, this cluster ID is the ID of the ACK cluster.</description></item>
+            /// <item><description>For <c>CUSTOM</c> clusters, this cluster ID serves as a unique identifier and has no other additional meaning.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -57,6 +57,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string ClusterId { get; set; }
 
             /// <summary>
+            /// <para>The cluster status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>Running</c>: The cluster is managed normally.</description></item>
             /// <item><description><c>Installing</c>: An installation task is in progress for the cluster.</description></item>
@@ -73,9 +74,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string ClusterStatus { get; set; }
 
             /// <summary>
+            /// <para>The cluster type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><c>ACK</c>: ACK cluster.</description></item>
-            /// <item><description><c>CUSTOM</c>: Custom cluster. The default cluster belongs to the custom cluster type.</description></item>
+            /// <item><description><c>CUSTOM</c>: Custom cluster. Default clusters are custom clusters.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,8 +142,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>code == Success</c>, this field is empty.</description></item>
-        /// <item><description>Otherwise, this field contains the request error information.</description></item>
+        /// <item><description>If code == Success, this field is empty.</description></item>
+        /// <item><description>Otherwise, this field contains the request error message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

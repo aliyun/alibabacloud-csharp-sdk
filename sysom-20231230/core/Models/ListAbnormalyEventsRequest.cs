@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Cluster { get; set; }
 
         /// <summary>
-        /// <para>The current page number. This field exists when pagination is used.</para>
+        /// <para>The current page number. This parameter is required when pagination is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <para>The name of the anomaly event.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Node root filesystem usage check</para>
+        /// <para>Node root file system usage check</para>
         /// </summary>
         [NameInMap("event")]
         [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>The namespace of the pod.</para>
+        /// <para>The namespace of the Pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 5. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 5.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The pod name.</para>
+        /// <para>The Pod name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-pod</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Pod { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to display anomaly events of the pod.</para>
+        /// <para>Specifies whether to display the anomaly events of the Pod.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

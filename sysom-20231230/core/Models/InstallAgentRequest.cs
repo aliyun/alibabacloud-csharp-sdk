@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The installation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>InstallAndUpgrade: installs the component if it does not exist, or updates it if it exists.</description></item>
-        /// <item><description>OnlyInstallNotHasAgent: installs the component if it does not exist, or takes no action if it exists.</description></item>
-        /// <item><description>OnlyUpgradeHasAgent: takes no action if the component does not exist, or updates it if it exists.</description></item>
-        /// <item><description>OnlyInstallWithoutStart: only installs the component without starting the service.</description></item>
+        /// <item><description>InstallAndUpgrade: Installs the component if it does not exist, or updates it if it exists.</description></item>
+        /// <item><description>OnlyInstallNotHasAgent: Installs the component if it does not exist, and performs no operation if it exists.</description></item>
+        /// <item><description>OnlyUpgradeHasAgent: Performs no operation if the component does not exist, or updates it if it exists.</description></item>
+        /// <item><description>OnlyInstallWithoutStart: Only installs the component without starting the service.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

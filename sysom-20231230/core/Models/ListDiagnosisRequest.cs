@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Current { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of items per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The diagnostic parameters. Different diagnostic types require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.</para>
+        /// <para>The diagnostic parameters. Different diagnostic types require different parameters. You can use this field to filter records that match specific parameter values.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;key\&quot;:\&quot;region\&quot;,\&quot;value\&quot;:\&quot;cn-beijing\&quot;}]</para>
+        /// <para>[{&quot;key&quot;:&quot;region&quot;,&quot;value&quot;:&quot;cn-beijing&quot;}]</para>
         /// </summary>
         [NameInMap("params")]
         [Validation(Required=false)]
@@ -50,8 +50,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The execution status of the diagnostic task.</para>
-        /// <para>Valid values:</para>
+        /// <para>The execution status of the diagnostic task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Ready</b>: Ready.</description></item>
         /// <item><description><b>Running</b>: Running.</description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class GetHotspotCompareRequest : TeaModel {
         /// <summary>
-        /// <para>The end time 1.</para>
+        /// <para>The first end time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Beg1End { get; set; }
 
         /// <summary>
-        /// <para>The start time 1.</para>
+        /// <para>The first start time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Beg1Start { get; set; }
 
         /// <summary>
-        /// <para>The end time 2.</para>
+        /// <para>The second end time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Beg2End { get; set; }
 
         /// <summary>
-        /// <para>The start time 2.</para>
+        /// <para>The second start time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string HotType { get; set; }
 
         /// <summary>
-        /// <para>The instance 1.</para>
+        /// <para>The first instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance1 { get; set; }
 
         /// <summary>
-        /// <para>The instance 2.</para>
+        /// <para>The second instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Instance2 { get; set; }
 
         /// <summary>
-        /// <para>The process of instance 1.</para>
+        /// <para>The process of the first instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -96,10 +96,10 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public long? Pid1 { get; set; }
 
         /// <summary>
-        /// <para>The process of instance 2.</para>
+        /// <para>The process of the second instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-2zei55fwj8nnu31h3z46</para>
+        /// <para>12345</para>
         /// </summary>
         [NameInMap("pid2")]
         [Validation(Required=false)]

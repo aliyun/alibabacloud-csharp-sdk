@@ -20,12 +20,22 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetHotspotTrackingResponseBodyData Data { get; set; }
         public class GetHotspotTrackingResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The name of the pod to query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</para>
+            /// </summary>
+            [NameInMap("cgroup")]
+            [Validation(Required=false)]
+            public string Cgroup { get; set; }
+
             /// <summary>
             /// <para>The flame graph data.</para>
             /// </summary>
@@ -34,7 +44,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public GetHotspotTrackingResponseBodyDataFlame Flame { get; set; }
             public class GetHotspotTrackingResponseBodyDataFlame : TeaModel {
                 /// <summary>
-                /// <para>The list of field names.</para>
+                /// <para>The list of column names.</para>
                 /// </summary>
                 [NameInMap("columns")]
                 [Validation(Required=false)]
@@ -50,14 +60,24 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             }
 
             /// <summary>
-            /// <para>The data list.</para>
+            /// <para>The pod scope for the query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>all</para>
+            /// </summary>
+            [NameInMap("podScope")]
+            [Validation(Required=false)]
+            public string PodScope { get; set; }
+
+            /// <summary>
+            /// <para>The list of data.</para>
             /// </summary>
             [NameInMap("series")]
             [Validation(Required=false)]
             public GetHotspotTrackingResponseBodyDataSeries Series { get; set; }
             public class GetHotspotTrackingResponseBodyDataSeries : TeaModel {
                 /// <summary>
-                /// <para>The list of field names.</para>
+                /// <para>The list of column names.</para>
                 /// </summary>
                 [NameInMap("columns")]
                 [Validation(Required=false)]
@@ -71,6 +91,16 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                 public List<List<string>> Values { get; set; }
 
             }
+
+            /// <summary>
+            /// <para>The name of the table to query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>prof_atp_java</para>
+            /// </summary>
+            [NameInMap("table")]
+            [Validation(Required=false)]
+            public string Table { get; set; }
 
         }
 

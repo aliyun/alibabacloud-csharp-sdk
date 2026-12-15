@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         /// <summary>
         /// <para>The status code.</para>
         /// <list type="bullet">
-        /// <item><description><c>code == Success</c> indicates that the authorization is successful.</description></item>
-        /// <item><description>Other status codes indicate that the authorization failed. Check the <c>message</c> field for the detailed fault information.</description></item>
+        /// <item><description>If <c>code == Success</c>, the authorization is successful.</description></item>
+        /// <item><description>Other status codes indicate that the authorization failed. If the authorization fails, check the <c>message</c> field for detailed fault information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -41,17 +41,24 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public long? CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The description of the anomaly item.</para>
+            /// <para>The detailed description of the anomaly item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>An OOM event occurred on the node. Check the cause of the OOM event</para>
+            /// <para>An out-of-memory (OOM) error occurred on the node. Check the cause of the OOM error</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The diagnostic status. Valid values: 1: the diagnosis is ready. 2: the diagnosis is running. 3: the diagnosis is complete. 4: the item is not diagnosable. 5: the diagnosis failed.</para>
+            /// <para>The diagnostic status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>1: Diagnostics ready.</description></item>
+            /// <item><description>2: Diagnostics running.</description></item>
+            /// <item><description>3: Diagnostics completed.</description></item>
+            /// <item><description>4: Diagnostics unavailable.</description></item>
+            /// <item><description>5: Diagnostics failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -101,7 +108,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             public string Level { get; set; }
 
             /// <summary>
-            /// <para>The namespace of the pod.</para>
+            /// <para>The namespace of the Pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -145,7 +152,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The URL of the diagnostic details.</para>
+                    /// <para>The URL for diagnostic details.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/diagnose/result/PhfFg456</para>
@@ -169,7 +176,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
             }
 
             /// <summary>
-            /// <para>The pod name.</para>
+            /// <para>The Pod name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-pod</para>
@@ -247,7 +254,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         }
 
         /// <summary>
-        /// <para>The error code description. This field is empty if no error occurs.</para>
+        /// <para>The error message. If no error occurs, this field is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>

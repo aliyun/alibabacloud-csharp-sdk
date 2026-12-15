@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
 {
     public class GetGpuClusterArgsOptionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code, which is Success or Sysom.ServerError.</para>
+        /// <para>The response code. Valid values: Success and Sysom.ServerError.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success  Fail</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The result of the parameter retrieval.</para>
+        /// <para>The returned data for the parameter query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;instance1&quot;, &quot;instance2&quot;]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.SysOM20231230.Models
         public object Data { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the code is not Success.</para>
+        /// <para>The error message returned when the response code is not Success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>some error msg while fail，“” if success</para>
