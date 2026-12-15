@@ -86,10 +86,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The ID of the alert template for the detection rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ALERT_ACTIVITY: Other alerts.</description></item>
-            /// <item><description>EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.</description></item>
-            /// <item><description>FIREWALL_ALERT_ACTIVITY: Firewall alerts.</description></item>
-            /// <item><description>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.</description></item>
+            /// <item><description>ALERT_ACTIVITY: other alerts</description></item>
+            /// <item><description>EDR_ALERT_ACTIVITY: endpoint detection and response alerts</description></item>
+            /// <item><description>FIREWALL_ALERT_ACTIVITY: firewall alerts</description></item>
+            /// <item><description>WAF_ALERT_ACTIVITY: Web Application Firewall alerts</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -120,10 +120,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? AlertThresholdCount { get; set; }
 
             /// <summary>
-            /// <para>The list of alert threshold fields, separated by commas.</para>
+            /// <para>The list of alert threshold fields. The value is a JSON string array.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>alert_type,ip</para>
+            /// <para>[&quot;alert_type&quot;,&quot;ip&quot;]</para>
             /// </summary>
             [NameInMap("AlertThresholdGroup")]
             [Validation(Required=false)]
@@ -235,9 +235,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The status of the detection rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: Enabled.</description></item>
-            /// <item><description>disabled: Disabled.</description></item>
-            /// <item><description>testing: Testing.</description></item>
+            /// <item><description>enabled: enabled</description></item>
+            /// <item><description>disabled: disabled</description></item>
+            /// <item><description>testing: testing</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -276,9 +276,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The type of the detection rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>preset: Preset detection rule.</description></item>
-            /// <item><description>custom: Custom detection rule.</description></item>
-            /// <item><description>custom_template: Rule template.</description></item>
+            /// <item><description>preset: preset detection rule</description></item>
+            /// <item><description>custom: custom detection rule</description></item>
+            /// <item><description>custom_template: rule template</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -359,11 +359,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The event aggregation type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>none: No events are generated.</description></item>
-            /// <item><description>graph_compute: Graph computing (supported by predefined rules).</description></item>
-            /// <item><description>expert: Expert rule.</description></item>
-            /// <item><description>passthrough: Alerting pass-through (one-to-one).</description></item>
-            /// <item><description>window: Same-type aggregation (window).</description></item>
+            /// <item><description>none: no event generated</description></item>
+            /// <item><description>graph_compute: graph computing (supported by predefined rules)</description></item>
+            /// <item><description>expert: expert rules</description></item>
+            /// <item><description>passthrough: alerting pass-through (one-to-one)</description></item>
+            /// <item><description>window: similar aggregation (window)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public ListDetectionRulesResponseBodyDetectionRulesPlaybook Playbook { get; set; }
             public class ListDetectionRulesResponseBodyDetectionRulesPlaybook : TeaModel {
                 /// <summary>
-                /// <para>The input parameter configuration for calling the playbook.</para>
+                /// <para>The input parameter configuration for invoking the playbook.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[
@@ -476,7 +476,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string PlaybookUuid { get; set; }
 
             /// <summary>
-            /// <para>The start time of the scheduling. The value is a 13-digit UNIX timestamp.</para>
+            /// <para>The start time of the schedule. The value is a 13-digit UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -486,7 +486,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? ScheduleBeginTime { get; set; }
 
             /// <summary>
-            /// <para>The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</para>
+            /// <para>The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5m</para>
@@ -518,8 +518,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The scheduling type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>fixed_rate: Fixed interval.</description></item>
-            /// <item><description>cron: Cron expression.</description></item>
+            /// <item><description>fixed_rate: fixed interval</description></item>
+            /// <item><description>cron: cron expression</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -552,7 +552,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in the current request.</para>
+        /// <para>The maximum number of data entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

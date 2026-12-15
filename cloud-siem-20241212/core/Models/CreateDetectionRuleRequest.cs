@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertAttCkMapping { get; set; }
 
         /// <summary>
-        /// <para>The alert description. You can use $$ to reference query output fields.</para>
+        /// <para>The description of the alert. You can use $$ to reference query output fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertLevelMapping { get; set; }
 
         /// <summary>
-        /// <para>The alert name. You can use $$ to reference query output fields.</para>
+        /// <para>The name of the alert. You can use $$ to reference query output fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Detected high-frequency multi-type network attacks from $src_ip$</para>
@@ -113,10 +113,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? AlertThresholdCount { get; set; }
 
         /// <summary>
-        /// <para>The list of alert threshold fields, separated by commas.</para>
+        /// <para>The list of alert threshold fields. The value is a JSON string array.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>alert_type,ip</para>
+        /// <para>[&quot;alert_type&quot;,&quot;ip&quot;]</para>
         /// </summary>
         [NameInMap("AlertThresholdGroup")]
         [Validation(Required=false)]
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertTypeMapping { get; set; }
 
         /// <summary>
-        /// <para>The expression content of the detection rule.</para>
+        /// <para>The content of the detection rule expression.</para>
         /// 
         /// <b>Example:</b>
         /// <para>*|set session mode=scan;SELECT * FROM log
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DetectionExpressionContent { get; set; }
 
         /// <summary>
-        /// <para>The expression type of the detection rule. Valid values:</para>
+        /// <para>The type of the detection rule expression. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>sql: SQL</description></item>
         /// <item><description>playbook: playbook</description></item>
@@ -287,7 +287,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The event aggregation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>none: No events are generated.</description></item>
+        /// <item><description>none: no events are generated</description></item>
         /// <item><description>graph_compute: graph computing, supported by predefined rules</description></item>
         /// <item><description>expert: expert rules</description></item>
         /// <item><description>passthrough: alerting pass-through, one-to-one mapping</description></item>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
         /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
@@ -405,7 +405,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ScheduleExpression { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of retries upon timeout. Valid values: 1 to 100.</para>
+        /// <para>The maximum number of retries after a timeout. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -415,7 +415,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? ScheduleMaxRetries { get; set; }
 
         /// <summary>
-        /// <para>The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.</para>
+        /// <para>The maximum timeout period in seconds. Valid values: 60 to 1800.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? ScheduleMaxTimeout { get; set; }
 
         /// <summary>
-        /// <para>The scheduling type. Valid values:</para>
+        /// <para>The schedule type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>fixed_rate: fixed interval</description></item>
         /// <item><description>cron: cron expression</description></item>
@@ -439,7 +439,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ScheduleType { get; set; }
 
         /// <summary>
-        /// <para>The length of the scheduling window.</para>
+        /// <para>The length of the schedule window.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5m</para>

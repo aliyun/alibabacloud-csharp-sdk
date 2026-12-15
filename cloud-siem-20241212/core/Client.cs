@@ -1010,6 +1010,254 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataConnectorResponse
+        /// </returns>
+        public CreateDataConnectorResponse CreateDataConnectorWithOptions(CreateDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigId))
+            {
+                body["AuthConfigId"] = request.AuthConfigId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigProduct))
+            {
+                body["AuthConfigProduct"] = request.AuthConfigProduct;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigVendor))
+            {
+                body["AuthConfigVendor"] = request.AuthConfigVendor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorConfig))
+            {
+                body["DataConnectorConfig"] = request.DataConnectorConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorStatus))
+            {
+                body["DataConnectorStatus"] = request.DataConnectorStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorType))
+            {
+                body["DataConnectorType"] = request.DataConnectorType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DestDataSourceId))
+            {
+                body["DestDataSourceId"] = request.DestDataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogProjectName))
+            {
+                body["LogProjectName"] = request.LogProjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogRegionId))
+            {
+                body["LogRegionId"] = request.LogRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogStoreName))
+            {
+                body["LogStoreName"] = request.LogStoreName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SrcDataType))
+            {
+                body["SrcDataType"] = request.SrcDataType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataConnectorResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataConnectorResponse
+        /// </returns>
+        public async Task<CreateDataConnectorResponse> CreateDataConnectorWithOptionsAsync(CreateDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigId))
+            {
+                body["AuthConfigId"] = request.AuthConfigId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigProduct))
+            {
+                body["AuthConfigProduct"] = request.AuthConfigProduct;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthConfigVendor))
+            {
+                body["AuthConfigVendor"] = request.AuthConfigVendor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorConfig))
+            {
+                body["DataConnectorConfig"] = request.DataConnectorConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorStatus))
+            {
+                body["DataConnectorStatus"] = request.DataConnectorStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorType))
+            {
+                body["DataConnectorType"] = request.DataConnectorType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DestDataSourceId))
+            {
+                body["DestDataSourceId"] = request.DestDataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogProjectName))
+            {
+                body["LogProjectName"] = request.LogProjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogRegionId))
+            {
+                body["LogRegionId"] = request.LogRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogStoreName))
+            {
+                body["LogStoreName"] = request.LogStoreName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SrcDataType))
+            {
+                body["SrcDataType"] = request.SrcDataType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataConnectorResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataConnectorResponse
+        /// </returns>
+        public CreateDataConnectorResponse CreateDataConnector(CreateDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDataConnectorWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataConnectorResponse
+        /// </returns>
+        public async Task<CreateDataConnectorResponse> CreateDataConnectorAsync(CreateDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDataConnectorWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a data ingestion policy.</para>
         /// </summary>
         /// 
@@ -3822,6 +4070,150 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateVendorWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a collector.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataConnectorResponse
+        /// </returns>
+        public DeleteDataConnectorResponse DeleteDataConnectorWithOptions(DeleteDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorId))
+            {
+                body["DataConnectorId"] = request.DataConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDataConnectorResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a collector.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataConnectorResponse
+        /// </returns>
+        public async Task<DeleteDataConnectorResponse> DeleteDataConnectorWithOptionsAsync(DeleteDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorId))
+            {
+                body["DataConnectorId"] = request.DataConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDataConnectorResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a collector.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataConnectorResponse
+        /// </returns>
+        public DeleteDataConnectorResponse DeleteDataConnector(DeleteDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteDataConnectorWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a collector.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDataConnectorResponse
+        /// </returns>
+        public async Task<DeleteDataConnectorResponse> DeleteDataConnectorAsync(DeleteDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteDataConnectorWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7730,6 +8122,342 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the details of a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataConnectorResponse
+        /// </returns>
+        public GetDataConnectorResponse GetDataConnectorWithOptions(GetDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorId))
+            {
+                body["DataConnectorId"] = request.DataConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorName))
+            {
+                body["DataConnectorName"] = request.DataConnectorName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDataConnectorResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataConnectorRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataConnectorResponse
+        /// </returns>
+        public async Task<GetDataConnectorResponse> GetDataConnectorWithOptionsAsync(GetDataConnectorRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorId))
+            {
+                body["DataConnectorId"] = request.DataConnectorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataConnectorName))
+            {
+                body["DataConnectorName"] = request.DataConnectorName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDataConnector",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDataConnectorResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataConnectorResponse
+        /// </returns>
+        public GetDataConnectorResponse GetDataConnector(GetDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDataConnectorWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a data connector.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataConnectorRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataConnectorResponse
+        /// </returns>
+        public async Task<GetDataConnectorResponse> GetDataConnectorAsync(GetDataConnectorRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDataConnectorWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries data ingestion details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataIngestionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataIngestionResponse
+        /// </returns>
+        public GetDataIngestionResponse GetDataIngestionWithOptions(GetDataIngestionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataIngestionId))
+            {
+                body["DataIngestionId"] = request.DataIngestionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDataIngestion",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDataIngestionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries data ingestion details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataIngestionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataIngestionResponse
+        /// </returns>
+        public async Task<GetDataIngestionResponse> GetDataIngestionWithOptionsAsync(GetDataIngestionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataIngestionId))
+            {
+                body["DataIngestionId"] = request.DataIngestionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDataIngestion",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDataIngestionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries data ingestion details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataIngestionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataIngestionResponse
+        /// </returns>
+        public GetDataIngestionResponse GetDataIngestion(GetDataIngestionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDataIngestionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries data ingestion details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDataIngestionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDataIngestionResponse
+        /// </returns>
+        public async Task<GetDataIngestionResponse> GetDataIngestionAsync(GetDataIngestionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDataIngestionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the details of user logs in Log Management.</para>
         /// </summary>
         /// 
@@ -10902,13 +11630,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data ingestion policies.</para>
+        /// <para>Retrieves a list of data ingestion policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notification delivery is subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -10992,13 +11720,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data ingestion policies.</para>
+        /// <para>Retrieves a list of data ingestion policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notification delivery is subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11082,13 +11810,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data ingestion policies.</para>
+        /// <para>Retrieves a list of data ingestion policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notification delivery is subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11106,13 +11834,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data ingestion policies.</para>
+        /// <para>Retrieves a list of data ingestion policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notification delivery is subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12091,7 +12819,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12236,7 +12965,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12381,7 +13111,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12404,7 +13135,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits.
+        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19815,7 +20547,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20010,7 +20742,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20205,7 +20937,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20228,7 +20960,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">

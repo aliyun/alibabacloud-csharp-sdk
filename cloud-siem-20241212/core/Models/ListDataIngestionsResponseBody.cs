@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The data ingestion ID.</para>
+            /// <para>The ID of the data ingestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_sas_netstat_ingestion_173326*******</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionState { get; set; }
 
             /// <summary>
-            /// <para>The data ingestion exception status code.</para>
+            /// <para>The status code for the abnormal data ingestion state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UserUnauthorized</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionStatus { get; set; }
 
             /// <summary>
-            /// <para>The data ingestion template ID.</para>
+            /// <para>The ID of the data ingestion template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_sas_netstat_ingestion</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public bool? DataSourceEditable { get; set; }
 
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-scpfegri73oyoknbc90c</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public bool? NormalizationRuleEditable { get; set; }
 
             /// <summary>
-            /// <para>The normalization rule ID.</para>
+            /// <para>The ID of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nr-0aywiqdtaqdvwac7xkbjsf3a</para>
@@ -184,7 +184,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleId { get; set; }
 
             /// <summary>
-            /// <para>The data source ID in real-time mode.</para>
+            /// <para>The product ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>alibaba_cloud_sas</para>
+            /// </summary>
+            [NameInMap("ProductId")]
+            [Validation(Required=false)]
+            public string ProductId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the data source in real-time mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-scpfegri73oyoknbc90c</para>
@@ -194,7 +204,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string RealtimeDataSourceId { get; set; }
 
             /// <summary>
-            /// <para>The data source ID in scan mode.</para>
+            /// <para>The ID of the data source in scan mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-scpfegri73oyoknbc90c</para>
@@ -226,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>

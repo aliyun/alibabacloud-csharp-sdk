@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CreateDataSetRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The optional request token. The operation checks for duplicate records based on the primary key of the dataset.</para>
+        /// <para>An optional request token. This operation checks for duplicate records based on the primary key of the dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tf-t0-3-create-record</para>

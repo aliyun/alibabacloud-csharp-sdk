@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The event summaries type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>none: No events are generated.</description></item>
-        /// <item><description>graph_compute: Graph computing. Supported by preset rules.</description></item>
+        /// <item><description>graph_compute: Graph computing (supported by preset rules).</description></item>
         /// <item><description>expert: Expert rules.</description></item>
         /// <item><description>passthrough: alerting pass-through (one-to-one).</description></item>
-        /// <item><description>window: Similar event aggregation (window).</description></item>
+        /// <item><description>window: Similar aggregation (window).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<string> LogSchemaIds { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in the current request.</para>
+        /// <para>The maximum number of data entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -246,10 +246,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets reside in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets reside outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose perspective the administrator assumes.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
