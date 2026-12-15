@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? AlarmCount { get; set; }
 
             /// <summary>
-            /// <para>The source of the alert. Valid values: <c>DSC</c> (audit alerts) and <c>DSC_SLOW_SQL</c> (slow query logs).</para>
+            /// <para>The alert source. Valid values: <c>DSC</c> (audit alerts) and <c>DSC_SLOW_SQL</c> (slow query logs).</para>
             /// 
             /// <b>Example:</b>
             /// <para>DSC</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string AlarmSource { get; set; }
 
             /// <summary>
-            /// <para>The alert frequency calculated over a 24-hour period, expressed as the number of alerts per day, such as <c>1 alert/day</c>.</para>
+            /// <para>The alert frequency calculated over 24 hours, expressed as the number of alerts per day. Example: <c>1 alert/day</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1 alert/day</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string AlertFrequency { get; set; }
 
             /// <summary>
-            /// <para>The number of client IP addresses involved in unhandled alerts. The IP addresses are deduplicated by client IP address (<c>ClientIp</c>).</para>
+            /// <para>The number of client IP addresses involved in unhandled alerts, deduplicated by client IP address (<c>ClientIp</c>).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? ClientIpCount { get; set; }
 
             /// <summary>
-            /// <para>The time when the first alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time of the first alert for the risk record. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1792482468000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? HandleMarkTime { get; set; }
 
             /// <summary>
-            /// <para>The risk handling status. Valid values: <c>UNPROCESSED</c> (unhandled), <c>PROCESSING</c> (processing), <c>PROCESSED</c> (handled), <c>PART_PROCESSED</c> (partially handled), and <c>FAIL_PROCESSED</c> (handling failed).</para>
+            /// <para>The risk handling status. Valid values: <c>UNPROCESSED</c> (unhandled), <c>PROCESSING</c> (handling), <c>PROCESSED</c> (handled), <c>PART_PROCESSED</c> (partially handled), and <c>FAIL_PROCESSED</c> (handling failed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROCESSED</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string HandleStatus { get; set; }
 
             /// <summary>
-            /// <para>The number of asset instances involved in unhandled alerts. The instances are deduplicated.</para>
+            /// <para>The number of asset instances involved in unhandled alerts, deduplicated by instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? InstanceCount { get; set; }
 
             /// <summary>
-            /// <para>The time when the last alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time of the last alert for the risk record. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1794363206000</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the risk handling record. This parameter is empty if the risk is unhandled.</para>
+            /// <para>The ID of the risk handling record. This field is empty if the risk is unhandled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10092</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             /// <para>The name of the audit risk rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Abnormal database operation audit</para>
+            /// <para>Anomalous database operation audit</para>
             /// </summary>
             [NameInMap("RuleName")]
             [Validation(Required=false)]
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public bool? SupportAi { get; set; }
 
             /// <summary>
-            /// <para>The total number of historical alerts for the risk record.</para>
+            /// <para>The total historical number of alerts for the risk record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? TotalAlarmCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of client IP addresses involved in historical alerts. The IP addresses are deduplicated by client IP address (<c>ClientIp</c>).</para>
+            /// <para>The total historical number of client IP addresses involved in alerts, deduplicated by client IP address (<c>ClientIp</c>).</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? TotalClientIpCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of asset instances involved in historical alerts. The instances are deduplicated.</para>
+            /// <para>The total historical number of asset instances involved in alerts, deduplicated by instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? TotalInstanceCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of accounts involved in historical alerts. The accounts are deduplicated by username (<c>userName</c>).</para>
+            /// <para>The total historical number of accounts involved in alerts, deduplicated by username (<c>userName</c>).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? TotalUserNameCount { get; set; }
 
             /// <summary>
-            /// <para>The number of accounts involved in unhandled alerts. The accounts are deduplicated by username (<c>userName</c>).</para>
+            /// <para>The number of accounts involved in unhandled alerts, deduplicated by username (<c>userName</c>).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? UserNameCount { get; set; }
 
             /// <summary>
-            /// <para>The code of the risk level. Valid values: <c>1</c> (low risk), <c>2</c> (medium risk), and <c>3</c> (high risk).</para>
+            /// <para>The risk level code. Valid values: <c>1</c> (low risk), <c>2</c> (medium risk), and <c>3</c> (high risk).</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

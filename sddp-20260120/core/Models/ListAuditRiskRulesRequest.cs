@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
 {
     public class ListAuditRiskRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The alert source to filter by. Valid values: <c>DSC</c> (audit alerts) and <c>DSC_SLOW_SQL</c> (slow query logs).</para>
+        /// <para>The alert source used for filtering. Valid values: <c>DSC</c> (audit alerts) and <c>DSC_SLOW_SQL</c> (slow query logs).</para>
         /// 
         /// <b>Example:</b>
         /// <para>DSC</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string AlarmSource { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Pages start from <c>1</c>. Default value: <c>1</c>.</para>
+        /// <para>The page number to query. The starting value and default value are both <c>1</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? HandleStartTime { get; set; }
 
         /// <summary>
-        /// <para>The risk handling status to filter by. Valid values: <c>UNPROCESSED</c> (unhandled), <c>PROCESSING</c> (processing), <c>PROCESSED</c> (handled), <c>PART_PROCESSED</c> (partially handled), and <c>FAIL_PROCESSED</c> (handling failed).</para>
+        /// <para>The risk handling status used for filtering. Valid values: <c>UNPROCESSED</c> (unhandled), <c>PROCESSING</c> (handling), <c>PROCESSED</c> (handled), <c>PART_PROCESSED</c> (partially handled), and <c>FAIL_PROCESSED</c> (handling failed).</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROCESSED</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string HandleStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asset instance to filter by.</para>
+        /// <para>The ID of the asset instance used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-2ze1abcdefgh****</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The number of rule records to return on each page. Default value: <c>10</c>. Maximum value: <c>50</c>.</para>
+        /// <para>The number of rule records returned per page. Default value: <c>10</c>. Maximum value: <c>50</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The code of the cloud service to filter by. Valid values: <c>ODPS</c>, <c>OSS</c>, <c>ADS</c>, <c>OTS</c>, <c>RDS</c>, <c>SelfDB</c>, <c>DRDS</c>, <c>POLARDB</c>, <c>GPDB</c>, <c>OB</c>, <c>MongoDB</c>, <c>PPAS</c>, <c>DataHub</c>, <c>CDP</c>, <c>DbAudit</c>, <c>DataWorks</c>, <c>Redis</c>, <c>Dataphin</c>, <c>PolarDBX2</c>, <c>SLS</c>, <c>CPFS</c>, <c>Lindorm</c>, <c>AiAgent</c>, and <c>NAS</c>.</para>
+        /// <para>The code of the cloud service used for filtering. Valid values: <c>ODPS</c>, <c>OSS</c>, <c>ADS</c>, <c>OTS</c>, <c>RDS</c>, <c>SelfDB</c>, <c>DRDS</c>, <c>POLARDB</c>, <c>GPDB</c>, <c>OB</c>, <c>MongoDB</c>, <c>PPAS</c>, <c>DataHub</c>, <c>CDP</c>, <c>DbAudit</c>, <c>DataWorks</c>, <c>Redis</c>, <c>Dataphin</c>, <c>PolarDBX2</c>, <c>SLS</c>, <c>CPFS</c>, <c>Lindorm</c>, <c>AiAgent</c>, and <c>NAS</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ODPS</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the rule category to filter by.</para>
+        /// <para>The ID of the rule category used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? RuleCategoryId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the rule categories to filter by. Separate multiple IDs with commas (<c>,</c>). Example: <c>14,9</c>.</para>
+        /// <para>The IDs of the rule categories used for filtering. Separate multiple IDs with commas (<c>,</c>). Example: <c>14,9</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>14,9</para>
@@ -120,17 +120,17 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? RuleId { get; set; }
 
         /// <summary>
-        /// <para>The name of the audit risk rule to filter by. Fuzzy search is supported.</para>
+        /// <para>The name of the audit risk rule used for filtering. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Abnormal operation</para>
+        /// <para>Anomalous operation</para>
         /// </summary>
         [NameInMap("RuleName")]
         [Validation(Required=false)]
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The code of the risk level to filter by. Valid values: <c>1</c> (low risk), <c>2</c> (medium risk), and <c>3</c> (high risk).</para>
+        /// <para>The risk level code used for filtering. Valid values: <c>1</c> (low risk), <c>2</c> (medium risk), and <c>3</c> (high risk).</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? WarnLevel { get; set; }
 
         /// <summary>
-        /// <para>The English name of the risk level to filter by. Valid values: <c>Low</c> (low risk), <c>Middle</c> (medium risk), and <c>High</c> (high risk).</para>
+        /// <para>The English name of the risk level used for filtering. Valid values: <c>Low</c> (low risk), <c>Middle</c> (medium risk), and <c>High</c> (high risk).</para>
         /// 
         /// <b>Example:</b>
         /// <para>High</para>
