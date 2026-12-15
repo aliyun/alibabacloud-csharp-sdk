@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class CreateNetworkInterfacePermissionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The collection of elastic network interface controller (NIC) permissions.</para>
+        /// <para>The collection of information consisting of the Elastic Network Interface (ENI) authorization list.</para>
         /// </summary>
         [NameInMap("NetworkInterfacePermission")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string NetworkInterfaceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the elastic network interface controller (NIC) permission.</para>
+            /// <para>The ID of the Elastic Network Interface (ENI) authorization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eni-perm-bp1cs4lwn56lfb****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string NetworkInterfacePermissionId { get; set; }
 
             /// <summary>
-            /// <para>The elastic network interface controller (NIC) permission.</para>
+            /// <para>The Elastic Network Interface (ENI) authorization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InstanceAttach</para>
@@ -57,10 +57,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Permission { get; set; }
 
             /// <summary>
-            /// <para>The state of the elastic network interface controller (NIC) permission. Valid values:</para>
+            /// <para>The state of the Elastic Network Interface (ENI) authorization. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Pending: The authorization is in progress.</description></item>
-            /// <item><description>Granted: The authorization is granted.</description></item>
+            /// <item><description>Granted: Authorized.</description></item>
             /// <item><description>Revoking: The authorization is being revoked.</description></item>
             /// <item><description>Revoked: The authorization is revoked.</description></item>
             /// </list>

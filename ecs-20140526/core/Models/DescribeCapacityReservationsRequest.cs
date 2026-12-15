@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PostPaid: Pay-as-you-go.</description></item>
-        /// <item><description>PrePaid: Subscription.</description></item>
+        /// <item><description>PostPaid: pay-as-you-go</description></item>
+        /// <item><description>PrePaid: subscription</description></item>
         /// </list>
         /// <para>Default value: PostPaid.</para>
         /// 
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceChargeType { get; set; }
 
         /// <summary>
-        /// <para>The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you can only use the PrivatePoolOptions.Ids parameter.</para>
+        /// <para>The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you must specify the PrivatePoolOptions.Ids parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.large</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paging query.</para>
+        /// <para>The number of entries to return per page in a paging query.</para>
         /// <para>Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the capacity reservation query. Obtain the token from the response of the previous request.</para>
+        /// <para>The pagination token for the query. You can obtain the token from the response of the previous request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
         /// <remarks>
-        /// <para>Default resource group filtering is not supported.</para>
+        /// <para>Filtering by the default resource group is not supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -131,10 +131,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The status of the capacity reservation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>All: All statuses.</description></item>
-        /// <item><description>Pending: Initialization. Capacity reservations that take effect at a specified time enter the initialization status first.</description></item>
-        /// <item><description>Preparing: Preparing. Capacity reservations that take effect at a specified time are in the preparing status during resource delivery.</description></item>
-        /// <item><description>Prepared: Pending. Capacity reservations that take effect at a specified time are in the pending status after resource delivery is complete and before the service officially takes effect.</description></item>
+        /// <item><description>All: all statuses.</description></item>
+        /// <item><description>Pending: Initializing. A capacity reservation that takes effect at a specified time first enters the initializing state.</description></item>
+        /// <item><description>Preparing: Preparing. A capacity reservation that takes effect at a specified time is in the preparing state during the resource delivery phase.</description></item>
+        /// <item><description>Prepared: Pending. A capacity reservation that takes effect at a specified time is in the pending state after resource delivery is complete and before the service officially takes effect.</description></item>
         /// <item><description>Active: Active.</description></item>
         /// <item><description>Released: Released, including manual release and automatic release upon expiration.</description></item>
         /// </list>
@@ -155,8 +155,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<DescribeCapacityReservationsRequestTag> Tag { get; set; }
         public class DescribeCapacityReservationsRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. N specifies that you can configure multiple tag keys for filtering. Valid values of N: 1 to 20.</para>
-            /// <para>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
+            /// <para>The tag key. N indicates that you can specify multiple tag keys in the Settings for filtering. Valid values of N: 1 to 20.</para>
+            /// <para>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. N specifies that you can configure multiple tag values for filtering. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value. N indicates that you can specify multiple tag values for filtering. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

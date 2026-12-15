@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<DescribeSnapshotsRequestFilter> Filter { get; set; }
         public class DescribeSnapshotsRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter key used when querying resources. The value must be <c>CreationStartTime</c>. If you specify both <c>Filter.1.Key</c> and <c>Filter.1.Value</c>, you can query the resources created after the specified point in time.</para>
+            /// <para>The filter key used to query resources. Set the value to <c>CreationStartTime</c>. If you specify both <c>Filter.1.Key</c> and <c>Filter.1.Value</c>, you can query the resources created after the specified point in time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreationStartTime</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value used when querying resources. If you specify this parameter, you must also specify the <c>Filter.1.Key</c> parameter. The value must be in the <c>yyyy-MM-ddTHH:mmZ</c> format and use the UTC+0 time zone.</para>
+            /// <para>The filter value used to query resources. If you specify this parameter, you must also specify the <c>Filter.1.Key</c> parameter. The value must be in the <c>yyyy-MM-ddTHH:mmZ</c> format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-12-13T17:00Z</para>
@@ -36,15 +36,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The snapshot category. Valid values:</para>
+        /// <para>The category of the snapshot. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Standard: Standard snapshot.</description></item>
-        /// <item><description>Flash: Local snapshot. This value will soon be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:<list type="bullet">
-        /// <item><description>If you used local snapshots before December 14, 2020, you can use this parameter normally.</description></item>
+        /// <item><description>Standard: standard snapshot</description></item>
+        /// <item><description>Flash: local snapshot. This parameter value will be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:<list type="bullet">
+        /// <item><description>If you used local snapshots before December 14, 2020, you can use this parameter.</description></item>
         /// <item><description>If you did not use local snapshots before December 14, 2020, you cannot use this parameter.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>archive: Archive snapshot.</description></item>
+        /// <item><description>archive: archive snapshot</description></item>
         /// </list>
         /// <para>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/noticelist/articleid/1060755542.html">Notice on Alibaba Cloud Snapshot Service Upgrade and New Billing Items on December 14</a>.</para>
         /// 
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only perform a dry run for this request.</para>
+        /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The system sends a check request without querying resources. The check items include whether the AccessKey pair is valid, the authorization of Resource Access Management (RAM) users, and whether required parameters are specified. If the check fails, the system returns an error. If the check succeeds, the system returns the error code DryRunOperation.</description></item>
-        /// <item><description>false (default): The system sends a normal request. If the request passes the check, the system returns an HTTP status code 2xx and queries resources.</description></item>
+        /// <item><description>true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, an error message is returned. If the check succeeds, the error code DryRunOperation is returned.</description></item>
+        /// <item><description>false (default): sends a Normal request. If the check succeeds, a 2xx HTTP status code is returned and resources are queried.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? Encrypted { get; set; }
 
         /// <summary>
-        /// <para>The specified instance ID. This parameter specifies the instance whose disk snapshots you want to query.</para>
+        /// <para>The instance ID. Specify this parameter to query the snapshots of the disks attached to the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp67acfmxazb4p****</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the KMS key that corresponds to the data disk.</para>
+        /// <para>The ID of the Key Management Service (KMS) key used for the data disk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0e478b7a-4262-4802-b8cb-00d3fb40****</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string KMSKeyId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. Maximum value: 100.</para>
+        /// <para>The number of entries per page for paging. Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.</para>
+        /// <para>This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.</para>
+        /// <para>This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
         /// <remarks>
-        /// <para>Filtering by the default resource group is not supported.</para>
+        /// <para>You cannot use the default resource group for filtering.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The snapshot IDs. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>The IDs of the snapshots. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;s-bp67acfmxazb4p****&quot;, &quot;s-bp67acfmxazb5p****&quot;, … &quot;s-bp67acfmxazb6p****&quot;]</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SnapshotLinkId { get; set; }
 
         /// <summary>
-        /// <para>The snapshot name.</para>
+        /// <para>The name of the snapshot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testSnapshotName</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <list type="bullet">
         /// <item><description>auto: The snapshot is automatically created.</description></item>
         /// <item><description>user: The snapshot is manually created.</description></item>
-        /// <item><description>all (default): All automatic creation types.</description></item>
+        /// <item><description>all: All automatic creation types. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -240,10 +240,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SnapshotType { get; set; }
 
         /// <summary>
-        /// <para>The type of the source disk from which the snapshot is created. Valid values: </para>
+        /// <para>The type of the source disk. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>system: System disk.</description></item>
-        /// <item><description>data: Data disk.</description></item>
+        /// <item><description>system: system disk</description></item>
+        /// <item><description>data: data disk</description></item>
         /// </list>
         /// <remarks>
         /// <para>The values are not case-sensitive.</para>
@@ -257,12 +257,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SourceDiskType { get; set; }
 
         /// <summary>
-        /// <para>The snapshot status. Valid values: </para>
+        /// <para>The status of the snapshot. Valid values: </para>
         /// <list type="bullet">
         /// <item><description>progressing: The snapshot is being created.</description></item>
         /// <item><description>accomplished: The snapshot is created.</description></item>
         /// <item><description>failed: The snapshot fails to be created.</description></item>
-        /// <item><description>all (default): All snapshot statuses.</description></item>
+        /// <item><description>all: All snapshot statuses. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The usage of the snapshot. Valid values: </para>
+        /// <para>Specifies whether the snapshot is used to create an image or a disk. Valid values: </para>
         /// <list type="bullet">
         /// <item><description>image: The snapshot is used to create a custom image.</description></item>
         /// <item><description>disk: The snapshot is used to create a disk.</description></item>

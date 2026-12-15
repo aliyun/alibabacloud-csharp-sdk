@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class ModifyDiskDeploymentRequest : TeaModel {
         /// <summary>
-        /// <para>The new disk type. This parameter is valid only during disk migration between different dedicated block storage clusters. Only cloud_essd (ESSD) is supported.</para>
-        /// <para>Default value: empty, which indicates that the disk type is not changed.</para>
+        /// <para>The new disk category. This parameter is valid only during migration between different dedicated block storage clusters. Currently, only cloud_essd (ESSD) is supported.</para>
+        /// <para>Default value: empty. An empty value indicates that the disk category is not changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud_essd</para>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs a dry run without executing the request. The system checks whether required parameters are specified, the request format is valid, service limits are met, and ECS resources are sufficient. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false: executes the request. If the request passes the check, a 2xx HTTP status code is returned and the disk is migrated.</description></item>
+        /// <item><description>true: sends a dry run request. The system checks whether required parameters are specified, the request format is valid, and business limits and ECS inventory are met. If the dry run fails, the system returns the corresponding error. If the dry run succeeds, the system returns the DryRunOperation error code.</description></item>
+        /// <item><description>false: sends a normal request. If the request passes the dry run, the system returns a 2XX HTTP status code and directly performs disk migration.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -55,12 +55,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The new ESSD performance level. This parameter is valid only during disk migration between different dedicated block storage clusters. Valid values:</para>
+        /// <para>The new ESSD performance level. This parameter is valid only during migration between different dedicated block storage clusters. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</description></item>
-        /// <item><description>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</description></item>
+        /// <item><description>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</description></item>
+        /// <item><description>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</description></item>
         /// </list>
-        /// <para>Default value: empty, which indicates that the performance level is not changed.</para>
+        /// <para>Default value: empty. An empty value indicates that the ESSD performance level is not changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PL1</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>To migrate a disk to a dedicated block storage cluster, you must specify <c>StorageClusterId</c>.</description></item>
         /// <item><description>To migrate a disk to a public cloud block storage cluster, you must leave <c>StorageClusterId</c> empty.</description></item>
         /// </list>
-        /// <para>Default value: empty, which indicates that the disk is migrated to a public cloud block storage cluster.</para>
+        /// <para>Default value: empty. An empty value indicates that the disk is migrated to a public cloud block storage cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dbsc-cn-c4d2uea****</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The Alibaba Cloud account ID for image sharing of the destination image. Valid values of N: 1 to 20.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1234567890</para>
+        /// <para>[1234567890]</para>
         /// </summary>
         [NameInMap("AddAccount")]
         [Validation(Required=false)]
@@ -26,6 +26,16 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         [Validation(Required=false)]
         public CreateImagePipelineRequestAdvancedOptions AdvancedOptions { get; set; }
         public class CreateImagePipelineRequestAdvancedOptions : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to complete the build when the image is instantly accessible.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("CompleteOnImageInstantAccess")]
+            [Validation(Required=false)]
+            public bool? CompleteOnImageInstantAccess { get; set; }
+
             /// <summary>
             /// <para>Specifies whether to disable the automatic addition of a suffix to the destination image name. Valid values:</para>
             /// <list type="bullet">
@@ -40,7 +50,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string ImageNameSuffix { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the destination image. Valid values:</para>
+            /// <para>Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the built destination image. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: retains Cloud Assistant.</description></item>
             /// <item><description>false: does not retain Cloud Assistant.</description></item>
@@ -102,7 +112,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string BuildContent { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -206,11 +216,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public CreateImagePipelineRequestImageOptionsImageFeatures ImageFeatures { get; set; }
             public class CreateImagePipelineRequestImageOptionsImageFeatures : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the destination image to be built supports NVMe. Valid values:</para>
+                /// <para>Specifies whether the built destination image supports NVMe. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>supported: supported. This indicates that instances created by using this image support the NVMe protocol.</description></item>
-                /// <item><description>unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.</description></item>
-                /// <item><description>auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the detection result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.</description></item>
+                /// <item><description>supported: supported. This indicates that instances created from this image support the NVMe protocol.</description></item>
+                /// <item><description>unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.</description></item>
+                /// <item><description>auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -223,8 +233,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             }
 
             /// <summary>
-            /// <para>The prefix of the target image name. It must be 2 to 64 characters in length, start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
-            /// <para>The final image name is automatically generated by the system by concatenating the prefix and the build task ID (<c>ExecutionId</c>) in the format of <c>{ImageName}_{ExecutionId}</c>.</para>
+            /// <para>The prefix of the target image name. The prefix must be 2 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</para>
+            /// <para>The system automatically generates the final image name by concatenating the prefix and the build task ID (<c>ExecutionId</c>) in the <c>{ImageName}_{ExecutionId}</c> format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testImageName</para>
@@ -241,7 +251,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public List<CreateImagePipelineRequestImageOptionsImageTags> ImageTags { get; set; }
             public class CreateImagePipelineRequestImageOptionsImageTags : TeaModel {
                 /// <summary>
-                /// <para>The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+                /// <para>The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TestKey</para>
@@ -251,7 +261,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.</para>
+                /// <para>The tag value of the resource. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TestValue</para>
@@ -265,7 +275,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The security-related properties and settings of the image.</para>
+        /// <para>The properties and settings related to image security.</para>
         /// </summary>
         [NameInMap("ImageSecurityOptions")]
         [Validation(Required=false)]
@@ -294,7 +304,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public CreateImagePipelineRequestImportImageOptions ImportImageOptions { get; set; }
         public class CreateImagePipelineRequestImportImageOptions : TeaModel {
             /// <summary>
-            /// <para>The system architecture of the system disk. This parameter is required when you specify a data disk snapshot as the system disk of the image. Valid values:</para>
+            /// <para>The system architecture of the system disk. After you specify a data disk snapshot to create a system disk, you must use Architecture to determine the system architecture of the system disk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>x86_64</description></item>
             /// <item><description>arm64</description></item>
@@ -314,7 +324,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>BIOS: BIOS boot mode.</description></item>
             /// <item><description>UEFI: UEFI boot mode.</description></item>
             /// </list>
-            /// <para>Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI is supported.</para>
+            /// <para>Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI can be set.</para>
             /// <notice>
             /// 
             /// <para>To prevent instances from failing to start due to unsupported boot modes, make sure that you understand the boot modes supported by the destination image before you specify this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</para>
@@ -338,10 +348,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The list of custom image information.</para>
+            /// <para>The list of custom image information to be created.</para>
             /// <list type="bullet">
-            /// <item><description>If N is set to 1, the disk is a system disk.</description></item>
-            /// <item><description>If N ranges from 2 to 17, the disk is a data disk.</description></item>
+            /// <item><description>If N is set to 1, it indicates the system disk.</description></item>
+            /// <item><description>If N is set to 2 to 17, it indicates data disks.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("DiskDeviceMappings")]
@@ -352,8 +362,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <para>The size of the custom image after the image is imported.</para>
                 /// <para>The space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>If N is set to 1, the disk is a system disk. Valid values: 1 to 2048. Unit: GiB.</description></item>
-                /// <item><description>If N ranges from 2 to 17, the disk is a data disk. Valid values: 1 to 2048. Unit: GiB.</description></item>
+                /// <item><description>If N is set to 1, it indicates the system disk. Valid values: 1 to 2048. Unit: GiB.</description></item>
+                /// <item><description>If N is set to 2 to 17, it indicates data disks. Valid values: 1 to 2048. Unit: GiB.</description></item>
                 /// </list>
                 /// <para>After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.</para>
                 /// 
@@ -412,9 +422,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>The metadata access mode of the image. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>v1: When you create an ECS instance by using this image, you cannot set the metadata access mode to &quot;Reinforced mode only&quot;.</para>
+                /// <item><description><para>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to &quot;Enforced&quot;.</para>
                 /// </description></item>
-                /// <item><description><para>v2: When you create an ECS instance by using this image, you can set the metadata access mode to &quot;Reinforced mode only&quot;.</para>
+                /// <item><description><para>v2: When you create an ECS instance from this image, you can set the metadata access mode to &quot;Enforced&quot;.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>Default value: v1.</para>
@@ -429,8 +439,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 /// <summary>
                 /// <para>Specifies whether the imported original image supports NVMe. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>supported: supported. This indicates that instances created by using this image support the NVMe protocol.</description></item>
-                /// <item><description>unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.</description></item>
+                /// <item><description>supported: supported. This indicates that instances created from this image support the NVMe protocol.</description></item>
+                /// <item><description>unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.</description></item>
                 /// </list>
                 /// <para>Default value: unsupported.</para>
                 /// 
@@ -485,9 +495,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The license type used to activate the operating system after the image is imported. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from Alibaba Cloud official channels and assigns it to the imported image. If no such license is available, the system switches to the Bring Your Own License (BYOL) mode.</description></item>
-            /// <item><description>Aliyun: uses a license from Alibaba Cloud official channels based on the Platform you specified.</description></item>
-            /// <item><description>BYOL: uses the license provided by the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.</description></item>
+            /// <item><description>Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from an official Alibaba Cloud channel and assigns it to the imported image. If such a license is unavailable, the system switches to the BYOL (Bring Your Own License) mode.</description></item>
+            /// <item><description>Aliyun: uses a license from an official Alibaba Cloud channel based on the Platform you specified.</description></item>
+            /// <item><description>BYOL: uses the license provided with the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.</description></item>
             /// </list>
             /// <para>Default value: Auto.</para>
             /// 
@@ -544,7 +554,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>Windows Server 2003</description></item>
             /// <item><description>Other Windows</description></item>
             /// </list>
-            /// <para>Default value: Others Linux if the operating system type is Linux, or Other Windows if the operating system type is Windows.</para>
+            /// <para>Default value: Others Linux if the operating system type is Linux, or Other Windows otherwise.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Aliyun</para>
@@ -553,6 +563,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             [Validation(Required=false)]
             public string Platform { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <notice>
             /// This parameter is deprecated. Use ImportImageOptions.RetentionStrategy instead.
@@ -563,15 +575,22 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// </summary>
             [NameInMap("RetainImportedImage")]
             [Validation(Required=false)]
+            [Obsolete]
             public bool? RetainImportedImage { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The data retention policy for the imported image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RetainOnlySuccessful: retains the image only if the build succeeds.</description></item>
-            /// <item><description>RetainOnlyFailed: retains the image only if the build fails.</description></item>
-            /// <item><description>RetainAlways: always retains the image regardless of the build result.</description></item>
-            /// <item><description>RetainNever: never retains the image regardless of the build result.</description></item>
+            /// <item><description><para>RetainOnlySuccessful: retains the image only if the build succeeds.</para>
+            /// </description></item>
+            /// <item><description><para>RetainOnlyFailed: retains the image only if the build fails.</para>
+            /// </description></item>
+            /// <item><description><para>RetainAlways: always retains the image regardless of the build result.</para>
+            /// </description></item>
+            /// <item><description><para>RetainNever: never retains the image regardless of the build result.</para>
+            /// </description></item>
             /// </list>
             /// <para>Default value: RetainNever.</para>
             /// 
@@ -580,10 +599,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// </summary>
             [NameInMap("RetentionStrategy")]
             [Validation(Required=false)]
+            [Obsolete]
             public string RetentionStrategy { get; set; }
 
             /// <summary>
-            /// <para>The name of the RAM role used to import the image.</para>
+            /// <para>The name of the RAM role used when importing the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AliyunECSImageImportDefaultRole</para>
@@ -596,7 +616,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query available instance types.</para>
-        /// <para>If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on resource availability. For example, the system selects the ecs.g6.large instance type by default. If ecs.g6.large is out of stock, the system selects ecs.g6.xlarge.</para>
+        /// <para>If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on inventory availability. For example, the system selects the ecs.g6.large instance type by default. If the inventory is insufficient, the ecs.g6.xlarge instance type is selected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6.large</para>
@@ -604,6 +624,36 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         [NameInMap("InstanceType")]
         [Validation(Required=false)]
         public string InstanceType { get; set; }
+
+        /// <summary>
+        /// <para>The instance family configuration for the build.</para>
+        /// </summary>
+        [NameInMap("InstanceTypeFamilyOptions")]
+        [Validation(Required=false)]
+        public CreateImagePipelineRequestInstanceTypeFamilyOptions InstanceTypeFamilyOptions { get; set; }
+        public class CreateImagePipelineRequestInstanceTypeFamilyOptions : TeaModel {
+            /// <summary>
+            /// <para>The list of vCPU core counts for the instance types used in the build.</para>
+            /// </summary>
+            [NameInMap("CpuCores")]
+            [Validation(Required=false)]
+            public List<int?> CpuCores { get; set; }
+
+            /// <summary>
+            /// <para>The list of instance families used for the build.</para>
+            /// </summary>
+            [NameInMap("InstanceTypeFamilies")]
+            [Validation(Required=false)]
+            public List<string> InstanceTypeFamilies { get; set; }
+
+            /// <summary>
+            /// <para>The list of memory sizes for the instance types used in the build. Unit: GiB.</para>
+            /// </summary>
+            [NameInMap("MemorySizes")]
+            [Validation(Required=false)]
+            public List<float?> MemorySizes { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The outbound public bandwidth of the intermediate instance. Unit: Mbit/s. Valid values: 0 to 100.</para>
@@ -617,9 +667,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? InternetMaxBandwidthOut { get; set; }
 
         /// <summary>
-        /// <para>The name of the template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</para>
+        /// <para>The name of the template. It must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</para>
         /// <remarks>
-        /// <para>If <c>Name</c> is not specified, the return value of <c>ImagePipelineId</c> is used by default.</para>
+        /// <para>If you do not specify <c>Name</c>, the return value of <c>ImagePipelineId</c> is used by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -632,7 +682,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>Specifies whether the destination image to be built supports NVMe.
+        /// <para>Specifies whether the built destination image supports NVMe.
         /// <notice>
         /// This parameter is deprecated. Use ImageOptions.ImageFeatures.NvmeSupport instead.
         /// </notice></para>
@@ -668,29 +718,29 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The image repair items.</para>
         /// <list type="bullet">
         /// <item><description>Repair items supported by Linux:<list type="bullet">
-        /// <item><description>fstab: repairs disk attach configuration issues.</description></item>
-        /// <item><description>grub: repairs GRUB boot configuration issues.</description></item>
-        /// <item><description>dhcp: repairs network DHCP issues.</description></item>
-        /// <item><description>selinux: repairs Security-Enhanced Linux (SELinux) issues.</description></item>
-        /// <item><description>growpart: repairs online automatic scale-out issues of the root partition.</description></item>
+        /// <item><description>fstab: fixes disk attach configuration issues.</description></item>
+        /// <item><description>grub: fixes GRUB boot configuration issues.</description></item>
+        /// <item><description>dhcp: fixes network DHCP issues.</description></item>
+        /// <item><description>selinux: fixes Security-Enhanced Linux (SELinux) issues.</description></item>
+        /// <item><description>growpart: fixes online automatic scale-out issues of the root partition.</description></item>
         /// <item><description>cloudinit: installs the cloud-init initialization service.</description></item>
         /// <item><description>aegis: installs the Security Center agent.</description></item>
-        /// <item><description>nvme: repairs NVMe driver issues.</description></item>
-        /// <item><description>virtio: repairs virtio driver issues.</description></item>
-        /// <item><description>standardizedtimezone: repairs standard time zone issues.</description></item>
+        /// <item><description>nvme: fixes NVMe driver issues.</description></item>
+        /// <item><description>virtio: fixes virtio driver issues.</description></item>
+        /// <item><description>standardizedtimezone: fixes standard time zone issues.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Repair items supported by Windows:<list type="bullet">
-        /// <item><description>bcd: repairs boot configuration data file issues.</description></item>
-        /// <item><description>hotfix: repairs Windows patch issues.</description></item>
-        /// <item><description>disk: repairs disk Settings issues.</description></item>
-        /// <item><description>update: repairs Windows Update process issues.</description></item>
-        /// <item><description>server: repairs service configuration issues.</description></item>
-        /// <item><description>bootmgr: repairs Windows Boot Manager issues.</description></item>
-        /// <item><description>vminit: repairs Windows initialization agent issues.</description></item>
-        /// <item><description>osloader: repairs Windows OS Loader issues.</description></item>
-        /// <item><description>virtio: repairs virtio driver issues.</description></item>
-        /// <item><description>standardizedtimezone: repairs standard time zone issues.</description></item>
+        /// <item><description>bcd: fixes boot configuration data file issues.</description></item>
+        /// <item><description>hotfix: fixes Windows patch issues.</description></item>
+        /// <item><description>disk: fixes disk Settings issues.</description></item>
+        /// <item><description>update: fixes Windows Update process issues.</description></item>
+        /// <item><description>server: fixes service configuration issues.</description></item>
+        /// <item><description>bootmgr: fixes Windows Boot Manager issues.</description></item>
+        /// <item><description>vminit: fixes Windows initialization agent issues.</description></item>
+        /// <item><description>osloader: fixes Windows OS Loader issues.</description></item>
+        /// <item><description>virtio: fixes virtio driver issues.</description></item>
+        /// <item><description>standardizedtimezone: fixes standard time zone issues.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -700,11 +750,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<string> RepairItem { get; set; }
 
         /// <summary>
-        /// <para>The repair mode in the image template.</para>
+        /// <para>The repair option in the image template.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>Standard: standard repair mode.</para>
-        /// <para>The standard repair package for Linux includes the following items:</para>
+        /// <para>The standard repair package for Linux includes:</para>
         /// <list type="bullet">
         /// <item><description>GUESTOS.CloudInit</description></item>
         /// <item><description>GUESTOS.Dhcp</description></item>
@@ -714,7 +764,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>GUESTOS.Fstab</description></item>
         /// <item><description>GUESTOS.Nvme</description></item>
         /// </list>
-        /// <para>The standard repair package for Windows includes the following items:</para>
+        /// <para>The standard repair package for Windows includes:</para>
         /// <list type="bullet">
         /// <item><description>GUESTOS.Virtio</description></item>
         /// <item><description>GUESTOS.Update</description></item>
@@ -728,12 +778,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </list>
         /// </description></item>
         /// <item><description><para>All: full repair mode.</para>
-        /// <para>The full repair package for Linux includes the following items in addition to those in the standard repair package:</para>
+        /// <para>The full repair package for Linux adds the following items to the standard repair package:</para>
         /// <list type="bullet">
         /// <item><description>GUESTOS.Selinux</description></item>
         /// <item><description>GUESTOS.SecurityCenterAgent</description></item>
         /// </list>
-        /// <para>The full repair package for Windows includes the following items in addition to those in the standard repair package:</para>
+        /// <para>The full repair package for Windows adds the following item to the standard repair package:</para>
         /// <list type="bullet">
         /// <item><description>GUESTOS.Server</description></item>
         /// </list>
@@ -742,7 +792,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>As detection and repair capabilities improve, the included repair items may increase. For more information about the specific meanings of repair items, see <a href="https://help.aliyun.com/document_detail/439819.html">Image check overview</a>.</para>
+        /// <para>As detection and repair capabilities continue to improve, the included repair items may increase. For more information about the specific meanings of repair items, see <a href="https://help.aliyun.com/document_detail/439819.html">Image check overview</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -771,6 +821,35 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
+        /// <para>The resource data retention policy.</para>
+        /// </summary>
+        [NameInMap("ResourceRetentionOptions")]
+        [Validation(Required=false)]
+        public CreateImagePipelineRequestResourceRetentionOptions ResourceRetentionOptions { get; set; }
+        public class CreateImagePipelineRequestResourceRetentionOptions : TeaModel {
+            /// <summary>
+            /// <para>The data retention policy for the imported image.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>RetainOnlyFailed</para>
+            /// </summary>
+            [NameInMap("ImportImageRetentionStrategy")]
+            [Validation(Required=false)]
+            public string ImportImageRetentionStrategy { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The security group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sg-bp1xxxxxxxx</para>
+        /// </summary>
+        [NameInMap("SecurityGroupId")]
+        [Validation(Required=false)]
+        public string SecurityGroupId { get; set; }
+
+        /// <summary>
         /// <para>The system disk size of the intermediate instance. Unit: GiB. Valid values: 20 to 500.</para>
         /// <para>Default value: 40.</para>
         /// 
@@ -789,7 +868,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<CreateImagePipelineRequestTag> Tag { get; set; }
         public class CreateImagePipelineRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -799,7 +878,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.</para>
+            /// <para>The tag value. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -822,11 +901,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string TestContent { get; set; }
 
         /// <summary>
-        /// <para>The list of regions to which the destination image is distributed. Valid values of N: 1 to 20.</para>
+        /// <para>The list of regions to which the destination image is to be distributed. Valid values of N: 1 to 20.</para>
         /// <para>If you do not specify this parameter, the image is created only in the current region by default.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cn-hangzhou</para>
+        /// <para>[&quot;cn-hangzhou&quot;]</para>
         /// </summary>
         [NameInMap("ToRegionId")]
         [Validation(Required=false)]

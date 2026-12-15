@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class RevokeSecurityGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -123,8 +123,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The destination IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.</para>
-            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</para>
+            /// <para>The destination IPv4 CIDR block. Both CIDR format and IPv4 format IP address ranges are supported.</para>
+            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.0.0.0/8</para>
@@ -152,10 +152,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string IpProtocol { get; set; }
 
             /// <summary>
-            /// <para>The destination IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported. </para>
-            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</para>
+            /// <para>The destination IPv6 CIDR block. Both CIDR format and IPv6 format IP address ranges are supported. </para>
+            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</para>
             /// <remarks>
-            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the <c>DestCidrIp</c> parameter at the same time.</para>
+            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the <c>DestCidrIp</c> parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -166,9 +166,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Ipv6DestCidrIp { get; set; }
 
             /// <summary>
-            /// <para>The source IPv6 Classless Inter-Domain Routing from which you want to revoke access permissions. CIDR format and IPv6 format IP address ranges are supported.</para>
+            /// <para>The source IPv6 Classless Inter-Domain Routing from which you want to revoke access permissions. Both CIDR format and IPv6 format IP address ranges are supported.</para>
             /// <remarks>
-            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. Settings for this parameter and the <c>SourceCidrIp</c> parameter cannot be applied at the same time.</para>
+            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure settings for both this parameter and the <c>SourceCidrIp</c> parameter at the same time.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -179,12 +179,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Ipv6SourceCidrIp { get; set; }
 
             /// <summary>
-            /// <para>The network interface controller (NIC) type of the security group rule. You do not need to specify the network interface controller (NIC) type for security group rules in a VPC. The default value is intranet, and only intranet is supported.</para>
+            /// <para>The network interface controller (NIC) type of the security group rule. You do not need to configure the NIC type for VPC-type security group rules. The default value is intranet, and it can only be set to intranet.</para>
             /// <remarks>
-            /// <para>The classic network feature has been taken offline. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Offline notice</a>. The network interface controller (NIC) type for classic network security group rules. Valid values:</para>
+            /// <para>The classic network feature has been retired. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>. The NIC type for classic network type security group rules. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>internet: public network interface controller (NIC).</description></item>
-            /// <item><description>intranet: internal network interface controller (NIC).</description></item>
+            /// <item><description>internet: public NIC.</description></item>
+            /// <item><description>intranet: internal network NIC.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>The access permissions. Valid values: </para>
             /// <list type="bullet">
             /// <item><description>accept: allows access.</description></item>
-            /// <item><description>drop: deny access without returning a rejection message. The initiator receives a message indicating that the request timeout or the connection failed.</description></item>
+            /// <item><description>drop: denies access without returning a rejection message. This manifests as a request timeout or a failure to establish a connection on the initiator side.</description></item>
             /// </list>
             /// <para>Default value: accept.</para>
             /// 
@@ -211,12 +211,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>The destination port range for the protocol specified in the security group rule. Valid values:</para>
+            /// <para>The destination port range for the protocol opened in the security group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>For TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</description></item>
-            /// <item><description>For ICMP: -1/-1.</description></item>
-            /// <item><description>For GRE: -1/-1.</description></item>
-            /// <item><description>For ALL: -1/-1.</description></item>
+            /// <item><description>TCP/UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</description></item>
+            /// <item><description>ICMP: -1/-1.</description></item>
+            /// <item><description>GRE: -1/-1.</description></item>
+            /// <item><description>ALL: -1/-1.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -227,8 +227,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string PortRange { get; set; }
 
             /// <summary>
-            /// <para>The ID of the port list.</para>
-            /// <para>You can call the <c>DescribePortRangeLists</c> operation to query the IDs of available port lists.</para>
+            /// <para>The port list ID.</para>
+            /// <para>You can call the <c>DescribePortRangeLists</c> operation to query available port list IDs.</para>
             /// <para>If you specify the <c>Permissions.N.PortRange</c> parameter, this parameter is ignored.</para>
             /// <para>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</para>
             /// 
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The source IPv4 Classless Inter-Domain Routing from which you want to revoke access permissions. CIDR format and IPv4 format IP address ranges are supported.</para>
+            /// <para>The source IPv4 Classless Inter-Domain Routing from which you want to revoke access permissions. Both CIDR format and IPv4 format IP address ranges are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.0.0.0/8</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <list type="bullet">
             /// <item><description><para>Advanced security groups do not support authorization between security groups.</para>
             /// </description></item>
-            /// <item><description><para>A basic security group can be authorized to access a maximum of 20 other security groups.</para>
+            /// <item><description><para>A basic security group can be authorized to access up to 20 other security groups.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -286,9 +286,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account to which the source security group belongs when you revoke a cross-account authorization security group rule.</para>
+            /// <para>The Alibaba Cloud account to which the source security group belongs when you revoke a cross-account security group rule.</para>
             /// <list type="bullet">
-            /// <item><description>If Settings for neither <c>SourceGroupOwnerAccount</c> nor <c>SourceGroupOwnerId</c> are applied, it is considered that you are revoking the access permissions from your other security groups.</description></item>
+            /// <item><description>If neither <c>SourceGroupOwnerAccount</c> nor <c>SourceGroupOwnerId</c> is specified, the operation revokes access permissions from your other security groups.</description></item>
             /// <item><description>If <c>SourceCidrIp</c> is specified, the <c>SourceGroupOwnerAccount</c> parameter is invalid.</description></item>
             /// </list>
             /// 
@@ -300,9 +300,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SourceGroupOwnerAccount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the source security group belongs when you revoke a cross-account authorization security group rule.</para>
+            /// <para>The ID of the Alibaba Cloud account to which the source security group belongs when you revoke a cross-account security group rule.</para>
             /// <list type="bullet">
-            /// <item><description>If Settings for neither <c>SourceGroupOwnerId</c> nor <c>SourceGroupOwnerAccount</c> are applied, it is considered that you are revoking the access permissions from your other security groups.</description></item>
+            /// <item><description>If neither <c>SourceGroupOwnerId</c> nor <c>SourceGroupOwnerAccount</c> is specified, the operation revokes access permissions from your other security groups.</description></item>
             /// <item><description>If <c>SourceCidrIp</c> is specified, the <c>SourceGroupOwnerId</c> parameter is invalid.</description></item>
             /// </list>
             /// 
@@ -314,14 +314,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public long? SourceGroupOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The source port range for the protocol specified in the security group rule. Valid values: </para>
+            /// <para>The source port range for the protocol opened in the security group. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>For TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</description></item>
-            /// <item><description>For ICMP: -1/-1.</description></item>
-            /// <item><description>For GRE: -1/-1.</description></item>
-            /// <item><description>For ALL: -1/-1.</description></item>
+            /// <item><description>TCP/UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</description></item>
+            /// <item><description>ICMP: -1/-1.</description></item>
+            /// <item><description>GRE: -1/-1.</description></item>
+            /// <item><description>ALL: -1/-1.</description></item>
             /// </list>
-            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</para>
+            /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80/80</para>
@@ -331,9 +331,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SourcePortRange { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source prefix list from which you want to revoke access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query the IDs of available prefix lists.</para>
+            /// <para>The ID of the source prefix list from which you want to revoke access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query available prefix list IDs.</para>
             /// <para>Precautions:</para>
-            /// <para>If you specify one of the <c>SourceCidrIp</c>, <c>Ipv6SourceCidrIp</c>, and <c>SourceGroupId</c> parameters, this parameter is ignored.</para>
+            /// <para>If you specify one of the <c>SourceCidrIp</c>, <c>Ipv6SourceCidrIp</c>, or <c>SourceGroupId</c> parameters, this parameter is ignored.</para>
             /// <para>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Policy</c> for the Settings of access permissions.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Policy</c> to configure the settings for access permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accept</para>

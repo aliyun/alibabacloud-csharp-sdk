@@ -21,33 +21,33 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The device names of the attached disks that have the same exception. You can specify up to 100 device names. If you use ECS Bare Metal instances, specify the slot information of the disk devices.</para>
+        /// <para>The device names of the disks that are attached to the instance and have the same exception. You can specify up to 100 device names. If you are using ECS bare metal instances, specify the slot information of the disk devices.</para>
         /// <remarks>
-        /// <para>For ECS Bare Metal instances, this parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.</para>
+        /// <para>For ECS bare metal instances, this parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>/dev/xvdb</para>
+        /// <para>[&quot;/dev/xvdb&quot;]</para>
         /// </summary>
         [NameInMap("Device")]
         [Validation(Required=false)]
         public List<string> Device { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you use ECS Bare Metal instances, specify the serial numbers (SNs) of the disk devices.</para>
+        /// <para>The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you are using ECS bare metal instances, specify the serial numbers (SNs) of the disk devices.</para>
         /// <remarks>
-        /// <para>This parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.</para>
+        /// <para>This parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>d-bp1aeljlfad7x6u1****</para>
+        /// <para>[&quot;d-bp1aeljlfad7x6u1****&quot;]</para>
         /// </summary>
         [NameInMap("DiskId")]
         [Validation(Required=false)]
         public List<string> DiskId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time of the instance exception. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-11-31T06:32:31Z</para>
@@ -61,24 +61,24 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp165p6xk2tmdhj0****</para>
+        /// <para>[&quot;i-bp165p6xk2tmdhj0****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
         public List<string> InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The category of the exception. This parameter is applicable only to ECS Bare Metal instances. Valid values:</para>
+        /// <para>The category of the exception. This parameter is applicable only to ECS bare metal instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>hardware-cpu-error: CPU failure</description></item>
-        /// <item><description>hardware-motherboard-error: Motherboard failure</description></item>
-        /// <item><description>hardware-mem-error: Memory failure</description></item>
-        /// <item><description>hardware-power-error: Power supply failure</description></item>
-        /// <item><description>hardware-disk-error: Disk failure</description></item>
-        /// <item><description>hardware-networkcard-error: Network interface controller (NIC) failure</description></item>
-        /// <item><description>hardware-raidcard-error: SAS/RAID card failure</description></item>
-        /// <item><description>hardware-fan-error: Fan failure</description></item>
-        /// <item><description>others: Other exceptions</description></item>
+        /// <item><description>hardware-cpu-error: CPU failure.</description></item>
+        /// <item><description>hardware-motherboard-error: Motherboard failure.</description></item>
+        /// <item><description>hardware-mem-error: Memory failure.</description></item>
+        /// <item><description>hardware-power-error: Power supply failure.</description></item>
+        /// <item><description>hardware-disk-error: Disk failure.</description></item>
+        /// <item><description>hardware-networkcard-error: Network interface controller (NIC) failure.</description></item>
+        /// <item><description>hardware-raidcard-error: SAS or RAID card failure.</description></item>
+        /// <item><description>hardware-fan-error: Fan failure.</description></item>
+        /// <item><description>others: Other.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -102,9 +102,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>instance-hang: The ECS instance is unavailable or unreachable.</description></item>
         /// <item><description>instance-stuck-in-status: The ECS instance remains in a specific state, such as Starting or Stopping, for an extended period.</description></item>
         /// <item><description>abnormal-network: A network exception occurs on the ECS instance.</description></item>
-        /// <item><description>abnormal-local-disk: An exception occurs on the local disk attached to the ECS instance.</description></item>
-        /// <item><description>abnormal-cloud-disk: An exception occurs on the disk or Shared Block Storage attached to the ECS instance.</description></item>
-        /// <item><description>others: Other exception types. If none of the preceding impact types apply, you can set Reason to others and provide more information in Description.</description></item>
+        /// <item><description>abnormal-local-disk: An exception occurs on a local disk attached to the ECS instance.</description></item>
+        /// <item><description>abnormal-cloud-disk: An exception occurs on a cloud disk or Shared Block Storage device attached to the ECS instance.</description></item>
+        /// <item><description>others: Other exception types. If none of the preceding impact types apply, set Reason to others and provide more information in Description.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time of the instance exception. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-11-30T06:32:31Z</para>

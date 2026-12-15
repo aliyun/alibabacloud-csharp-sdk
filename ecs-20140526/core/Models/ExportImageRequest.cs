@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class ExportImageRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to only precheck the request. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: The request is checked, but the image is not exported.</description></item>
-        /// <item><description>false: The image is exported.</description></item>
-        /// </list>
+        /// <para>Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the image is not exported. A value of false indicates that the image is exported.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]

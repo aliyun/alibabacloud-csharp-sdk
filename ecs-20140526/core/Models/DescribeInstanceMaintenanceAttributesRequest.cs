@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeInstanceMaintenanceAttributesRequest : TeaModel {
         /// <summary>
-        /// <para>The list of instance IDs. You can specify up to 100 instance IDs.</para>
+        /// <para>The IDs of the instances. You can specify up to 100 instance IDs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4p****</para>
+        /// <para>[&quot;i-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The page number of the maintenance attribute list.</para>
-        /// <para>Minimum value: 1</para>
-        /// <para>Default value: 1</para>
+        /// <para>Starting value: 1.</para>
+        /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,8 +40,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100.</para>
-        /// <para>Default value: 10</para>
+        /// <para>The number of entries returned per page. Valid values: 1 to 100.</para>
+        /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The billing method of the instance. Valid values: PostPaid. Only pay-as-you-go is supported.</para>
+        /// <para>The billing method of the instance. Valid values: PostPaid. Currently, only pay-as-you-go is supported.</para>
         /// <para>Default value: PostPaid.</para>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceChargeType { get; set; }
 
         /// <summary>
-        /// <para>The instance type. You can use the instance type to query only active elasticity assurances. Released elasticity assurances can be queried only by using <c>PrivatePoolOptions.Ids</c>.</para>
+        /// <para>The instance type. You can use the instance type to query only active elasticity assurances. To query released elasticity assurances, use PrivatePoolOptions.Ids.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.large</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query.</para>
+        /// <para>The number of entries per page for paging.</para>
         /// <para>Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the elasticity assurance query. Obtain the value from the result of the previous request.</para>
+        /// <para>The pagination token for querying elasticity assurances. You can obtain the token from the response of the previous request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The type of the elasticity assurance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ElasticityAssurance: standard elasticity assurance. This is the type when RecurrenceRules is not specified.</para>
+        /// <item><description><para>ElasticityAssurance: regular elasticity assurance. If RecurrenceRules is not specified, the elasticity assurance is a regular elasticity assurance.</para>
         /// </description></item>
-        /// <item><description><para>TimeDivisionElasticityAssurance: time-division elasticity assurance. This is the type when RecurrenceRules is specified.</para>
+        /// <item><description><para>TimeDivisionElasticityAssurance: time-based elasticity assurance. If RecurrenceRules is specified, the elasticity assurance is a time-based elasticity assurance.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -93,9 +93,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string PackageType { get; set; }
 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter is deprecated.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -105,7 +103,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region to which the elasticity assurance belongs. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID of the elasticity assurance. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -116,7 +114,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
+        /// <para>The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
         /// <remarks>
         /// <para>Filtering by the default resource group is not supported.</para>
         /// </remarks>
@@ -139,14 +137,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The status of the elasticity assurance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>All: all states.</description></item>
-        /// <item><description>Deactived: to be activated. This state is in invitational preview.</description></item>
-        /// <item><description>Preparing: being prepared.</description></item>
-        /// <item><description>Prepared: to take effect.</description></item>
-        /// <item><description>Active: in effect.</description></item>
+        /// <item><description>All: all statuses.</description></item>
+        /// <item><description>Deactived: pending activation. This status is in invitational preview.</description></item>
+        /// <item><description>Preparing: preparing.</description></item>
+        /// <item><description>Prepared: pending effectiveness.</description></item>
+        /// <item><description>Active: active.</description></item>
         /// <item><description>Released: released.</description></item>
         /// </list>
-        /// <para>If you do not specify this parameter, elasticity assurances in all states except Pending and Released are queried.</para>
+        /// <para>If you do not specify this parameter, elasticity assurances in all statuses except Pending and Released are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Active</para>
@@ -163,8 +161,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<DescribeElasticityAssurancesRequestTag> Tag { get; set; }
         public class DescribeElasticityAssurancesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. N indicates that you can set multiple tag keys for filtering. Valid values of N: 1 to 20.</para>
-            /// <para>If you use a single tag to filter resources, the resource count with this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</para>
+            /// <para>The tag key. N specifies the Settings for multiple tag keys for filtering. Valid values of N: 1 to 20.</para>
+            /// <para>When you use a single tag to filter resources, the returned resource count cannot exceed 1,000. When you use multiple tags to filter resources, the resource count for resources attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -174,7 +172,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. N indicates that you can specify multiple tag keys for filtering. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value. N specifies that you can set multiple tag values for filtering. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>
@@ -186,7 +184,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The zone ID in the region to which the elasticity assurance belongs.</para>
+        /// <para>The zone ID of the region to which the elasticity assurance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-h</para>

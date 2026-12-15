@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DeleteLaunchTemplateVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The version numbers of the template to be deleted.</para>
+        /// <para>The version numbers of the launch template to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2</para>
+        /// <para>[2]</para>
         /// </summary>
         [NameInMap("DeleteVersion")]
         [Validation(Required=false)]

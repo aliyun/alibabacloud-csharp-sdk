@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to view the latest list of Alibaba Cloud regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4ph****</para>
+        /// <para>[&quot;i-bp67acfmxazb4ph****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>securitygroup: security group.</description></item>
         /// <item><description>volume: storage volume.</description></item>
         /// <item><description>eni: Elastic Network Interface (ENI).</description></item>
-        /// <item><description>ddh: ECS dedicated host.</description></item>
+        /// <item><description>ddh: dedicated host.</description></item>
         /// <item><description>ddhcluster: dedicated host cluster.</description></item>
         /// <item><description>keypair: SSH key pair.</description></item>
         /// <item><description>launchtemplate: launch template.</description></item>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>capacityreservation: capacity reservation.</description></item>
         /// <item><description>command: Cloud Assistant command.</description></item>
         /// <item><description>invocation: Cloud Assistant command execution or file delivery result.</description></item>
-        /// <item><description>activation: Cloud Assistant managed instance activation code.</description></item>
+        /// <item><description>activation: activation code for a Cloud Assistant managed instance.</description></item>
         /// <item><description>managedinstance: Cloud Assistant managed instance.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
+            /// <para>The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

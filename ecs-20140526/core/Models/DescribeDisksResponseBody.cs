@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be deprecated soon. Use the <c>NextToken</c> and <c>MaxResults</c> parameters for pagination.</para>
+        /// <para>This parameter will be deprecated soon. Use the <c>NextToken</c> and <c>MaxResults</c> parameters to perform paged queries.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be deprecated soon. Use the <c>NextToken</c> and <c>MaxResults</c> parameters for pagination.</para>
+        /// <para>This parameter will be deprecated soon. Use the <c>NextToken</c> and <c>MaxResults</c> parameters to perform paged queries.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The total number of queried entries.</para>
         /// <remarks>
-        /// <para>When you use the <c>MaxResults</c> and <c>NextToken</c> parameters for pagination, the returned value of the <c>TotalCount</c> parameter is invalid.</para>
+        /// <para>When you use the <c>MaxResults</c> and <c>NextToken</c> parameters for paged queries, the returned value of the <c>TotalCount</c> parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class PurchaseStorageCapacityUnitRequest : TeaModel {
         /// <summary>
-        /// <para>The number of SCUs that you want to purchase. Valid values: 1 to 20.</para>
+        /// <para>The number of SCUs to purchase. Valid values: 1 to 20.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The source of the request. Default value: OpenAPI. You do not need to specify this parameter.</para>
+        /// <para>The source of the request. Default value: OpenAPI. You do not need to manually set this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OpenAPI</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string FromApp { get; set; }
 
         /// <summary>
-        /// <para>The name of the SCU. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The name of the storage capacity unit (SCU). The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ScuPurchaseDemo</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The effective period of the SCU. The effective period cannot be more than 180 days after the creation time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHHZ format. The time must be in UTC.</para>
-        /// <para>Default value: none, which indicates that the SCU takes effect from the creation time.</para>
+        /// <para>Default value: none, which indicates that the effective period of the SCU starts from the creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-09-09T02Z</para>

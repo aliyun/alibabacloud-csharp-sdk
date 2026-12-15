@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeVscsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The query token. Set the value to the NextToken value returned by the previous API call.</para>
+        /// <para>The query token. The value is the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The ID of the resource group. If you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
             /// <remarks>
-            /// <para>You cannot filter resources by the default resource group.</para>
+            /// <para>Filtering by the default resource group is not supported.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -72,11 +72,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The status of the VSC. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>In_use: In use.</description></item>
-            /// <item><description>Attaching: Being attached.</description></item>
-            /// <item><description>Detaching: Being detached.</description></item>
-            /// <item><description>AttachFailed: Attachment failed.</description></item>
-            /// <item><description>DetachFailed: Detachment failed.</description></item>
+            /// <item><description>In_use: The VSC is in use.</description></item>
+            /// <item><description>Attaching: The VSC is being attached.</description></item>
+            /// <item><description>Detaching: The VSC is being detached.</description></item>
+            /// <item><description>AttachFailed: The VSC failed to be attached.</description></item>
+            /// <item><description>DetachFailed: The VSC failed to be detached.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tag keys of the snapshots in the snapshot consistency group. The default values of Key and Value provide the snapshot source information.</para>
+            /// <para>The tag keys of the snapshots in the snapshot-consistent group. The default values of Key and Value provide the snapshot source information.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]

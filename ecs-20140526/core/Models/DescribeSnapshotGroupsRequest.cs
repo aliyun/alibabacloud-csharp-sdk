@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>This parameter is not available.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>hide</para>
+        /// <para>[&quot;hide&quot;]</para>
         /// </summary>
         [NameInMap("AdditionalAttributes")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page in a paging query.</para>
+        /// <para>The number of entries to return per page for paging in a paged query.</para>
         /// <para>Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the NextToken value returned from the previous API call.</para>
+        /// <para>The query token. Set the value to the NextToken value returned in the last API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The ID of snapshot-consistent group N. Valid values of N: 1 to 10.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ssg-j6ciyh3k52qp7ovm****</para>
+        /// <para>[&quot;ssg-j6ciyh3k52qp7ovm****&quot;]</para>
         /// </summary>
         [NameInMap("SnapshotGroupId")]
         [Validation(Required=false)]
@@ -115,12 +115,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </description></item>
         /// <item><description><para>accomplished: The snapshot-consistent group is created.</para>
         /// </description></item>
-        /// <item><description><para>failed: The snapshot-consistent group fails to be created.</para>
+        /// <item><description><para>failed: The snapshot-consistent group failed to be created.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>accomplished</para>
+        /// <para>[&quot;accomplished&quot;]</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]

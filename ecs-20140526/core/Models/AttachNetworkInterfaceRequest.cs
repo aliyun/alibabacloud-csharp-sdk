@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? NetworkCardIndex { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Elastic Network Interface (ENI) network interface controller (NIC).</para>
+        /// <para>The ID of the Elastic Network Interface (ENI).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the trunk ENI.</para>
         /// <remarks>
-        /// <para>This parameter is not available.</para>
+        /// <para>This parameter is not yet available and is not supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

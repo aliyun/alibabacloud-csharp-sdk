@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DeleteInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a value for this parameter on the client to ensure that the value is unique across different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run, without performing the actual request.</para>
+        /// <para>Specifies whether to perform a dry run for this request.</para>
         /// <list type="bullet">
-        /// <item><description>true: sends a check request without querying resource status. The check items include whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user is granted the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check passes, the error code DRYRUN.SUCCESS is returned.</description></item>
-        /// <item><description>false: sends a Normal request. After the check passes, a 2xx HTTP status code is returned and the resource status is queried.</description></item>
+        /// <item><description>true: Sends a check request and does not query resource status. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DRYRUN.SUCCESS is returned.</description></item>
+        /// <item><description>false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the resource status is directly queried.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -35,14 +35,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcefully release ECS instance that is in the <b>Running</b> state.</para>
+        /// <para>Specifies whether to forcibly release an Elastic Compute Service (ECS) instance that is in the <b>Running</b> (<c>Running</c>) state.</para>
         /// <list type="bullet">
-        /// <item><description>true: forcefully releases ECS instance in the <b>Running</b> state.</description></item>
-        /// <item><description>false: releases ECS instance only when it is in the <b>Stopped</b> state.</description></item>
+        /// <item><description>true: Forcibly releases ECS instance that is in the <b>Running</b> (<c>Running</c>) state.</description></item>
+        /// <item><description>false: Releases ECS instance normally. In this case, ECS instance must be in the <b>Stopped</b> (<c>Stopped</c>) state.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>Warning: Forceful release is equivalent to powering off the instance. All in-memory data and temporary storage data of the instance is erased and cannot be recovered.</para>
+        /// <para>Warning: A forced release is equivalent to a power outage. Temporary data in the memory and storage of ECS instance is erased and cannot be recovered.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,13 +53,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? Force { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcefully stop an instance in the <b>Running</b> state before release. This parameter takes effect only when <c>Force=true</c>. Valid values:</para>
+        /// <para>Specifies whether to forcibly shut down an instance that is in the <b>Running</b> (<c>Running</c>) state before releasing it. This parameter takes effect only when <c>Force</c> is set to <c>true</c>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: forcefully stops and releases the instance. This is equivalent to a power-off operation. The instance directly enters the resource release process.<remarks>
-        /// <para>Warning: Forceful release is equivalent to powering off the instance. All in-memory data and temporary storage data of the instance is erased and cannot be recovered.</para>
+        /// <item><description>true: Forcibly shuts down and releases the instance. This is equivalent to a typical power outage, and the instance directly enters the resource release process.<remarks>
+        /// <para>Warning: A forced release is equivalent to a power outage. Temporary data in the memory and storage of the instance is erased and cannot be recovered.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description>false: performs a graceful shutdown before releasing the instance. This mode causes the release operation to take several minutes. You can configure service draining actions during the operating system shutdown to reduce noise in your business systems.</description></item>
+        /// <item><description>false: The system preferentially performs a standard shutdown process before releasing the instance. This mode causes the instance release process to last for a few minutes. You can configure business draining operations during the operating system shutdown to reduce noise in the business system.</description></item>
         /// </list>
         /// <para>Default value: true.</para>
         /// 
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp1g6zv0ce8oghu7****</para>
+        /// <para>[&quot;i-bp1g6zv0ce8oghu7****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instances. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,10 +109,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to release an expired subscription instance.</para>
+        /// <para>Specifies whether to release expired subscription instances.</para>
         /// <list type="bullet">
-        /// <item><description>true: releases the instance.</description></item>
-        /// <item><description>false: does not release the instance.</description></item>
+        /// <item><description>true: Releases the instances.</description></item>
+        /// <item><description>false: Does not release the instances.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 

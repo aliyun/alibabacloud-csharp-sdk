@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the disk specification change task.</para>
+        /// <para>The task ID of the disk specification change.</para>
         /// <remarks>
-        /// <para>This parameter is not returned if you only modify the performance level (PL) of an ESSD.</para>
+        /// <para>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Force deletes the snapshot. After the snapshot is forcibly deleted, the disk cannot be reinitialized.</para>
+        /// <item><description><para>true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.</para>
         /// </description></item>
         /// <item><description><para>false: Does not force delete the snapshot.</para>
         /// </description></item>

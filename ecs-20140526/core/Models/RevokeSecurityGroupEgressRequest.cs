@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class RevokeSecurityGroupEgressRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.Description to specify the rule description.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Description</c> to specify the description of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is description.</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.DestCidrIp to specify the destination IPv4 Classless Inter-Domain Routing.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.DestCidrIp</c> to specify the destination IPv4 Classless Inter-Domain Routing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.0.0.0/8</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.DestGroupId to specify the destination security group ID.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.DestGroupId</c> to specify the destination security group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sg-bp67acfmxa123b****</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.DestGroupOwnerAccount</c> to specify the Alibaba Cloud account to which the destination security group belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:Test@aliyun.com">Test@aliyun.com</a></para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.DestGroupOwnerId</c> to specify the ID of the Alibaba Cloud account to which the destination security group belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678910</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.DestPrefixListId</c> to specify the destination prefix list ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-x1j1k5ykzqlixdcy****</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.IpProtocol to specify the protocol type.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.IpProtocol</c> to specify the protocol type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TCP</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 Classless Inter-Domain Routing.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Ipv6DestCidrIp</c> to specify the destination IPv6 Classless Inter-Domain Routing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2001:db8:1233:1a00::***</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Ipv6SourceCidrIp</c> to specify the source IPv6 CIDR block.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2001:db8:1234:1a00::***</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.NicType to specify the NIC type.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.NicType</c> to specify the NIC type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>intranet</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv4 format IP address ranges.</para>
+            /// <para>The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv4 format IP address range are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.0.0.0/8</para>
@@ -187,9 +187,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The ID of the destination security group for which you want to revoke access permissions.</para>
             /// <list type="bullet">
-            /// <item><description>You must configure the Settings for at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.</description></item>
-            /// <item><description>If you specify DestGroupId but do not specify DestCidrIp, you must set NicType to intranet.</description></item>
-            /// <item><description>If you specify both DestGroupId and DestCidrIp, DestCidrIp takes precedence by default.</description></item>
+            /// <item><description>You must specify at least one of the following parameters: <c>DestGroupId</c>, <c>DestCidrIp</c>, <c>Ipv6DestCidrIp</c>, and <c>DestPrefixListId</c>.</description></item>
+            /// <item><description>If you specify <c>DestGroupId</c> but do not specify <c>DestCidrIp</c>, you must set the <c>NicType</c> parameter to intranet.</description></item>
+            /// <item><description>If you specify both <c>DestGroupId</c> and <c>DestCidrIp</c>, <c>DestCidrIp</c> takes precedence by default.</description></item>
             /// </list>
             /// <para>Take note of the following items:</para>
             /// <list type="bullet">
@@ -205,10 +205,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DestGroupId { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.</para>
+            /// <para>The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.</para>
             /// <list type="bullet">
-            /// <item><description>If the Settings for neither DestGroupOwnerAccount nor DestGroupOwnerId are configured, it is considered as revoking the access permissions of your other security groups. </description></item>
-            /// <item><description>If the Settings for the DestCidrIp parameter are configured, the DestGroupOwnerAccount parameter is invalid.</description></item>
+            /// <item><description>If neither <c>DestGroupOwnerAccount</c> nor <c>DestGroupOwnerId</c> is specified, the operation revokes access permissions from your other security groups. </description></item>
+            /// <item><description>If <c>DestCidrIp</c> is specified, the <c>DestGroupOwnerAccount</c> parameter is invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -219,10 +219,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DestGroupOwnerAccount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.</para>
+            /// <para>The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.</para>
             /// <list type="bullet">
-            /// <item><description>If the Settings for neither DestGroupOwnerId nor DestGroupOwnerAccount are configured, it is considered as revoking the access permissions of your other security groups.  </description></item>
-            /// <item><description>If you have configured the Settings for the DestCidrIp parameter, the DestGroupOwnerId parameter is invalid.</description></item>
+            /// <item><description>If neither <c>DestGroupOwnerId</c> nor <c>DestGroupOwnerAccount</c> is specified, the operation revokes access permissions from your other security groups.  </description></item>
+            /// <item><description>If <c>DestCidrIp</c> is specified, the <c>DestGroupOwnerId</c> parameter is invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -233,9 +233,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DestGroupOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The destination prefix list for which you want to revoke access permissions. You can invoke the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query the IDs of available prefix lists.</para>
+            /// <para>The destination prefix list for which you want to revoke access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query the IDs of available prefix lists.</para>
             /// <para>Precautions:</para>
-            /// <para>If you specify one of the DestCidrIp, Ipv6DestCidrIp, and DestGroupId parameters, this parameter is ignored.</para>
+            /// <para>If you specify one of the <c>DestCidrIp</c>, <c>Ipv6DestCidrIp</c>, and <c>DestGroupId</c> parameters, this parameter is ignored.</para>
             /// <para>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -264,9 +264,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string IpProtocol { get; set; }
 
             /// <summary>
-            /// <para>The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv6 format IP address ranges.</para>
+            /// <para>The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv6 format IP address range are supported.</para>
             /// <remarks>
-            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure the Settings for both this parameter and the DestCidrIp parameter at the same time.</para>
+            /// <para>This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the <c>DestCidrIp</c> parameter cannot be configured at the same time.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -277,10 +277,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Ipv6DestCidrIp { get; set; }
 
             /// <summary>
-            /// <para>The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported.</para>
+            /// <para>The source IPv6 CIDR block. The CIDR format and IPv6 format IP address range are supported.</para>
             /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>. </para>
             /// <remarks>
-            /// <para>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.</para>
+            /// <para>This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the <c>DestCidrIp</c> parameter cannot be configured at the same time.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -291,9 +291,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Ipv6SourceCidrIp { get; set; }
 
             /// <summary>
-            /// <para>The network interface controller (NIC) type of the security group rule. You do not need to configure the Settings for the NIC type for security group rules in a VPC. The default value is intranet, and only intranet is supported.</para>
+            /// <para>The network interface controller (NIC) type of the security group rule. For security group rules in a VPC, no Settings for the NIC type are required. The default value is intranet, and only intranet is supported.</para>
             /// <remarks>
-            /// <para>The classic network feature is offline. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Offline announcement</a>. The NIC type for classic network type security group rules. Valid values:</para>
+            /// <para>The classic network feature is offline. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Offline announcement</a>. The NIC type for security group rules in the classic network type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>internet: public NIC.</description></item>
             /// <item><description>intranet: internal network NIC.</description></item>
@@ -310,8 +310,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The access permissions. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>accept: allows access.</description></item>
-            /// <item><description>drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.</description></item>
+            /// <item><description>accept: Allows access.</description></item>
+            /// <item><description>drop: Denies access without returning a denial message. This manifests as a request timeout or connection failure on the initiator side.</description></item>
             /// </list>
             /// <para>Default value: accept.</para>
             /// 
@@ -323,9 +323,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>The destination port range for the protocols opened in the security group. Valid values: </para>
+            /// <para>The destination port range for the protocols enabled in the security group. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</description></item>
+            /// <item><description>TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</description></item>
             /// <item><description>ICMP: -1/-1.</description></item>
             /// <item><description>GRE: -1/-1.</description></item>
             /// <item><description>ALL: -1/-1.</description></item>
@@ -339,9 +339,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string PortRange { get; set; }
 
             /// <summary>
-            /// <para>The ID of the port list.
-            /// You can call the DescribePortRangeLists operation to query the IDs of available port lists.</para>
-            /// <para>If you specify the Permissions.N.PortRange parameter, this parameter is ignored.</para>
+            /// <para>The port range list ID.
+            /// You can call the <c>DescribePortRangeLists</c> operation to query the IDs of available port range lists.</para>
+            /// <para>If you specify the <c>Permissions.N.PortRange</c> parameter, this parameter is ignored.</para>
             /// <para>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -363,7 +363,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.</para>
+            /// <para>The source IPv4 CIDR block. The CIDR format and IPv4 format IP address range are supported.</para>
             /// <para>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -374,9 +374,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string SourceCidrIp { get; set; }
 
             /// <summary>
-            /// <para>The source port range for the protocols opened in the security group. Valid values:</para>
+            /// <para>The source port range for the protocols enabled in the security group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</description></item>
+            /// <item><description>TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</description></item>
             /// <item><description>ICMP: -1/-1.</description></item>
             /// <item><description>GRE: -1/-1.</description></item>
             /// <item><description>ALL: -1/-1.</description></item>
@@ -395,7 +395,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.Policy to configure the Settings for access permissions.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Policy</c> to configure the Settings for access permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>accept</para>
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.PortRange to specify the port range.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.PortRange</c> to specify the port range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22/22</para>
@@ -421,7 +421,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.Priority to specify the rule priority.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.Priority</c> to specify the rule priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -451,7 +451,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the security group.</para>
+        /// <para>The security group ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -471,7 +471,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.SourceCidrIp</c> to specify the source IPv4 CIDR block.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.0.0.0/8</para>
@@ -484,7 +484,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use Permissions.N.SourcePortRange to specify the source port range.</para>
+        /// <para><b>[Deprecated]</b> Use <c>Permissions.N.SourcePortRange</c> to specify the source port range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22/22</para>

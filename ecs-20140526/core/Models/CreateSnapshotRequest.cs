@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>Flash: local snapshot.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is about to be deprecated. Standard snapshots for ESSD (standard SSD) disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">default snapshot instant access</a>. No additional configuration is required, and no extra fees are incurred.</para>
+        /// <para><b>[Deprecated]</b> This parameter will be deprecated. Standard snapshots for enterprise SSD disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">instantly active by default</a>. No additional configuration is required, and no extra fees are incurred. This applies to enterprise SSD disks, not standard SSD.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the snapshot. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The snapshot description. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// <para>Default value: empty.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cloud disk. You can call the DescribeDisks operation and filter cloud disks attached to an instance by using the InstanceId parameter. The cloud disk used to create a snapshot must be in the In Use or Available state. An available cloud disk must have been attached to an ECS instance before.</para>
+        /// <para>The disk ID. You can call the DescribeDisks operation and filter by InstanceId to query the disks attached to the instance. The disk used to create a snapshot must be in the in use or available state. An available disk must have been attached to an ECS instance before.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the snapshot instant access feature. Valid values:</para>
+        /// <para>Specifies whether to enable snapshot instant access. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: enables the feature. Only ESSD (standard SSD) disks support this feature.</description></item>
+        /// <item><description>true: enables the feature. Only enterprise SSD disks (not standard SSD) support this feature.</description></item>
         /// <item><description>false: disables the feature. A standard snapshot is created.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>This parameter is deprecated. Standard snapshots for ESSD (standard SSD) disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">default snapshot instant access</a>. No additional configuration is required, and no extra fees are incurred.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated. Standard snapshots for enterprise SSD disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">instantly active by default</a>. No additional configuration is required, and no extra fees are incurred. This applies to enterprise SSD disks, not standard SSD.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? InstantAccess { get; set; }
 
         /// <summary>
-        /// <para>Sets the retention period for the snapshot instant access feature. After the retention period expires, the snapshot is automatically released. This parameter takes effect only when <c>InstantAccess</c> is set to <c>true</c>. Unit: days. Valid values: 1 to 65535.</para>
+        /// <para>Sets the retention period for snapshot instant access. The snapshot is automatically released when the retention period expires. This parameter takes effect only when <c>InstantAccess</c> is set to <c>true</c>. Unit: days. Valid values: 1 to 65535.</para>
         /// <para>Default value: the value of the <c>RetentionDays</c> parameter.</para>
         /// <remarks>
-        /// <para>This parameter is deprecated. Standard snapshots for ESSD (standard SSD) disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">default snapshot instant access</a>. No additional configuration is required, and no extra fees are incurred.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated. Standard snapshots for enterprise SSD disks have been upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">instantly active by default</a>. No additional configuration is required, and no extra fees are incurred. This applies to enterprise SSD disks, not standard SSD.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>Sets the snapshot retention period, in days. Valid values: 1 to 65536. After the retention period expires, the snapshot is automatically released.</para>
+        /// <para>Sets the retention period of the snapshot. Unit: days. Valid values: 1 to 65536. The snapshot is automatically released when the retention period expires.</para>
         /// <para>Default value: empty, which indicates that the snapshot is not automatically released.</para>
         /// 
         /// <b>Example:</b>
@@ -128,9 +128,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? RetentionDays { get; set; }
 
         /// <summary>
-        /// <para>The name of the snapshot. The name must be 2 to 128 characters in length and must start with a letter. It can contain Unicode letters (including English and Chinese letters) and ASCII digits (0 to 9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</para>
+        /// <para>The snapshot name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain Unicode letters (including English and Chinese characters) and ASCII digits (0-9). It can contain colons (:), underscores (_), periods (.), and hyphens (-).</para>
         /// <remarks>
-        /// <para>The name cannot start with <c>http://</c> or <c>https://</c>. To prevent conflicts with the names of automatic snapshots, the name cannot start with <c>auto</c>.</para>
+        /// <para>It cannot start with <c>http://</c> or <c>https://</c>. To prevent name conflicts with automatic snapshots, it cannot start with <c>auto</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<CreateSnapshotRequestTag> Tag { get; set; }
         public class CreateSnapshotRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the snapshot. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the snapshot. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the snapshot. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the snapshot. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

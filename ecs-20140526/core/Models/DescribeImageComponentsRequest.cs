@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ComponentType { get; set; }
 
         /// <summary>
-        /// <para>The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\*) to replace one part for fuzzy matching.</para>
+        /// <para>The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (*) to replace one part for fuzzy matching.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when Name is specified.</para>
         /// </remarks>

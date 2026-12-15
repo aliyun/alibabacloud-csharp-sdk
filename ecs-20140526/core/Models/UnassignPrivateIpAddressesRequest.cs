@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class UnassignPrivateIpAddressesRequest : TeaModel {
         /// <summary>
-        /// <para>The IPv4 prefixes to delete.</para>
+        /// <para>The IPv4 prefixes to be removed.</para>
         /// </summary>
         [NameInMap("Ipv4Prefix")]
         [Validation(Required=false)]
@@ -36,17 +36,17 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The secondary private IP addresses to delete.</para>
+        /// <para>The secondary private IP addresses to be removed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para><c>192.168.**.**</c></para>
+        /// <para>[&quot;<c>192.168.**.**</c>&quot;]</para>
         /// </summary>
         [NameInMap("PrivateIpAddress")]
         [Validation(Required=false)]
         public List<string> PrivateIpAddress { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud regions.</para>
+        /// <para>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

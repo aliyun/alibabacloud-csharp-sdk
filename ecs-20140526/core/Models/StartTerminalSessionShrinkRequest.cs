@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class StartTerminalSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The command to be executed after the session is initiated. The command cannot exceed 512 characters in length.</para>
+        /// <para>The command to execute after the session is initiated. The command cannot exceed 512 characters in length.</para>
         /// <remarks>
-        /// <para>After CommandLine is specified, you cannot specify PortNumber or TargetServer.</para>
+        /// <para>If you specify <c>CommandLine</c>, you cannot specify <c>PortNumber</c> or <c>TargetServer</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,9 +33,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string CommandLine { get; set; }
 
         /// <summary>
-        /// <para>The network type of the WebSocket URL required for a remote connection to the instance. Valid values:</para>
+        /// <para>The network type of the WebSocket URL required for a remote connection to the instance.</para>
         /// <list type="bullet">
-        /// <item><description>Internet: the Internet. This is the default value.</description></item>
+        /// <item><description>Internet: the Internet (default).</description></item>
         /// <item><description>Intranet: the internal network.</description></item>
         /// </list>
         /// 
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string EncryptionOptionsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of instance IDs.</para>
+        /// <para>The instance IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("InstanceId")]
@@ -70,8 +70,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the user password used when Session Manager is used on a Windows instance. The name cannot exceed 255 characters in length.
-        /// If you want to use Session Manager on a Windows instance as a non-default user (System), you must specify both the Username parameter and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the operations management parameter repository, and only the password name is passed here. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypted parameters</a>.</para>
+        /// <para>The name of the user password when you use Session Manager on a Windows instance. The name cannot exceed 255 characters in length.
+        /// If you want to use Session Manager on a Windows instance as a user other than the default user (System), you must specify both Username and this parameter. To reduce the risk of password leakage, you must store the plaintext password in the parameter repository of the operations management system and specify only the password name here. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypted parameters</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>axtSecretPassword</para>
@@ -81,8 +81,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string PasswordName { get; set; }
 
         /// <summary>
-        /// <para>The port number of the ECS instance, which is used for data forwarding. After this parameter is specified, data forwarding of Cloud Assistant Agent is directed to the specified port number for port forwarding. For example, SSH uses port 22.</para>
-        /// <para>Default value: null, which indicates that the port number for data forwarding is not specified.</para>
+        /// <para>The port number of the ECS instance for port forwarding. If you specify this parameter, the Cloud Assistant agent forwards data to the specified port. For example, SSH uses port 22.</para>
+        /// <para>This parameter is empty by default, which indicates that the port number for port forwarding is not specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PortNumber { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</para>
+        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,9 +111,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The destination service address in the VPC that is accessed through the instance.</para>
+        /// <para>The destination service address in the VPC to access through the instance.</para>
         /// <remarks>
-        /// <para>When this parameter is not empty, PortNumber specifies the port number of the destination service in the VPC that is accessed through the managed instance.</para>
+        /// <para>If this parameter is not empty, <c>PortNumber</c> specifies the port number of the destination service in the VPC to access through the managed instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string TargetServer { get; set; }
 
         /// <summary>
-        /// <para>The username used for the connection.</para>
+        /// <para>The username for the connection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testUser</para>

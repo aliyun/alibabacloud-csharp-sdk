@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent list of Alibaba Cloud regions.</para>
+        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to remove formatting symbols from the returned text. Valid values:</para>
+        /// <para>Specifies whether to remove typographic symbols from the returned text. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Remove formatting symbols.</description></item>
-        /// <item><description>false: Do not remove formatting symbols.</description></item>
+        /// <item><description>true: Removes the symbols.</description></item>
+        /// <item><description>false: Does not remove the symbols.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeDiskAttachmentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of disk attachments.</para>
+        /// <para>The list of attachments for the cloud disk.</para>
         /// </summary>
         [NameInMap("DiskAttachments")]
         [Validation(Required=false)]
         public List<DescribeDiskAttachmentsResponseBodyDiskAttachments> DiskAttachments { get; set; }
         public class DescribeDiskAttachmentsResponseBodyDiskAttachments : TeaModel {
             /// <summary>
-            /// <para>The time when the disk was successfully attached, in ISO 8601 format (UTC).</para>
+            /// <para>The time when the cloud disk was successfully attached, in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-12T06:08:54Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Device { get; set; }
 
             /// <summary>
-            /// <para>The disk ID.</para>
+            /// <para>The cloud disk ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-bp131n0q38u3a4zi****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DiskId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance to which the disk is attached.</para>
+            /// <para>The ID of the instance to which the cloud disk is attached.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-bp18pnlg1ds9rky4****</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of attachments returned in a single request.</para>
+        /// <para>The maximum number of attachments returned per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

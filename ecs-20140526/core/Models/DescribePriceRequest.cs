@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.</description></item>
             /// <item><description>ephemeral_ssd: local SSD.</description></item>
-            /// <item><description>cloud_essd: enterprise SSD (ESSD).</description></item>
+            /// <item><description>cloud_essd: enterprise SSD.</description></item>
             /// <item><description>cloud_auto: ESSD AutoPL disk.
             /// &lt;props=&quot;china&quot;&gt;</description></item>
             /// <item><description>cloud_essd_entry: ESSD Entry disk.</description></item>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The performance level of data disk N when the disk is an enterprise SSD (ESSD). This parameter is valid only when <c>DataDisk.N.Category=cloud_essd</c>. Valid values:</para>
+            /// <para>The performance level of data disk N when the disk is an ESSD. This parameter takes effect only when <c>DataDisk.N.Category</c> is set to <c>cloud_essd</c>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>PL0.</description></item>
             /// <item><description>PL1 (default).</description></item>
@@ -86,10 +86,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</para>
+            /// <para>The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</para>
             /// <para>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</para>
             /// <remarks>
-            /// <para>This parameter is supported only when <c>DiskCategory</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disk</a>.</para>
+            /// <para>This parameter is supported only when <c>DiskCategory</c> is set to <c>cloud_auto</c>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public long? ProvisionedIops { get; set; }
 
             /// <summary>
-            /// <para>The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as data disks, specify this parameter.</para>
+            /// <para>The ID of the dedicated block storage cluster. If you want to use disk resources in a dedicated block storage cluster as data disks, set this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dbsc-j5e1sf2vaf5he8m2****</para>
@@ -116,8 +116,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribePriceRequestSchedulerOptions SchedulerOptions { get; set; }
         public class DescribePriceRequestSchedulerOptions : TeaModel {
             /// <summary>
-            /// <para>This parameter takes effect only when ResourceType is set to instance.</para>
-            /// <para>The ID of the dedicated host. You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the list of dedicated host IDs.</para>
+            /// <para>This parameter takes effect only when the ResourceType parameter is set to instance.</para>
+            /// <para>The ID of the dedicated host. You can call the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dh-bp67acfmxazb4p****</para>
@@ -127,15 +127,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DedicatedHostId { get; set; }
 
             /// <summary>
-            /// <para>The deployment set strategy. Valid values:</para>
+            /// <para>The deployment set policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Availability: high availability strategy.</description></item>
-            /// <item><description>AvailabilityGroup: deployment set group high availability strategy.</description></item>
-            /// <item><description>LowLatency: low network latency strategy.</description></item>
-            /// <item><description>ProximityLooseDispersion: proximity loose dispersion strategy.</description></item>
+            /// <item><description>Availability: high availability policy.</description></item>
+            /// <item><description>AvailabilityGroup: deployment set group high availability policy.</description></item>
+            /// <item><description>LowLatency: low network latency policy.</description></item>
+            /// <item><description>ProximityLooseDispersion: proximity loose dispersion policy.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Only when the strategy is set to ProximityLooseDispersion, the API response includes the price details for &quot;Resource&quot;: &quot;deploymentSet&quot;. Other deployment set strategies are free of charge, so the API response does not include price information for &quot;Resource&quot;: &quot;deploymentSet&quot;.</para>
+            /// <para>The API response includes the price details for <c>&quot;Resource&quot;: &quot;deploymentSet&quot;</c> only when the policy is set to ProximityLooseDispersion. Other deployment set policies are free of charge, so the API response does not include the price information for <c>&quot;Resource&quot;: &quot;deploymentSet&quot;</c>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -152,21 +152,21 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribePriceRequestSystemDisk SystemDisk { get; set; }
         public class DescribePriceRequestSystemDisk : TeaModel {
             /// <summary>
-            /// <para>The category of the system disk. When you query the price of a system disk, you must also specify <c>ImageId</c>. Valid values:</para>
+            /// <para>The category of the system disk. When you query the price of the system disk, you must specify the <c>ImageId</c> parameter. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>cloud: basic disk.</description></item>
             /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.</description></item>
             /// <item><description>ephemeral_ssd: local SSD.</description></item>
-            /// <item><description>cloud_essd: enterprise SSD (ESSD).</description></item>
+            /// <item><description>cloud_essd: enterprise SSD.</description></item>
             /// <item><description>cloud_auto: ESSD AutoPL disk.
             /// &lt;props=&quot;china&quot;&gt;</description></item>
             /// <item><description>cloud_essd_entry: ESSD Entry disk.</description></item>
             /// </list>
-            /// <para>Description of default values:</para>
+            /// <para>Default values:</para>
             /// <list type="bullet">
-            /// <item><description>If InstanceType is set to a retired instance type and the <c>IoOptimized</c> parameter is set to <c>none</c>, the default value is <c>cloud</c>.</description></item>
-            /// <item><description>In other cases, the default value is <c>cloud_efficiency</c>.&lt;props=&quot;china&quot;&gt; After January 30, 2026, for instance types that support only cloud_essd, the default value is changed from cloud_efficiency to cloud_essd PL0. For more information, see <a href="https://www.aliyun.com/notice/117844">Change notice</a>.</description></item>
+            /// <item><description>When the InstanceType parameter is set to a retired instance type and the <c>IoOptimized</c> parameter is set to <c>none</c>, the default value is <c>cloud</c>.</description></item>
+            /// <item><description>In other cases, the default value is <c>cloud_efficiency</c>.&lt;props=&quot;china&quot;&gt; After January 30, 2026, for instance types that support only cloud_essd, the default value is changed from cloud_efficiency to cloud_essd PL0. For more information, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,11 +177,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the system disk when the system disk is an enterprise SSD (ESSD). This parameter is valid only when <c>SystemDiskCategory=cloud_essd</c>. Valid values:</para>
-            /// <para>PL0.
-            /// PL1 (default).
-            /// PL2.
-            /// PL3.</para>
+            /// <para>The performance level of the system disk when the system disk is an enterprise SSD. This parameter takes effect only when the <c>SystemDiskCategory</c> parameter is set to <c>cloud_essd</c>. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>PL0.</description></item>
+            /// <item><description>PL1 (default).</description></item>
+            /// <item><description>PL2.</description></item>
+            /// <item><description>PL3.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>PL1</para>
@@ -194,7 +196,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>The size of the system disk. Unit: GiB. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Basic disk: 20 to 500.</description></item>
-            /// <item><description>Enterprise SSD (ESSD):<list type="bullet">
+            /// <item><description>Enterprise SSD:<list type="bullet">
             /// <item><description>PL0: 1 to 2048.</description></item>
             /// <item><description>PL1: 20 to 2048.</description></item>
             /// <item><description>PL2: 461 to 2048.</description></item>
@@ -204,7 +206,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <item><description>ESSD AutoPL disk: 1 to 2048.</description></item>
             /// <item><description>Other disk categories: 20 to 2048.</description></item>
             /// </list>
-            /// <para>Default value: max{20, size of the image specified by the ImageId parameter}.</para>
+            /// <para>Default value: the maximum value between 20 and the size of the image specified by the ImageId parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -214,7 +216,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public int? Size { get; set; }
 
             /// <summary>
-            /// <para>The ID of the dedicated block storage cluster. To use a disk in a dedicated block storage cluster as the system disk, specify this parameter.</para>
+            /// <para>The ID of the dedicated block storage cluster. If you want to use a disk in a dedicated block storage cluster as the system disk, specify this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dbsc-j5e1sf2vaf5he8m2****</para>
@@ -226,7 +228,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The number of Elastic Compute Service (ECS) servers that you want to purchase. You can use this parameter to query the price of purchasing servers in a specific configuration in batches. Valid values: 1 to 1000.</para>
+        /// <para>The number of Elastic Compute Service (ECS) instances with specified configurations that you want to purchase in batch. Valid values: 1 to 1000.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -237,7 +239,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? Amount { get; set; }
 
         /// <summary>
-        /// <para>The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. Only the unlimited mode within the service effective period is supported.</para>
+        /// <para>The total number of elasticity assurances. Valid value: Unlimited. Currently, only the unlimited mode within the effective period of the service is supported.</para>
         /// <para>Default value: Unlimited.</para>
         /// 
         /// <b>Example:</b>
@@ -258,7 +260,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? Capacity { get; set; }
 
         /// <summary>
-        /// <para>The dedicated host type. You can call <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> to query the most recent list of dedicated host types.</para>
+        /// <para>The dedicated host type. You can call the <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> operation to query the most recent dedicated host type list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ddh.c5</para>
@@ -268,8 +270,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DedicatedHostType { get; set; }
 
         /// <summary>
-        /// <para>This parameter takes effect only when ResourceType is set to instance.</para>
-        /// <para>The image ID, which specifies the runtime environment to load when the instance starts. You can call <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> to query available image resources. If you do not specify this parameter, the price of a Linux image is queried by default.</para>
+        /// <para>This parameter takes effect only when the ResourceType parameter is set to instance.</para>
+        /// <para>The image ID, which specifies the runtime environment to be loaded when the instance is started. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query the available image resources. If you do not specify this parameter, the prices of Linux images are queried by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>centos_7_05_64_20G_alibase_20181212.vhd</para>
@@ -279,7 +281,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The total number of instances that you want to reserve within an instance type.</para>
+        /// <para>The total number of instances to be reserved within an instance type.</para>
         /// <para>Valid values: 1 to 1000.</para>
         /// 
         /// <b>Example:</b>
@@ -290,9 +292,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? InstanceAmount { get; set; }
 
         /// <summary>
-        /// <para>The total number of vCPUs supported by the elasticity assurance. When you call this operation, the system calculates the number of instances that the elasticity assurance needs to support based on the specified InstanceType (rounded up).</para>
+        /// <para>The total number of vCPUs for instances supported by the elasticity assurance. When you call the API operation, the system calculates the number of instances to be supported by the elasticity assurance based on the specified InstanceType parameter and rounds up the result.</para>
         /// <remarks>
-        /// <para>When you call this operation to query the price of an elasticity assurance, you can specify only one of the InstanceCoreCpuCount and InstanceAmount parameters.</para>
+        /// <para>When you call the API operation to query the price of an elasticity assurance, you can specify only one of the InstanceCpuCoreCount and InstanceAmount parameters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -305,8 +307,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The network type of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>vpc: Virtual Private Cloud (VPC).</description></item>
-        /// <item><description>classic: classic network. The classic network is no longer available. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</description></item>
+        /// <item><description>vpc: VPC.</description></item>
+        /// <item><description>classic: classic network. The classic network is discontinued. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</description></item>
         /// </list>
         /// <para>Default value: vpc.</para>
         /// 
@@ -318,7 +320,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceNetworkType { get; set; }
 
         /// <summary>
-        /// <para>The instance type. You must specify this parameter when the <c>ResourceType</c> parameter is set to <c>instance</c>. For more details, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>. You can also invoke <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> to query the most recent instance type list.</para>
+        /// <para>The instance type. When the <c>ResourceType</c> parameter is set to <c>instance</c>, you must specify this parameter. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>. You can also call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the most recent instance type list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.g6.large</para>
@@ -328,10 +330,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The instance type. Only a single instance type can be specified for the unlimited elasticity assurance.</para>
+        /// <para>The instance type. Currently, only a single instance type can be specified for the unlimited assurance service.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ecs.g6.xlarge</para>
+        /// <para>[&quot;ecs.t6-c1m1.large&quot;]</para>
         /// </summary>
         [NameInMap("InstanceTypeList")]
         [Validation(Required=false)]
@@ -366,11 +368,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether the queried instance is an I/O optimized instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>none: non-I/O optimization.</description></item>
-        /// <item><description>optimized: I/O optimized.</description></item>
+        /// <item><description>none: The instance is not I/O optimized.</description></item>
+        /// <item><description>optimized: The instance is I/O optimized.</description></item>
         /// </list>
-        /// <para>If InstanceType is set to a <a href="https://help.aliyun.com/document_detail/55263.html">Series I</a> instance type, the default value is none.</para>
-        /// <para>If InstanceType is set to an instance type that is not in <a href="https://help.aliyun.com/document_detail/55263.html">Series I</a>, the default value is optimized.</para>
+        /// <para>When the InstanceType parameter is set to a <a href="https://help.aliyun.com/document_detail/55263.html">Generation I</a> instance type, the default value is none.</para>
+        /// <para>When the InstanceType parameter is set to a non-<a href="https://help.aliyun.com/document_detail/55263.html">Generation I</a> instance type, the default value is optimized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>optimized</para>
@@ -380,7 +382,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string IoOptimized { get; set; }
 
         /// <summary>
-        /// <para>The Internet Service Provider. Valid values: </para>
+        /// <para>The Internet service provider. Valid values: </para>
         /// <list type="bullet">
         /// <item><description>cmcc: China Mobile.</description></item>
         /// <item><description>telecom: China Telecom.</description></item>
@@ -396,7 +398,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Isp { get; set; }
 
         /// <summary>
-        /// <para>The payment option of the reserved instance. Valid values:</para>
+        /// <para>The payment type of the reserved instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>No Upfront: no upfront.</description></item>
         /// <item><description>Partial Upfront: partial upfront.</description></item>
@@ -419,19 +421,19 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The billing duration of Elastic Compute Service (ECS) servers. Valid values:</para>
+        /// <para>The billing cycle of the Elastic Compute Service (ECS) instance. Valid values:</para>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>If the PriceUnit parameter is set to Month: 1 to 9.</description></item>
-        /// <item><description>If the PriceUnit parameter is set to Year: 1 to 5.</description></item>
-        /// <item><description>If the PriceUnit parameter is set to Hour: 1.</description></item>
-        /// <item><description>If the PriceUnit parameter is set to Week: 1 to 4.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Month: 1 to 9.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Year: 1 to 5.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Hour: 1.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Week: 1 to 4.</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>If the PriceUnit parameter is set to Month: 1 to 9.</description></item>
-        /// <item><description>If the PriceUnit parameter is set to Year: 1 to 5.</description></item>
-        /// <item><description>If the PriceUnit parameter is set to Hour: 1.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Month: 1 to 9.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Year: 1 to 5.</description></item>
+        /// <item><description>When the PriceUnit parameter is set to Hour: 1.</description></item>
         /// </list>
         /// <para>Default value: 1.</para>
         /// 
@@ -445,7 +447,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The operating system type of the image used by the instance. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Windows: Windows Server operating system.</description></item>
+        /// <item><description>Windows: Windows Server operating systems.</description></item>
         /// <item><description>Linux: Linux and Unix-like operating systems.</description></item>
         /// </list>
         /// 
@@ -457,19 +459,19 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The pricing unit for querying Elastic Compute Service (ECS) server prices across different billing cycles. Valid values:</para>
+        /// <para>The unit of the billing cycle for Elastic Compute Service (ECS). Valid values:</para>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Month: monthly pricing unit.</description></item>
-        /// <item><description>Year: yearly pricing unit.</description></item>
-        /// <item><description>Hour (default): hourly pricing unit.</description></item>
-        /// <item><description>Week: weekly pricing unit.</description></item>
+        /// <item><description>Month: monthly billing.</description></item>
+        /// <item><description>Year: yearly billing.</description></item>
+        /// <item><description>Hour (default): hourly billing.</description></item>
+        /// <item><description>Week: weekly billing.</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Month: monthly pricing unit.</description></item>
-        /// <item><description>Year: yearly pricing unit.</description></item>
-        /// <item><description>Hour (default): hourly pricing unit.</description></item>
+        /// <item><description>Month: monthly billing.</description></item>
+        /// <item><description>Year: yearly billing.</description></item>
+        /// <item><description>Hour (default): hourly billing.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -480,14 +482,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string PriceUnit { get; set; }
 
         /// <summary>
-        /// <para>The list of recurrence rules for the time-sharing elasticity assurance.</para>
+        /// <para>The recurrence rules for the scheduled elasticity assurance.</para>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <remarks>
-        /// <para>The time-sharing elasticity assurance feature is available only in specific regions and to specific users. To use this feature, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a>.</para>
+        /// <para>The scheduled elasticity assurance feature is available only in specific regions and for specific users. If you want to use this feature, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a>.</para>
         /// </remarks>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <remarks>
-        /// <para>The time-sharing elasticity assurance feature is available only in specific regions and to specific users. To use this feature, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a>.</para>
+        /// <para>The scheduled elasticity assurance feature is available only in specific regions and for specific users. If you want to use this feature, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a>.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RecurrenceRules")]
@@ -495,7 +497,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<DescribePriceRequestRecurrenceRules> RecurrenceRules { get; set; }
         public class DescribePriceRequestRecurrenceRules : TeaModel {
             /// <summary>
-            /// <para>The end time of the time-sharing assurance. The value must be on the hour.</para>
+            /// <para>The end hour of the scheduled assurance. The value must be an exact hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -523,11 +525,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string RecurrenceType { get; set; }
 
             /// <summary>
-            /// <para>The value of the recurrence rule.</para>
+            /// <para>The execution value of the recurrence rule.</para>
             /// <list type="bullet">
-            /// <item><description>If <c>RecurrenceType</c> is set to <c>Daily</c>, you can specify only one value. Valid values: 1 to 31. The value specifies the interval in days between recurrences.</description></item>
-            /// <item><description>If <c>RecurrenceType</c> is set to <c>Weekly</c>, you can specify multiple values separated by commas (,). The values for Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday are 0, 1, 2, 3, 4, 5, and 6. For example, <c>1,2</c> specifies Monday and Tuesday.</description></item>
-            /// <item><description>If <c>RecurrenceType</c> is set to <c>Monthly</c>, the format is <c>A-B</c>. Valid values of A and B: 1 to 31. B must be greater than or equal to A. For example, <c>1-5</c> specifies the 1st to 5th day of each month.</description></item>
+            /// <item><description>If <c>RecurrenceType</c> is set to <c>Daily</c>, you can specify only one value. Valid values: 1 to 31. This value indicates the interval in days.</description></item>
+            /// <item><description>If <c>RecurrenceType</c> is set to <c>Weekly</c>, you can specify multiple values separated by commas (,). The values 0, 1, 2, 3, 4, 5, and 6 represent Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday. For example, <c>1,2</c> indicates Monday and Tuesday.</description></item>
+            /// <item><description>If <c>RecurrenceType</c> is set to <c>Monthly</c>, the format is <c>A-B</c>. Valid values of A and B: 1 to 31. B must be greater than or equal to A. For example, <c>1-5</c> indicates the 1st to the 5th day of each month.</description></item>
             /// </list>
             /// <remarks>
             /// <para>You must specify both <c>RecurrenceType</c> and <c>RecurrenceValue</c>.</para>
@@ -541,9 +543,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string RecurrenceValue { get; set; }
 
             /// <summary>
-            /// <para>The effective period of the time-sharing assurance. The value must be on the hour.</para>
+            /// <para>The start hour of the effective period for the scheduled assurance. The value must be an exact hour.</para>
             /// <remarks>
-            /// <para>Specify both StartHour and EndHour. The difference between the two values must be at least 4 hours.</para>
+            /// <para>You must specify both StartHour and EndHour, and the difference between them must be at least 4 hours.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -556,7 +558,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -575,15 +577,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values:</para>
+        /// <para>The type of the target resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>instance: queries the most recent price list of ECS instances. If you set this parameter to <c>instance</c>, you must also specify the <c>InstanceType</c> parameter.</description></item>
-        /// <item><description>disk: queries the most recent price list of disks. If you set this parameter to <c>disk</c>, you must also specify the <c>DataDisk.1.Category</c> and <c>DataDisk.1.Size</c> parameters.</description></item>
-        /// <item><description>diskperformance: queries the most recent price list of provisioned performance for ESSD AutoPL disks. You must also specify the <c>DataDisk.1.Category</c> and <c>DataDisk.1.ProvisionedIops</c> parameters.</description></item>
-        /// <item><description>bandwidth: queries the most recent price list of bandwidth.</description></item>
-        /// <item><description>ddh: queries the most recent price list of dedicated hosts.</description></item>
-        /// <item><description>ElasticityAssurance: queries the price of elasticity assurance services. If you set this parameter to <c>ElasticityAssurance</c>, you must also specify the <c>InstanceType</c> parameter.</description></item>
-        /// <item><description>CapacityReservation: queries the price of capacity reservation services. If you set this parameter to <c>CapacityReservation</c>, you must also specify the <c>InstanceType</c> parameter.</description></item>
+        /// <item><description>instance: queries the latest prices of ECS instances. When this value is used, you must specify the <c>InstanceType</c> parameter.</description></item>
+        /// <item><description>disk: queries the latest prices of cloud disks. When this value is used, you must specify the <c>DataDisk.1.Category</c> and <c>DataDisk.1.Size</c> parameters.</description></item>
+        /// <item><description>diskperformance: queries the latest prices of the provisioned performance of ESSD AutoPL disks. You must specify the <c>DataDisk.1.Category</c> and <c>DataDisk.1.ProvisionedIops</c> parameters.</description></item>
+        /// <item><description>bandwidth: queries the latest prices of bandwidth.</description></item>
+        /// <item><description>ddh: queries the latest prices of dedicated hosts.</description></item>
+        /// <item><description>ElasticityAssurance: queries the prices of elasticity assurances. When this value is used, you must specify the <c>InstanceType</c> parameter.</description></item>
+        /// <item><description>CapacityReservation: queries the prices of capacity reservations. When this value is used, you must specify the <c>InstanceType</c> parameter.</description></item>
         /// </list>
         /// <para>Default value: instance.</para>
         /// 
@@ -597,8 +599,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The scope of the reserved instance. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Region: regional. </description></item>
-        /// <item><description>Zone: zonal.</description></item>
+        /// <item><description>Region: region-level. </description></item>
+        /// <item><description>Zone: zone-level.</description></item>
         /// </list>
         /// <para>Default value: Region.</para>
         /// 
@@ -612,10 +614,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: After a spot instance is created, Alibaba Cloud ensures that the instance is not automatically released within 1 hour. After 1 hour, the system automatically compares the bid price with the market price and checks the resource inventory to determine whether to retain automatic release the instance.</description></item>
-        /// <item><description>0: After a spot instance is created, Alibaba Cloud does not ensure that the instance runs for 1 hour. The system automatically compares the bid price with the market price and checks the resource inventory to determine whether to retain automatic release the instance.</description></item>
+        /// <item><description>1: Alibaba Cloud guarantees that the spot instance runs for 1 hour after it is created and is not subject to automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the spot instance.</description></item>
+        /// <item><description>0: Alibaba Cloud does not guarantee that the spot instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the spot instance.</description></item>
         /// </list>
-        /// <para>Alibaba Cloud sends an ECS system event notification 5 minutes before the instance is released. Spot instances are billed by second. Select an appropriate protection period based on the expected task execution duration.</para>
+        /// <para>Alibaba Cloud sends a notification through an ECS system event 5 minutes before the spot instance is revoked. Spot instances support billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific tasks.</para>
         /// <remarks>
         /// <para>This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.</para>
         /// </remarks>
@@ -628,15 +630,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? SpotDuration { get; set; }
 
         /// <summary>
-        /// <para>The bidding policy for the pay-as-you-go instance. Valid values:</para>
+        /// <para>The preemption policy for the pay-as-you-go instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NoSpot: a regular pay-as-you-go instance.</description></item>
-        /// <item><description>SpotWithPriceLimit: a spot instance with a maximum price limit.</description></item>
-        /// <item><description>SpotAsPriceGo: a spot instance for which the system automatically bids at up to the pay-as-you-go price.</description></item>
+        /// <item><description>NoSpot: regular pay-as-you-go instance.</description></item>
+        /// <item><description>SpotWithPriceLimit: spot instance with a specified maximum price.</description></item>
+        /// <item><description>SpotAsPriceGo: spot instance for which the system automatically bids up to the pay-as-you-go price.</description></item>
         /// </list>
         /// <para>Default value: NoSpot.</para>
         /// <remarks>
-        /// <para>This parameter takes effect only when <c>PriceUnit=Hour</c> and <c>Period=1</c>. Because the default value of <c>PriceUnit</c> is <c>Hour</c> and the default value of <c>Period</c> is <c>1</c>, you do not need to set the <c>PriceUnit</c> and <c>Period</c> parameters when you set this parameter.</para>
+        /// <para>This parameter takes effect only when <c>PriceUnit</c> is set to <c>Hour</c> and <c>Period</c> is set to <c>1</c>. The default value of <c>PriceUnit</c> is <c>Hour</c> and the default value of <c>Period</c> is <c>1</c>. Therefore, you do not need to specify <c>PriceUnit</c> and <c>Period</c> when you configure this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -647,7 +649,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SpotStrategy { get; set; }
 
         /// <summary>
-        /// <para>The effective period of the time-sharing elasticity assurance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</para>
+        /// <para>The effective period of the scheduled elasticity assurance service. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-10-30T06:32:00Z</para>
@@ -659,7 +661,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The zone ID.</para>
         /// <remarks>
-        /// <para>Spot instance prices may vary across zones. When you query spot instance prices, we recommend that you specify ZoneId to query the spot instance price in a specific zone.</para>
+        /// <para>The prices of spot instances may vary across zones. When you query the prices of spot instances, we recommend that you specify ZoneId to query the prices in a specific zone.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

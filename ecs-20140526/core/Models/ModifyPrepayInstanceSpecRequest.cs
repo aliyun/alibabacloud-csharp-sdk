@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <list type="bullet">
             /// <item><description>cloud_efficiency: ultra disk.</description></item>
             /// <item><description>cloud_ssd: standard SSD.<remarks>
-            /// <para>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to a <a href="https://help.aliyun.com/document_detail/25378.html">normally sold instance family</a> and upgrade a non-I/O optimized instance type to an I/O optimized instance type.</para>
+            /// <para>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to an <a href="https://help.aliyun.com/document_detail/25378.html">instance family that is normally sold</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -36,14 +36,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>Specifies whether to enable automatic payment when you upgrade the instance type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: enables automatic payment.</description></item>
-        /// <item><description>false: generates the order without deducting fees.</description></item>
+        /// <item><description>false: generates an order without deducting fees.</description></item>
         /// </list>
         /// <para>Default value: true.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When automatic payment is enabled, you must ensure that your payment method balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</description></item>
-        /// <item><description>If your payment method balance is insufficient, you can set <c>AutoPay</c> to <c>false</c> to generate an unpaid order. Then, you can log on to the ECS console to complete the payment.</description></item>
-        /// <item><description>If the <c>OperatorType</c> parameter is set to <c>downgrade</c>, the <c>AutoPay</c> parameter is ignored.</description></item>
+        /// <item><description>If you set this parameter to true, make sure that the balance of your payment method is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</description></item>
+        /// <item><description>If the balance of your payment method is insufficient, set <c>AutoPay</c> to <c>false</c>. An unpaid order is generated, and you can log on to the ECS console to pay for the order.</description></item>
+        /// <item><description>If <c>OperatorType</c> is set to <c>downgrade</c>, the <c>AutoPay</c> parameter is ignored.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -145,13 +145,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allow cross-cluster instance type upgrade. Valid values:</para>
+        /// <para>Specifies whether to allow cross-cluster instance type upgrades. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: yes.</description></item>
         /// <item><description>false: no.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
-        /// <para>If the <c>MigrateAcrossZone</c> parameter is set to <c>true</c> and you upgrade the ECS instance based on the returned information, take note of the following items:</para>
+        /// <para>When the <c>MigrateAcrossZone</c> parameter is set to <c>true</c> and you upgrade the ECS instance based on the returned information, take note of the following items:</para>
         /// <para>VPC-connected instances: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when you upgrade a non-I/O optimized instance to an I/O optimized instance, the disk device names and software authorization codes of the ECS instance change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.</para>
         /// 
         /// <b>Example:</b>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>Offline</para>
         /// </summary>
         [NameInMap("ModifyMode")]
         [Validation(Required=false)]
@@ -179,13 +179,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you specify this parameter, follow these rules:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>upgrade: upgrades the instance type. Make sure that your payment method balance is sufficient.</para>
+        /// <item><description><para>upgrade: upgrades the instance type. Make sure that the balance of your payment method is sufficient.</para>
         /// </description></item>
-        /// <item><description><para>downgrade: downgrades the instance type. If the instance type specified by <c>InstanceType</c> is lower than the current instance type, set <c>OperatorType</c> to <c>downgrade</c>.</para>
+        /// <item><description><para>downgrade: downgrades the instance type. When the instance type specified in <c>InstanceType</c> is lower than the current instance type, set <c>OperatorType</c> to <c>downgrade</c>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>For precautions about upgrading or downgrading instance types, see the preceding operation description section.</para>
+        /// <para>For precautions on upgrading or downgrading the instance type, see the preceding operation description section.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </list>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>If the instance is in the <b>Stopped</b> state, it remains in the Stopped state and no action is performed even if you set <c>RebootWhenFinished</c> to <c>true</c>.</para>
+        /// <para>If the instance is in the <b>Stopped</b> state, it remains in this state and no operations are performed even if you set RebootWhenFinished to true.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

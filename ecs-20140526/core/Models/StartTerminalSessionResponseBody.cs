@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The security token that is attached to the request header of the WebSocket and used by the system to verify the request.</para>
+        /// <para>The security token that is appended to the WebSocket request header and used by the system to verify the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d86c2df2-d19c-4bd8-b817-a19ef123****</para>

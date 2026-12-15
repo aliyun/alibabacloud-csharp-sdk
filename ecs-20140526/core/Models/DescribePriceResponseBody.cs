@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribePriceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The price information, including the price and discount rules.</para>
+        /// <para>The price information, including prices and discount rules.</para>
         /// </summary>
         [NameInMap("PriceInfo")]
         [Validation(Required=false)]
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public class DescribePriceResponseBodyPriceInfoPrice : TeaModel {
                 /// <summary>
                 /// <para>The currency unit.</para>
-                /// <para>China site: CNY.</para>
+                /// <para>Chinese site: CNY.</para>
                 /// <para>International site: USD.</para>
                 /// 
                 /// <b>Example:</b>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public DescribePriceResponseBodyPriceInfoRelatedPrice RelatedPrice { get; set; }
             public class DescribePriceResponseBodyPriceInfoRelatedPrice : TeaModel {
                 /// <summary>
-                /// <para>The Alibaba Cloud Marketplace image price.</para>
+                /// <para>The price of the Alibaba Cloud Marketplace image.</para>
                 /// </summary>
                 [NameInMap("MarketplaceImagePrice")]
                 [Validation(Required=false)]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 public class DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice : TeaModel {
                     /// <summary>
                     /// <para>The currency unit.</para>
-                    /// <para>China site: CNY.</para>
+                    /// <para>Chinese site: CNY.</para>
                     /// <para>International site: USD.</para>
                     /// 
                     /// <b>Example:</b>

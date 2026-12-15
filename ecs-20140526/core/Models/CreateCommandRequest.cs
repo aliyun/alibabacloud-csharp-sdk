@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>Default value: </para>
         /// <list type="bullet">
         /// <item><description>Linux instances: the home directory of the root user, which is <c>/root</c>.  </description></item>
-        /// <item><description>Windows instances: the directory where the Cloud Assistant Agent process is located, such as <c>C:\\Windows\\System32</c>.</description></item>
+        /// <item><description>Windows instances: the directory where the Cloud Assistant Agent process is located, such as <c>C:\Windows\System32</c>.</description></item>
         /// </list>
         /// <remarks>
         /// <para>If you set this parameter to a different directory, make sure that the directory exists on the instance.</para>

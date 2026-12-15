@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeSecurityGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs only a dry run. The system checks the request for potential issues, including invalid AccessKey pairs, unauthorized Resource Access Management (RAM) users, and missing parameter values. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false: performs a dry run and sends the Normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the authorization is verified.</description></item>
+        /// <item><description>true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: Sends a Normal request. If the request passes the check, a 2XX HTTP status code is returned and resources are queried.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -25,9 +25,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter is deprecated.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -37,10 +35,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? FuzzyQuery { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the capacity information of the security group. If you set this parameter to True, the <c>EcsCount</c> and <c>AvailableInstanceAmount</c> values in the response are valid.</para>
-        /// <remarks>
-        /// <para>This parameter is deprecated.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> Specifies whether to query the capacity information of the security group. If you set this parameter to True, the EcsCount and AvailableInstanceAmount parameters in the response are valid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -50,7 +45,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? IsQueryEcsCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query. Settings this parameter indicates that the <c>MaxResults</c> and <c>NextToken</c> combination is used for paging.</para>
+        /// <para>The maximum number of entries per page for a paged query. If you specify this parameter, the query is performed by using the combination of the MaxResults and NextToken parameters.</para>
         /// <para>Maximum value: 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -64,8 +59,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The network type of the security group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>vpc: VPC.</description></item>
-        /// <item><description>classic: classic network. The classic network is deprecated. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Deprecation notice</a>.</description></item>
+        /// <item><description>vpc: VPC</description></item>
+        /// <item><description>classic: classic network. The classic network feature is discontinued. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,7 +71,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request.</para>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter when you call this operation for the first time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e71d8a535bd9cc11</para>
@@ -94,9 +89,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -106,9 +99,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <remarks>
-        /// <para>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</para>
-        /// </remarks>
+        /// <para><b>[Deprecated]</b> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -118,7 +109,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -129,7 +120,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> to query resource groups.</para>
+        /// <para>The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query the resource group list.</para>
         /// <remarks>
         /// <para>Filtering by the default resource group is not supported.</para>
         /// </remarks>
@@ -150,7 +141,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The security group ID.</para>
+        /// <para>The ID of the security group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sg-bp67acfmxazb4p****</para>
@@ -160,7 +151,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SecurityGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of security groups. You can specify up to 100 security group IDs. Separate multiple IDs with commas (,) in a JSON array format.</para>
+        /// <para>The IDs of the security groups. You can specify up to 100 security group IDs at a time. Separate multiple IDs with commas (,). The value must be a JSON array.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;sg-bp67acfmxazb4p****&quot;, &quot;sg-bp67acfmxazb4p****&quot;, &quot;sg-bp67acfmxazb4p****&quot;,....]</para>
@@ -180,10 +171,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SecurityGroupName { get; set; }
 
         /// <summary>
-        /// <para>The type of the security group. Valid values:</para>
+        /// <para>The security group type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: basic security group.</description></item>
-        /// <item><description>enterprise: advanced security group.</description></item>
+        /// <item><description>normal: basic security group</description></item>
+        /// <item><description>enterprise: advanced security group</description></item>
         /// </list>
         /// <remarks>
         /// <para>If you do not specify this parameter, security groups of all types are queried.</para>
@@ -197,10 +188,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string SecurityGroupType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether managed security group is managed. Valid values:</para>
+        /// <para>Specifies whether the security group is a managed security group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Managed security group is managed.</description></item>
-        /// <item><description>false: Managed security group is not managed.</description></item>
+        /// <item><description>true: The security group is a managed security group.</description></item>
+        /// <item><description>false: The security group is not a managed security group.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -222,7 +213,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public class DescribeSecurityGroupsRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the security group. Valid values of N: 1 to 20.</para>
-            /// <para>If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> to query resources.</para>
+            /// <para>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached with multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>

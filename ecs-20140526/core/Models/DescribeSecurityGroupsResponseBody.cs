@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeSecurityGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token returned in this invoke. If this value is empty when you use MaxResults and NextToken for paged query with paging, no more data is available.</para>
+        /// <para>The pagination token returned by the current call. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty in the response, no more data is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e71d8a535bd9cc11</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The current page number.</para>
         /// <remarks>
-        /// <para>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</para>
+        /// <para><b>[Deprecated]</b> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The number of entries per page.</para>
         /// <remarks>
-        /// <para>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</para>
+        /// <para><b>[Deprecated]</b> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The total number of security groups. This parameter is not returned when you use <c>MaxResults</c> and <c>NextToken</c> parameter query.</para>
+        /// <para>The total number of security groups. This parameter is not returned when you use the <c>MaxResults</c> and <c>NextToken</c> parameter query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

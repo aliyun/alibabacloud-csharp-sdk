@@ -10,32 +10,32 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeLaunchTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of one or more launch templates.</para>
+        /// <para>The IDs of one or more instance launch templates.</para>
         /// <list type="bullet">
         /// <item><description><para>You can query up to 100 launch templates at a time.</para>
         /// </description></item>
-        /// <item><description><para>You must specify LaunchTemplateId or LaunchTemplateName to determine the template.</para>
+        /// <item><description><para>You must specify LaunchTemplateId or LaunchTemplateName to identify the template.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>lt-m5e3ofjr1zn1aw7q****</para>
+        /// <para>[&quot;lt-m5e3ofjr1zn1aw7q****&quot;]</para>
         /// </summary>
         [NameInMap("LaunchTemplateId")]
         [Validation(Required=false)]
         public List<string> LaunchTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The names of one or more launch templates.</para>
+        /// <para>The names of one or more instance launch templates.</para>
         /// <list type="bullet">
         /// <item><description><para>You can query up to 100 launch templates at a time.</para>
         /// </description></item>
-        /// <item><description><para>You must specify LaunchTemplateId or LaunchTemplateName to determine the template.</para>
+        /// <item><description><para>You must specify LaunchTemplateId or LaunchTemplateName to identify the template.</para>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>wd-152630748****</para>
+        /// <para>[&quot;wd-152630748****&quot;]</para>
         /// </summary>
         [NameInMap("LaunchTemplateName")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the launch template list. Minimum value: 1.</para>
+        /// <para>The page number of the instance launch template list. Pages start from page 1.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query.</para>
+        /// <para>The Settings for the number of entries to return on each page during paging in a paged query.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to view the latest list of Alibaba Cloud regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,9 +91,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the launch template belongs. When you use this parameter to filter resources, the resource count cannot exceed 1000.</para>
+        /// <para>The ID of the resource group to which the launch template belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
         /// <remarks>
-        /// <para>Filtering by the default resource group is not supported.</para>
+        /// <para>You cannot use the default resource group to filter resources.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -104,9 +104,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string TemplateResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of tag key-value pairs of the launch template itself.</para>
+        /// <para>The tags of the launch template.</para>
         /// <remarks>
-        /// <para>Currently, you can create and query tags of launch templates only by calling API operations. You cannot create or view tags in the console.</para>
+        /// <para>You can only create and query tags for launch templates by calling API operations. You cannot create or view tags in the console.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("TemplateTag")]
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public class DescribeLaunchTemplatesRequestTemplateTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the launch template. Valid values of N: 1 to 20.</para>
-            /// <para>If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1000. If the resource count exceeds 1000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</para>
+            /// <para>If you use a single tag to filter resources, the resource count for that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count for resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>

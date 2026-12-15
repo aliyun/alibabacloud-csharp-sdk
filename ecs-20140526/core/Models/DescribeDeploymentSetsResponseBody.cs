@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of queried deployment sets.</para>
+        /// <para>The total number of deployment sets returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

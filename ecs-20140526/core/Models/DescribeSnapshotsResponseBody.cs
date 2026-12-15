@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.</para>
+        /// <para>This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.</para>
+        /// <para>This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The total number of snapshots.</para>
         /// <remarks>
-        /// <para>When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.</para>
+        /// <para>When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

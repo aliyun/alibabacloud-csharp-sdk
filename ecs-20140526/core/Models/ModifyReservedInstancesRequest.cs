@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<ModifyReservedInstancesRequestConfiguration> Configuration { get; set; }
         public class ModifyReservedInstancesRequestConfiguration : TeaModel {
             /// <summary>
-            /// <para>The number of pay-as-you-go instances of the same instance type that the reserved instance can match simultaneously. Valid values: ≥ 1.</para>
+            /// <para>The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time. Valid values: integers greater than or equal to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The instance type that the reserved instance can match.</para>
             /// <remarks>
-            /// <para>Applicable instance types are continuously updated. For more information, see <a href="~~100370#3c1b682051vt4~~">Reserved instance overview</a>.</para>
+            /// <para>The applicable instance types are continuously updated. For more information, see <a href="~~100370#3c1b682051vt4~~">Overview of reserved instances</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
             /// <summary>
             /// <para>The name of the reserved instance.</para>
-            /// <para>The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), or hyphens (-).</para>
+            /// <para>The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>testReservedInstanceName</para>
@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The scope of the reserved instance. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description>Region: regional.</description></item>
-            /// <item><description>Zone: zonal.</description></item>
+            /// <item><description>Region: region level.</description></item>
+            /// <item><description>Zone: zone level.</description></item>
             /// </list>
             /// <para>Default value: Region.</para>
             /// 
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
             /// <summary>
             /// <para>The zone ID of the reserved instance.</para>
-            /// <para>This parameter is required when the <c>Scope</c> parameter is set to <c>Zone</c>.</para>
-            /// <para>You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeZones</a> to query the zone list.</para>
+            /// <para>This parameter is required when the Scope parameter is set to Zone.</para>
+            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeZones</a> operation to query the zone list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-i</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The region ID of the reserved instance.</para>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

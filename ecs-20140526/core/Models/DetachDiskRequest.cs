@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DetachDiskRequest : TeaModel {
         /// <summary>
-        /// <para>The Settings for the automatic release property when uninstalling a system disk or data disk. Specifies whether the system disk or data disk is released when the ECS instance is released.</para>
+        /// <para>Specifies the Settings of the automatic release property when uninstalling a system disk or data disk. This parameter indicates whether the system disk or data disk is released when the ECS instance is released.</para>
         /// <list type="bullet">
         /// <item><description>true: The disk is released.</description></item>
-        /// <item><description>false: The disk is not released. The disk is retained and transformed to a pay-as-you-go data disk.</description></item>
+        /// <item><description>false: The disk is not released. The cloud disk is retained and transformed to a pay-as-you-go data disk.</description></item>
         /// </list>
         /// <para>Default value: true.</para>
         /// <para>Take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This parameter cannot be configured for disks that have the multi-attach attribute enabled.</description></item>
-        /// <item><description>If you uninstall a data disk, the default value is <c>false</c>.</description></item>
-        /// <item><description>If the disk to be uninstalled is an elastic ephemeral disk, you must set the <c>DeleteWithInstance</c> parameter to <c>true</c>.</description></item>
+        /// <item><description>This parameter is not supported for cloud disks that have the multi-attach attribute enabled.</description></item>
+        /// <item><description>If the disk to be uninstalled is a data disk, the default value is <c>false</c>.</description></item>
+        /// <item><description>If the target disk to be uninstalled is an <c>elastic ephemeral disk</c>, you must set the <c>DeleteWithInstance</c> parameter to <c>true</c>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance ID to which the disk to be uninstalled is attached.</para>
+        /// <para>The instance ID of the ECS instance to which the disk to be uninstalled is attached.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

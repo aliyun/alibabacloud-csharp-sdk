@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeSnapshotGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token for the next query.</para>
+        /// <para>The token for the next query.</para>
         /// <remarks>
         /// <para>If this value is empty, no more data is returned.</para>
         /// </remarks>

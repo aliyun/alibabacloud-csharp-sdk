@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>The directory prefix of the OSS bucket. Constraints:</para>
             /// <list type="bullet">
             /// <item><description>The length cannot exceed 254 characters.</description></item>
-            /// <item><description>It cannot start with a forward slash (/) or a backslash (\).</description></item>
+            /// <item><description>It cannot start with a forward slash (/) or a backslash ().</description></item>
             /// </list>
             /// <para>Note: Pass an empty string (&quot;&quot;) if no directory prefix is required. If a directory prefix was previously set and is no longer needed, pass an empty string (&quot;&quot;) to clear it.</para>
             /// 

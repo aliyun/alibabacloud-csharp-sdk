@@ -14,8 +14,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribeDisksFullStatusRequestEventTime EventTime { get; set; }
         public class DescribeDisksFullStatusRequestEventTime : TeaModel {
             /// <summary>
-            /// <para>The end of the time range during which to query events.</para>
-            /// <para>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+            /// <para>The end time of the event occurrence time to query.</para>
+            /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO8601</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-05-08T02:48:52Z</para>
@@ -25,8 +26,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string End { get; set; }
 
             /// <summary>
-            /// <para>The start of the time range during which to query events.</para>
-            /// <para>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+            /// <para>The start time of the event occurrence time to query.</para>
+            /// <para>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO8601</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-05-06T02:43:10Z</para>
@@ -38,32 +40,32 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The block storage ID. Valid values of N: 1 to 100.</para>
+        /// <para>The ID of the block storage device. Valid values of N: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>d-bp67acfmxazb4p****</para>
+        /// <para>[&quot;d-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("DiskId")]
         [Validation(Required=false)]
         public List<string> DiskId { get; set; }
 
         /// <summary>
-        /// <para>The event ID. Valid values of N: 1 to 100.</para>
+        /// <para>The ID of the event. Valid values of N: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>e-bp67acfmxazb4p****</para>
+        /// <para>[&quot;e-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("EventId")]
         [Validation(Required=false)]
         public List<string> EventId { get; set; }
 
         /// <summary>
-        /// <para>The event type of the block storage device. Valid values: </para>
+        /// <para>Specifies the event type of the block storage device. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Degraded: The block storage performance is degraded.</description></item>
-        /// <item><description>SeverelyDegraded: The block storage performance is severely degraded.</description></item>
-        /// <item><description>Stalled: The block storage performance is severely impacted.</description></item>
-        /// <item><description>ErrorDetected: A local disk is damaged.</description></item>
+        /// <item><description>Degraded: Storage performance of the block storage device is degraded.</description></item>
+        /// <item><description>SeverelyDegraded: Storage performance of the block storage device is severely degraded.</description></item>
+        /// <item><description>Stalled: Storage performance of the block storage device is severely affected.</description></item>
+        /// <item><description>ErrorDetected: The local disk is damaged.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,13 +76,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string EventType { get; set; }
 
         /// <summary>
-        /// <para>The health status of the block storage device. Valid values: </para>
+        /// <para>Specifies the health status of the block storage device. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Impaired: temporarily unreadable and unwritable.</description></item>
-        /// <item><description>Warning: degraded service.</description></item>
-        /// <item><description>Initializing: being initialized.</description></item>
-        /// <item><description>InsufficientData: insufficient data.</description></item>
-        /// <item><description>NotApplicable: not applicable.</description></item>
+        /// <item><description>Impaired: The disk is temporarily unreadable and unwritable.</description></item>
+        /// <item><description>Warning: The service is degraded.</description></item>
+        /// <item><description>Initializing: The disk is being initialized.</description></item>
+        /// <item><description>InsufficientData: Data is insufficient.</description></item>
+        /// <item><description>NotApplicable: Not applicable.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -121,7 +123,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the block storage device. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID of the block storage device. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -132,7 +134,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
+        /// <para>The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the number of resources cannot exceed 1,000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek2kkmhmhs****</para>
@@ -150,14 +152,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle status of the block storage device. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Disk states</a>. Valid values: </para>
+        /// <para>Specifies the lifecycle status of the block storage device. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Disk status table</a>. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>In_use: in use.</description></item>
-        /// <item><description>Available: to be attached.</description></item>
-        /// <item><description>Attaching: being attached.</description></item>
-        /// <item><description>Detaching: being detached.</description></item>
-        /// <item><description>Creating: being created.</description></item>
-        /// <item><description>ReIniting: being initialized.</description></item>
+        /// <item><description>In_use: The disk is in use.</description></item>
+        /// <item><description>Available: The disk is unattached.</description></item>
+        /// <item><description>Attaching: The disk is being attached.</description></item>
+        /// <item><description>Detaching: The disk is being detached.</description></item>
+        /// <item><description>Creating: The disk is being created.</description></item>
+        /// <item><description>ReIniting: The disk is being initialized.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -168,15 +170,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeDisksFullStatusRequestTag> Tag { get; set; }
         public class DescribeDisksFullStatusRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key attached to the block storage resource. N specifies that you can set one or more tag keys. The value of N in this parameter corresponds to the value of N in the <c>Tag.N.Value</c> parameter to form a key-value pair. Valid values of N: 1 to 20.</para>
-            /// <para>If you use a single tag to filter resources, the resource count with that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all specified tags cannot exceed 1,000.</para>
+            /// <para>The tag key bound to the block storage resource. N indicates that you can specify one or more tag keys, and the value of N corresponds to the value of N in the <c>Tag.N.Value</c> parameter to form a key-value pair. Valid values of N: 1 to 20.</para>
+            /// <para>When you use a single tag to filter resources, the number of resources under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources that are bound to all the specified tags cannot exceed 1,000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -186,7 +188,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value attached to the block storage resource. N specifies that you can set one or more tag values. The value of N in this parameter corresponds to the value of N in the <c>Tag.N.Key</c> parameter to form a key-value pair. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value bound to the block storage resource. N indicates that you can specify one or more tag values, and the value of N corresponds to the value of N in the <c>Tag.N.Key</c> parameter to form a key-value pair. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

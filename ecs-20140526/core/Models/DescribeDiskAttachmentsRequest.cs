@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class DescribeDiskAttachmentsRequest : TeaModel {
         /// <summary>
-        /// <para>The disk ID.</para>
+        /// <para>The cloud disk ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.</para>
+        /// <para>The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region ID of the cloud disk.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
     public class DeleteLaunchTemplateResponseBody : TeaModel {
         /// <summary>
         /// <para>The ID of the launch template. For more information, see <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a>.</para>
-        /// <para>When you use a launch template to create instances, you must specify <c>LaunchTemplateId</c> or <c>LaunchTemplateName</c> to determine the launch template.</para>
+        /// <para>When you create an instance by using a launch template, you must specify LaunchTemplateId or LaunchTemplateName to identify the launch template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lt-bp1apo0bbbkuy0rj****</para>
@@ -20,10 +20,6 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         [Validation(Required=false)]
         public string LaunchTemplateId { get; set; }
 
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>[3,2,1]</para>
-        /// </summary>
         [NameInMap("LaunchTemplateVersionNumbers")]
         [Validation(Required=false)]
         public DeleteLaunchTemplateResponseBodyLaunchTemplateVersionNumbers LaunchTemplateVersionNumbers { get; set; }

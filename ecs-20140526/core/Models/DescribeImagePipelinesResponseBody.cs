@@ -31,6 +31,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 [Validation(Required=false)]
                 public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions AdvancedOptions { get; set; }
                 public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("CompleteOnImageInstantAccess")]
+                    [Validation(Required=false)]
+                    public bool? CompleteOnImageInstantAccess { get; set; }
+
                     [NameInMap("ImageNameSuffix")]
                     [Validation(Required=false)]
                     public string ImageNameSuffix { get; set; }
@@ -233,12 +241,16 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                     [Validation(Required=false)]
                     public string Platform { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
                     [NameInMap("RetainImportedImage")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public bool? RetainImportedImage { get; set; }
 
+                    /// <term><b>Obsolete</b></term>
                     [NameInMap("RetentionStrategy")]
                     [Validation(Required=false)]
+                    [Obsolete]
                     public string RetentionStrategy { get; set; }
 
                     [NameInMap("RoleName")]
@@ -250,6 +262,42 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 [NameInMap("InstanceType")]
                 [Validation(Required=false)]
                 public string InstanceType { get; set; }
+
+                [NameInMap("InstanceTypeFamilyOptions")]
+                [Validation(Required=false)]
+                public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions InstanceTypeFamilyOptions { get; set; }
+                public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions : TeaModel {
+                    [NameInMap("CpuCores")]
+                    [Validation(Required=false)]
+                    public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores CpuCores { get; set; }
+                    public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores : TeaModel {
+                        [NameInMap("CpuCore")]
+                        [Validation(Required=false)]
+                        public List<int?> CpuCore { get; set; }
+
+                    }
+
+                    [NameInMap("InstanceTypeFamilies")]
+                    [Validation(Required=false)]
+                    public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies InstanceTypeFamilies { get; set; }
+                    public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies : TeaModel {
+                        [NameInMap("InstanceTypeFamily")]
+                        [Validation(Required=false)]
+                        public List<string> InstanceTypeFamily { get; set; }
+
+                    }
+
+                    [NameInMap("MemorySizes")]
+                    [Validation(Required=false)]
+                    public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes MemorySizes { get; set; }
+                    public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes : TeaModel {
+                        [NameInMap("MemorySize")]
+                        [Validation(Required=false)]
+                        public List<float?> MemorySize { get; set; }
+
+                    }
+
+                }
 
                 [NameInMap("InternetMaxBandwidthOut")]
                 [Validation(Required=false)]
@@ -282,6 +330,28 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
                 [NameInMap("ResourceGroupId")]
                 [Validation(Required=false)]
                 public string ResourceGroupId { get; set; }
+
+                [NameInMap("ResourceRetentionOptions")]
+                [Validation(Required=false)]
+                public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions ResourceRetentionOptions { get; set; }
+                public class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>RetainOnlyFailed</para>
+                    /// </summary>
+                    [NameInMap("ImportImageRetentionStrategy")]
+                    [Validation(Required=false)]
+                    public string ImportImageRetentionStrategy { get; set; }
+
+                }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>sg-bp1xxxxxxx</para>
+                /// </summary>
+                [NameInMap("SecurityGroupId")]
+                [Validation(Required=false)]
+                public string SecurityGroupId { get; set; }
 
                 [NameInMap("SystemDiskSize")]
                 [Validation(Required=false)]
@@ -330,7 +400,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The number of rows returned per page during paging in a paged query.</para>
+        /// <para>The number of entries returned per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -340,7 +410,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned by the current request. For more information, see the operation description.</para>
+        /// <para>The query token returned by this call. For more information, see the operation description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>

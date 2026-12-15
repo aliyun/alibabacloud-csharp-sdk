@@ -22,38 +22,38 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The command content. The command content can be plaintext or Base64-encoded. Take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>The size of the Base64-encoded command content cannot exceed 24 KB. You can set KeepCommand to specify whether to retain the command.</para>
+        /// <item><description><para>The size of the Base64-encoded command content cannot exceed 24 KB. You can use the KeepCommand parameter to specify whether to retain the command.</para>
         /// </description></item>
         /// <item><description><para>If the command content is Base64-encoded, you must set ContentEncoding to Base64.</para>
         /// </description></item>
         /// <item><description><para>If you set EnableParameter to true, the custom parameter feature is enabled in the command content:</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>{{}}</c> to define custom parameters. Spaces and line breaks before and after the parameter names within <c>{{}}</c> are ignored.</description></item>
-        /// <item><description>You can define up to 20 custom parameters.</description></item>
-        /// <item><description>Custom parameter names can contain letters, digits, hyphens (-), and underscores (_). The <c>acs::</c> prefix is not supported for non-built-in environment variables, and other characters are not supported. Parameter names are not case-sensitive.</description></item>
+        /// <item><description>Use {{}} to enclose custom parameters. Spaces and line breaks before and after the parameter names within {{}} are ignored.</description></item>
+        /// <item><description>You can specify up to 20 custom parameters.</description></item>
+        /// <item><description>Custom parameter names can contain letters, digits, hyphens (-), and underscores (_). The acs:: prefix is not supported for non-built-in environment parameters, and other characters are not supported. Parameter names are not case-sensitive.</description></item>
         /// <item><description>A single custom parameter name cannot exceed 64 bytes in length.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>You can specify built-in environment variables as custom parameters. You do not need to manually assign values to the parameters when you run the command. Cloud Assistant automatically replaces the parameters with the corresponding values in the environment. The following built-in environment variables are supported:</para>
+        /// <item><description><para>You can specify built-in environment parameters as custom parameters. You do not need to manually assign values to the parameters when you run the command. Cloud Assistant automatically replaces the parameters with the corresponding values in the environment. The following built-in environment parameters are supported:</para>
         /// <list type="bullet">
-        /// <item><description><c>{{ACS::RegionId}}</c>: the region ID.</description></item>
-        /// <item><description><c>{{ACS::AccountId}}</c>: the UID of the Alibaba Cloud account.</description></item>
-        /// <item><description><c>{{ACS::InstanceId}}</c>: the instance ID. If the command is sent to multiple instances and you want to specify <c>{{ACS::InstanceId}}</c> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
+        /// <item><description>{{ACS::RegionId}}: the region ID.</description></item>
+        /// <item><description>{{ACS::AccountId}}: the UID of the Alibaba Cloud account.</description></item>
+        /// <item><description>{{ACS::InstanceId}}: the instance ID. If the command is delivered to multiple instances and you want to specify {{ACS::InstanceId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
         /// <item><description>Linux: 2.2.3.309</description></item>
         /// <item><description>Windows: 2.1.3.309</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>{{ACS::InstanceName}}</c>: the instance name. If the command is sent to multiple instances and you want to specify <c>{{ACS::InstanceName}}</c> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
+        /// <item><description>{{ACS::InstanceName}}: the instance name. If the command is delivered to multiple instances and you want to specify {{ACS::InstanceName}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
         /// <item><description>Linux: 2.2.3.344</description></item>
         /// <item><description>Windows: 2.1.3.344</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>{{ACS::InvokeId}}</c>: the invocation ID. If you want to specify <c>{{ACS::InvokeId}}</c> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
+        /// <item><description>{{ACS::InvokeId}}: the invocation ID. If you want to specify {{ACS::InvokeId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<list type="bullet">
         /// <item><description>Linux: 2.2.3.309</description></item>
         /// <item><description>Windows: 2.1.3.309</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>{{ACS::CommandId}}</c>: the command ID. If you call this operation to run the command and want to specify <c>{{ACS::CommandId}}</c> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later: <list type="bullet">
+        /// <item><description>{{ACS::CommandId}}: the command ID. If you call this operation to run a command and want to specify {{ACS::CommandId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later: <list type="bullet">
         /// <item><description>Linux: 2.2.3.309</description></item>
         /// <item><description>Windows: 2.1.3.309</description></item>
         /// </list>
@@ -71,13 +71,13 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string CommandContent { get; set; }
 
         /// <summary>
-        /// <para>The container ID. Only 64-bit hexadecimal strings are supported. You can use the <c>docker://</c>, <c>containerd://</c>, or <c>cri-o://</c> prefix to explicitly specify the container runtime.</para>
+        /// <para>The container ID. Only 64-bit hexadecimal strings are supported. The <c>docker://</c>, <c>containerd://</c>, or <c>cri-o://</c> prefix is allowed to explicitly specify the container runtime.</para>
         /// <para>Precautions:</para>
         /// <list type="bullet">
         /// <item><description>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</description></item>
         /// <item><description>If you specify this parameter, the script can only be run on Linux instances where the Cloud Assistant Agent is version 2.2.3.344 or later.</description></item>
         /// <item><description>If you specify this parameter, the specified Username and WorkingDir parameters do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.<remarks>
-        /// <para>Only Shell scripts can be run in Linux containers. You cannot use a command similar to <c>#!/usr/bin/python</c> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</para>
+        /// <para>Only Shell scripts can be run in Linux containers. You cannot use a command like <c>#!/usr/bin/python</c> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</description></item>
         /// <item><description>If you specify this parameter, the script can only be run on Linux instances where the Cloud Assistant Agent is version 2.2.3.344 or later.</description></item>
         /// <item><description>If you specify this parameter, the specified Username and WorkingDir parameters do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.<remarks>
-        /// <para>Only Shell scripts can be run in Linux containers. You cannot use a command similar to <c>#!/usr/bin/python</c> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</para>
+        /// <para>Only Shell scripts can be run in Linux containers. You cannot use a command like <c>#!/usr/bin/python</c> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -109,12 +109,12 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ContainerName { get; set; }
 
         /// <summary>
-        /// <para>The encoding mode of the command content (CommandContent). Valid values (case-insensitive):</para>
+        /// <para>The encoding mode of the command content specified by CommandContent. Valid values (case-insensitive):</para>
         /// <list type="bullet">
         /// <item><description>PlainText: no encoding. The command content is transmitted in plaintext.</description></item>
         /// <item><description>Base64: Base64 encoding.</description></item>
         /// </list>
-        /// <para>Default value: PlainText. If you enter an invalid value, the value is processed as PlainText.</para>
+        /// <para>Default value: PlainText. If you enter an invalid value, it is processed as PlainText.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Base64</para>
@@ -145,32 +145,32 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? EnableParameter { get; set; }
 
         /// <summary>
-        /// <para>The execution time of the scheduled command. Three scheduled execution modes are supported: execution at fixed intervals (based on rate expressions), one-time execution at a specified time, and clock-based scheduled execution (based on cron expressions).</para>
+        /// <para>The execution time of the scheduled command. Three scheduled execution modes are supported: execution at fixed intervals based on rate expressions, one-time execution at a specified time, and clock-based scheduled execution based on cron expressions.</para>
         /// <list type="bullet">
         /// <item><description><para>Execution at fixed intervals: runs the command at the specified interval based on a rate expression. The interval can be specified in seconds (s), minutes (m), hours (h), or days (d). This mode is suitable for scenarios where tasks are run at fixed intervals. The format is <c>rate(&lt;interval value&gt;&lt;interval unit&gt;)</c>. For example, to run the command every 5 minutes, use <c>rate(5m)</c>. The following limits apply to execution at fixed intervals:</para>
         /// <list type="bullet">
-        /// <item><description>The interval cannot exceed 7 days or be less than 60 seconds, and must be greater than the timeout period of the scheduled task.</description></item>
-        /// <item><description>The execution interval is based only on the fixed frequency and is independent of the actual time required to run the task. For example, if you set the command to run every 5 minutes and the task takes 2 minutes to complete, the next execution starts 3 minutes after the task is completed.</description></item>
-        /// <item><description>The task is not run immediately upon creation. For example, if you set the command to run every 5 minutes, the command is not run immediately when the task is created. Instead, the first execution starts 5 minutes after the task is created.</description></item>
+        /// <item><description>The specified interval must be greater than or equal to 60 seconds and less than or equal to 7 days, and must be greater than the timeout period of the scheduled task.</description></item>
+        /// <item><description>The execution interval is based only on the fixed frequency and is independent of the actual time required to run the task. For example, if the command is scheduled to run every 5 minutes and the task takes 2 minutes to complete, the next round starts 3 minutes after the task is completed.</description></item>
+        /// <item><description>The task is not run immediately upon creation. For example, if the command is scheduled to run every 5 minutes, it is not run immediately when the task is created. Instead, it starts to run 5 minutes after the task is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>One-time execution at a specified time: runs the command once at the specified time and time zone. The format is <c>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</c>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</para>
+        /// <item><description><para>One-time execution at a specified time: runs the command once at the specified time zone and time point. The format is <c>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</c>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</para>
         /// <list type="bullet">
-        /// <item><description>Full time zone name: such as <c>Asia/Shanghai</c> and <c>America/Los_Angeles</c>.</description></item>
+        /// <item><description>Full name of the time zone: such as <c>Asia/Shanghai</c> and <c>America/Los_Angeles</c>.</description></item>
         /// <item><description>Time zone offset from Greenwich Mean Time (GMT): such as <c>GMT+8:00</c> and <c>GMT-7:00</c>. When you use the GMT format, leading zeros are not supported for the hour.</description></item>
         /// <item><description>Time zone abbreviation: only UTC is supported.</description></item>
         /// </list>
         /// <para>For example, to run the command once at 13:15:30 on June 6, 2022 in the Asia/Shanghai time zone, use <c>at(2022-06-06 13:15:30 Asia/Shanghai)</c>. To run the command once at 13:15:30 on June 6, 2022 in the GMT-7:00 time zone, use <c>at(2022-06-06 13:15:30 GMT-7:00)</c>.</para>
         /// </description></item>
-        /// <item><description><para>Clock-based scheduled execution (based on cron expressions): runs the command based on a cron expression. The format is <c>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</c>, which is <c>&lt;cron expression&gt; &lt;time zone&gt;</c>. The execution time is calculated and executed based on the cron expression in the specified time zone. If you do not specify a time zone, the system time zone of the instance where the scheduled task is run is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</para>
+        /// <item><description><para>Clock-based scheduled execution based on cron expressions: runs the command based on a cron expression. The format is <c>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</c>, which is <c>&lt;cron expression&gt; &lt;time zone&gt;</c>. The scheduled task execution time is calculated and executed based on the cron expression in the specified time zone. If you do not specify a time zone, the system time zone of the instance where the scheduled task is run is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</para>
         /// <list type="bullet">
-        /// <item><description>Full time zone name: such as <c>Asia/Shanghai</c> and <c>America/Los_Angeles</c>.</description></item>
+        /// <item><description>Full name of the time zone: such as <c>Asia/Shanghai</c> and <c>America/Los_Angeles</c>.</description></item>
         /// <item><description>Time zone offset from GMT: such as <c>GMT+8:00</c> and <c>GMT-7:00</c>. When you use the GMT format, leading zeros are not supported for the hour.</description></item>
         /// <item><description>Time zone abbreviation: only UTC is supported.
         /// For example, to run the command once at 10:15 every day in 2022 in the Asia/Shanghai time zone, use <c>0 15 10 ? * * 2022 Asia/Shanghai</c>. To run the command every half hour from 10:00 to 11:30 every day in 2022 in the GMT+8:00 time zone, use <c>0 0/30 10-11 * * ? 2022 GMT+8:00</c>. To run the command every 5 minutes from 14:00 to 14:55 every day in October every two years starting from 2022 in the UTC time zone, use <c>0 0/5 14 * 10 ? 2022/2 UTC</c>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The minimum interval must be greater than or equal to the timeout period of the scheduled task and not less than 10 seconds.</para>
+        /// <para>The minimum specified time interval must be greater than or equal to the timeout period of the scheduled task and no less than 10 seconds.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>You can also apply for a quota increase in Quota Center. The quota name is the maximum number of instances that support command execution.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp185dy2o3o6neg****</para>
+        /// <para>[&quot;i-bp185dy2o3o6neg****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -227,9 +227,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The OSS delivery configuration for the command execution output.</para>
+        /// <para>The Object Storage Service (OSS) delivery configuration for the command execution output.</para>
         /// <list type="bullet">
-        /// <item><description>Format: oss://${BucketName}/${Prefix}. ${BucketName} is the name of the OSS bucket to which the output is delivered, and ${Prefix} is the directory prefix to which the output is delivered.</description></item>
+        /// <item><description>Format: <c>oss://${BucketName}/${Prefix}</c>. <c>${BucketName}</c> is the name of the OSS bucket to which the output is delivered, and <c>${Prefix}</c> is the directory prefix to which the output is delivered.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -248,15 +248,15 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The key-value pairs of the custom parameters that are passed when the command is run. This parameter is required when the command contains custom parameters. For example, if the command content is <c>echo {{name}}</c>, you can pass the key-value pair <c>{&quot;name&quot;:&quot;Jack&quot;}</c> by using the Parameters parameter. The custom parameter automatically replaces the variable <c>name</c> to generate a new command, and <c>echo Jack</c> is actually run.</para>
-        /// <para>The number of custom parameters ranges from 0 to 10. Take note of the following items:</para>
+        /// <para>The key-value pairs of the custom parameters that are passed in when the command is run. This parameter is required when the command contains custom parameters. For example, if the command content is <c>echo {{name}}</c>, you can pass in the key-value pair <c>{&quot;name&quot;:&quot;Jack&quot;}</c> by using the Parameters parameter. The custom parameter automatically replaces the variable value <c>name</c> to generate a new command, and <c>echo Jack</c> is actually run.</para>
+        /// <para>You can specify 0 to 10 custom parameters. Take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description>The key cannot be an empty string and can be up to 64 characters in length.</description></item>
         /// <item><description>The value can be an empty string.</description></item>
-        /// <item><description>After the custom parameters and the original command content are Base64-encoded, the size of the Base64-encoded command content cannot exceed 24 KB. You can set KeepCommand to specify whether to retain the command.</description></item>
-        /// <item><description>The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed, you can use empty strings.</description></item>
+        /// <item><description>After the custom parameters and the original command content are Base64-encoded, the size of the Base64-encoded command content cannot exceed 24 KB. You can use the KeepCommand parameter to specify whether to retain the command.</description></item>
+        /// <item><description>The specified set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use empty strings.</description></item>
         /// </list>
-        /// <para>Default value: empty. An empty value indicates that this parameter is not set and the custom parameter feature is disabled.</para>
+        /// <para>Default value: empty. An empty value indicates that this parameter is not specified and the custom parameter feature is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;name&quot;:&quot;Jack&quot;, &quot;accessKey&quot;:&quot;LTAI*************&quot;}</para>
@@ -280,10 +280,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The execution mode of the command. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Once: runs the command immediately.</description></item>
-        /// <item><description>Period: runs the command on a schedule. If you set this parameter to Period, you must also specify the Frequency parameter.</description></item>
+        /// <item><description>Period: runs the command on a schedule. When this parameter is set to Period, you must also specify the Frequency parameter.</description></item>
         /// <item><description>NextRebootOnly: automatically runs the command the next time the instance starts.</description></item>
         /// <item><description>EveryReboot: automatically runs the command every time the instance starts.</description></item>
-        /// <item><description>DryRun: only prechecks the request. The command is not actually run. The check items include the request parameters, the instance execution environment, and the running status of the Cloud Assistant Agent.</description></item>
+        /// <item><description>DryRun: only prechecks the request. The command execution does not take effect. The check items include request parameters, instance execution environment, and Cloud Assistant Agent running status.</description></item>
         /// </list>
         /// <para>Default value:</para>
         /// <list type="bullet">
@@ -292,8 +292,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </list>
         /// <para>Precautions:</para>
         /// <list type="bullet">
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/64838.html">StopInvocation</a> operation to stop a pending command or a scheduled command.</description></item>
-        /// <item><description>If you set this parameter to Period or EveryReboot, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and set IncludeHistory to true to view the historical records of the scheduled command execution.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/64838.html">StopInvocation</a> operation to stop a pending or scheduled command.</description></item>
+        /// <item><description>When this parameter is set to Period or EveryReboot, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and set IncludeHistory to true to view the historical records of the scheduled command execution.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -342,9 +342,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// </description></item>
             /// <item><description><para>It cannot be an empty string once specified.</para>
             /// </description></item>
-            /// <item><description><para>The number of instances under the tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, we recommend that you control the number of instances by adding batch tags, such as batch: b1.</para>
+            /// <item><description><para>The number of instances under the tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, we recommend that you control the number of instances by adding batch tags, such as <c>batch: b1</c>.</para>
             /// </description></item>
-            /// <item><description><para>It can be up to 64 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <item><description><para>It can be up to 64 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <para>Precautions:</para>
             /// <list type="bullet">
             /// <item><description>The value can be an empty string.</description></item>
-            /// <item><description>It can be up to 128 characters in length and cannot contain http:// or https://.</description></item>
+            /// <item><description>It can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -380,8 +380,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<RunCommandRequestTag> Tag { get; set; }
         public class RunCommandRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key for the command to execute. It cannot be an empty string once specified.</para>
-            /// <para>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of queried resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
+            /// <para>The tag key of the command to execute. It cannot be an empty string once specified.</para>
+            /// <para>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</para>
             /// <para>It can be up to 64 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -405,10 +405,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The mode used when the task is stopped, either manually or due to an execution timeout. Valid values:</para>
+        /// <para>The mode used when the task is stopped, either manually or interrupted by an execution timeout. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Process: stops the current script process.</description></item>
-        /// <item><description>ProcessTree: stops the current process tree, which includes the script process and all child processes created by it.</description></item>
+        /// <item><description>ProcessTree: stops the current process tree, which is the collection of the script process and all its child processes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -429,8 +429,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? Timed { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for running the command. Unit: seconds.</para>
-        /// <para>A timeout occurs when the command cannot be run due to process issues, missing modules, or a missing Cloud Assistant Agent. After a timeout occurs, the command process is forcibly terminated.</para>
+        /// <para>The timeout period for command execution. Unit: seconds.</para>
+        /// <para>A timeout occurs when the command cannot be run due to process issues, missing modules, or a missing Cloud Assistant Agent. After a timeout, the command process is forcibly terminated.</para>
         /// <para>Default value: 60.</para>
         /// 
         /// <b>Example:</b>
@@ -459,8 +459,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The username that is used to run the command on the ECS instance. It can be up to 255 characters in length.</para>
         /// <list type="bullet">
-        /// <item><description>For Linux ECS instances, the command is run by the root user by default.</description></item>
-        /// <item><description>For Windows ECS instances, the command is run by the System user by default.</description></item>
+        /// <item><description>For Linux instances, the command is run by the root user by default.</description></item>
+        /// <item><description>For Windows instances, the command is run by the System user by default.</description></item>
         /// </list>
         /// <para>You can also specify another existing user on the instance to run the command. Running Cloud Assistant commands as a regular user is more secure. For more information, see <a href="https://help.aliyun.com/document_detail/203771.html">Configure a regular user to run Cloud Assistant commands</a>.</para>
         /// 
@@ -473,9 +473,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <para>The name of the password for the user that executes the command on the Windows instance. It can be up to 255 characters in length.</para>
-        /// <para>If you want to execute the command as a non-default user (other than System) on a Windows instance, you must specify both <c>Username</c> and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the parameter repository of operations management. Here, you only pass the name of the password. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypted parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Settings for regular users to execute Cloud Assistant commands</a>.</para>
+        /// <para>If you want to execute the command as a non-default user (not System) on a Windows instance, you must specify both Username and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the parameter repository of system operations management. Here, you only need to pass in the name of the password. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encryption parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Settings for regular users to execute Cloud Assistant commands</a>.</para>
         /// <remarks>
-        /// <para>You do not need to pass this parameter when you execute the command as the root user on a Linux instance or the System user on a Windows instance.</para>
+        /// <para>You do not need to specify this parameter when you use the root user of a Linux instance or the System user of a Windows instance to execute the command.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -489,8 +489,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The running directory of the command on the ECS instance. It can be up to 200 characters in length.</para>
         /// <para>Default value:</para>
         /// <list type="bullet">
-        /// <item><description>For Linux instances, the default directory is the home directory of the administrator (root user), which is <c>/root</c>.</description></item>
-        /// <item><description>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <c>C:\\Windows\\System32</c>.</description></item>
+        /// <item><description>For Linux instances, the default directory is the home directory of the root user, which is <c>/root</c>.</description></item>
+        /// <item><description>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <c>C:\Windows\System32</c>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:</para>
+        /// <para>Specifies whether to remove all tags from the resource. This parameter is valid only when TagKey.N is not specified in the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description>true: Removes all tags.</description></item>
+        /// <item><description>false: Does not remove all tags.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4ph****</para>
+        /// <para>[&quot;i-bp67acfmxazb4ph****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The list of tag keys of the resources. You can specify up to 20 tag keys.</para>
+        /// <para>The list of tag keys of the resource. You can specify up to 20 tag keys.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>TestKey</para>
+        /// <para>[&quot;TestKey&quot;]</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

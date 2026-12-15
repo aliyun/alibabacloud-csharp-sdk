@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// </list>
         /// <notice>
         /// 
-        /// <para>To prevent the instance from failing to start due to an unsupported boot mode, make sure that you understand the boot modes supported by the destination image before you select this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</para>
+        /// <para>To prevent the instance from failing to start due to an unsupported boot mode, make sure that you understand the boot modes supported by the target image before you select this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</para>
         /// </notice>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string BootMode { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. <b>ClientToken</b> can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The image description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</para>
+        /// <para>The description of the image. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ImageTestDescription</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The image detection strategy. If you do not configure this parameter, detection is not triggered. Only the standard (Standard) detection mode is supported. </para>
         /// <remarks>
-        /// <para>Most Linux and Windows versions are supported. For more information about image detection items and operating system limits, see <a href="https://help.aliyun.com/document_detail/439819.html">Image detection overview</a> and <a href="https://help.aliyun.com/document_detail/475800.html">Operating system limits for image detection</a>.</para>
+        /// <para>Most Linux and Windows versions are supported. For more information about image detection items and operating system limits, see <a href="https://help.aliyun.com/document_detail/439819.html">Image detection overview</a> and <a href="https://help.aliyun.com/document_detail/475800.html">Image detection operating system limits</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -78,14 +78,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DetectionStrategy { get; set; }
 
         /// <summary>
-        /// <para>The disks and snapshots that are used to create the custom image. If you want to create a custom image from a system disk snapshot and data disk snapshots, use this parameter to specify the snapshots.</para>
+        /// <para>The disk and snapshot information used to create the custom image. If you want to create a custom image from a system disk snapshot and data disk snapshots, use this parameter to specify the snapshots.</para>
         /// </summary>
         [NameInMap("DiskDeviceMapping")]
         [Validation(Required=false)]
         public List<CreateImageRequestDiskDeviceMapping> DiskDeviceMapping { get; set; }
         public class CreateImageRequestDiskDeviceMapping : TeaModel {
             /// <summary>
-            /// <para>The device name of the disk in the custom image. Valid values:</para>
+            /// <para>The device name specified in the custom image. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>The device name of the system disk must be /dev/xvda.</para>
             /// </description></item>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Device { get; set; }
 
             /// <summary>
-            /// <para>The disk type in the new image. You can use this parameter to use a data disk snapshot as the system disk of the image. If you do not specify this parameter, the default value is the disk type corresponding to the snapshot. Valid values:</para>
+            /// <para>The cloud disk type specified in the new image. You can use this parameter to use a data disk snapshot as the system disk of the image. If you do not specify this parameter, the default value is the cloud disk type corresponding to the snapshot. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>system: system disk. You can specify only one system disk snapshot.</description></item>
-            /// <item><description>data: data disk. You can specify up to 16 data disk snapshots.</description></item>
+            /// <item><description>system: system disk. Only one system disk snapshot can be specified.</description></item>
+            /// <item><description>data: data disk. Up to 16 data disk snapshots can be specified.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,11 +115,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string DiskType { get; set; }
 
             /// <summary>
-            /// <para>The size of the disk. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size depend on DiskDeviceMapping.N.SnapshotId:</para>
+            /// <para>The size of the cloud disk. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size depend on DiskDeviceMapping.N.SnapshotId:</para>
             /// <list type="bullet">
             /// <item><description>If SnapshotId is not specified, the valid values and default value of Size are as follows:<list type="bullet">
             /// <item><description>Basic disks: 5 to 2000 GiB. Default value: 5.</description></item>
-            /// <item><description>Other disks: 20 to 32768 GiB. Default value: 20.</description></item>
+            /// <item><description>Other cloud disks: 20 to 32768 GiB. Default value: 20.</description></item>
             /// </list>
             /// </description></item>
             /// <item><description>If SnapshotId is specified, the value of Size must be greater than or equal to the size of the snapshot specified by SnapshotId. Default value: the size of the snapshot specified by SnapshotId.</description></item>
@@ -144,6 +144,17 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         }
 
+        /// <summary>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: sends a precheck request without deleting the image. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description>false: sends a normal request. If the request passes the check, the image is deleted.</description></item>
+        /// </list>
+        /// <para>Default value: false.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>False</para>
+        /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
@@ -158,8 +169,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The metadata access mode of the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to enforced.</description></item>
-            /// <item><description>v2: When you create an ECS instance from this image, you can set the metadata access mode to enforced.</description></item>
+            /// <item><description>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to &quot;Reinforced mode only&quot;.</description></item>
+            /// <item><description>v2: When you create an ECS instance from this image, you can set the metadata access mode to &quot;Reinforced mode only&quot;.</description></item>
             /// </list>
             /// <para>Default value: If you create an image from a snapshot, the default value is v1. If you create an image from an instance, the default value is the ImdsSupport attribute value of the image used when the instance was created.</para>
             /// 
@@ -173,7 +184,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The image family name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, cannot start with aliyun or acs:, and cannot contain http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>The image family name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with aliyun or acs:. It cannot contain http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>hangzhou-daily-update</para>
@@ -195,7 +206,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The image version.</para>
         /// <remarks>
-        /// <para>If you specify an instance ID (InstanceId) and the image of the instance is an Alibaba Cloud Marketplace image or a custom image created from an Alibaba Cloud Marketplace image, this parameter must be the same as the ImageVersion of the current instance image or left empty.</para>
+        /// <para>If you specify an instance ID (<c>InstanceId</c>) and the image of the instance is an Alibaba Cloud Marketplace image or a custom image created from an Alibaba Cloud Marketplace image, this parameter must be the same as the <c>ImageVersion</c> of the current instance image or left empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -253,7 +264,6 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>Windows Server 2008</description></item>
         /// <item><description>Windows Server 2003</description></item>
         /// </list>
-        /// <para>Default value: Others Linux.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CentOS</para>
@@ -276,7 +286,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the resource group to which the custom image belongs. If you do not specify the Settings for this parameter, the created image belongs to the default resource group.</para>
         /// <remarks>
-        /// <para>If you use a Resource Access Management (RAM) user to invoke this operation and <c>ResourceGroupId</c> is left empty, note that if the Resource Access Management (RAM) user does not have permissions on the default resource group, the operation returns the error message <c>Forbidden: User not authorized to operate on the specified resource</c>. Configure the Settings for a resource group ID supported by the Resource Access Management (RAM) user, or use the corresponding Alibaba Cloud account to grant the Resource Access Management (RAM) user permissions on the default resource group before you invoke this operation again.</para>
+        /// <para>If you use a Resource Access Management (RAM) user to invoke this operation and <c>ResourceGroupId</c> is left empty, note that if the Resource Access Management (RAM) user does not have permissions on the default resource group, the operation returns the error message <c>Forbidden: User not authorized to operate on the specified resource</c>. Specify a resource group ID that the Resource Access Management (RAM) user supports, or grant the Resource Access Management (RAM) user permissions on the default resource group by using the corresponding Alibaba Cloud account before you invoke this operation again.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -295,21 +305,24 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The secure boot parameters.</para>
+        /// <para>The Secure Boot parameters.</para>
         /// </summary>
         [NameInMap("SecureBootOptions")]
         [Validation(Required=false)]
         public CreateImageRequestSecureBootOptions SecureBootOptions { get; set; }
         public class CreateImageRequestSecureBootOptions : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the image supports secure boot. Valid values:</para>
+            /// <para>Specifies whether the image supports Secure Boot. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>supported: The image supports secure boot.</description></item>
-            /// <item><description>unsupported: The image does not support secure boot.<remarks>
-            /// <para>Secure Boot is supported only in UEFI or UEFI-Preferred boot mode.</para>
+            /// <item><description>supported: Secure Boot is supported.</description></item>
+            /// <item><description>unsupported: Secure Boot is not supported.<remarks>
+            /// <para>Secure Boot only supports the UEFI or UEFI-Preferred boot mode.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>unsupported</para>
             /// </summary>
             [NameInMap("SecureBootSupport")]
             [Validation(Required=false)]
@@ -320,7 +333,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the snapshot used to create the custom image.</para>
         /// <remarks>
-        /// <para>If you create a custom image by using only the system disk snapshot of an instance, you can use this parameter or the DiskDeviceMapping.N.SnapshotId parameter. If you add data disk snapshots, you can only use the DiskDeviceMapping.N.SnapshotId parameter to specify the snapshots.</para>
+        /// <para>If you create a custom image only from the system disk snapshot of an instance, you can use this parameter or the <c>DiskDeviceMapping.N.SnapshotId</c> parameter. If you add data disk snapshots, you can only use the <c>DiskDeviceMapping.N.SnapshotId</c> parameter to specify the snapshots.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -338,7 +351,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<CreateImageRequestTag> Tag { get; set; }
         public class CreateImageRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the image. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c> or contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the image. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>KeyTest</para>
@@ -348,7 +361,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the image. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot start with <c>acs:</c> or contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the image. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot start with <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ValueTest</para>

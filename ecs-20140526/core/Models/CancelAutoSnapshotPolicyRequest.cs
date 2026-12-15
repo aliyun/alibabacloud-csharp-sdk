@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the automatic snapshot policy that you want to cancel.</para>
+        /// <para>The ID of the automatic snapshot policy to cancel.</para>
         /// <list type="bullet">
-        /// <item><description>Default value: empty. If you use the default value, note the following items:<list type="bullet">
-        /// <item><description>If only one automatic snapshot policy is applied to the cloud disk, the automatic snapshot policy is canceled.</description></item>
-        /// <item><description>If more than one automatic snapshot policy is applied to the cloud disk, the <c>OperationDenied.TooManyAutoSnapshotPolicies</c> error code is returned and the request fails. Specify the <c>autoSnapshotPolicyId</c> parameter to specify the ID of the automatic snapshot policy that you want to cancel.</description></item>
+        /// <item><description>Default value: null. If you use the default value, take note of the following items:<list type="bullet">
+        /// <item><description>If only one automatic snapshot policy is applied to the cloud disk, the policy is canceled.</description></item>
+        /// <item><description>If more than one automatic snapshot policy is applied to the cloud disk, the <c>OperationDenied.TooManyAutoSnapshotPolicies</c> error code is returned and the request fails. Specify <c>autoSnapshotPolicyId</c> to explicitly specify the ID of the automatic snapshot policy to cancel.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string AutoSnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the cloud disks. To cancel the automatic snapshot policy for multiple cloud disks, specify the cloud disk IDs in a JSON array in the format of &quot;d-xxxxxxxxx&quot;, &quot;d-yyyyyyyyy&quot;, … &quot;d-zzzzzzzzz&quot;. Separate multiple cloud disk IDs with commas (,).</para>
+        /// <para>The IDs of the target cloud disks. To cancel the automatic snapshot policy for multiple cloud disks, specify the cloud disk IDs as a JSON array in the format of [&quot;d-xxxxxxxxx&quot;, &quot;d-yyyyyyyyy&quot;, ..., &quot;d-zzzzzzzzz&quot;]. Separate multiple cloud disk IDs with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskIds { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the automatic snapshot policy and cloud disks. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID of the automatic snapshot policy and the cloud disks. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

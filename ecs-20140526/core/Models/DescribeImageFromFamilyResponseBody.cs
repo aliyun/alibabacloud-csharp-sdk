@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribeImageFromFamilyResponseBodyImage Image { get; set; }
         public class DescribeImageFromFamilyResponseBodyImage : TeaModel {
             /// <summary>
-            /// <para>The system architecture type of the image. Valid values:</para>
+            /// <para>The system architecture of the image. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>i386</description></item>
             /// <item><description>x86_64</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Architecture { get; set; }
 
             /// <summary>
-            /// <para>The time when the image was created. The time follows the ISO 8601 standard in UTC.</para>
+            /// <para>The time when the image was created. The time follows the ISO 8601 standard and is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-01-10T01:01:10Z</para>
@@ -123,10 +123,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The alias of the image owner. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>system: public image.</description></item>
-            /// <item><description>self: your custom image.</description></item>
-            /// <item><description>others: public image of another user.</description></item>
-            /// <item><description>marketplace: Alibaba Cloud Marketplace image.</description></item>
+            /// <item><description>system: public images.</description></item>
+            /// <item><description>self: your custom images.</description></item>
+            /// <item><description>others: images shared by other users.</description></item>
+            /// <item><description>marketplace: Alibaba Cloud Marketplace images.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string ImageVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the image is a copy of another image.</para>
+            /// <para>Indicates whether the image is a copied image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? IsCopied { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the custom image has been shared with other users.</para>
+            /// <para>Indicates whether the custom image was shared with other users.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string IsSelfShared { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether you have subscribed to the Terms of Service for the image product that corresponds to the product code.</para>
+            /// <para>Indicates whether you have subscribed to the terms of service for the image product associated with the product code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? IsSubscribed { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether cloud-init is supported.</para>
+            /// <para>Indicates whether the image supports cloud-init.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? IsSupportCloudinit { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the image can be used on I/O optimized instances.</para>
+            /// <para>Indicates whether the image can run on I/O optimized instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public bool? IsSupportIoOptimized { get; set; }
 
             /// <summary>
-            /// <para>The China-locale display name of the operating system.</para>
+            /// <para>The Chinese display name of the operating system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alibaba Cloud Linux 2.1903</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string OSName { get; set; }
 
             /// <summary>
-            /// <para>The type of the operating system. Valid values:</para>
+            /// <para>The operating system type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>windows</description></item>
             /// <item><description>linux</description></item>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The image creation progress, in percent.</para>
+            /// <para>The image creation progress, in percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -263,10 +263,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             /// <summary>
             /// <para>The status of the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>UnAvailable: unavailable</description></item>
-            /// <item><description>Available: available</description></item>
-            /// <item><description>Creating: being created</description></item>
-            /// <item><description>CreateFailed: failed to be created</description></item>
+            /// <item><description>UnAvailable: The image is unavailable.</description></item>
+            /// <item><description>Available: The image is available.</description></item>
+            /// <item><description>Creating: The image is being created.</description></item>
+            /// <item><description>CreateFailed: The image failed to be created.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -297,10 +297,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             }
 
             /// <summary>
-            /// <para>The type of resource to which the image is associated. Valid values:</para>
+            /// <para>The type of the resource that references the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>instance: one or more ECS instances have been created from the image.</description></item>
-            /// <item><description>none: no ECS instances have been created from the image.</description></item>
+            /// <item><description>instance: One or more ECS instances were created from the image.</description></item>
+            /// <item><description>none: No ECS instances were created from the image.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

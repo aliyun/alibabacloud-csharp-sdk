@@ -20,8 +20,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? Affinity { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.</para>
-        /// <para>The <b>ClientToken</b> parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -75,10 +74,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Granularity { get; set; }
 
         /// <summary>
-        /// <para>The number of groups for the high availability strategy of deployment set groups. Valid values: 1 to 7.</para>
+        /// <para>The number of groups for the high availability strategy for deployment set groups. Valid values: 1 to 7.</para>
         /// <para>Default value: 3.</para>
         /// <remarks>
-        /// <para>This parameter takes effect only when <c>Strategy</c> is set to <c>AvailabilityGroup</c>.</para>
+        /// <para>This parameter takes effect only when Strategy is set to AvailabilityGroup.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -89,10 +88,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? GroupCount { get; set; }
 
         /// <summary>
-        /// <para>The emergency plan used when an instance in the deployment set is migrated due to a host failure and there is insufficient instance inventory for dispersion. Valid values: </para>
+        /// <para>The emergency response plan when instance inventory is insufficient for distribution after an instance in the deployment set undergoes downtime migration. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>CancelMembershipAndStart: Removes the instance from the deployment set and starts the instance immediately after the migration.</description></item>
-        /// <item><description>KeepStopped: Retains the deployment set attributes of the instance and keeps the instance in the stopped state.</description></item>
+        /// <item><description>CancelMembershipAndStart: removes the instance from the deployment set and starts the instance immediately after the downtime migration.</description></item>
+        /// <item><description>KeepStopped: retains the deployment set attributes of the instance and keeps the instance in the stopped state.</description></item>
         /// </list>
         /// <para>Default value: CancelMembershipAndStart.</para>
         /// 
@@ -133,9 +132,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The deployment strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Availability: high availability strategy</description></item>
-        /// <item><description>AvailabilityGroup: high availability strategy for deployment set groups</description></item>
-        /// <item><description>LowLatency: low network latency strategy</description></item>
+        /// <item><description>Availability: the high availability strategy.</description></item>
+        /// <item><description>AvailabilityGroup: the high availability strategy for deployment set groups.</description></item>
+        /// <item><description>LowLatency: the low network latency strategy.</description></item>
         /// </list>
         /// <para>Default value: Availability.</para>
         /// 
@@ -149,9 +148,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The deployment type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>host: physical machine</description></item>
-        /// <item><description>sw: vSwitch</description></item>
-        /// <item><description>rack: rack</description></item>
+        /// <item><description>host: physical machine.</description></item>
+        /// <item><description>sw: vSwitch.</description></item>
+        /// <item><description>rack: rack.</description></item>
         /// </list>
         /// <para>Default value: host.</para>
         /// 

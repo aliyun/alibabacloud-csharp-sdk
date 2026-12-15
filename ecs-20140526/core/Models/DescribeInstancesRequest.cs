@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<DescribeInstancesRequestFilter> Filter { get; set; }
         public class DescribeInstancesRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter key used when querying resources. The value must be <c>CreationStartTime</c>. If you specify both <c>Filter.1.Key</c> and <c>Filter.1.Value</c>, you can query resources created after a specified point in time.</para>
+            /// <para>The filter key used to query resources. The value must be <c>CreationStartTime</c>. If you specify both <c>Filter.1.Key</c> and <c>Filter.1.Value</c>, you can query resources created after a specified point in time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreationStartTime</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value used when querying resources. If you specify this parameter, you must also specify the <c>Filter.1.Key</c> parameter. The value must be in the <c>yyyy-MM-ddTHH:mmZ</c> format and use the UTC+0 time zone.</para>
+            /// <para>The filter value used to query resources. If you specify this parameter, you must also specify the <c>Filter.1.Key</c> parameter. The value must be in the <c>yyyy-MM-ddTHH:mmZ</c> format and use the UTC+0 time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-05T22:40Z</para>
@@ -36,10 +36,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The list of additional attributes of the instance.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>META_OPTIONS</para>
+        /// <para>The additional attributes of the instance.</para>
         /// </summary>
         [NameInMap("AdditionalAttributes")]
         [Validation(Required=false)]
@@ -60,8 +57,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether to perform only a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs a dry run and does not query resources. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  </description></item>
-        /// <item><description>false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and resources are queried.</description></item>
+        /// <item><description>true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, the authorization status of the RAM user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  </description></item>
+        /// <item><description>false: sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are directly queried.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -123,14 +120,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? HttpPutResponseHopLimit { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcibly use the security access mode (IMDSv2) to access instance metadata. Valid values:</para>
+        /// <para>Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>optional: does not forcibly use the security access mode.</description></item>
-        /// <item><description>required: forcibly uses the security access mode. After you set this value, you cannot access instance metadata in normal mode.</description></item>
+        /// <item><description>optional: does not forcibly use the security hardening mode.</description></item>
+        /// <item><description>required: forcibly uses the security hardening mode. After you set this parameter to required, you cannot access instance metadata in normal mode.</description></item>
         /// </list>
         /// <para>Default value: optional.</para>
         /// <remarks>
-        /// <para>For more information about the modes of accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Modes of accessing instance metadata</a>.</para>
+        /// <para>For more information about the modes of accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Access modes of instance metadata</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -151,10 +148,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The internal IP addresses of instances in the classic network. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). </para>
+        /// <para>The internal IP addresses of classic network-connected instances. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). </para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">retirement announcement</a>.</description></item>
+        /// <item><description>The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -203,7 +200,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The network type of the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>vpc: VPC.</description></item>
-        /// <item><description>classic: classic network. The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">retirement announcement</a>.</description></item>
+        /// <item><description>classic: classic network. The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -240,7 +237,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <item><description>PayByTraffic: pay-by-traffic.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>In the <b>pay-by-traffic</b> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> mode.</para>
+        /// <para>In the <b>pay-by-traffic</b> mode, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <b>pay-by-bandwidth</b> mode.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -253,8 +250,8 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>Specifies whether the instance is I/O optimized. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: yes.</description></item>
-        /// <item><description>false: no.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -289,7 +286,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <list type="bullet">
         /// <item><description><para>financial: The resource is locked due to overdue payments.</para>
         /// </description></item>
-        /// <item><description><para>security: The resource is locked due to security reasons.</para>
+        /// <item><description><para>security: The resource is locked for security reasons.</para>
         /// </description></item>
         /// <item><description><para>Recycling: The spot instance is locked and pending release.</para>
         /// </description></item>
@@ -307,7 +304,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string LockReason { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. Maximum value: 100.</para>
+        /// <para>The number of entries per page in a paged query. Maximum value: 100.</para>
         /// <para>Default values:</para>
         /// <list type="bullet">
         /// <item><description>If this parameter is not specified or the specified value is less than 10, the default value is 10.</description></item>
@@ -334,7 +331,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? NeedSaleCycle { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the <c>NextToken</c> parameter value returned by the previous API call.</para>
+        /// <para>The pagination token. The value is the <c>NextToken</c> parameter value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a4883</para>
@@ -353,7 +350,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.</para>
+        /// <para>This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -365,7 +362,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.</para>
+        /// <para>This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -376,7 +373,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The private IP addresses of instances in a VPC. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).</para>
+        /// <para>The private IP addresses of VPC-connected instances. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;172.16.1.1&quot;, &quot;172.16.2.1&quot;, … &quot;172.16.10.1&quot;]</para>
@@ -417,7 +414,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the enterprise resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
+        /// <para>The ID of the resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</para>
         /// <remarks>
         /// <para>Filtering by the default resource group is not supported.</para>
         /// </remarks>
@@ -450,11 +447,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The instance status. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Pending: creating.</description></item>
-        /// <item><description>Running: running.</description></item>
-        /// <item><description>Starting: starting.</description></item>
-        /// <item><description>Stopping: stopping.</description></item>
-        /// <item><description>Stopped: stopped.</description></item>
+        /// <item><description>Pending: The instance is being created.</description></item>
+        /// <item><description>Running: The instance is running.</description></item>
+        /// <item><description>Starting: The instance is starting.</description></item>
+        /// <item><description>Stopping: The instance is being stopped.</description></item>
+        /// <item><description>Stopped: The instance is stopped.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -473,7 +470,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public class DescribeInstancesRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the instance. Valid values of N: 1 to 20.</para>
-            /// <para>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</para>
+            /// <para>If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached with all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -495,7 +492,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>The vSwitch ID.</para>
+        /// <para>The ID of the vSwitch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-bp67acfmxazb4p****</para>
@@ -505,7 +502,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID.</para>
+        /// <para>The ID of the virtual private cloud (VPC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-bp67acfmxazb4p****</para>

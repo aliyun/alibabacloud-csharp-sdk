@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class StartInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs only a dry run. The instance is not started. The system checks whether the request parameters are valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false: sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the instance is started.</description></item>
+        /// <item><description>true: performs a dry run without starting the instance. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: sends a Normal request. If the request passes the check, an HTTP status code of 2xx is returned and the instance is started.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -25,14 +25,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to recover the instance to its initial health state when a local disk fails. This parameter is applicable to instances that use local disks, such as instances in the d1, i1, or i2 instance families. Valid values:</para>
+        /// <para>Specifies whether to recover the instance to its initial healthy state when you start the instance if a local disk fails. This parameter is applicable to instances with local disks, such as instance types in the d1, i1, or i2 instance family. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Recovers the instance to its initial health state.</para>
+        /// <item><description><para>true: recovers the instance to its initial healthy state.</para>
         /// <remarks>
-        /// <para>Warning: All data stored on the local disks of the instance is lost.</para>
+        /// <para>Warning: Data on the original local disks of the instance will be lost.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>false: Does not perform any action and maintains the current state.</para>
+        /// <item><description><para>false: does not perform any operations and maintains the current state.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? InitLocalDisk { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance that you want to start.</para>
+        /// <para>The instance ID of the instance to start.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

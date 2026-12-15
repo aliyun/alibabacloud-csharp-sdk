@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class CancelSimulatedSystemEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of system event IDs. You can specify up to 100 event IDs.</para>
+        /// <para>The IDs of the system events. You can specify up to 100 event IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>e-xhskHun1256****</para>
+        /// <para>[&quot;e-bp1h****7in2&quot;]</para>
         /// </summary>
         [NameInMap("EventId")]
         [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

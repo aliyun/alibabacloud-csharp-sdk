@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The ID of the image template. Valid values of N: 1 to 20.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ip-2ze5tsl5bp6nf2b3****</para>
+        /// <para>[&quot;ip-2ze5tsl5bp6nf2b3****&quot;]</para>
         /// </summary>
         [NameInMap("ImagePipelineId")]
         [Validation(Required=false)]
         public List<string> ImagePipelineId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paging query. Valid values: 1 to 500.</para>
+        /// <para>The number of entries per page for paging. Valid values: 1 to 500.</para>
         /// <para>Default value: 50.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the <c>NextToken</c> parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.</para>
+        /// <para>The query token. Set the value to the <c>NextToken</c> value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

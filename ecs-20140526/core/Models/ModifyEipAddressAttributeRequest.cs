@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class ModifyEipAddressAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the EIP.</para>
+        /// <para>The ID of the EIP that you want to modify.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string AllocationId { get; set; }
 
         /// <summary>
-        /// <para>The maximum bandwidth of the EIP. Unit: Mbit/s.</para>
+        /// <para>The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

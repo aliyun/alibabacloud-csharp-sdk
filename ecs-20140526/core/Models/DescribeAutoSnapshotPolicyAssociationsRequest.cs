@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the automatic snapshot policy.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one of the AutoSnapshotPolicyId and DiskId parameters.</description></item>
+        /// <item><description>You can specify only one of AutoSnapshotPolicyId and DiskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The ID of the cloud disk.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one of the AutoSnapshotPolicyId and DiskId parameters.</description></item>
+        /// <item><description>You can specify only one of AutoSnapshotPolicyId and DiskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,11 +36,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. The maximum paging value is 100.</para>
-        /// <para>Default value:</para>
+        /// <para>The number of entries to return per page for paging in a paged query. Maximum value: 100.</para>
+        /// <para>Default Settings:</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify Settings or the Settings value is less than 10, the default value is 10.</description></item>
-        /// <item><description>If the Settings value is greater than 100, the default value is 100.</description></item>
+        /// <item><description>If you do not specify a value or the specified value is less than 10, the default value is 10.</description></item>
+        /// <item><description>If you specify a value greater than 100, the default value is 100.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. The value is the <c>NextToken</c> parameter value returned by the previous API call.</para>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>

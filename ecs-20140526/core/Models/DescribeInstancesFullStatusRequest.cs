@@ -14,8 +14,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribeInstancesFullStatusRequestEventPublishTime EventPublishTime { get; set; }
         public class DescribeInstancesFullStatusRequestEventPublishTime : TeaModel {
             /// <summary>
-            /// <para>The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+            /// <para>The end time of the event publish time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-07T00:00:00Z</para>
@@ -25,8 +24,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string End { get; set; }
 
             /// <summary>
-            /// <para>The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+            /// <para>The start time of the event publish time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-30T00:00:00Z</para>
@@ -42,8 +40,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public DescribeInstancesFullStatusRequestNotBefore NotBefore { get; set; }
         public class DescribeInstancesFullStatusRequestNotBefore : TeaModel {
             /// <summary>
-            /// <para>The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+            /// <para>The end time of the scheduled execution time of the event. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-30T00:00:00Z</para>
@@ -53,8 +50,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string End { get; set; }
 
             /// <summary>
-            /// <para>The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
+            /// <para>The start time of the scheduled execution time of the event. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-07T00:00:00Z</para>
@@ -69,7 +65,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The list of event IDs. You can specify up to 100 event IDs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>e-bp1hygp5b04o56l0****</para>
+        /// <para>[&quot;e-bp1hygp5b04o56l0****&quot;]</para>
         /// </summary>
         [NameInMap("EventId")]
         [Validation(Required=false)]
@@ -97,7 +93,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The health status of the instance. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>Impaired: The service is damaged. </description></item>
+        /// <item><description>Impaired: The service is impaired. </description></item>
         /// <item><description>Warning: A warning is issued. Instance performance may be degraded due to maintenance.</description></item>
         /// <item><description>Maintaining: The instance is being maintained.</description></item>
         /// <item><description>Initializing: The instance is being initialized. </description></item>
@@ -117,7 +113,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The list of instance event types. You can specify up to 30 instance event types.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>InstanceExpiration.Stop</para>
+        /// <para>[&quot;InstanceExpiration.Stop&quot;]</para>
         /// </summary>
         [NameInMap("InstanceEventType")]
         [Validation(Required=false)]
@@ -127,7 +123,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The list of instance IDs. You can specify up to 100 instance IDs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4p****</para>
+        /// <para>[&quot;i-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]

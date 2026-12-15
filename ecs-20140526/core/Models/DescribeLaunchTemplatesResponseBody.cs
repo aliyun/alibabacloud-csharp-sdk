@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page set for the paged query. This is the paging settings value.</para>
+        /// <para>The Settings for the number of entries returned per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of launch templates.</para>
+        /// <para>The total number of instance launch templates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

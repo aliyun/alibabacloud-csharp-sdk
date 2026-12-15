@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <summary>
         /// <para>The maintenance action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Stop: The instance is stopped (that is, the instance goes down).</description></item>
-        /// <item><description>AutoRecover: The instance is automatically recovered.</description></item>
-        /// <item><description>AutoRedeploy: The instance is redeployed upon downtime, with possible data disk loss.</description></item>
+        /// <item><description>Stop: stops the instance, which simulates a downtime event.</description></item>
+        /// <item><description>AutoRecover: automatically recovers the instance.</description></item>
+        /// <item><description>AutoRedeploy: redeploys the instance upon downtime. Data on data disks is lost.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         /// <para>The instance ID. Valid values of N: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4ph****</para>
+        /// <para>[&quot;i-bp67acfmxazb4ph****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public List<ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow> MaintenanceWindow { get; set; }
         public class ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow : TeaModel {
             /// <summary>
-            /// <para>The end time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <c>HH:mm:ss</c> format. Valid values of N: 1. Only one time window can be specified.</para>
+            /// <para>The end time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <c>HH:mm:ss</c> format. Valid values of N: 1. Only one time window is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18:00:00</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <c>HH:mm:ss</c> format. Valid values of N: 1. Only one time window can be specified.</para>
+            /// <para>The start time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <c>HH:mm:ss</c> format. Valid values of N: 1. Only one time window is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>02:00:00</para>
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to send an event notification before instance downtime maintenance. Valid values:</para>
+        /// <para>Specifies whether to send event notifications before O&amp;M operations for instance downtime. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: An event notification is sent.</description></item>
-        /// <item><description>false: No event notification is sent.</description></item>
+        /// <item><description>true: sends event notifications.</description></item>
+        /// <item><description>false: does not send event notifications.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 

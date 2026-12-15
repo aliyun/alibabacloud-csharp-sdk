@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
 {
     public class RebootInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The batch operation mode. Valid values:</para>
+        /// <para>Specifies the batch operation mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>AllTogether: In this mode, a success message is returned if all instances are restarted. If any instance fails validation, all instances fail to restart and an error message is returned.</para>
+        /// <item><description><para>AllTogether: In this mode, if all instances are restarted successfully, a success message is returned. If any instance fails the verification, all instances fail to restart, and a failure message is returned.</para>
         /// </description></item>
-        /// <item><description><para>SuccessFirst: In this mode, each instance is restarted separately. The response includes the operation result for each instance.</para>
+        /// <item><description><para>SuccessFirst: In this mode, each instance is restarted separately, and the returned result includes the operation result of each instance.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: AllTogether.</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public string BatchOptimization { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <para>Specifies whether to only precheck this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: performs only a dry run without restarting the instance. The system checks the required parameters, request format, and instance status. If the check fails, the corresponding error is returned. If the check passes, <c>DRYRUN.SUCCESS</c> is returned.</para>
+        /// <item><description><para>true: sends a check request and does not restart the instance. Check items include whether required parameters are specified, the request format, and the instance status. If the check fails, the corresponding error is returned. If the check succeeds, DRYRUN.SUCCESS is returned.</para>
         /// <remarks>
-        /// <para>If the BatchOptimization parameter is set to <c>SuccessFirst</c>, the dry run result for <c>DryRun=true</c> returns only <c>DRYRUN.SUCCESS</c>.</para>
+        /// <para>If the BatchOptimization parameter is set to SuccessFirst, the precheck result for DryRun=true only returns DRYRUN.SUCCESS.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>false: performs a dry run and sends the request. After the check passes, the instance is restarted.</para>
+        /// <item><description><para>false: sends a normal request and directly restarts the instance after the check succeeds.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: false.</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to force restart the instance. Valid values:</para>
+        /// <para>Specifies whether to force a restart. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: forces a restart. This is equivalent to a power-off operation. Cached data that has not been written to storage devices is lost.</para>
+        /// <item><description><para>true: forces a restart. This is equivalent to a typical power-off operation. All cached data that is not written to the storage device is lost.</para>
         /// </description></item>
         /// <item><description><para>false: performs a normal restart.</para>
         /// </description></item>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public bool? ForceReboot { get; set; }
 
         /// <summary>
-        /// <para>The instance ID array. Array length: 1 to 100.</para>
+        /// <para>The array of instance IDs. Array length: 1 to 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>i-bp67acfmxazb4p****</para>
+        /// <para>[&quot;i-bp67acfmxazb4p****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Ecs20140526.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
