@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The size of the exported file. Unit: bytes.</para>
+        /// <para>The size of the exported file, in bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

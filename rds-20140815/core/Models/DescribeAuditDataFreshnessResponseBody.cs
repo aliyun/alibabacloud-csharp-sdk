@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The last check time.</para>
+        /// <para>The time of the last check.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T00:00:00Z</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LastCheckedTime { get; set; }
 
         /// <summary>
-        /// <para>The last successful data lake ingestion time.</para>
+        /// <para>The time of the last successful data lake ingestion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T00:00:00Z</para>

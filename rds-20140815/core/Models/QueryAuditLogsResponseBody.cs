@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<QueryAuditLogsResponseBodyColumns> Columns { get; set; }
         public class QueryAuditLogsResponseBodyColumns : TeaModel {
             /// <summary>
-            /// <para>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</para>
+            /// <para>The legacy aggregation capability flag. Grouping is determined by Groupable, and aggregate functions are determined by SupportedAggregateFunctions for this column.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the column can be used as a filter field. This is also subject to the limitations of SupportedOperators.</para>
+            /// <para>Indicates whether the column can be used as a filter field. This is also constrained by SupportedOperators.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Filterable { get; set; }
 
             /// <summary>
-            /// <para>The name of the field. The original name returned by the current schema is used during the query.</para>
+            /// <para>The field name. The original name defined in the current schema is used for queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>account</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Sortable { get; set; }
 
             /// <summary>
-            /// <para>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</para>
+            /// <para>The filter operators supported by this field. Not all operators can be used simply because the field is readable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;EQ&quot;]</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> SupportedOperators { get; set; }
 
             /// <summary>
-            /// <para>The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.</para>
+            /// <para>The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public QueryAuditLogsResponseBodyDataCompleteness DataCompleteness { get; set; }
         public class QueryAuditLogsResponseBodyDataCompleteness : TeaModel {
             /// <summary>
-            /// <para>The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</para>
+            /// <para>The committed data watermark in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be considered complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? IngestionLagSeconds { get; set; }
 
             /// <summary>
-            /// <para>The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.</para>
+            /// <para>The time of the latest event in the currently visible data, in ISO 8601 format. This value may be null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T00:00:00Z</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string LatestEventTime { get; set; }
 
             /// <summary>
-            /// <para>The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero loss.</para>
+            /// <para>The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status alone does not guarantee end-to-end zero data loss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The estimated number of bytes to be scanned. This is returned during a dry run.</para>
+        /// <para>The estimated number of bytes to scan. This is returned only during a dry run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? EstimatedScannedBytes { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return for this query.</para>
+        /// <para>The maximum number of records returned for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor for the next page. An empty value indicates that no more data is available.</para>
+        /// <para>The token for the next page. An empty value indicates that no more data is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-token-from-previous-response</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string QueryId { get; set; }
 
         /// <summary>
-        /// <para>The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.</para>
+        /// <para>The list of SQL analysis detail records. Each record uses a dynamic key-value structure, and field types are defined by the corresponding columns in Columns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{}]</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>The snapshot ID used for the detail pagination chain in this request. Subsequent pages maintain the same snapshot ID.</para>
+        /// <para>The snapshot ID used for the detail pagination chain in this request. Subsequent pages use the same snapshot ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ReturnedRows { get; set; }
 
             /// <summary>
-            /// <para>The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.</para>
+            /// <para>The number of bytes scanned in this query. This value does not equal the number of bytes returned or downloaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? ScannedBytes { get; set; }
 
             /// <summary>
-            /// <para>The number of rows scanned by this query. This is not equal to the number of rows returned.</para>
+            /// <para>The number of rows scanned in this query. This value does not equal the number of rows returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the result is truncated.</para>
+        /// <para>Indicates whether the results are truncated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? Truncated { get; set; }
 
         /// <summary>
-        /// <para>The list of warning messages.</para>
+        /// <para>The list of warnings.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;example&quot;]</para>

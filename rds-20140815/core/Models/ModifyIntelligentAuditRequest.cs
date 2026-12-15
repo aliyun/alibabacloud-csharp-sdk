@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class ModifyIntelligentAuditRequest : TeaModel {
         /// <summary>
-        /// <para>The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.</para>
+        /// <para>The retention period of SQL analysis logs, in days. When you enable the feature through the API for the first time, the default value is 7 days. When you modify an existing configuration, omitting this parameter retains the original setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? AuditRetentionDays { get; set; }
 
         /// <summary>
-        /// <para>The SQL asset switch. Valid values:</para>
+        /// <para>The SQL analysis switch. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b>: Enables the SQL asset.</description></item>
-        /// <item><description><b>disable</b>: Disables the SQL asset.</description></item>
+        /// <item><description><b>enable</b>: enables SQL analysis.</description></item>
+        /// <item><description><b>disable</b>: disables SQL analysis.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,10 +46,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: <b>true</b>. Valid values:</para>
+        /// <para>Specifies whether to retain the legacy Simple Log Service (SLS) audit log delivery. If this parameter is omitted, the existing configuration is retained. Default value for first-time enabling: <b>true</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Retains legacy SLS SQL asset delivery.</description></item>
-        /// <item><description><b>false</b>: Does not retain legacy SLS SQL asset delivery.</description></item>
+        /// <item><description><b>true</b>: retains the legacy SLS audit log delivery.</description></item>
+        /// <item><description><b>false</b>: does not retain the legacy SLS audit log delivery.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of returned fields.</para>
+        /// <para>The list of fields to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string FieldsShrink { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
+        /// <para>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string OrderByShrink { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</para>
+        /// <para>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

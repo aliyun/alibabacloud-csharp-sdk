@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeAuditLogSchemaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.</para>
+        /// <para>The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Filterable { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</para>
+            /// <para>Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? Sortable { get; set; }
 
             /// <summary>
-            /// <para>The aggregate functions allowed for the field. This cannot be inferred from the global function list.</para>
+            /// <para>The aggregate functions allowed for the field. You cannot infer this from the global function list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;example&quot;]</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public List<string> SupportedAggregateFunctions { get; set; }
 
             /// <summary>
-            /// <para>The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.</para>
+            /// <para>The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;EQ&quot;]</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         }
 
         /// <summary>
-        /// <para>The logical table name of SQL asset details.</para>
+        /// <para>The logical table name for SQL analysis details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string LogicalTable { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of aggregate metrics.</para>
+        /// <para>The maximum number of aggregate measures.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MaxAggregateMeasures { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of aggregate results.</para>
+        /// <para>The maximum number of aggregate result rows.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? MaxFilterNodes { get; set; }
 
         /// <summary>
-        /// <para>The maximum total number of list filter values in the entire request.</para>
+        /// <para>The maximum total number of filter values in the IN list for the entire request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<string> SupportedAggregateFunctions { get; set; }
 
         /// <summary>
-        /// <para>The aggregate functions that allow attached filters.</para>
+        /// <para>The aggregate functions that allow an attached filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;example&quot;]</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<string> SupportedTimeBuckets { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether dry-run queries are supported.</para>
+        /// <para>Indicates whether dry-run query estimation is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public bool? SupportsDryRun { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</para>
+        /// <para>Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

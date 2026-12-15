@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. The request uses the RDS endpoint of this region.</para>
+        /// <para>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The schema version. If not specified, the latest version is returned by default.</para>
+        /// <para>The schema version. If you do not specify this parameter, the latest version is returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1</para>

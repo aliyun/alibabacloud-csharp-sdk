@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeIntelligentAuditConfigsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of instances that have SQL assets enabled.</para>
+        /// <para>The number of instances for which SQL analysis is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? FailedCount { get; set; }
 
         /// <summary>
-        /// <para>The list of SQL asset configurations for instances.</para>
+        /// <para>The list of SQL analysis configurations for instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;AuditEnabled&quot;:false,&quot;AuditRetentionDays&quot;:7,&quot;AuditStatus&quot;:&quot;ACTIVE&quot;,&quot;ConfigUpdatedAt&quot;:1796083200000,&quot;DBInstanceName&quot;:&quot;rm-example&quot;,&quot;DeliveryMode&quot;:&quot;delivery-mode-from-response&quot;,&quot;Engine&quot;:&quot;mysql&quot;,&quot;ErrorCode&quot;:&quot;example&quot;,&quot;ErrorMessage&quot;:&quot;example&quot;,&quot;KeepOldAudit&quot;:false,&quot;LastTaskId&quot;:1,&quot;PendingReason&quot;:&quot;example&quot;,&quot;RegionId&quot;:&quot;cn-beijing&quot;,&quot;RetentionCleanupEnabled&quot;:false}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public List<DescribeIntelligentAuditConfigsResponseBodyItems> Items { get; set; }
         public class DescribeIntelligentAuditConfigsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.</para>
+            /// <para>The SQL analysis switch flag. This field is read separately from AuditStatus. Do not infer that SQL analysis is enabled based solely on a successful request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? AuditEnabled { get; set; }
 
             /// <summary>
-            /// <para>The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.</para>
+            /// <para>The retention period of SQL analysis details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public int? AuditRetentionDays { get; set; }
 
             /// <summary>
-            /// <para>The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.</para>
+            /// <para>The current status of SQL analysis. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the configuration is not complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string AuditStatus { get; set; }
 
             /// <summary>
-            /// <para>The configuration update time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1796083200000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string DBInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.</para>
+            /// <para>The SQL analysis delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>delivery-mode-from-response</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string DeliveryMode { get; set; }
 
             /// <summary>
-            /// <para>The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.</para>
+            /// <para>The database DPI engine identifier, such as mysql. Do not infer the availability of a specific DPI engine version based on this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysql</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.</para>
+            /// <para>Specifies whether to retain the original audit log delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public bool? KeepOldAudit { get; set; }
 
             /// <summary>
-            /// <para>The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.</para>
+            /// <para>The ID of the most recent SQL analysis change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public long? LastTaskId { get; set; }
 
             /// <summary>
-            /// <para>The current pending or abnormal reason. An empty value alone does not prove that the task is completed.</para>
+            /// <para>The current pending or exception reason. An empty value does not independently prove that the task is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.</para>
+            /// <para>The retention period cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? PageCount { get; set; }
 
         /// <summary>
-        /// <para>The number of instances with configuration changes in progress.</para>
+        /// <para>The number of instances whose configurations are being changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class ModifyIntelligentAuditResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of days to retain audit details.</para>
+        /// <para>The number of days for which audit details are retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? AuditRetentionDays { get; set; }
 
         /// <summary>
-        /// <para>The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.</para>
+        /// <para>The status of the SQL analysis task. After the current API operation delivers an asynchronous task, PENDING is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PENDING</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether legacy SLS SQL asset delivery is retained.</para>
+        /// <para>Indicates whether the legacy Simple Log Service (SLS) audit log delivery is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
