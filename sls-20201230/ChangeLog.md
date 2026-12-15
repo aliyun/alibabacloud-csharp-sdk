@@ -1,3 +1,6 @@
+2026-12-15 Version: 5.13.1
+- Generated csharp 2020-12-30 for Sls.
+
 2026-12-15 Version: 5.13.0
 - Support API CreateChat.
 - Support API CreateCnameToken.
