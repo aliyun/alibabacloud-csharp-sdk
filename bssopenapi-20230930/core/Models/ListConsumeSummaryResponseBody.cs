@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string AmountAfterCouponDeduction { get; set; }
 
             /// <summary>
-            /// <para>The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.</para>
+            /// <para>The amount after discount, which represents the amount after applying discounts such as official website discounts and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>70</para>
@@ -40,17 +40,27 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string AmountAfterPromotionDeduction { get; set; }
 
             /// <summary>
-            /// <para>The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.</para>
+            /// <para>The amount after savings plan deduction, which is the remaining amount after deducting the list price of the savings plan deduction from the total list price. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>80</para>
+            /// <para>90</para>
             /// </summary>
             [NameInMap("AmountAfterSavingPlanDeduction")]
             [Validation(Required=false)]
             public string AmountAfterSavingPlanDeduction { get; set; }
 
             /// <summary>
-            /// <para>The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.</para>
+            /// <para>The amount after subscription deduction, which is the total list price minus the total list price deducted by subscriptions. Discounts and coupons are not deducted.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>80</para>
+            /// </summary>
+            [NameInMap("AmountAfterSubscriptionDeduction")]
+            [Validation(Required=false)]
+            public string AmountAfterSubscriptionDeduction { get; set; }
+
+            /// <summary>
+            /// <para>The billing date, which is the consumption date of the cloud service, in the format of yyyy-MM-dd. It has a value only when summarized by day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01</para>
@@ -60,7 +70,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string BillingDate { get; set; }
 
             /// <summary>
-            /// <para>The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.</para>
+            /// <para>The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the official website, usage, duration, and other billing factors.</para>
             /// 
             /// <b>Example:</b>
             /// <para>List price × Usage × Duration</para>
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string BillingMonth { get; set; }
 
             /// <summary>
-            /// <para>The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</para>
+            /// <para>The usage that is ultimately used for fee calculation. When usage deduction applies, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -120,7 +130,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string BillingQuantityUnit { get; set; }
 
             /// <summary>
-            /// <para>The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.</para>
+            /// <para>The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. When duration deduction applies, this is the duration before deduction minus the deducted duration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -133,14 +143,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             /// <para>The duration unit, used in conjunction with ChargeDuration.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Hours</para>
+            /// <para>Hour</para>
             /// </summary>
             [NameInMap("ChargeDurationUnit")]
             [Validation(Required=false)]
             public string ChargeDurationUnit { get; set; }
 
             /// <summary>
-            /// <para>The billing method. Returns the display name such as subscription or pay-as-you-go.</para>
+            /// <para>The billing method. Returns the display name, such as subscription or pay-as-you-go.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Pay-as-you-go</para>
@@ -150,7 +160,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ChargeType { get; set; }
 
             /// <summary>
-            /// <para>The commodity code, used to uniquely identify a specific commodity under a cloud product.</para>
+            /// <para>The commodity code, used to uniquely identify a specific commodity under a cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs</para>
@@ -160,7 +170,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string CommodityCode { get; set; }
 
             /// <summary>
-            /// <para>The commodity name, which is the display name of a specific commodity under a cloud product.</para>
+            /// <para>The commodity name, which is the display name of a specific commodity under a cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sample commodity</para>
@@ -210,7 +220,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string HashKey { get; set; }
 
             /// <summary>
-            /// <para>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.</para>
+            /// <para>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud service generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-example001</para>
@@ -250,7 +260,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string LineItemType { get; set; }
 
             /// <summary>
-            /// <para>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.</para>
+            /// <para>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the unit list price, see ListUnitPrice.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -260,17 +270,17 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ListPrice { get; set; }
 
             /// <summary>
-            /// <para>The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.</para>
+            /// <para>The price unit, which is the unit corresponding to the list price ListUnitPrice on the official website, such as CNY/GB.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>CNY/GB/Hour</para>
+            /// <para>CNY/GB/hour</para>
             /// </summary>
             [NameInMap("ListPriceUnit")]
             [Validation(Required=false)]
             public string ListPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.</para>
+            /// <para>The list price on the official website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -280,7 +290,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ListUnitPrice { get; set; }
 
             /// <summary>
-            /// <para>The product code, used to uniquely identify a specific cloud product.</para>
+            /// <para>The product code, used to uniquely identify a specific cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs</para>
@@ -290,7 +300,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The product name, which is the display name of the cloud product.</para>
+            /// <para>The product name, which is the display name of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Elastic Compute Service</para>
@@ -300,7 +310,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ProductName { get; set; }
 
             /// <summary>
-            /// <para>The discount amount, which represents the total discounts such as website promotions and contract discounts. Coupon deductions are separately recorded in CouponAmount.</para>
+            /// <para>The discount amount, which represents the total discounts such as official website discounts and contract discounts. Coupon deductions are separately recorded in CouponAmount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -330,7 +340,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string RegionCode { get; set; }
 
             /// <summary>
-            /// <para>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.</para>
+            /// <para>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>China (Hangzhou)</para>
@@ -340,7 +350,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string RegionName { get; set; }
 
             /// <summary>
-            /// <para>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the &quot;payable amount (tax inclusive)&quot; caliber. For fee reconciliation, refer to the actual return value of this field.</para>
+            /// <para>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) caliber. For fee verification, refer to the actual return value of this field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>65</para>
@@ -350,7 +360,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string RequireAmount { get; set; }
 
             /// <summary>
-            /// <para>The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.</para>
+            /// <para>The resource ID, used to uniquely identify a cloud resource in the corresponding cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-example001</para>
@@ -360,7 +370,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</para>
+            /// <para>The ID of the resource ownership account, which is the ID of the account that actually uses the cloud resource instance. It may differ from the purchasing account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123456</para>
@@ -370,7 +380,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ResourceOwnerAccountId { get; set; }
 
             /// <summary>
-            /// <para>The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</para>
+            /// <para>The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may differ from the purchasing account.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:owner@example.com">owner@example.com</a></para>
@@ -380,7 +390,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ResourceOwnerAccountName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.</para>
+            /// <para>The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234567890123456</para>
@@ -390,7 +400,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ResourcePurchaseAccountId { get; set; }
 
             /// <summary>
-            /// <para>The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.</para>
+            /// <para>The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:buyer@example.com">buyer@example.com</a></para>
@@ -410,10 +420,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string SavingPlanDeductAmount { get; set; }
 
             /// <summary>
-            /// <para>The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</para>
+            /// <para>The total list price deducted by savings plans, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>20</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("SavingPlanDeductListPrice")]
             [Validation(Required=false)]
@@ -428,6 +438,16 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             [NameInMap("ServiceEntity")]
             [Validation(Required=false)]
             public string ServiceEntity { get; set; }
+
+            /// <summary>
+            /// <para>The total list price deducted by subscriptions, which is the sum of the total list price deducted by SPN and credit-based deductions.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20</para>
+            /// </summary>
+            [NameInMap("SubscriptionDeductGrossAmount")]
+            [Validation(Required=false)]
+            public string SubscriptionDeductGrossAmount { get; set; }
 
         }
 
@@ -452,7 +472,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of this request, used for troubleshooting.</para>
+        /// <para>The unique identifier for this request, used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

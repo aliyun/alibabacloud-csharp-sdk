@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class ListSplitDetailSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.</para>
+        /// <para>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.</para>
         /// </summary>
         [NameInMap("CommonFilters")]
         [Validation(Required=false)]
         public List<ListSplitDetailSummaryRequestCommonFilters> CommonFilters { get; set; }
         public class ListSplitDetailSummaryRequestCommonFilters : TeaModel {
             /// <summary>
-            /// <para>The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.</para>
+            /// <para>The name of the field used for filtering. For example, ProductCode indicates the product code, and FinanceUnitId indicates the financial unit ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ProductCode</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string FilterField { get; set; }
 
             /// <summary>
-            /// <para>The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.</para>
+            /// <para>The matching operation. IN matches the given values, NOT excludes the given values, and PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, see the description below.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IN</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass <c>[&quot;ecs&quot;]</c>.</para>
+            /// <para>The list of string values to match with FilterField. For example, pass <c>[&quot;ecs&quot;]</c> when querying Elastic Compute Service (ECS) by ProductCode.</para>
             /// </summary>
             [NameInMap("Values")]
             [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public List<ListSplitDetailSummaryRequestCostCategoriesFilters> CostCategoriesFilters { get; set; }
         public class ListSplitDetailSummaryRequestCostCategoriesFilters : TeaModel {
             /// <summary>
-            /// <para>The cost category name used for filtering.</para>
+            /// <para>The name of the cost category used for filtering.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string CostCategoriesKey { get; set; }
 
             /// <summary>
-            /// <para>The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.</para>
+            /// <para>The list of cost category values to match. If omitted or an empty array is passed, records with the specified CostCategoriesKey are filtered.</para>
             /// </summary>
             [NameInMap("CostCategoriesValues")]
             [Validation(Required=false)]
@@ -73,14 +73,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The list of enterprises and accounts. If this parameter is empty, the current account is queried.</para>
+        /// <para>The list of enterprises and accounts. If empty, the current account is queried.</para>
         /// </summary>
         [NameInMap("EcIdAccountIds")]
         [Validation(Required=false)]
         public List<ListSplitDetailSummaryRequestEcIdAccountIds> EcIdAccountIds { get; set; }
         public class ListSplitDetailSummaryRequestEcIdAccountIds : TeaModel {
             /// <summary>
-            /// <para>The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.</para>
+            /// <para>The list of accounts to access. If empty, all accounts under the current entity ID are selected.</para>
             /// </summary>
             [NameInMap("AccountIds")]
             [Validation(Required=false)]
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.</para>
+        /// <para>The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>26842</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public ListSplitDetailSummaryRequestPeriod Period { get; set; }
         public class ListSplitDetailSummaryRequestPeriod : TeaModel {
             /// <summary>
-            /// <para>Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.</para>
+            /// <para>Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-06</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.</para>
+            /// <para>The aggregation granularity. DAILY aggregates data by billing date, and MONTHLY aggregates data by billing month.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DAILY</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string TagKey { get; set; }
 
             /// <summary>
-            /// <para>The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.</para>
+            /// <para>The list of tag values to match. If omitted or an empty array is passed, resources with the specified TagKey are filtered.</para>
             /// </summary>
             [NameInMap("TagValues")]
             [Validation(Required=false)]

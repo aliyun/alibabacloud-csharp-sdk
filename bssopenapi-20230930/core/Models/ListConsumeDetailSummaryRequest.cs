@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class ListConsumeDetailSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</para>
+        /// <para>The list of billing filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public List<ListConsumeDetailSummaryRequestCommonFilters> CommonFilters { get; set; }
         public class ListConsumeDetailSummaryRequestCommonFilters : TeaModel {
             /// <summary>
-            /// <para>The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.</para>
+            /// <para>The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For available fields and operations, refer to the supplementary description of request parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ProductCode</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string FilterField { get; set; }
 
             /// <summary>
-            /// <para>The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.</para>
+            /// <para>The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For the operations supported by each field, refer to the supplementary description of request parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IN</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.</para>
+            /// <para>The candidate values for the field. The elements are strings. For example, pass the product code when filtering by cloud product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;ecs&quot;]</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.</para>
+        /// <para>The aggregation dimension. BILLING_ITEM aggregates by billing item, which is the default value. RESOURCE aggregates by resource. PRODUCT aggregates by product. ACCOUNT aggregates by account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BILLING_ITEM</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public List<ListConsumeDetailSummaryRequestEcIdAccountIds> EcIdAccountIds { get; set; }
         public class ListConsumeDetailSummaryRequestEcIdAccountIds : TeaModel {
             /// <summary>
-            /// <para>The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.</para>
+            /// <para>The list of account IDs to query under the enterprise. If left empty, all accounts that you have permission to query under the enterprise are selected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[1234567890123456]</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of summary records returned per page. Pass in a positive integer.</para>
+        /// <para>The maximum number of summary records to return per page. Specify a positive integer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.</para>
+        /// <para>The ID of the primary sales site. If omitted, the sales site to which the current user belongs is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>26842</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string Nbid { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.</para>
+        /// <para>The pagination token. Omit this parameter for the first query. For subsequent queries, pass the NextToken returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJwYWdlIjoyfQ==</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.</para>
+        /// <para>The billing period and time granularity for the query. Specify a date range within the same billing month for daily queries, or a single billing month for monthly queries.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public ListConsumeDetailSummaryRequestPeriod Period { get; set; }
         public class ListConsumeDetailSummaryRequestPeriod : TeaModel {
             /// <summary>
-            /// <para>Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.</para>
+            /// <para>Required for daily aggregation. Specify the end date in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly aggregation. If specified, it must be the same as StartTime.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-06</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.</para>
+            /// <para>Required. DAILY indicates daily aggregation, and MONTHLY indicates monthly aggregation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DAILY</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Granularity { get; set; }
 
             /// <summary>
-            /// <para>Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.</para>
+            /// <para>Required. Specify the start date in YYYY-MM-DD format for daily aggregation, or the billing month in YYYY-MM format for monthly aggregation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-06</para>

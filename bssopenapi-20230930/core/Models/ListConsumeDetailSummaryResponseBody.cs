@@ -17,8 +17,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public List<ListConsumeDetailSummaryResponseBodyData> Data { get; set; }
         public class ListConsumeDetailSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The amount after discount. The amount after deducting the portion covered by the subscription and the bill discounts, which still includes the portion that can be deducted by coupons.</para>
-            /// <para>Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).</para>
+            /// <para>The amount after discount. The amount after deducting the portion covered by the savings plan and the bill discounts. This amount still includes the portion that can be deducted by coupons.</para>
+            /// <para>Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string AmountAfterDiscount { get; set; }
 
             /// <summary>
-            /// <para>The amount after subscription deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the subscription from the gross amount.</para>
-            /// <para>Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).</para>
+            /// <para>The amount after savings plan deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the savings plan from the gross amount.</para>
+            /// <para>Amount after savings plan deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string AmountAfterSubscriptionDeduction { get; set; }
 
             /// <summary>
-            /// <para>The billing date. The date when the user incurred consumption for using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.</para>
+            /// <para>The billing date. The date when the user incurred consumption by using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-06</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string BillingItemName { get; set; }
 
             /// <summary>
-            /// <para>The billing month. Corresponds to the month to which the bill belongs as listed in the contract. The API uses the YYYY-MM format.</para>
+            /// <para>The billing month. Corresponds to the billing month listed in the contract. The API uses the YYYY-MM format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string CommodityCode { get; set; }
 
             /// <summary>
-            /// <para>The commodity name, which is the name of the specific commodity corresponding to CommodityCode under the cloud product.</para>
+            /// <para>The commodity name, which is the specific commodity name corresponding to CommodityCode under the cloud product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Elastic Compute Service (Pay-as-you-go)</para>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string CommodityName { get; set; }
 
             /// <summary>
-            /// <para>The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, postpaid, and adjustment. For example, the transaction type for pay-as-you-go products is postpaid, and a subscription order that is refunded after payment corresponds to unsubscription.</para>
+            /// <para>The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, pay-as-you-go, and adjustment. For example, the transaction type for pay-as-you-go products is pay-as-you-go, and a subscription order that is refunded after payment corresponds to unsubscription.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Postpaid</para>
+            /// <para>Pay-as-you-go</para>
             /// </summary>
             [NameInMap("ConsumeType")]
             [Validation(Required=false)]
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The resource name. The custom name set by the user for the cloud resource, which is displayed as &quot;Resource Name&quot; in the bill details.</para>
+            /// <para>The resource name. The custom name set by the user for the cloud resource, which is displayed as Resource Name in the bill details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-resource</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string LineItemId { get; set; }
 
             /// <summary>
-            /// <para>The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.</para>
+            /// <para>The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment and capping fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Pay-as-you-go fee for cloud resources</para>
@@ -249,10 +249,10 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ListPriceUnit { get; set; }
 
             /// <summary>
-            /// <para>&lt;props=&quot;china&quot;&gt;The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.</para>
-            /// <para>Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
-            /// &lt;props=&quot;intl&quot;&gt;The payable amount: the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.</para>
-            /// <para>Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).</para>
+            /// <para>&lt;props=&quot;china&quot;&gt;The payable amount (tax-inclusive): the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions.</para>
+            /// <para>Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+            /// &lt;props=&quot;intl&quot;&gt;The payable amount: the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.</para>
+            /// <para>Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -312,7 +312,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string RegionCode { get; set; }
 
             /// <summary>
-            /// <para>The resource ID. The unique identity allocated by the cloud product or service for the resource allocation of a specific resource, used to locate the actually used resource.</para>
+            /// <para>The resource ID. The unique identity that the cloud product or service will allocate during resource allocation for a specific resource, used to locate the actually used resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-example001</para>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ServiceEntity { get; set; }
 
             /// <summary>
-            /// <para>The subscription deduction amount. The committed spend actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.</para>
+            /// <para>The savings plan deduction amount. The committed amount actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string SubscriptionDeductAmount { get; set; }
 
             /// <summary>
-            /// <para>The subscription deducted gross amount. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.</para>
+            /// <para>The gross amount deducted by the savings plan. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -402,7 +402,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Usage { get; set; }
 
             /// <summary>
-            /// <para>The usage unit, which indicates the measurement unit used for Usage. For example, when measured by the number of instances, the unit is instance.</para>
+            /// <para>The usage unit, which indicates the unit of measurement used for Usage. For example, when measured by the number of instances, the unit is instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Instance</para>
@@ -434,7 +434,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID of this API call, which can be provided for troubleshooting.</para>
+        /// <para>The request ID for this API call. You can provide this ID when troubleshooting issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-1234-4ABC-8DEF-1234567890AB</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class ListSplitDetailSummaryShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.</para>
+        /// <para>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.</para>
         /// </summary>
         [NameInMap("CommonFilters")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string CostCategoriesFiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of enterprises and accounts. If this parameter is empty, the current account is queried.</para>
+        /// <para>The list of enterprises and accounts. If empty, the current account is queried.</para>
         /// </summary>
         [NameInMap("EcIdAccountIds")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.</para>
+        /// <para>The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>26842</para>

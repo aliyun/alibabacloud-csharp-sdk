@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class ListConsumeSummaryShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see &quot;Common filtering&quot; in the supplementary description of request parameters.</para>
+        /// <para>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string CommonFiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The summary dimension. Valid values:</para>
-        /// <para><c>BILLING_ITEM</c>: Summarizes by billing item. This is the default value.</para>
-        /// <para><c>RESOURCE</c>: Summarizes by resource.</para>
-        /// <para><c>PRODUCT</c>: Summarizes by product.</para>
-        /// <para><c>ACCOUNT</c>: Summarizes by account.</para>
+        /// <para>The aggregation dimension. Valid values:</para>
+        /// <para><c>BILLING_ITEM</c>: aggregates data by billing item. This is the default value.</para>
+        /// <para><c>RESOURCE</c>: aggregates data by resource.</para>
+        /// <para><c>PRODUCT</c>: aggregates data by product.</para>
+        /// <para><c>ACCOUNT</c>: aggregates data by account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BILLING_ITEM</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string DimensionType { get; set; }
 
         /// <summary>
-        /// <para>The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.</para>
+        /// <para>The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string EcIdAccountIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
+        /// <para>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</para>
+        /// <para>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-token</para>
