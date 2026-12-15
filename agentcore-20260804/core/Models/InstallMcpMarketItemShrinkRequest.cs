@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class InstallMcpMarketItemShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.</para>
+        /// <para>The MCP configuration submitted when you install the template. The configuration must comply with the input schema of the template.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public string BodyShrink { get; set; }
 
         /// <summary>
-        /// <para>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.</para>
+        /// <para>The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees such as deduplication or restoration of the original processing result based on this identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The version of the template to install. You can query available versions by calling GetMcpMarketItem.</para>
+        /// <para>The template version to install. You can query the version by calling GetMcpMarketItem.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

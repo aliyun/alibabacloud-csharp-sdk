@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UpdateModelConnectionRequestBody Body { get; set; }
         public class UpdateModelConnectionRequestBody : TeaModel {
             /// <summary>
-            /// <para>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.</para>
+            /// <para>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.</para>
             /// </summary>
             [NameInMap("apiKeys")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.</para>
+            /// <para>The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>false</c>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public UpdateModelConnectionRequestBodyGovernanceFallbackConfig Config { get; set; }
                     public class UpdateModelConnectionRequestBodyGovernanceFallbackConfig : TeaModel {
                         /// <summary>
-                        /// <para>The fallback target. A value of null clears the target but retains the switch status.</para>
+                        /// <para>The fallback target. A value of null indicates that the target is cleared, but the switch is retained.</para>
                         /// 
                         /// <b>if can be null:</b>
                         /// <c>true</c>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string ConnectionId { get; set; }
 
                             /// <summary>
-                            /// <para>The model ID in the fallback connection.</para>
+                            /// <para>The ID of the model in the fallback connection.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>model-1</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</para>
+                    /// <para>The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public UpdateModelConnectionRequestBodyGovernanceRetryConfig Config { get; set; }
                     public class UpdateModelConnectionRequestBodyGovernanceRetryConfig : TeaModel {
                         /// <summary>
-                        /// <para>The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.</para>
+                        /// <para>The number of retries. Valid values: 1 to 10. This number does not include the initial call.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</para>
+                    /// <para>The switch. If this parameter is missing, the original value is retained.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public UpdateModelConnectionRequestBodyGovernanceTimeoutConfig Config { get; set; }
                     public class UpdateModelConnectionRequestBodyGovernanceTimeoutConfig : TeaModel {
                         /// <summary>
-                        /// <para>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.</para>
+                        /// <para>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>60</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</para>
+                    /// <para>The switch. If this parameter is missing, the original value is retained.</para>
                     /// </summary>
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The name of the model connection. The length is 1 to 128 non-whitespace characters.</para>
+            /// <para>The name of the model connection, which must be 1 to 128 non-whitespace characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>name</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.</para>
+            /// <para>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The model provider type. You can query predefined providers by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. Custom, anthropic, and gemini are also supported.</para>
+            /// <para>The type of the model provider. You can query predefined providers by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. The custom, anthropic, and gemini types are also supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen</para>

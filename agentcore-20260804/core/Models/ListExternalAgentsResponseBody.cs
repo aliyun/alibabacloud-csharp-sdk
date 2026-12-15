@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AdoptRuntime { get; set; }
 
             /// <summary>
-            /// <para>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</para>
+            /// <para>The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CONNECTED</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The message about the request processing result.</para>
+        /// <para>The request processing result message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

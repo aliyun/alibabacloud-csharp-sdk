@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public GetWorkspacePluginResponseBodyDataConfigNetworkVpc Vpc { get; set; }
                     public class GetWorkspacePluginResponseBodyDataConfigNetworkVpc : TeaModel {
                         /// <summary>
-                        /// <para>Indicates whether the VPC network is currently enabled for the collaboration component.</para>
+                        /// <para>Indicates whether VPC network access is enabled for the collaboration component.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The response message. An error description is returned if the request fails.</para>
+        /// <para>The response message. Returns an error description when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

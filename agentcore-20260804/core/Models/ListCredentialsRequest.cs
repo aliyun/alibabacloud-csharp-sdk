@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListCredentialsRequest : TeaModel {
         /// <summary>
-        /// <para>The credential type used for filtering. Valid values: apiKey and mcpHeader.</para>
+        /// <para>Filters credentials by type. Valid values: apiKey and mcpHeader.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apiKey</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The credential name used for filtering.</para>
+        /// <para>Filters credentials by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>credentialxxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to perform fuzzy matching on credential names.</para>
+        /// <para>The fuzzy match condition for filtering credentials by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>model</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NameLike { get; set; }
 
         /// <summary>
-        /// <para>The cursor used to query the next page. Leave this parameter empty in the first call. In subsequent calls, specify the nextToken value returned in the previous response.</para>
+        /// <para>The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

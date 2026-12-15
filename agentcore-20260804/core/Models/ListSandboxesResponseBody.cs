@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string LastHeartbeatAt { get; set; }
 
             /// <summary>
-            /// <para>Used to continue calling GetSandboxRebuildOperation to query the overall result after a page refresh. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.</para>
+            /// <para>Used to continue calling GetSandboxRebuildOperation to query the overall result after the page is refreshed. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.</para>
             /// 
             /// <b>Example:</b>
             /// <para>01a19f98-906d-7e82-96aa-8b7ea1d1a29d</para>

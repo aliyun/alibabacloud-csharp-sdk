@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AuthMethod { get; set; }
 
             /// <summary>
-            /// <para>The creation time in UTC format based on RFC 3339.</para>
+            /// <para>The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The display name of the user. It must be 1 to 32 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Zhang San</para>
+            /// <para>John Doe</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The note for the user. It can be up to 1,024 characters in length.</para>
+            /// <para>The remarks for the user. It can be up to 1,024 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Agent operations team member</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The last update time in UTC format based on RFC 3339.</para>
+            /// <para>The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>

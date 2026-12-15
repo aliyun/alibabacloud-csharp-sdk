@@ -163,6 +163,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
+            /// <para>When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>task-7bd1e45fa9114e2f</para>
+            /// </summary>
+            [NameInMap("retryOf")]
+            [Validation(Required=false)]
+            public string RetryOf { get; set; }
+
+            /// <summary>
             /// <para>startedAt</para>
             /// 
             /// <b>Example:</b>
@@ -192,7 +202,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public ListMemoryTasksResponseBodyItemsStrategyConfig StrategyConfig { get; set; }
             public class ListMemoryTasksResponseBodyItemsStrategyConfig : TeaModel {
                 /// <summary>
-                /// <para>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</para>
+                /// <para>Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Retain only long-term preferences explicitly expressed by the user</para>

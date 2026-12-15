@@ -21,17 +21,46 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the memory store. The description can be up to 1,024 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Used to store the long-term preferences of users</para>
+            /// <para>Saves long-term user preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
+            /// <para>The encryption mode selected when creating the memory store. If encryption is omitted, the default value is NONE, which means Key Management Service (KMS) encryption is not enabled for the memory store.</para>
+            /// </summary>
+            [NameInMap("encryption")]
+            [Validation(Required=false)]
+            public CreateMemoryStoreRequestBodyEncryption Encryption { get; set; }
+            public class CreateMemoryStoreRequestBodyEncryption : TeaModel {
+                /// <summary>
+                /// <para>Required for the CUSTOMER_MANAGED mode. Specify a stable KMS key ID that belongs to the same account and region and has been authorized.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>key-example</para>
+                /// </summary>
+                [NameInMap("keyId")]
+                [Validation(Required=false)]
+                public string KeyId { get; set; }
+
+                /// <summary>
+                /// <para>The encryption mode. This parameter is required when encryption is specified. NONE indicates that resource-level KMS encryption is not enabled. Memory V2 also supports PLATFORM_MANAGED and CUSTOMER_MANAGED. The available modes depend on the workspace and deployment capabilities.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>NONE</para>
+                /// </summary>
+                [NameInMap("mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The custom extraction instructions. The instructions can be up to 4,096 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Extract only long-term preferences explicitly expressed by users</para>
+            /// <para>Extract only long-term preferences explicitly expressed by the user</para>
             /// </summary>
             [NameInMap("extractInstructions")]
             [Validation(Required=false)]
@@ -51,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The client token.</para>
+        /// <para>The client request token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>memory-store-create-20260909-001</para>

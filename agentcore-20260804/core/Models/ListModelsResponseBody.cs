@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Reasoning { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke tool calling in a streaming manner.</para>
+                /// <para>Specifies whether the model is able to invoke streaming tool calling.</para>
                 /// </summary>
                 [NameInMap("streamToolCall")]
                 [Validation(Required=false)]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ModelName { get; set; }
 
             /// <summary>
-            /// <para>The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. If this field is omitted, no level information is available.</para>
+            /// <para>The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. A missing field indicates that no level information is available.</para>
             /// </summary>
             [NameInMap("supportedThinkingLevels")]
             [Validation(Required=false)]
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.</para>
+        /// <para>The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.</para>
+        /// <para>The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bW9kZWwtbWFuYWdlbWVudC1vZmZzZXQ6bW9kZWw6MTA</para>

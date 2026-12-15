@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The details of the memory store.</para>
+        /// <para>The memory store details.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -40,14 +40,73 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the memory store.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Used to store the long-term preferences of users</para>
+            /// <para>Saves long-term user preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The number of events. You can query this value by calling GetMemoryStore.</para>
+            /// <para>The encryption mode and verified coverage of the current memory store.</para>
+            /// </summary>
+            [NameInMap("encryption")]
+            [Validation(Required=false)]
+            public CreateMemoryStoreResponseBodyDataEncryption Encryption { get; set; }
+            public class CreateMemoryStoreResponseBodyDataEncryption : TeaModel {
+                /// <summary>
+                /// <para>The version of the verified coverage list.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>memory-common-pool-memories-ots-v1</para>
+                /// </summary>
+                [NameInMap("coverageVersion")]
+                [Validation(Required=false)]
+                public string CoverageVersion { get; set; }
+
+                /// <summary>
+                /// <para>The authorization and availability status of the customer key. For the real-time status, refer to the details.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AVAILABLE</para>
+                /// </summary>
+                [NameInMap("keyStatus")]
+                [Validation(Required=false)]
+                public string KeyStatus { get; set; }
+
+                /// <summary>
+                /// <para>The masked ID of the customer-managed key.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>****abcdef</para>
+                /// </summary>
+                [NameInMap("maskedKeyId")]
+                [Validation(Required=false)]
+                public string MaskedKeyId { get; set; }
+
+                /// <summary>
+                /// <para>The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>NONE</para>
+                /// </summary>
+                [NameInMap("mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+                /// <summary>
+                /// <para>This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>OTS_BASE_TABLES</para>
+                /// </summary>
+                [NameInMap("scope")]
+                [Validation(Required=false)]
+                public string Scope { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The number of events. You can call GetMemoryStore to query this value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -60,14 +119,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The custom extraction instructions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Extract only long-term preferences explicitly expressed by users</para>
+            /// <para>Extract only long-term preferences explicitly expressed by the user</para>
             /// </summary>
             [NameInMap("extractInstructions")]
             [Validation(Required=false)]
             public string ExtractInstructions { get; set; }
 
             /// <summary>
-            /// <para>The number of valid memories. You can query this value by calling GetMemoryStore.</para>
+            /// <para>The number of valid memories. You can call GetMemoryStore to query this value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -107,7 +166,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:05:00Z</para>

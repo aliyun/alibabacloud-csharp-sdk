@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sample description used to illustrate the purpose of the resource</para>
+                /// <para>A sample description used to explain the purpose of the resource</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public long? DownloadCount { get; set; }
 
                 /// <summary>
-                /// <para>The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.</para>
+                /// <para>The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HEAD</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Editable { get; set; }
 
                 /// <summary>
-                /// <para>The version being edited. The value is HEAD in HEAD draft mode.</para>
+                /// <para>The version being edited. In HEAD draft mode, the value is HEAD.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? OnlineCnt { get; set; }
 
                 /// <summary>
-                /// <para>The resource owner.</para>
+                /// <para>The owner of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>alice</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The version under review. The value is HEAD in HEAD draft mode.</para>
+                /// <para>The version under review. In HEAD draft mode, the value is HEAD.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public long? UpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The workspace ID.</para>
+                /// <para>The ID of the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ws-1234567890abcdef</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of items to return per page.</para>
+        /// <para>The maximum number of entries to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.</para>
+        /// <para>The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ListCustomAgentsResponseBodyItems> Items { get; set; }
         public class ListCustomAgentsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The inbound access method.</para>
+            /// <para>The inbound access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API_KEY</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AccessScope { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.</para>
+            /// <para>The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-550e8400e29b41d4a716446655440000</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public ListCustomAgentsResponseBodyItemsArtifact Artifact { get; set; }
             public class ListCustomAgentsResponseBodyItemsArtifact : TeaModel {
                 /// <summary>
-                /// <para>The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</para>
+                /// <para>The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</para>
                 /// </summary>
                 [NameInMap("code")]
                 [Validation(Required=false)]
                 public ListCustomAgentsResponseBodyItemsArtifactCode Code { get; set; }
                 public class ListCustomAgentsResponseBodyItemsArtifactCode : TeaModel {
                     /// <summary>
-                    /// <para>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</para>
+                    /// <para>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Entrypoint { get; set; }
 
                     /// <summary>
-                    /// <para>The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</para>
+                    /// <para>The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string LanguageRuntime { get; set; }
 
                     /// <summary>
-                    /// <para>The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</para>
+                    /// <para>The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string AccountType { get; set; }
 
                     /// <summary>
-                    /// <para>The custom container startup command and parameters. If not specified, the default startup method of the image is used.</para>
+                    /// <para>The custom container startup command and parameters. If not configured, the default startup method of the image is used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>python main.py</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Entrypoint { get; set; }
 
                     /// <summary>
-                    /// <para>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-bit lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pulling and caching.</para>
+                    /// <para>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-bit lowercase hexadecimal&gt; format, omitting the protocol prefix. Both address formats support direct pulling and caching.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</para>
@@ -193,12 +193,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Tag { get; set; }
 
                     /// <summary>
-                    /// <para>The source type of the image. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>acr: ACR image.</description></item>
-                    /// <item><description>custom: Custom image source.
-                    /// For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</description></item>
-                    /// </list>
+                    /// <para>The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -251,7 +246,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Etag { get; set; }
 
                 /// <summary>
-                /// <para>The original code package file name.</para>
+                /// <para>The name of the original code package file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>main.zip</para>
@@ -283,7 +278,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The agent creation method. CUSTOM is returned for custom code or image agents.</para>
+            /// <para>The creation method of the agent. Returns CUSTOM for custom code or image agents.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CUSTOM</para>
@@ -293,7 +288,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateMode { get; set; }
 
             /// <summary>
-            /// <para>The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.</para>
+            /// <para>The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-10T06:00:00Z</para>
@@ -303,7 +298,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.</para>
+            /// <para>The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MANAGED</para>
@@ -313,7 +308,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string DeployType { get; set; }
 
             /// <summary>
-            /// <para>The description of the agent&quot;s purpose.</para>
+            /// <para>The description of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Custom agent that provides conversation services</para>
@@ -350,7 +345,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<ListCustomAgentsResponseBodyItemsProtocol> Protocol { get; set; }
             public class ListCustomAgentsResponseBodyItemsProtocol : TeaModel {
                 /// <summary>
-                /// <para>The request header configuration for the current protocol. The key is the header name and the value is a string.</para>
+                /// <para>The request header configuration for the current protocol, where the key is the header name and the value is a string.</para>
                 /// </summary>
                 [NameInMap("headers")]
                 [Validation(Required=false)]
@@ -364,7 +359,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<ListCustomAgentsResponseBodyItemsProtocolPaths> Paths { get; set; }
                 public class ListCustomAgentsResponseBodyItemsProtocolPaths : TeaModel {
                     /// <summary>
-                    /// <para>The purpose description of the current API path.</para>
+                    /// <para>The description of the purpose of the current API path.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AG-UI conversation API</para>
@@ -389,9 +384,9 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <summary>
                 /// <para>The invoke Protocol Type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>agui: AG-UI protocol.</description></item>
-                /// <item><description>openai-chat-completion: OpenAI Chat Completions compatible protocol.</description></item>
-                /// <item><description>custom: Custom protocol.</description></item>
+                /// <item><description>agui: The AG-UI protocol.</description></item>
+                /// <item><description>openai-chat-completion: The OpenAI Chat Completions compatible protocol.</description></item>
+                /// <item><description>custom: A custom protocol.</description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -423,7 +418,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <item><description>Updating: The agent is being updated.</description></item>
             /// <item><description>Deleting: The agent is being deleted.</description></item>
             /// <item><description>Deleted: The agent is deleted.
-            /// To query the execution progress of the latest configuration, call GetCustomAgent.</description></item>
+            /// To query the execution progress of the latest configuration, call the GetCustomAgent operation.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -434,7 +429,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.</para>
+            /// <para>The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-10T06:05:00Z</para>
@@ -466,7 +461,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The message that describes the processing result of the request. The value is success when the request succeeds.</para>
+        /// <para>The message that describes the processing result of the request. The value is success if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -486,7 +481,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, used to locate and troubleshoot issues.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>550E8400-E29B-41D4-A716-446655440000</para>
@@ -496,7 +491,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.</para>
+        /// <para>Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

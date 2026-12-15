@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AuthMethod { get; set; }
 
             /// <summary>
-            /// <para>The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The display name of the user. The name must be 1 to 32 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Zhang San</para>
+            /// <para>John Doe</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The email address of the user. The address can be up to 256 characters in length.</para>
+            /// <para>The email address of the user. The value can be up to 256 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:user-01@example.com">user-01@example.com</a></para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Email { get; set; }
 
             /// <summary>
-            /// <para>The username. The name must be unique within the workspace, can contain only lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 32 characters in length.</para>
+            /// <para>The username. The name must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-01</para>
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The remarks of the user. The remarks can be up to 1,024 characters in length.</para>
+            /// <para>The user note. The value can be up to 1,024 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Agent operation team member</para>
+            /// <para>Agent operations team member</para>
             /// </summary>
             [NameInMap("note")]
             [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The status of the user. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.</para>
+            /// <para>The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.</para>
+            /// <para>The last update time. The time is displayed in UTC and follows the RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T03:04:05Z</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records per page that takes effect in this query.</para>
+        /// <para>The maximum number of records per page that takes effect for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

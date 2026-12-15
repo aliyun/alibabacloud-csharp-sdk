@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListIdentityProviderDepartmentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code of the API request. SUCCESS indicates that the current request is successful, but does not indicate that the asynchronous synchronization task is completed.</para>
+        /// <para>The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the API request. This does not indicate the execution result of an asynchronous task.</para>
+        /// <para>The HTTP status code of the API request. This code does not indicate the execution result of an asynchronous task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The direct child departments on the current page under the current parent department. You must query the details of the child departments separately.</para>
+        /// <para>The direct child departments on the current page under the specified parent department. Query the child departments separately to obtain their details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;id&quot;:&quot;10001&quot;,&quot;name&quot;:&quot;R&amp;D Department&quot;,&quot;parentId&quot;:&quot;1&quot;,&quot;memberCount&quot;:12,&quot;hasChildren&quot;:true}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListIdentityProviderDepartmentsResponseBodyItems> Items { get; set; }
         public class ListIdentityProviderDepartmentsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>true indicates that the department has child departments, and you can display an expansion entry based on this value. false indicates a leaf node. If this field is not returned, the status is unknown. Query the details of child departments separately by using the ID of the current node.</para>
+            /// <para>Indicates whether the department has child departments. A value of true indicates that child departments exist, and you can display an expand entry based on this value. A value of false indicates a leaf node. If this parameter is not returned, the value is unknown. To obtain the details of child departments, use the ID of the current node to make another query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The number of members in the department returned by the identity provider. This field is not returned when the number is unknown. Do not treat a missing value as 0.</para>
+            /// <para>The number of members in the department returned by the identity provider. This parameter is not returned when the value is unknown. Do not treat a missing value as 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results per page used for the current query.</para>
+        /// <para>The page size used for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. An empty or missing value indicates that there are no subsequent pages at the current level of the parent department, which does not mean that the entire department tree has been returned.</para>
+        /// <para>The token for the next page. An empty value or the absence of this parameter indicates that no subsequent pages exist at the current level of the parent department, but does not indicate that the entire department tree has been returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-page-token</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>This operation does not calculate the total number of departments. The actual totalCount in the response is JSON null. Field example 1 only shows the integer format. Use nextToken for pagination.</para>
+        /// <para>This operation does not count the total number of departments. The actual value of totalCount in the response is JSON null. Example 1 for this field shows only the integer format. For pagination, use nextToken.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

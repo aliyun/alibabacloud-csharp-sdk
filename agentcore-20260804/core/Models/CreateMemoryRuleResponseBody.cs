@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>description</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Extract long-term preferences explicitly expressed by users</para>
+            /// <para>Extract long-term preferences explicitly expressed by the user</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <para>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Retain only long-term preferences explicitly expressed by users</para>
+                /// <para>Retain only long-term preferences explicitly expressed by the user</para>
                 /// </summary>
                 [NameInMap("instruction")]
                 [Validation(Required=false)]

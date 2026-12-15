@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListKnowledgeBasesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records to return per page. Valid values: 0 to 100. If you do not specify this parameter or set it to 0, the default value 20 is used.</para>
+        /// <para>If this parameter is not specified or is set to 0, the default value of 20 is used. Valid values: 0 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. Do not specify this parameter for the first query. For subsequent queries, set this parameter to the nextToken value returned in the previous response.</para>
+        /// <para>Do not specify this parameter for the first query. For subsequent queries, specify the nextToken value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>

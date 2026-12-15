@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Crc64 { get; set; }
 
             /// <summary>
-            /// <para>The time-limited read-only download URL for the code package.</para>
+            /// <para>The time-limited read-only download URL of the code package.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://agentcore-platform-example.oss-cn-hangzhou.aliyuncs.com/code-packages/workspaces/ws-a1b2c3d4e5f6/550e8400-e29b-41d4-a716-446655440000/package.zip?OSSAccessKeyId=LTAI5tExample****&Expires=1792627800&Signature=ExampleSignature">https://agentcore-platform-example.oss-cn-hangzhou.aliyuncs.com/code-packages/workspaces/ws-a1b2c3d4e5f6/550e8400-e29b-41d4-a716-446655440000/package.zip?OSSAccessKeyId=LTAI5tExample****&amp;Expires=1792627800&amp;Signature=ExampleSignature</a>****</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Format { get; set; }
 
             /// <summary>
-            /// <para>The resource version ID corresponding to the currently saved configuration.</para>
+            /// <para>The resource version ID that corresponds to the currently saved configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>42</para>

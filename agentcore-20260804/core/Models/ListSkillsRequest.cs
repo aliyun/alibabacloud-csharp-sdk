@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListSkillsRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of items to return per page.</para>
+        /// <para>The maximum number of entries to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. Supported value: download_count. Default value: gmt_modified.</para>
+        /// <para>The field used to sort the results. Valid value: download_count. Default value: gmt_modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>download_count</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The owner used to filter results.</para>
+        /// <para>The owner used to filter skills.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user123</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of items per page. Default value: 10. Maximum value: 50.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The visibility used to filter results. Valid values: PUBLIC and PRIVATE.</para>
+        /// <para>The visibility used to filter skills. Valid values: PUBLIC and PRIVATE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PUBLIC</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Search { get; set; }
 
         /// <summary>
-        /// <para>The filter keyword.</para>
+        /// <para>The keyword used to filter skills.</para>
         /// 
         /// <b>Example:</b>
         /// <para>customer</para>

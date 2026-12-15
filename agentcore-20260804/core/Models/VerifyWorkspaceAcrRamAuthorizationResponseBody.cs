@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string EligibilityStatus { get; set; }
 
             /// <summary>
-            /// <para>The stable reason code for unauthorized or ineligible status. This field is omitted when there is no reason.</para>
+            /// <para>The stable reason code for unauthorized or unmet conditions. Omitted when there is no reason.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AcrRamUnauthorized</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ReasonCode { get; set; }
 
             /// <summary>
-            /// <para>The user-readable reason. This field is omitted when there is no reason.</para>
+            /// <para>The user-readable reason. Omitted when there is no reason.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Authorize the Workspace role for this ACR instance.</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ReasonMessage { get; set; }
 
             /// <summary>
-            /// <para>The shared role name selected by the backend. This field is not editable on the frontend.</para>
+            /// <para>The name of the shared role selected by the backend. This field is not editable on the frontend.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

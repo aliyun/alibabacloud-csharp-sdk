@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information about the model.</para>
+        /// <para>The detailed information of the model.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetModelResponseBodyData Data { get; set; }
         public class GetModelResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The capability configurations of the model.</para>
+            /// <para>The model capability configurations.</para>
             /// </summary>
             [NameInMap("capabilities")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Document { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</para>
+                /// <para>Indicates whether the model supports multiple tool calling operations in a single response.</para>
                 /// </summary>
                 [NameInMap("multiToolCall")]
                 [Validation(Required=false)]
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ConnectionId { get; set; }
 
             /// <summary>
-            /// <para>The context window size of the model, in tokens. The value must be a positive integer.</para>
+            /// <para>The context window size of the model, in tokens. It must be a positive integer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>128000</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The model description, which can be up to 255 characters in length.</para>
+            /// <para>The model description, up to 255 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>description</para>

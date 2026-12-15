@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public InstallWorkspacePluginRequestBody Body { get; set; }
         public class InstallWorkspacePluginRequestBody : TeaModel {
             /// <summary>
-            /// <para>The component-specific configuration. The configuration structure is determined by the pluginName parameter. Currently, the collaboration component supports the network configuration.</para>
+            /// <para>The component-specific configuration. The configuration structure is determined by <c>pluginName</c>. Currently, the <c>collaboration</c> component supports <c>network</c>.</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public InstallWorkspacePluginRequestBodyConfigNetwork Network { get; set; }
                 public class InstallWorkspacePluginRequestBodyConfigNetwork : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether the collaboration component is allowed to access the public network. This configuration only controls the public network access capability and does not expose the component service to the public network.</para>
+                    /// <para>Specifies whether the collaboration component is allowed to access the public network. This configuration only controls public network access capabilities and does not expose the component service to the public network.</para>
                     /// </summary>
                     [NameInMap("internet")]
                     [Validation(Required=false)]
                     public InstallWorkspacePluginRequestBodyConfigNetworkInternet Internet { get; set; }
                     public class InstallWorkspacePluginRequestBodyConfigNetworkInternet : TeaModel {
                         /// <summary>
-                        /// <para>If set to true and no VPC is specified, PUB_NET is used. If set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC.</para>
+                        /// <para>Specifies whether to enable Internet access. If this parameter is set to true and no VPC is specified, PUB_NET is used. If this parameter is set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC access.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     }
 
                     /// <summary>
-                    /// <para>The user VPC and the list of vSwitches used to deploy the collaboration component. The zones corresponding to the vSwitches are queried by the server, so you do not need to specify the zones.</para>
+                    /// <para>The user VPC and the list of vSwitches used to deploy the collaboration component. The server automatically queries the zones corresponding to the vSwitches. You do not need to specify zones.</para>
                     /// </summary>
                     [NameInMap("vpc")]
                     [Validation(Required=false)]
                     public InstallWorkspacePluginRequestBodyConfigNetworkVpc Vpc { get; set; }
                     public class InstallWorkspacePluginRequestBodyConfigNetworkVpc : TeaModel {
                         /// <summary>
-                        /// <para>Explicitly specifies whether the collaboration component uses the VPC network. If set to false, vpcId and vSwitchIds are ignored. If set to true, you must provide both vpcId and at least two vSwitchIds.</para>
+                        /// <para>Specifies whether the collaboration component uses the VPC network. If this parameter is set to false, vpcId and vSwitchIds are ignored. If this parameter is set to true, you must provide a vpcId and at least two vSwitchIds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public bool? Enabled { get; set; }
 
                         /// <summary>
-                        /// <para>The list of vSwitch IDs. The collaboration component requires that the vSwitches cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.</para>
+                        /// <para>The list of vSwitch IDs. The collaboration component requires the vSwitches to cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.</para>
                         /// <para>This parameter is required.</para>
                         /// </summary>
                         [NameInMap("vSwitchIds")]
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public List<string> VSwitchIds { get; set; }
 
                         /// <summary>
-                        /// <para>The user VPC ID.</para>
+                        /// <para>The ID of the user VPC.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The client idempotency token.</para>
+        /// <para>The client token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>workspace-plugin-install-20260810-001</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetSandboxRebuildOperationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code of this API request. SUCCESS is returned for successful requests. Query the asynchronous task result separately.</para>
+        /// <para>The result code of the API request. A successful request returns SUCCESS. Query the asynchronous task result separately.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public GetSandboxRebuildOperationResponseBodyData Data { get; set; }
         public class GetSandboxRebuildOperationResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The publicly displayable task error. Returned when the task fails, is canceled, or an override by subsequent operations occurs. This field can be empty in other states.</para>
+            /// <para>The publicly displayable node error. This is returned when the node fails, is canceled, or is subject to override by What to do next. It can be empty in other states.</para>
             /// </summary>
             [NameInMap("error")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The publicly displayable task error description. Retain the task ID for troubleshooting.</para>
+                /// <para>The publicly displayable task error message. Keep the task ID for troubleshooting.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The Sandbox rebuild did not complete. Contact support with the operation ID.</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result subsequently, without switching to the ID of subsequent creation tasks.</para>
+            /// <para>The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result. You do not need to switch to the ID of a subsequent creation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>01a1be92-7fa4-76b2-a871-b376d6d0****</para>
@@ -76,17 +76,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SandboxId { get; set; }
 
             /// <summary>
-            /// <para>The overall rebuild status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>PENDING: Waiting to be processed.</description></item>
-            /// <item><description>RUNNING: The task continues to execute.</description></item>
-            /// <item><description>SUCCEEDED: Overall success.</description></item>
-            /// <item><description>FAILED: Failed.</description></item>
-            /// <item><description>CANCELED: Canceled.</description></item>
-            /// <item><description>SUPERSEDED: A subsequent operation will override this task.</description></item>
-            /// <item><description>UNKNOWN: Unable to confirm.
-            /// Only SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.</description></item>
-            /// </list>
+            /// <para>The overall rebuild status. PENDING: waiting to be processed. RUNNING: execute. SUCCEEDED: overall success. FAILED: failed. CANCELED: canceled. SUPERSEDED: override by What to do next. UNKNOWN: unconfirmed. Only SUCCEEDED indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically recommit the rebuild.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -98,7 +88,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code corresponding to this API request.</para>
+        /// <para>The HTTP status code corresponding to the API request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -108,7 +98,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The result description of this API request, which does not indicate that the asynchronous rebuild task is completed.</para>
+        /// <para>The result message of the API request. This does not indicate that the asynchronous rebuild task is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -118,7 +108,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate this API call.</para>
+        /// <para>The request ID, used to trace the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A1BE93-46A7-1A2A-BD62-159FCDAA****</para>
@@ -128,7 +118,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether this API request is successful. A value of true does not mean that the sandbox rebuild is completed.</para>
+        /// <para>Indicates whether the API request is successful. A value of true does not indicate that the sandbox rebuild is complete.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

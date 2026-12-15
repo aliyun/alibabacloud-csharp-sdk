@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The rule source details.</para>
+            /// <para>The details of the rule source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EXPLICIT</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results returned in this response.</para>
+        /// <para>The maximum number of entries returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of rules that match the criteria.</para>
+        /// <para>The total number of rules that meet the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

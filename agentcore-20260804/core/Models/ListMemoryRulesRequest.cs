@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMemoryRulesRequest : TeaModel {
         /// <summary>
-        /// <para>Filters by the enabled status.</para>
+        /// <para>Filters the rules by enabled status.</para>
         /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page.</para>
+        /// <para>The maximum number of records per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

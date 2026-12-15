@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateServiceEndpointRequest : TeaModel {
         /// <summary>
-        /// <para>The name, routing target, and invocation authentication configuration of the service endpoint to be created, along with the optional initial elasticity configuration and public access switch.</para>
+        /// <para>The name, routing target, and invocation authentication configuration of the service endpoint to be created, as well as the optional initial elasticity configuration and public network inbound switch.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public CreateServiceEndpointRequestBody Body { get; set; }
         public class CreateServiceEndpointRequestBody : TeaModel {
             /// <summary>
-            /// <para>Sets the invocation authentication configuration saved for the service endpoint, specified by type. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management operation for creating service endpoints still uses AccessKey or STS authentication and RAM authorization.</para>
+            /// <para>Sets the invocation authentication configuration saved for the service endpoint, specified by type. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management operation for creating service endpoints still uses AccessKey (AK) or Security Token Service (STS) authentication and Resource Access Management (RAM) authorization.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("authentication")]
@@ -25,7 +25,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public CreateServiceEndpointRequestBodyAuthentication Authentication { get; set; }
             public class CreateServiceEndpointRequestBodyAuthentication : TeaModel {
                 /// <summary>
-                /// <para>The saved invocation authentication type. NONE indicates that the endpoint API key is not used. API_KEY indicates that the endpoint API key is used. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be determined solely based on this field.</para>
+                /// <para>The saved invocation authentication type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>NONE: Configured to not use the endpoint API key.</description></item>
+                /// <item><description>API_KEY: Configured to use the endpoint API key.
+                /// For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be determined solely based on this field.</description></item>
+                /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -38,21 +43,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Explicitly provided when creating a service endpoint with elasticity capabilities. The capability scope follows existing rules. Null or partial patches are not accepted. It must include enabled, the basic minSandboxCount and maxSandboxCount, and the complete dynamicPolicy. The basic upper and lower limits are both 0 to 100, and min must be less than or equal to max. To disable dynamic scaling without policies, pass enabled=false and policies=[]. When elasticity initialization is included, clientToken must be provided, and updateElasticity is not passed. Conditional requirements and cross-field constraints are verified by the server.</para>
+            /// <para>Explicitly provided when creating a service endpoint with elasticity capabilities. The capability scope follows existing rules. Null or partial patches are not accepted. It must include enabled, the basic minSandboxCount and maxSandboxCount, and the complete dynamicPolicy. The basic upper and lower limits are both 0 to 100, and minSandboxCount must be less than or equal to maxSandboxCount. To disable dynamic scaling and use no policies, pass enabled=false and policies=[]. When elasticity initialization is included, clientToken must be provided, and updateElasticity must not be passed. Conditional requirements and cross-field constraints are verified by the server.</para>
             /// </summary>
             [NameInMap("elasticityPolicy")]
             [Validation(Required=false)]
             public CreateServiceEndpointRequestBodyElasticityPolicy ElasticityPolicy { get; set; }
             public class CreateServiceEndpointRequestBodyElasticityPolicy : TeaModel {
                 /// <summary>
-                /// <para>Required. It must include enabled and policies, and is verified by the server. It is independent of the overall automatic elasticity switch.</para>
+                /// <para>Required. It must include enabled and policies, and is verified by the server. It is independent of the overall auto-scaling switch.</para>
                 /// </summary>
                 [NameInMap("dynamicPolicy")]
                 [Validation(Required=false)]
                 public CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy DynamicPolicy { get; set; }
                 public class CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable dynamic policies. Required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.</para>
+                    /// <para>Specifies whether to enable dynamic policies. This parameter is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -62,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>Required during creation. If omitted during an update, the original list is retained. If passed, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not indicate priority.</para>
+                    /// <para>Required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not indicate priority.</para>
                     /// </summary>
                     [NameInMap("policies")]
                     [Validation(Required=false)]
@@ -89,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>Required. 5 indicates normal, and 10 indicates high priority. New policies default to normal. It must be explicitly provided during submission, and no default value is set for the operation. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, but end-to-end connection is allowed. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. The priority must be explicitly provided.</para>
+                        /// <para>Required. Valid values: 5 for regular and 10 for high priority. New policies default to regular priority, which must be explicitly provided upon submission. The operation does not set a default value. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. The priority must be explicitly provided.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>5</para>
@@ -99,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? Priority { get; set; }
 
                         /// <summary>
-                        /// <para>Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.</para>
+                        /// <para>Required. Valid values: daily for every day, weekly for every week, and monthly for every month. Only submit the fields corresponding to the cycle.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>weekly</para>
@@ -119,14 +124,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string StartTime { get; set; }
 
                         /// <summary>
-                        /// <para>Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if the time is the same. Weekly and monthly policies conflict only if the time is the same and the date sets intersect. This is verified by the console.</para>
+                        /// <para>Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if the time is the same. Weekly and monthly policies conflict only when the time is the same and the date sets intersect. This is verified by the console.</para>
                         /// </summary>
                         [NameInMap("timePoints")]
                         [Validation(Required=false)]
                         public List<CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPoliciesTimePoints> TimePoints { get; set; }
                         public class CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPoliciesTimePoints : TeaModel {
                             /// <summary>
-                            /// <para>Required. The value ranges from 1 to 100.</para>
+                            /// <para>Required. Valid values are 1 to 100.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>5</para>
@@ -136,7 +141,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public int? MaxInstances { get; set; }
 
                             /// <summary>
-                            /// <para>Required. The value ranges from 0 to 100 and must not be greater than maxInstances in the same item.</para>
+                            /// <para>Required. Valid values are 0 to 100, and it must not be greater than maxInstances in the same item.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -146,14 +151,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public int? MinInstances { get; set; }
 
                             /// <summary>
-                            /// <para>Required only for each trigger point of monthly. It must be non-empty and deduplicated. The values are integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. It must be omitted for other cycles.</para>
+                            /// <para>Required only for each trigger point of monthly policies. It must be non-empty and deduplicated. Valid values are integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. It must be omitted for other cycles.</para>
                             /// </summary>
                             [NameInMap("monthDays")]
                             [Validation(Required=false)]
                             public List<int?> MonthDays { get; set; }
 
                             /// <summary>
-                            /// <para>Required. The format is HH:mm:ss. It is interpreted in the time zone of the policy, accurate to the minute, and the seconds are fixed at 00.</para>
+                            /// <para>Required. The format is HH:mm:ss, interpreted in the time zone of the policy, accurate to the minute, and the seconds are fixed at 00.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>09:00:00</para>
@@ -163,7 +168,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string Time { get; set; }
 
                             /// <summary>
-                            /// <para>Required only for each trigger point of weekly. It must be non-empty and deduplicated. The values are integers from 1 to 7, where 1 indicates Monday and 7 indicates Sunday. Each row is selected independently. It must be omitted for other cycles.</para>
+                            /// <para>Required only for each trigger point of weekly policies. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.</para>
                             /// </summary>
                             [NameInMap("weekdays")]
                             [Validation(Required=false)]
@@ -182,7 +187,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string TimeZone { get; set; }
 
                         /// <summary>
-                        /// <para>Required. forever indicates long-term validity, and range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If there are no candidates, the basic values are restored, and the saved configurations are not automatically deleted.</para>
+                        /// <para>Required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If there are no candidates, the basic values are restored, and the saved configurations are not automatically deleted.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>range</para>
@@ -196,7 +201,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the entire automatic elasticity mode. It must be provided when elasticityPolicy is passed and is verified by the server.</para>
+                /// <para>Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -206,7 +211,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the entire automatic elasticity mode. It must be provided when elasticityPolicy is passed and is verified by the server.</para>
+                /// <para>Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -216,7 +221,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxSandboxCount { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the entire automatic elasticity mode. It must be provided when elasticityPolicy is passed and is verified by the server.</para>
+                /// <para>Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -228,7 +233,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The name of the named service endpoint to be created. For the Router type, the name must be 1 to 128 characters in length and can contain lowercase letters, digits, underscores, and hyphens. It must start with a letter or a digit, cannot use the reserved name default, and must be unique within the same agent. The names of Router and hybrid ingress endpoints cannot be changed after creation.</para>
+            /// <para>The name of the named service endpoint to be created. For the Router type, the name must be 1 to 128 characters in length and can contain lowercase letters, digits, underscores (_), and hyphens (-). It must start with a letter or a digit, cannot use the reserved name default, and must be unique within the same agent. The names of Router and hybrid ingress endpoints cannot be changed after creation.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -239,14 +244,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable public network inbound access for the service endpoint. If omitted, it is initialized to true. If true or false is passed, the passed value is saved. An explicit null or non-boolean value returns InvalidParameter. Whether public network access is actually enabled is also subject to the public network inbound access limit of the workspace. For more information, see effectivePublicAccessEnabled in the response.</para>
+            /// <para>Specifies whether to enable public network inbound access for the service endpoint. If omitted, it is initialized to true. If true or false is passed, it is saved as the passed value. An explicit null or non-boolean value returns InvalidParameter. Whether public network access is actually enabled is also subject to the public network inbound limit of the workspace. For more information, see effectivePublicAccessEnabled in the response.</para>
             /// </summary>
             [NameInMap("publicAccessEnabled")]
             [Validation(Required=false)]
             public bool? PublicAccessEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies the agent and its version associated with the service endpoint. The routing targets for collaboration components are maintained internally by the platform.</para>
+            /// <para>Specifies the agent and its version associated with the service endpoint. The routing targets of collaboration components are maintained internally by the platform.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("target")]
@@ -264,7 +269,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AgentId { get; set; }
 
                 /// <summary>
-                /// <para>The version of the agent associated with the AGENT_VERSION routing target. Use the agentVersion returned by CreateAgentVersion or ListAgentVersions, which is different from the version name versionName.</para>
+                /// <para>The version number of the agent associated with the AGENT_VERSION routing target. Use the agentVersion returned by CreateAgentVersion or ListAgentVersions, which is different from the version name versionName.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1</para>
@@ -294,7 +299,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ResourceBindingId { get; set; }
 
                 /// <summary>
-                /// <para>The public create operation only supports AGENT_VERSION, which indicates routing to a specified agent version. TEAM_COLLABORATION indicates a collaboration component. Service endpoints for collaboration components are created internally by the platform.</para>
+                /// <para>The public creation operation only supports AGENT_VERSION, which indicates routing to a specified agent version. TEAM_COLLABORATION indicates a collaboration component. Service endpoints for collaboration components are created internally by the platform.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -309,7 +314,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>Required when elasticity initialization is included. It is verified by the server. The same token and original request are reused for the same retry. If the logical content changes, a new token is used. The same token with different content returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, and the following special characters: . _ : -. The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the retention period. After expiration, it is verified again as a new submission.</para>
+        /// <para>Required when elasticity initialization is included, and verified by the server. The same retry reuses the token and the original request. If the logical content changes, a new token must be used. Passing different content with the same token returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the retention period. After expiration, it is verified again as a new submission.</para>
         /// 
         /// <b>Example:</b>
         /// <para>550e8400-e29b-41d4-a716-446655440000</para>

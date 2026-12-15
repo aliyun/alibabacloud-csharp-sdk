@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateTeamRequest : TeaModel {
         /// <summary>
-        /// <para>The request body for updating a team.</para>
+        /// <para>The request body for updating the team.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The new description of the team. If not specified, the description remains unchanged.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Team responsible for intelligent customer service</para>
+            /// <para>Team responsible for the intelligent customer service business</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]

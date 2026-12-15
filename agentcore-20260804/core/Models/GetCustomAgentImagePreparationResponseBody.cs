@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
-            /// <para>The error details. This parameter is returned only when the task fails. Otherwise, the value is null.</para>
+            /// <para>The security error. This parameter is returned only when the task fails. Otherwise, the value is null.</para>
             /// </summary>
             [NameInMap("error")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.</para>
+                /// <para>The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>tls: failed to verify certificate: x509: certificate signed by unknown authority</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FailedPhase { get; set; }
 
             /// <summary>
-            /// <para>The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.</para>
+            /// <para>The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FAILED</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Phase { get; set; }
 
             /// <summary>
-            /// <para>The console task ID for the current submission.</para>
+            /// <para>The Console task ID of the current submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-example:1</para>

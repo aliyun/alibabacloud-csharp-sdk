@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Performs a case-insensitive fuzzy search by sandbox ID fragment.</para>
+        /// <para>Performs a case-insensitive fuzzy search by Sandbox ID fragment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2f360</para>

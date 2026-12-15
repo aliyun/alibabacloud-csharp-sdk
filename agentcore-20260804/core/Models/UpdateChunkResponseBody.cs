@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation is complete. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. Polling is not required. When content is included, poll the current status of GetAsset until it reaches COMPLETED or FAILED. For failure reasons, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.</para>
+        /// <para>For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation has ended. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. No polling is required. When content is included, poll the current status of GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. Query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the API operation.</para>
+            /// <para>The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the API operation.</para>
             /// </summary>
             [NameInMap("chunkUpdate")]
             [Validation(Required=false)]
             public UpdateChunkResponseBodyDataChunkUpdate ChunkUpdate { get; set; }
             public class UpdateChunkResponseBodyDataChunkUpdate : TeaModel {
                 /// <summary>
-                /// <para>The clientToken of the original UpdateChunk operation. This is returned only for asynchronous content editing and is used for idempotent retries. GetAsset does not accept or return clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.</para>
+                /// <para>Only asynchronous content editing returns the clientToken of the original UpdateChunk for idempotent retries. GetAsset does not accept or return the clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>chunk-update-001</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ExpiresAt { get; set; }
 
                 /// <summary>
-                /// <para>The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 does not indicate that the modification was successful.</para>
+                /// <para>The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 cannot be considered a successful modification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? FailedCount { get; set; }
 
                 /// <summary>
-                /// <para>The itemized results of the current UpdateChunk or UpdateChunks operation. Synchronous enable or disable operations return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. Determine whether the current document is complete by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.</para>
+                /// <para>The itemized results of the current UpdateChunk or UpdateChunks request. Pure enable or disable operations synchronously return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. You can determine whether the current document is completed by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.</para>
                 /// </summary>
                 [NameInMap("results")]
                 [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public int? ChunkSeq { get; set; }
 
                     /// <summary>
-                    /// <para>The desensitized reason for the failure. This does not include internal task, execution, or physical storage identifiers.</para>
+                    /// <para>The desensitized reason for the failure. It does not contain internal task, execution, or physical storage identifiers.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The target chunk does not exist</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string FailureReason { get; set; }
 
                     /// <summary>
-                    /// <para>The status of the item. ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that the pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results will inherit the enable or disable operations. FAILED indicates that the item was not completed.</para>
+                    /// <para>ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that the pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results will inherit the enable or disable operations. FAILED indicates that the item was not completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ACCEPTED</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the item was executed successfully. This is returned only in the final state: true for SUCCEEDED, and false for FAILED. This is not returned for ACCEPTED. An accepted state cannot be treated as a successful write. This parameter is independent of the top-level success parameter, which indicates whether the request was accepted or queried successfully.</para>
+                    /// <para>Returned only in the final state. A value of true is returned for SUCCEEDED, and a value of false is returned for FAILED. This field is not returned for ACCEPTED, and an accepted state cannot be considered a successful write. This field is independent of the top-level success parameter that indicates whether the request was accepted or queried successfully.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateChunkResponseBodyDataLastError LastError { get; set; }
             public class UpdateChunkResponseBodyDataLastError : TeaModel {
                 /// <summary>
-                /// <para>The stable product error code. This does not return internal task identifiers, stack traces, or storage addresses.</para>
+                /// <para>The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ProcessingFailed</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The availability of published results after considering disabled and tombstoned states.</para>
+            /// <para>The availability of the published result after considering disabled states and tombstones.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? PublishedResultAvailable { get; set; }
 
             /// <summary>
-            /// <para>The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enable or disable response only indicates that the current write operation is complete and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. Query the document status by calling GetAsset.</para>
+            /// <para>The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enable or disable response only indicates that the current write operation has ended, and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PENDING</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successfully processed or accepted. Valid values: true: The request was successfully processed or accepted. For pure enable or disable operations, check the final result of each item. For content editing, wait for the asynchronous final state. false: The request was rejected due to token expiration, authentication failure, or resource status issues.</para>
+        /// <para>Indicates whether the request was successfully processed or accepted. A value of true indicates success. For pure enable or disable operations, check the final result of each item. For content editing, you must wait for the asynchronous final state. A value of false indicates that the entire request was rejected due to token expiration, authentication failure, or resource status issues.</para>
         /// </summary>
         [NameInMap("success")]
         [Validation(Required=false)]

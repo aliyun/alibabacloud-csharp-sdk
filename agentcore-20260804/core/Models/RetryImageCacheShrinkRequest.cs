@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The product entry region. It is passed as a query parameter and must match the selected region endpoint and the workspace region.</para>
+        /// <para>The product entry region. Pass this parameter as a query parameter. It must be consistent with the selected region endpoint and the workspace region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

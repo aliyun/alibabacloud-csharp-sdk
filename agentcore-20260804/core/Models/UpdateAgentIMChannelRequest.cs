@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UpdateAgentIMChannelRequestBody Body { get; set; }
         public class UpdateAgentIMChannelRequestBody : TeaModel {
             /// <summary>
-            /// <para>The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.</para>
+            /// <para>The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.</para>
             /// </summary>
             [NameInMap("channelConfig")]
             [Validation(Required=false)]
@@ -45,6 +45,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("enabled")]
             [Validation(Required=false)]
             public bool? Enabled { get; set; }
+
+            /// <summary>
+            /// <para>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>OPENAI_CHAT_COMPLETIONS</para>
+            /// </summary>
+            [NameInMap("protocolType")]
+            [Validation(Required=false)]
+            public string ProtocolType { get; set; }
 
             /// <summary>
             /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</para>

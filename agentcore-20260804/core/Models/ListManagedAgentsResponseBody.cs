@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListManagedAgentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
+        /// <para>The business status code. A value of SUCCESS indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is 200 if the request is successful.</para>
+        /// <para>The HTTP status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListManagedAgentsResponseBodyItems> Items { get; set; }
         public class ListManagedAgentsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The inbound access method.</para>
+            /// <para>The inbound access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>API_KEY</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public ListManagedAgentsResponseBodyItemsHarnessConfiguration Configuration { get; set; }
                 public class ListManagedAgentsResponseBodyItemsHarnessConfiguration : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the connector account key record bound to qodercli, which is not the original service account key.</para>
+                    /// <para>The ID of the connector account key record bound to qodercli, not the original service account key.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key-xxxx</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. An empty value indicates that the last page is reached.</para>
+        /// <para>The token for the next page. An empty value indicates that the end of the list is reached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next-token-1</para>

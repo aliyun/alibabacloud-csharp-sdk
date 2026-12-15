@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Available { get; set; }
 
                 /// <summary>
-                /// <para>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)</para>
+                /// <para>The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>INTERNET</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message about the request result.</para>
+        /// <para>The message about the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

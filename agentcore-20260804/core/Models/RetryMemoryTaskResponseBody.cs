@@ -27,6 +27,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public RetryMemoryTaskResponseBodyData Data { get; set; }
         public class RetryMemoryTaskResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>task-7bd1e45fa9114e2f</para>
+            /// </summary>
+            [NameInMap("retryOf")]
+            [Validation(Required=false)]
+            public string RetryOf { get; set; }
+
+            /// <summary>
             /// <para>status</para>
             /// <para>This parameter is required.</para>
             /// 

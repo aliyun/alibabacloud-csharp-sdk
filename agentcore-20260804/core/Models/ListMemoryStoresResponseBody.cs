@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the current workspace allows the creation of Memory V2 instances that use customer-managed keys.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("customerManagedEncryptionAvailable")]
+        [Validation(Required=false)]
+        public bool? CustomerManagedEncryptionAvailable { get; set; }
+
+        /// <summary>
         /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
@@ -37,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListMemoryStoresResponseBodyItems> Items { get; set; }
         public class ListMemoryStoresResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The creation time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:00:00Z</para>
@@ -50,17 +60,76 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the MemoryStore.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Used to store long-term user preferences</para>
+            /// <para>Used to save long-term user preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
+            /// <para>The encryption mode and verified coverage of the current memory store.</para>
+            /// </summary>
+            [NameInMap("encryption")]
+            [Validation(Required=false)]
+            public ListMemoryStoresResponseBodyItemsEncryption Encryption { get; set; }
+            public class ListMemoryStoresResponseBodyItemsEncryption : TeaModel {
+                /// <summary>
+                /// <para>The version of the verified coverage list.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>memory-common-pool-memories-ots-v1</para>
+                /// </summary>
+                [NameInMap("coverageVersion")]
+                [Validation(Required=false)]
+                public string CoverageVersion { get; set; }
+
+                /// <summary>
+                /// <para>The authorization and availability status of the customer key. Refer to the details for the real-time status.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>AVAILABLE</para>
+                /// </summary>
+                [NameInMap("keyStatus")]
+                [Validation(Required=false)]
+                public string KeyStatus { get; set; }
+
+                /// <summary>
+                /// <para>The masked identifier of the customer-managed key.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>****abcdef</para>
+                /// </summary>
+                [NameInMap("maskedKeyId")]
+                [Validation(Required=false)]
+                public string MaskedKeyId { get; set; }
+
+                /// <summary>
+                /// <para>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>NONE</para>
+                /// </summary>
+                [NameInMap("mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+                /// <summary>
+                /// <para>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>OTS_BASE_TABLES</para>
+                /// </summary>
+                [NameInMap("scope")]
+                [Validation(Required=false)]
+                public string Scope { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The custom extraction instructions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Extract only long-term preferences explicitly expressed by users</para>
+            /// <para>Extract only long-term preferences explicitly expressed by the user</para>
             /// </summary>
             [NameInMap("extractInstructions")]
             [Validation(Required=false)]
@@ -87,7 +156,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string MemoryStoreName { get; set; }
 
             /// <summary>
-            /// <para>The lifecycle state of the MemoryStore.</para>
+            /// <para>The lifecycle status of the MemoryStore.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -97,7 +166,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The last update time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:05:00Z</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string BodyShrink { get; set; }
 
         /// <summary>
-        /// <para>The reserved query parameter. The backend currently does not provide idempotency guarantees such as deduplication based on this identifier or restoring the original submission result.</para>
+        /// <para>The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-1</para>
