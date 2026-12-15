@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AddAppLoginMethodResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denial details returned by the gateway, which is typically a JSON string. This is used only when authentication fails and the gateway provides details.</para>
+        /// <para>The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</para>
+        /// <para>Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.</para>
         /// </summary>
         [NameInMap("AllowRetry")]
         [Validation(Required=false)]
@@ -50,28 +50,28 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The dynamic error message returned in the response, which is used to supplement the error context.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The BizId parameter is invalid</para>
+        /// <para>Invalid BizId parameter</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The list of parameters for the error message. This is returned only when the error response contains parameters.</para>
+        /// <para>The list of parameters for the error message. This parameter is returned only when the error response contains parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>The registered login method, which includes the login method ID, type, masked login identifier, and registration time.</para>
+        /// <para>The registered logon method, which includes the logon method ID, type, masked logon identifier, and registration time.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public AddAppLoginMethodResponseBodyModule Module { get; set; }
         public class AddAppLoginMethodResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The time when the login method was added, in ISO 8601 format.</para>
+            /// <para>The registration time in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-06T08:40:00Z</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The application login method ID.</para>
+            /// <para>The application logon method ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>45d2f3e5-e67c-4fa9-81b4-b475cb9e843e</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string LoginMethodId { get; set; }
 
             /// <summary>
-            /// <para>The masked login identifier. For mobile phone numbers, only the first three and last four digits are displayed.</para>
+            /// <para>The masked logon identifier. For a mobile phone number, only the first three digits and the last four digits are displayed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>138****0000</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string MaskedIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The login method type. The initial version supports PHONE_OTP.</para>
+            /// <para>The logon method type. The initial version supports PHONE_OTP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PHONE_OTP</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.</para>
+        /// <para>The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The root cause error description returned in the response for issue troubleshooting.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>System exception</para>
+        /// <para>System error</para>
         /// </summary>
         [NameInMap("RootErrorMsg")]
         [Validation(Required=false)]

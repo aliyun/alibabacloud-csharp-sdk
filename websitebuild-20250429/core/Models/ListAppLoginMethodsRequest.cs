@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when you call this operation.</para>
+        /// <para>The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when calling this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when you call this operation.</para>
+        /// <para>The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when calling this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>page-cursor-example-001</para>

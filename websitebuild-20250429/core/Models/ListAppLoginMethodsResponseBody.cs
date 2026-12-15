@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The list of currently valid logon methods and the allowed registration types for the instance.</para>
+        /// <para>The list of currently valid logon methods and allowed registration types for the instance.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public ListAppLoginMethodsResponseBodyModule Module { get; set; }
         public class ListAppLoginMethodsResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The list of valid logon methods. An empty array is returned if no methods are available.</para>
+            /// <para>The list of valid logon methods. An empty array is returned if no methods are currently available.</para>
             /// </summary>
             [NameInMap("LoginMethods")]
             [Validation(Required=false)]
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             }
 
             /// <summary>
-            /// <para>The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.</para>
+            /// <para>The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.</para>
             /// </summary>
             [NameInMap("SupportedTypes")]
             [Validation(Required=false)]

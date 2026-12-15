@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class OperateAppInstanceForPartnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes section in this topic.</para>
+        /// <para>The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes in this topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The unique identifier of the API request. Provide this identifier to locate the corresponding request when troubleshooting issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>

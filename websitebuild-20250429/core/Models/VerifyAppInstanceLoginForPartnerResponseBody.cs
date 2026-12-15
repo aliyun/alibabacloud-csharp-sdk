@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class VerifyAppInstanceLoginForPartnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denial details returned by the gateway, typically a JSON string. This is used only when authentication fails and the gateway provides details.</para>
+        /// <para>The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The application name returned in the response. It is used to locate the service that generated the response.</para>
+        /// <para>The application name carried in the response, which is used to locate the service that generated the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>msea-app-builder</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code returned in the response. It is used to supplement error diagnostics.</para>
+        /// <para>The dynamic error code carried in the response, which is used to supplement error diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INVALID_ARGUMENT</para>
@@ -47,31 +47,31 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message returned in the response. It is used to supplement the error context.</para>
+        /// <para>The dynamic error message carried in the response, which is used to supplement the error context.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Invalid BizId parameter</para>
+        /// <para>The BizId parameter is invalid</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The list of parameters for the error message. This is returned only when the error response contains parameters.</para>
+        /// <para>The list of parameters for the error message. This parameter is returned only when the error response carries parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>The result of the login step. Returns Flow when sending or resending the code, and returns session information when the verification succeeds.</para>
+        /// <para>The logon step result. Flow is returned when a code is sent or resent. Session information is returned when the code is verified.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public VerifyAppInstanceLoginForPartnerResponseBodyModule Module { get; set; }
         public class VerifyAppInstanceLoginForPartnerResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The member authorization revision number at the time of issuance. This is returned only upon successful verification.</para>
+            /// <para>The member authorization revision number at the time of issuance. This parameter is returned only upon successful verification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public long? AuthRevision { get; set; }
 
             /// <summary>
-            /// <para>The expiration time in ISO 8601 UTC format. The latest possible time is when the instance expires. This is returned only upon successful verification.</para>
+            /// <para>The expiration time in ISO 8601 UTC format. The latest expiration time is the time when the instance expires. This parameter is returned only upon successful verification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-06T16:40:00Z</para>
@@ -91,14 +91,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string ExpiresAt { get; set; }
 
             /// <summary>
-            /// <para>The login flow returned when the v2 status is CONTINUE.</para>
+            /// <para>The logon flow returned when the status is CONTINUE in v2.</para>
             /// </summary>
             [NameInMap("Flow")]
             [Validation(Required=false)]
             public AppLoginFlow Flow { get; set; }
 
             /// <summary>
-            /// <para>The scope. The current value is CHAT_WORKBENCH. This is returned only upon successful verification.</para>
+            /// <para>The scope. The current value is CHAT_WORKBENCH. This parameter is returned only upon successful verification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CHAT_WORKBENCH</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string SessionRef { get; set; }
 
             /// <summary>
-            /// <para>Returns CONTINUE when sending or resending the code, and returns AUTHENTICATED when the verification succeeds.</para>
+            /// <para>The status. CONTINUE is returned when a code is sent or resent. AUTHENTICATED is returned when the code is successfully verified.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AUTHENTICATED</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the API request. It is used to correlate request logs and troubleshoot issues.</para>
+        /// <para>The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The root cause error code returned in the response for issue troubleshooting.</para>
+        /// <para>The root cause error code carried in the response for issue troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEM.ERROR</para>
@@ -150,17 +150,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The root cause error description returned in the response for issue troubleshooting.</para>
+        /// <para>The root cause error description carried in the response for issue troubleshooting.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>System error</para>
+        /// <para>System exception</para>
         /// </summary>
         [NameInMap("RootErrorMsg")]
         [Validation(Required=false)]
         public string RootErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The synchronous execution flag in the common response. Refer to Module for the business processing result.</para>
+        /// <para>The synchronous execution flag in the common response. For the business processing result, see Module.</para>
         /// </summary>
         [NameInMap("Synchro")]
         [Validation(Required=false)]

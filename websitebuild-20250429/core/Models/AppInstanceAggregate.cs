@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BuildType { get; set; }
 
         /// <summary>
-        /// <para>The associated session information. The value is null if no session is associated.</para>
+        /// <para>The value is null when no conversation is associated.</para>
         /// </summary>
         [NameInMap("ConversationInfo")]
         [Validation(Required=false)]
         public AppInstanceAggregateConversationInfo ConversationInfo { get; set; }
         public class AppInstanceAggregateConversationInfo : TeaModel {
             /// <summary>
-            /// <para>0 indicates that an empty session exists.</para>
+            /// <para>A value of 0 indicates an empty conversation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -141,6 +141,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
         /// <summary>
         /// <para>The design specification ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DESIGN001</para>
         /// </summary>
         [NameInMap("DesignSpecId")]
         [Validation(Required=false)]
@@ -187,7 +190,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string GmtDelete { get; set; }
 
         /// <summary>
-        /// <para>The update time.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-08-28T02:25:41Z</para>
@@ -227,7 +230,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.</para>
+        /// <para>The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.</para>
         /// </summary>
         [NameInMap("Offline")]
         [Validation(Required=false)]
@@ -268,7 +271,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The update time.</para>
+                /// <para>The modification time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Wed Nov 26 10:15:28 CST 2025</para>
@@ -279,6 +282,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
                 /// <summary>
                 /// <para>The record ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>123456</para>
                 /// </summary>
                 [NameInMap("Id")]
                 [Validation(Required=false)]
@@ -288,7 +294,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 /// <para>The mobile phone number.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <hr>
+                /// <para>138****5678</para>
                 /// </summary>
                 [NameInMap("Mobile")]
                 [Validation(Required=false)]
@@ -433,8 +439,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public List<AppInstanceAggregateTags> Tags { get; set; }
         public class AppInstanceAggregateTags : TeaModel {
             /// <summary>
-            /// <para>The tag key of the instance. Valid values of N: <b>1</b> to <b>20</b>. The value cannot be an empty string.</para>
-            /// <para>The value can be up to 64 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. The value cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the instance. Valid values of N: <b>1</b> to <b>20</b>. If you specify this parameter, it cannot be an empty string.</para>
+            /// <para>The tag key can be up to 64 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Group</para>
@@ -444,8 +450,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string TagKey { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the instance. Valid values of N: <b>1</b> to <b>20</b>. The value can be an empty string.</para>
-            /// <para>The value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. The value cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the instance. Valid values of N: <b>1</b> to <b>20</b>. If you specify this parameter, it can be an empty string.</para>
+            /// <para>The tag value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ufo</para>

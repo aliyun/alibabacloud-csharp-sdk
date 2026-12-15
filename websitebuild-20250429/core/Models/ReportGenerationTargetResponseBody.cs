@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</para>
+        /// <para>Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</para>
         /// </summary>
         [NameInMap("AllowRetry")]
         [Validation(Required=false)]
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The application name returned in the response, used to locate the service that generated the response.</para>
+        /// <para>The application name returned in the response. Used to identify the service that generated the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>msea-app-builder</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code returned in the response, used to supplement error diagnostics.</para>
+        /// <para>The dynamic error code returned in the response. Used to supplement error diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INVALID_ARGUMENT</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message returned in the response, used to supplement the error context.</para>
+        /// <para>The dynamic error message returned in the response. Used to supplement the error context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid BizId parameter</para>
@@ -57,21 +57,21 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The list of parameters for the error message. Returned only when the error response carries parameters.</para>
+        /// <para>The list of parameters for the error message. Returned only when the error response contains parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.</para>
+        /// <para>The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
         public ReportGenerationTargetResponseBodyModule Module { get; set; }
         public class ReportGenerationTargetResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.</para>
+            /// <para>The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RECEIVED</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the API request, used to associate request logs and troubleshoot issues.</para>
+        /// <para>The unique identifier of the API request. Used to associate request logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The root cause error code returned in the response for issue troubleshooting.</para>
+        /// <para>The root cause error code returned in the response. Used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEM.ERROR</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The root cause error description returned in the response for issue troubleshooting.</para>
+        /// <para>The root cause error message returned in the response. Used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System error</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The synchronous execution flag in the general response. Check Module for business processing results.</para>
+        /// <para>The synchronous execution flag in the common response. For the business processing result, see Module.</para>
         /// </summary>
         [NameInMap("Synchro")]
         [Validation(Required=false)]

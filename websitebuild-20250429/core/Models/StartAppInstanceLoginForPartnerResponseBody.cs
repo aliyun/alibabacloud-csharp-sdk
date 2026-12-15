@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.</para>
+        /// <para>Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.</para>
         /// </summary>
         [NameInMap("AllowRetry")]
         [Validation(Required=false)]
         public bool? AllowRetry { get; set; }
 
         /// <summary>
-        /// <para>The application name carried in the response, used to locate the service that generated the response.</para>
+        /// <para>The application name returned in the response, used to locate the service that generated the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>msea-app-builder</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code carried in the response, used to supplement error diagnostics.</para>
+        /// <para>The dynamic error code returned in the response, used to supplement error diagnostics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INVALID_ARGUMENT</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message carried in the response, used to supplement the error context.</para>
+        /// <para>The dynamic error message returned in the response, used to supplement error context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The BizId parameter is invalid</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The list of parameters for the error message. Returned only when the error response carries parameters.</para>
+        /// <para>The parameter list of the error message. Returned only when the error response carries parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>The logon initiation result, which returns a flow or a challenge based on the selected mode.</para>
+        /// <para>The logon initiation result. Returns a flow or a challenge based on the selected mode.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string ChallengeId { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of the challenge in seconds.</para>
+                /// <para>The challenge validity period in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public int? ExpiresIn { get; set; }
 
                 /// <summary>
-                /// <para>The number of seconds to wait before resending the verification code.</para>
+                /// <para>The wait time in seconds before the verification code can be resent.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public int? ResendAfterSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The logon method type. The initial version supports PHONE_OTP.</para>
+                /// <para>The logon method type. The first version supports PHONE_OTP.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PHONE_OTP</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public AppLoginFlow Flow { get; set; }
 
             /// <summary>
-            /// <para>Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.</para>
+            /// <para>The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CONTINUE</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The root cause error code carried in the response for issue troubleshooting.</para>
+        /// <para>The root cause error code returned in the response for issue troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEM.ERROR</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The root cause error description carried in the response for issue troubleshooting.</para>
+        /// <para>The root cause error description returned in the response for issue troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System exception</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The synchronous execution flag in the common response. Refer to Module for the business processing result.</para>
+        /// <para>The synchronous execution flag in the common response. Check Module for the business processing result.</para>
         /// </summary>
         [NameInMap("Synchro")]
         [Validation(Required=false)]

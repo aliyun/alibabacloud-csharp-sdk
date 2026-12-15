@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AppAiStaff : TeaModel {
         /// <summary>
-        /// <para>The employee ID.</para>
+        /// <para>The staff ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>370196</para>
@@ -20,14 +20,20 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string StaffId { get; set; }
 
         /// <summary>
-        /// <para>The employee name.</para>
+        /// <para>The staff name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Website customer service assistant</para>
         /// </summary>
         [NameInMap("StaffName")]
         [Validation(Required=false)]
         public string StaffName { get; set; }
 
         /// <summary>
-        /// <para>The employee type.</para>
+        /// <para>The staff type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>SALE_ASSISTANT</para>
         /// </summary>
         [NameInMap("StaffType")]
         [Validation(Required=false)]

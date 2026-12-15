@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
     public class AppServiceGroup : TeaModel {
         /// <summary>
         /// <para>The name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Website delivery service group</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
         /// <summary>
         /// <para>The QR code.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="https://example.com/qrcode/website-delivery.png">https://example.com/qrcode/website-delivery.png</a></para>
         /// </summary>
         [NameInMap("QrCode")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class CreateAppAssistantAgentSsoLoginResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed reasons for the access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the <c>%s</c> placeholder in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <c>%s</c> in the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, it indicates that the <b>DtsJobId</b> request parameter is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -77,17 +77,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public CreateAppAssistantAgentSsoLoginResponseBodyModule Module { get; set; }
         public class CreateAppAssistantAgentSsoLoginResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The expiration timestamp.</para>
+            /// <para>The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-07-30T16:00Z</para>
+            /// <para>1753891200000</para>
             /// </summary>
             [NameInMap("ExpireTime")]
             [Validation(Required=false)]
             public long? ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The platform-specific extension fields.</para>
+            /// <para>The platform-specific extension field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string PlatformType { get; set; }
 
             /// <summary>
-            /// <para>The SSO logon-free URL.</para>
+            /// <para>The single sign-on URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://sso.agent">https://sso.agent</a></para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The exception message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>System exception</para>
+        /// <para>System error</para>
         /// </summary>
         [NameInMap("RootErrorMsg")]
         [Validation(Required=false)]
