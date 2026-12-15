@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS when calling CreateDBCluster) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.</para>
+        /// <para>Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS in the CreateDBCluster operation) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.</para>
+        /// <para>The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>212db86sca4384811e0b5e8707e******</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The node type. This parameter is required when you query the accounts of PolarDB Search nodes. Valid values:</para>
+        /// <para>The node type. This parameter is required when you query the accounts of PolarDB Search nodes.</para>
         /// <list type="bullet">
         /// <item><description>Search</description></item>
         /// </list>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer type. Default value: 1.</para>
+        /// <para>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

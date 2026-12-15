@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             /// <summary>
             /// <para>The lock status of the account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>UnLock: The account is not locked.</para>
+            /// <item><description><para>UnLock: The account is unlocked.</para>
             /// </description></item>
             /// <item><description><para>Lock: The account is locked.</para>
             /// </description></item>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string AccountName { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the password.</para>
+            /// <para>The password validity period of the account. A value of <c>undefined</c> indicates that no validity period is set, <c>infinity</c> indicates that the password never expires, and <c>-infinity</c> indicates that the password has expired. If a specific expiration time is set, a UTC time string in ISO 8601 format (<c>YYYY-MM-DDThh:mm:ssZ</c>) is returned instead of a timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>undefined</para>
@@ -64,14 +64,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
             /// <summary>
             /// <para>The status of the account. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><para>Creating: The account is being created.</para>
-            /// </description></item>
-            /// <item><description><para>Available: The account is available.</para>
-            /// </description></item>
-            /// <item><description><para>Deleting: The account is being deleted.</para>
-            /// </description></item>
-            /// </list>
+            /// <para>Creating: The account is being created.</para>
+            /// <para>Available: The account is available.</para>
+            /// <para>Deleting: The account is being deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Available</para>
@@ -140,7 +135,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.</para>
+        /// <para>The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>212db86sca4384811e0b5e8707e******</para>
@@ -160,7 +155,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries on the current page.</para>
+        /// <para>The number of entries returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
