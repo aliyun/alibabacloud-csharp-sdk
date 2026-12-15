@@ -2041,6 +2041,234 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>外呼-分页查询外呼记录列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OutboundQueryRecordListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OutboundQueryRecordListResponse
+        /// </returns>
+        public OutboundQueryRecordListResponse OutboundQueryRecordListWithOptions(OutboundQueryRecordListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStatus))
+            {
+                query["CallStatus"] = request.CallStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallTimeEnd))
+            {
+                query["CallTimeEnd"] = request.CallTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallTimeStart))
+            {
+                query["CallTimeStart"] = request.CallTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallerName))
+            {
+                query["CallerName"] = request.CallerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                query["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadName))
+            {
+                query["LeadName"] = request.LeadName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneLast4))
+            {
+                query["PhoneLast4"] = request.PhoneLast4;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ViewPartnerUid))
+            {
+                body["ViewPartnerUid"] = request.ViewPartnerUid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ViewRamUid))
+            {
+                body["ViewRamUid"] = request.ViewRamUid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OutboundQueryRecordList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OutboundQueryRecordListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>外呼-分页查询外呼记录列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OutboundQueryRecordListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OutboundQueryRecordListResponse
+        /// </returns>
+        public async Task<OutboundQueryRecordListResponse> OutboundQueryRecordListWithOptionsAsync(OutboundQueryRecordListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStatus))
+            {
+                query["CallStatus"] = request.CallStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallTimeEnd))
+            {
+                query["CallTimeEnd"] = request.CallTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallTimeStart))
+            {
+                query["CallTimeStart"] = request.CallTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallerName))
+            {
+                query["CallerName"] = request.CallerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                query["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Language))
+            {
+                query["Language"] = request.Language;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadName))
+            {
+                query["LeadName"] = request.LeadName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneLast4))
+            {
+                query["PhoneLast4"] = request.PhoneLast4;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortField))
+            {
+                query["SortField"] = request.SortField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                query["SortOrder"] = request.SortOrder;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ViewPartnerUid))
+            {
+                body["ViewPartnerUid"] = request.ViewPartnerUid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ViewRamUid))
+            {
+                body["ViewRamUid"] = request.ViewRamUid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OutboundQueryRecordList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OutboundQueryRecordListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>外呼-分页查询外呼记录列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OutboundQueryRecordListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OutboundQueryRecordListResponse
+        /// </returns>
+        public OutboundQueryRecordListResponse OutboundQueryRecordList(OutboundQueryRecordListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return OutboundQueryRecordListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>外呼-分页查询外呼记录列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OutboundQueryRecordListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OutboundQueryRecordListResponse
+        /// </returns>
+        public async Task<OutboundQueryRecordListResponse> OutboundQueryRecordListAsync(OutboundQueryRecordListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await OutboundQueryRecordListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the details of a visit.</para>
         /// </summary>
         /// 
