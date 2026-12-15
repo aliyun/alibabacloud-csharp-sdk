@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.</para>
+            /// <para>The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ray://emr-spark-ray-gateway-cn-hanghzou-internal.emr.aliyuncs.com:80</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string Cpu { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether auto-scaling is enabled for worker nodes.</para>
+                /// <para>Specifies whether auto scaling is enabled for worker nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string GpuSpec { get; set; }
 
                 /// <summary>
-                /// <para>The idle timeout for worker nodes.</para>
+                /// <para>The idle timeout period for worker nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public int? IdleTimeoutSeconds { get; set; }
 
                 /// <summary>
-                /// <para>The memory size. Unit: Gi.</para>
+                /// <para>The memory size in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8Gi</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string Memory { get; set; }
 
                 /// <summary>
-                /// <para>The queue name.</para>
+                /// <para>The name of the queue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>root_queue</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             }
 
             /// <summary>
-            /// <para>The instance ID of the Ray cluster.</para>
+            /// <para>The Ray cluster instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ray-uiulpgow9xljimm1-xxxxxxx</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public bool? Modified { get; set; }
 
             /// <summary>
-            /// <para>The modification time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1723722279800</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Modifier { get; set; }
 
             /// <summary>
-            /// <para>The nickname of the modifier.</para>
+            /// <para>The nickname of the updater.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Alice</para>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string GroupName { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of worker nodes when auto-scaling is enabled.</para>
+                /// <para>The maximum number of worker nodes when auto scaling is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public int? MaxReplica { get; set; }
 
                 /// <summary>
-                /// <para>The memory size. Unit: Gi.</para>
+                /// <para>The memory size in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8Gi</para>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string Memory { get; set; }
 
                 /// <summary>
-                /// <para>The minimum number of worker nodes when auto-scaling is enabled.</para>
+                /// <para>The minimum number of worker nodes when auto scaling is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public int? MinReplica { get; set; }
 
                 /// <summary>
-                /// <para>The queue name.</para>
+                /// <para>The name of the queue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>root_queue</para>
@@ -380,7 +380,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public int? Replica { get; set; }
 
                 /// <summary>
-                /// <para>The worker type.</para>
+                /// <para>The type of the worker node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CPU</para>
@@ -402,6 +402,16 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         [NameInMap("requestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The total count.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
+        [NameInMap("totalCount")]
+        [Validation(Required=false)]
+        public int? TotalCount { get; set; }
 
     }
 
