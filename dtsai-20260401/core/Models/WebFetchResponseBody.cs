@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         /// <summary>
         /// <para>The actual output format. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>markdown</b>: Markdown format.</para>
+        /// <item><description><para><b>markdown</b>: Markdown format</para>
         /// </description></item>
-        /// <item><description><para><b>html</b>: HTML format.</para>
+        /// <item><description><para><b>html</b>: HTML format</para>
         /// </description></item>
-        /// <item><description><para><b>text</b>: Plain text format.</para>
+        /// <item><description><para><b>text</b>: plain text format</para>
         /// </description></item>
         /// </list>
         /// 
@@ -68,6 +68,26 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
+        /// <para>The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</para>
+        /// </summary>
+        [NameInMap("ImageBase64")]
+        [Validation(Required=false)]
+        public string ImageBase64 { get; set; }
+
+        /// <summary>
+        /// <para>The media type of the original image, such as image/png or image/jpeg.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>image/png</para>
+        /// </summary>
+        [NameInMap("ImageContentType")]
+        [Validation(Required=false)]
+        public string ImageContentType { get; set; }
+
+        /// <summary>
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
@@ -76,6 +96,26 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>The Base64-encoded string of the web page screenshot.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</para>
+        /// </summary>
+        [NameInMap("ScreenshotBase64")]
+        [Validation(Required=false)]
+        public string ScreenshotBase64 { get; set; }
+
+        /// <summary>
+        /// <para>The media type of the web page screenshot, such as image/jpeg.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>image/jpeg</para>
+        /// </summary>
+        [NameInMap("ScreenshotContentType")]
+        [Validation(Required=false)]
+        public string ScreenshotContentType { get; set; }
 
         /// <summary>
         /// <para>Indicates whether the request is successful.</para>
@@ -110,12 +150,12 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         /// <summary>
         /// <para>The URL classification result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>static_html</b>: Static HTML pages.</description></item>
-        /// <item><description><b>dynamic_js</b>: Single-page application (SPA) pages that require JavaScript rendering.</description></item>
-        /// <item><description><b>audio</b>: Audio files.</description></item>
-        /// <item><description><b>video</b>: Video files.</description></item>
-        /// <item><description><b>document</b>: Document files, such as PDF, Word, PPT, and Excel.</description></item>
-        /// <item><description><b>unknown</b>: Unrecognized.</description></item>
+        /// <item><description><b>static_html</b>: static HTML page</description></item>
+        /// <item><description><b>dynamic_js</b>: SPA page that requires JavaScript rendering</description></item>
+        /// <item><description><b>audio</b>: audio file</description></item>
+        /// <item><description><b>video</b>: video file</description></item>
+        /// <item><description><b>document</b>: document file, such as PDF, Word, PPT, or Excel</description></item>
+        /// <item><description><b>unknown</b>: unrecognized</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

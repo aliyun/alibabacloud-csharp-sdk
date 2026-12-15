@@ -1297,20 +1297,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves web page content.</para>
+        /// <para>Retrieves the content of a web page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// <item><description>Region: Supported regions are China (Beijing) (<c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: This feature is free of charge during the public preview.
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. </description></item>
         /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1337,6 +1337,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
                 query["AgentName"] = request.AgentName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeScreenshot))
+            {
+                query["IncludeScreenshot"] = request.IncludeScreenshot;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutputFormat))
             {
@@ -1375,20 +1379,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves web page content.</para>
+        /// <para>Retrieves the content of a web page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// <item><description>Region: Supported regions are China (Beijing) (<c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: This feature is free of charge during the public preview.
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. </description></item>
         /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1415,6 +1419,10 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
                 query["AgentName"] = request.AgentName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeScreenshot))
+            {
+                query["IncludeScreenshot"] = request.IncludeScreenshot;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutputFormat))
             {
@@ -1453,20 +1461,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves web page content.</para>
+        /// <para>Retrieves the content of a web page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// <item><description>Region: Supported regions are China (Beijing) (<c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: This feature is free of charge during the public preview.
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. </description></item>
         /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1485,20 +1493,20 @@ namespace AlibabaCloud.SDK.DtsAI20260401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves web page content.</para>
+        /// <para>Retrieves the content of a web page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free during the public preview. No fees are charged.
+        /// <item><description>Region: Supported regions are China (Beijing) (<c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: This feature is free of charge during the public preview.
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. </description></item>
         /// <item><description>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1523,15 +1531,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
-        /// <item><description>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+        /// <item><description>Region: Supports China North 2 (Beijing, <c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </description></item>
-        /// <item><description>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1558,6 +1566,14 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
                 query["AgentName"] = request.AgentName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeOriginalUrl))
+            {
+                query["IncludeOriginalUrl"] = request.IncludeOriginalUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeScreenshot))
+            {
+                query["IncludeScreenshot"] = request.IncludeScreenshot;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1614,15 +1630,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
-        /// <item><description>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+        /// <item><description>Region: Supports China North 2 (Beijing, <c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </description></item>
-        /// <item><description>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1649,6 +1665,14 @@ namespace AlibabaCloud.SDK.DtsAI20260401
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentName))
             {
                 query["AgentName"] = request.AgentName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeOriginalUrl))
+            {
+                query["IncludeOriginalUrl"] = request.IncludeOriginalUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeScreenshot))
+            {
+                query["IncludeScreenshot"] = request.IncludeScreenshot;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
@@ -1705,15 +1729,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
-        /// <item><description>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+        /// <item><description>Region: Supports China North 2 (Beijing, <c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </description></item>
-        /// <item><description>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1738,15 +1762,15 @@ namespace AlibabaCloud.SDK.DtsAI20260401
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Region: Only China North 2 (Beijing) is supported.</description></item>
-        /// <item><description>Billing: Free to use during the public preview. No fees are charged.</description></item>
-        /// <item><description>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+        /// <item><description>Region: Supports China North 2 (Beijing, <c>cn-beijing</c>) and Hong Kong (China) (<c>cn-hongkong</c>).</description></item>
+        /// <item><description>Billing: Free during the public preview. No fees are charged.</description></item>
+        /// <item><description>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
         /// General notes:</description></item>
-        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </description></item>
-        /// <item><description>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
+        /// <item><description>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </description></item>
+        /// <item><description>The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </description></item>
         /// <item><description>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </description></item>
-        /// <item><description>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
-        /// <item><description>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</description></item>
+        /// <item><description>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</description></item>
+        /// <item><description>The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.</description></item>
         /// </list>
         /// </description>
         /// 

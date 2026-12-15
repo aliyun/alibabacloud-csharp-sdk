@@ -20,13 +20,23 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string AgentName { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("IncludeScreenshot")]
+        [Validation(Required=false)]
+        public bool? IncludeScreenshot { get; set; }
+
+        /// <summary>
         /// <para>The output format. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>markdown</b>: Markdown format.</para>
+        /// <item><description><para><b>markdown</b>: Markdown format</para>
         /// </description></item>
-        /// <item><description><para><b>html</b>: HTML format.</para>
+        /// <item><description><para><b>html</b>: HTML format</para>
         /// </description></item>
-        /// <item><description><para><b>text</b>: Plain text format.</para>
+        /// <item><description><para><b>text</b>: plain text format</para>
         /// </description></item>
         /// </list>
         /// 
@@ -49,7 +59,7 @@ namespace AlibabaCloud.SDK.DtsAI20260401.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Reserved for system use. You do not need to specify this parameter.</para>
+        /// <para>Reserved. You do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
