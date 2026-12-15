@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class SubmitLongTextTranslateTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code of the API call.</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The object that contains the returned data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SubmitLongTextTranslateTaskResponseBodyData Data { get; set; }
         public class SubmitLongTextTranslateTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The status of the translation task.</para>
+            /// <para>The translation status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.</para>
+            /// <para>The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;traceId&quot;:&quot;trace_123456&quot;}</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>A message that corresponds to the code.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID for the API request, used for tracing.</para>
+        /// <para>The request ID used to trace the API call chain.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C2D45266-3135-1A06-AD7F-69E782ED596F</para>

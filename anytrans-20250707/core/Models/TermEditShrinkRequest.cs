@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TermEditShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The action type.</para>
+        /// <para>The operation type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
         public string Scene { get; set; }
 
         /// <summary>
-        /// <para>The source language. The value must be a valid BCP-47 language code.</para>
+        /// <para>The source language.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>The target language. The value must be a valid BCP-47 language code.</para>
+        /// <para>The target language.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Model Studio workspace.</para>
+        /// <para>The ID of the Model Studio workspace used for the current request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

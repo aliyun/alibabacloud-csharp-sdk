@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                     public List<GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos> CellInfos { get; set; }
                     public class GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos : TeaModel {
                         /// <summary>
-                        /// <para>An array of coordinates defining the cell\&quot;s bounding box.</para>
+                        /// <para>An array of coordinates defining the cell&quot;s bounding box.</para>
                         /// </summary>
                         [NameInMap("pos")]
                         [Validation(Required=false)]

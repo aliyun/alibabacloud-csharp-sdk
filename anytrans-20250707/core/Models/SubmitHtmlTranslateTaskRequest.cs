@@ -25,6 +25,9 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public class SubmitHtmlTranslateTaskRequestExtConfig : TeaModel {
                 /// <summary>
                 /// <para>The callback URL for receiving translation results.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/callback">https://example.com/callback</a></para>
                 /// </summary>
                 [NameInMap("callbackUrl")]
                 [Validation(Required=false)]
@@ -43,7 +46,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             }
 
             /// <summary>
-            /// <para>A natural language prompt in English to guide the model\&quot;s translation style.</para>
+            /// <para>A natural language prompt in English to guide the model&quot;s translation style.</para>
             /// 
             /// <b>Example:</b>
             /// <para>his sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</para>

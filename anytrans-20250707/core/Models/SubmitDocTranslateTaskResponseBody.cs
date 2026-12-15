@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The document translation task ID.</para>
+            /// <para>The ID of the document translation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d3a2397bc2c14ab4a2e40a4f5b46241b</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.</para>
+            /// <para>The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;traceId&quot;:&quot;trace_123456&quot;}</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, used to trace the API call.</para>
+        /// <para>The request ID, which is used to trace the API call chain.</para>
         /// 
         /// <b>Example:</b>
         /// <para>377A48D7-7CFA-53F9-8CA2-14FE3F2774B6</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful.</para>
+        /// <para>Indicates whether the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

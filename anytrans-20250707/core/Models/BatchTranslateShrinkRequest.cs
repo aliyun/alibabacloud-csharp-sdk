@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class BatchTranslateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the calling application.</para>
+        /// <para>The call source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>baidufanyi</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The extended parameters that control translation features.</para>
+        /// <para>The extended parameters used to control the translation feature.</para>
         /// </summary>
         [NameInMap("ext")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         /// <para>The translation model.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
@@ -69,18 +69,18 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>A map of texts to translate, in which the key is a custom identifier and the value is the source text.</para>
+        /// <para>The text to be translated in batches.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;0&quot;:&quot;明天天气怎么样？&quot;,&quot;1&quot;:&quot;你中午吃饭了吗&quot;}</para>
+        /// <para>{&quot;0&quot;:&quot;How is the weather tomorrow?&quot;,&quot;1&quot;:&quot;Did you have lunch?&quot;}</para>
         /// </summary>
         [NameInMap("text")]
         [Validation(Required=false)]
         public string TextShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Model Studio workspace used for this request.</para>
+        /// <para>The ID of the Model Studio workspace used for the current request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

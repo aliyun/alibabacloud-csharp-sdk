@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TermQueryShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Extended parameters.</para>
+        /// <para>The extended parameters.</para>
         /// </summary>
         [NameInMap("ext")]
         [Validation(Required=false)]
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
@@ -50,17 +50,17 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>The source text to search for intervention terms.</para>
+        /// <para>The input sentence that contains terms for intervention.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>今天的天气非常不错，我准备去跟我的好朋友去学习一些大模型相关和应用接口的知识。</para>
+        /// <para>The weather is really nice today. I plan to learn about large models and application interfaces with my good friend</para>
         /// </summary>
         [NameInMap("text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Model Studio workspace used for the request.</para>
+        /// <para>The ID of the Model Studio workspace used for the current request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

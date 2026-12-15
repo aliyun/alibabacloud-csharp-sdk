@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public TermQueryResponseBodyData Data { get; set; }
         public class TermQueryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of items that failed processing.</para>
+            /// <para>The number of failures.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public long? FailCount { get; set; }
 
             /// <summary>
-            /// <para>A list of identified intervention terms.</para>
+            /// <para>The list of intervened terms.</para>
             /// </summary>
             [NameInMap("terms")]
             [Validation(Required=false)]
             public List<TermQueryResponseBodyDataTerms> Terms { get; set; }
             public class TermQueryResponseBodyDataTerms : TeaModel {
                 /// <summary>
-                /// <para>The term in the source language.</para>
+                /// <para>The source text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>大模型</para>
+                /// <para>Large model</para>
                 /// </summary>
                 [NameInMap("src")]
                 [Validation(Required=false)]
                 public string Src { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the intervention term.</para>
+                /// <para>The ID of the intervened term.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>92669963</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public string TermId { get; set; }
 
                 /// <summary>
-                /// <para>The translated term in the target language.</para>
+                /// <para>The translated text after intervention.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>LLM</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates if the API call succeeded.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

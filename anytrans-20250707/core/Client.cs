@@ -18,11 +18,10 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "AnyTrans";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"cn-beijing", "anytrans.cn-beijing.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("anytrans", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -43,7 +42,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Batch Translation</para>
+        /// <para>Translates text in batches by using the Qwen multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -127,7 +126,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Batch Translation</para>
+        /// <para>Translates text in batches by using the Qwen multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -211,7 +210,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Batch Translation</para>
+        /// <para>Translates text in batches by using the Qwen multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -230,7 +229,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Batch Translation</para>
+        /// <para>Translates text in batches by using the Qwen multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -451,6 +450,176 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await BatchTranslateForHtmlWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>翻译结果缓存</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CacheTranslateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CacheTranslateResponse
+        /// </returns>
+        public CacheTranslateResponse CacheTranslateWithOptions(CacheTranslateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                body["model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operation))
+            {
+                body["operation"] = request.Operation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SrcText))
+            {
+                body["srcText"] = request.SrcText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TgtLang))
+            {
+                body["tgtLang"] = request.TgtLang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TgtText))
+            {
+                body["tgtText"] = request.TgtText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                body["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CacheTranslate",
+                Version = "2025-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/pop/anytrans/translate/cache",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CacheTranslateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>翻译结果缓存</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CacheTranslateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CacheTranslateResponse
+        /// </returns>
+        public async Task<CacheTranslateResponse> CacheTranslateWithOptionsAsync(CacheTranslateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                body["model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operation))
+            {
+                body["operation"] = request.Operation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SrcText))
+            {
+                body["srcText"] = request.SrcText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TgtLang))
+            {
+                body["tgtLang"] = request.TgtLang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TgtText))
+            {
+                body["tgtText"] = request.TgtText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                body["workspaceId"] = request.WorkspaceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CacheTranslate",
+                Version = "2025-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/pop/anytrans/translate/cache",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CacheTranslateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>翻译结果缓存</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CacheTranslateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CacheTranslateResponse
+        /// </returns>
+        public CacheTranslateResponse CacheTranslate(CacheTranslateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CacheTranslateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>翻译结果缓存</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CacheTranslateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CacheTranslateResponse
+        /// </returns>
+        public async Task<CacheTranslateResponse> CacheTranslateAsync(CacheTranslateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CacheTranslateWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1027,7 +1196,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a document translation task to Tongyi Multimodal Translation.</para>
+        /// <para>Submits a document translation task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1103,7 +1272,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a document translation task to Tongyi Multimodal Translation.</para>
+        /// <para>Submits a document translation task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1179,7 +1348,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a document translation task to Tongyi Multimodal Translation.</para>
+        /// <para>Submits a document translation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1198,7 +1367,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submit a document translation task to Tongyi Multimodal Translation.</para>
+        /// <para>Submits a document translation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1605,7 +1774,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submitting a long text translation task using Translate Multimodal.</para>
+        /// <para>Submits a long text translation task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1681,7 +1850,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submitting a long text translation task using Translate Multimodal.</para>
+        /// <para>Submits a long text translation task.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1757,7 +1926,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submitting a long text translation task using Translate Multimodal.</para>
+        /// <para>Submits a long text translation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1776,7 +1945,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submitting a long text translation task using Translate Multimodal.</para>
+        /// <para>Submits a long text translation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1795,7 +1964,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Editing the Tongyi Multimodal Translation termbase</para>
+        /// <para>Edits the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1867,7 +2036,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Editing the Tongyi Multimodal Translation termbase</para>
+        /// <para>Edits the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1939,7 +2108,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Editing the Tongyi Multimodal Translation termbase</para>
+        /// <para>Edits the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1958,7 +2127,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Editing the Tongyi Multimodal Translation termbase</para>
+        /// <para>Edits the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1977,7 +2146,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Tongyi Multimodal Translation termbase for intervention terms.</para>
+        /// <para>Queries the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2049,7 +2218,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Tongyi Multimodal Translation termbase for intervention terms.</para>
+        /// <para>Queries the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2121,7 +2290,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Tongyi Multimodal Translation termbase for intervention terms.</para>
+        /// <para>Queries the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2140,7 +2309,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Tongyi Multimodal Translation termbase for intervention terms.</para>
+        /// <para>Queries the glossary for Tongyi multimodal translation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2159,7 +2328,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Text Translation</para>
+        /// <para>Translates text by using the Tongyi multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2235,7 +2404,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Text Translation</para>
+        /// <para>Translates text by using the Tongyi multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2311,7 +2480,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Text Translation</para>
+        /// <para>Translates text by using the Tongyi multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2330,7 +2499,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Tongyi Multimodal Translation: Text Translation</para>
+        /// <para>Translates text by using the Tongyi multimodal translation model.</para>
         /// </summary>
         /// 
         /// <param name="request">

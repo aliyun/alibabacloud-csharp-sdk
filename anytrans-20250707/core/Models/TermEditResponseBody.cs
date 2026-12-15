@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TermEditResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code.</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public TermEditResponseBodyData Data { get; set; }
         public class TermEditResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of items that failed to be processed.</para>
+            /// <para>The number of failures.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public long? FailCount { get; set; }
 
             /// <summary>
-            /// <para>An array of intervention term objects.</para>
+            /// <para>The list of intervention terms.</para>
             /// </summary>
             [NameInMap("terms")]
             [Validation(Required=false)]
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 /// <para>The source text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>大模型</para>
+                /// <para>large model</para>
                 /// </summary>
                 [NameInMap("src")]
                 [Validation(Required=false)]
                 public string Src { get; set; }
 
                 /// <summary>
-                /// <para>The term ID.</para>
+                /// <para>The ID of the term.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>92669964</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

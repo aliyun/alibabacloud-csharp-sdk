@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class BatchTranslateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code for the overall API call.</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response payload that contains the translation results.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public BatchTranslateResponseBodyData Data { get; set; }
         public class BatchTranslateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>An array of translation results, one for each text provided in the request.</para>
+            /// <para>The batch translation results.</para>
             /// </summary>
             [NameInMap("translationList")]
             [Validation(Required=false)]
             public List<BatchTranslateResponseBodyDataTranslationList> TranslationList { get; set; }
             public class BatchTranslateResponseBodyDataTranslationList : TeaModel {
                 /// <summary>
-                /// <para>The status code for the individual translation within the batch.</para>
+                /// <para>The response status code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -44,14 +44,17 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public long? Code { get; set; }
 
                 /// <summary>
-                /// <para>The language code of the detected source language.</para>
+                /// <para>The automatically detected source language code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>zh</para>
                 /// </summary>
                 [NameInMap("detectedLang")]
                 [Validation(Required=false)]
                 public string DetectedLang { get; set; }
 
                 /// <summary>
-                /// <para>The zero-based index of this result, which corresponds to the order of the source text in the original request.</para>
+                /// <para>The index of the translation result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -61,7 +64,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public string Index { get; set; }
 
                 /// <summary>
-                /// <para>The status message for the individual translation.</para>
+                /// <para>The response message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OK</para>
@@ -71,7 +74,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The translated text.</para>
+                /// <para>The translation result corresponding to the index.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>What will the weather be like tomorrow?</para>
@@ -81,14 +84,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public string Translation { get; set; }
 
                 /// <summary>
-                /// <para>An object detailing the token usage for this translation.</para>
+                /// <para>The token usage.</para>
                 /// </summary>
                 [NameInMap("usage")]
                 [Validation(Required=false)]
                 public BatchTranslateResponseBodyDataTranslationListUsage Usage { get; set; }
                 public class BatchTranslateResponseBodyDataTranslationListUsage : TeaModel {
                     /// <summary>
-                    /// <para>The number of tokens in the source text.</para>
+                    /// <para>The number of input tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>53</para>
@@ -98,7 +101,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                     public long? InputTokens { get; set; }
 
                     /// <summary>
-                    /// <para>The number of tokens in the generated translation.</para>
+                    /// <para>The number of output tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -108,7 +111,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                     public long? OutputTokens { get; set; }
 
                     /// <summary>
-                    /// <para>The total number of tokens processed for the translation (the sum of <c>inputTokens</c> and <c>outputTokens</c>).</para>
+                    /// <para>The total number of tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>61</para>
@@ -144,7 +147,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier for the request. Use this ID for tracing and troubleshooting.</para>
+        /// <para>The request ID used to trace the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3BE338D3-16B1-513F-8DD2-57C8528DEAAA</para>

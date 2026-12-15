@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TextTranslateRequest : TeaModel {
         /// <summary>
-        /// <para>Extended parameters to control translation behavior</para>
+        /// <para>The extended parameters that control translation behavior.</para>
         /// </summary>
         [NameInMap("ext")]
         [Validation(Required=false)]
         public TextTranslateRequestExt Ext { get; set; }
         public class TextTranslateRequestExt : TeaModel {
             /// <summary>
-            /// <para>Expert agent</para>
+            /// <para>The expert agent. Add the agent to the whitelist before use.</para>
             /// 
             /// <b>Example:</b>
             /// <para>game</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string Agent { get; set; }
 
             /// <summary>
-            /// <para>Translation Behavior Control</para>
+            /// <para>The configuration for translation behavior.</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
             public TextTranslateRequestExtConfig Config { get; set; }
             public class TextTranslateRequestExtConfig : TeaModel {
                 /// <summary>
-                /// <para>Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)</para>
+                /// <para>Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>fasle</para>
+                /// <para>false</para>
                 /// </summary>
                 [NameInMap("skipCsiCheck")]
                 [Validation(Required=false)]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             }
 
             /// <summary>
-            /// <para>Domain hint</para>
+            /// <para>The domain hint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>technology</para>
@@ -56,24 +56,24 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string DomainHint { get; set; }
 
             /// <summary>
-            /// <para>List of Translation Examples</para>
+            /// <para>The list of translation examples.</para>
             /// </summary>
             [NameInMap("examples")]
             [Validation(Required=false)]
             public List<TextTranslateRequestExtExamples> Examples { get; set; }
             public class TextTranslateRequestExtExamples : TeaModel {
                 /// <summary>
-                /// <para>Source text</para>
+                /// <para>The source text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>你好</para>
+                /// <para>Hello</para>
                 /// </summary>
                 [NameInMap("src")]
                 [Validation(Required=false)]
                 public string Src { get; set; }
 
                 /// <summary>
-                /// <para>Target text</para>
+                /// <para>The target text.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hello</para>
@@ -84,12 +84,18 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 
             }
 
+            /// <summary>
+            /// <para>Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
             [NameInMap("langDetect")]
             [Validation(Required=false)]
             public bool? LangDetect { get; set; }
 
             /// <summary>
-            /// <para>Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements &quot;user-based isolation&quot; for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements &quot;scenario-based isolation&quot; for terminology intervention so that interventions for one scenario do not affect others.)</para>
+            /// <para>The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</para>
@@ -99,41 +105,41 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public object ParamMap { get; set; }
 
             /// <summary>
-            /// <para>Prefix Configuration</para>
+            /// <para>The prefix configuration.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Today\&quot;s weather</para>
+            /// <para>Today&quot;s weather</para>
             /// </summary>
             [NameInMap("prefix")]
             [Validation(Required=false)]
             public string Prefix { get; set; }
 
             /// <summary>
-            /// <para>Sensitive word list</para>
+            /// <para>The list of sensitive words.</para>
             /// </summary>
             [NameInMap("sensitives")]
             [Validation(Required=false)]
             public List<string> Sensitives { get; set; }
 
             /// <summary>
-            /// <para>Translation terminology</para>
+            /// <para>The translation terminology library.</para>
             /// </summary>
             [NameInMap("terminologies")]
             [Validation(Required=false)]
             public List<TextTranslateRequestExtTerminologies> Terminologies { get; set; }
             public class TextTranslateRequestExtTerminologies : TeaModel {
                 /// <summary>
-                /// <para>Source text</para>
+                /// <para>The source text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>机器学习</para>
+                /// <para>Machine learning</para>
                 /// </summary>
                 [NameInMap("src")]
                 [Validation(Required=false)]
                 public string Src { get; set; }
 
                 /// <summary>
-                /// <para>Target text</para>
+                /// <para>The target text.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ML</para>
@@ -145,14 +151,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             }
 
             /// <summary>
-            /// <para>Translated Text Conversion</para>
+            /// <para>The text transformation for the translated text.</para>
             /// </summary>
             [NameInMap("textTransform")]
             [Validation(Required=false)]
             public TextTranslateRequestExtTextTransform TextTransform { get; set; }
             public class TextTranslateRequestExtTextTransform : TeaModel {
                 /// <summary>
-                /// <para>Convert to lowercase</para>
+                /// <para>Specifies whether to convert the text to lowercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -162,7 +168,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public bool? ToLower { get; set; }
 
                 /// <summary>
-                /// <para>First letter capitalized</para>
+                /// <para>Specifies whether to capitalize the first letter of each word.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -172,7 +178,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public bool? ToTitle { get; set; }
 
                 /// <summary>
-                /// <para>Convert to uppercase</para>
+                /// <para>Specifies whether to convert the text to uppercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -186,7 +192,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         }
 
         /// <summary>
-        /// <para>text format</para>
+        /// <para>The text format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text</para>
@@ -196,17 +202,17 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Format { get; set; }
 
         /// <summary>
-        /// <para>Model type</para>
+        /// <para>The model type.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
         public string Scene { get; set; }
 
         /// <summary>
-        /// <para>Source language code</para>
+        /// <para>The source language code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -217,7 +223,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>Target Language Code</para>
+        /// <para>The target language code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -228,18 +234,18 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>Text to be translated</para>
+        /// <para>The text to be translated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>今天天气怎么样</para>
+        /// <para>How is the weather today?</para>
         /// </summary>
         [NameInMap("text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>Workspace ID</para>
+        /// <para>The workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

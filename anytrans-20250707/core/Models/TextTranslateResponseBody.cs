@@ -20,21 +20,24 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data object returned by the request.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public TextTranslateResponseBodyData Data { get; set; }
         public class TextTranslateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The detected source language.</para>
+            /// <para>The automatically detected source language code.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>zh</para>
             /// </summary>
             [NameInMap("detectedLang")]
             [Validation(Required=false)]
             public string DetectedLang { get; set; }
 
             /// <summary>
-            /// <para>The translated text.</para>
+            /// <para>The translation result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>How does Mogujie solve the data annotation challenge by building a platform?</para>
@@ -44,14 +47,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public string Translation { get; set; }
 
             /// <summary>
-            /// <para>Details about the Tokens consumed by the request.</para>
+            /// <para>The token usage.</para>
             /// </summary>
             [NameInMap("usage")]
             [Validation(Required=false)]
             public TextTranslateResponseBodyDataUsage Usage { get; set; }
             public class TextTranslateResponseBodyDataUsage : TeaModel {
                 /// <summary>
-                /// <para>The number of Tokens in the input text.</para>
+                /// <para>The number of input tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>491</para>
@@ -61,7 +64,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public long? InputTokens { get; set; }
 
                 /// <summary>
-                /// <para>The number of Tokens in the output text.</para>
+                /// <para>The number of output tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>400</para>
@@ -71,7 +74,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public long? OutputTokens { get; set; }
 
                 /// <summary>
-                /// <para>The total number of Tokens consumed by the request.</para>
+                /// <para>The total number of tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>891</para>
@@ -95,7 +98,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>A message that provides details about the response.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -105,7 +108,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier for the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>299C57B2-EBB4-57E2-A6FE-723B874ACB74</para>
@@ -115,7 +118,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TextTranslateShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Extended parameters to control translation behavior</para>
+        /// <para>The extended parameters that control translation behavior.</para>
         /// </summary>
         [NameInMap("ext")]
         [Validation(Required=false)]
         public string ExtShrink { get; set; }
 
         /// <summary>
-        /// <para>text format</para>
+        /// <para>The text format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string Format { get; set; }
 
         /// <summary>
-        /// <para>Model type</para>
+        /// <para>The model type.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
         public string Scene { get; set; }
 
         /// <summary>
-        /// <para>Source language code</para>
+        /// <para>The source language code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>Target Language Code</para>
+        /// <para>The target language code.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,18 +59,18 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>Text to be translated</para>
+        /// <para>The text to be translated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>今天天气怎么样</para>
+        /// <para>How is the weather today?</para>
         /// </summary>
         [NameInMap("text")]
         [Validation(Required=false)]
         public string Text { get; set; }
 
         /// <summary>
-        /// <para>Workspace ID</para>
+        /// <para>The workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

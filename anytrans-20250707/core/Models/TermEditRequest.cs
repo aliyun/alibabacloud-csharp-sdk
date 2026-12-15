@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
 {
     public class TermEditRequest : TeaModel {
         /// <summary>
-        /// <para>The action type.</para>
+        /// <para>The operation type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public TermEditRequestExt Ext { get; set; }
         public class TermEditRequestExt : TeaModel {
             /// <summary>
-            /// <para>The extended parameter configuration.</para>
+            /// <para>The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
             public object ParamMap { get; set; }
 
             /// <summary>
-            /// <para>The intervention term list.</para>
+            /// <para>The list of intervention terms.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("terms")]
@@ -51,14 +51,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>大模型</para>
+                /// <para>large model</para>
                 /// </summary>
                 [NameInMap("src")]
                 [Validation(Required=false)]
                 public string Src { get; set; }
 
                 /// <summary>
-                /// <para>The intervention term ID.</para>
+                /// <para>The ID of the intervention term.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>92669964</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
                 public string TermId { get; set; }
 
                 /// <summary>
-                /// <para>The post-intervention translation.</para>
+                /// <para>The translated text after intervention.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>mt-turbo</para>
+        /// <para>mt-flash</para>
         /// </summary>
         [NameInMap("scene")]
         [Validation(Required=false)]
         public string Scene { get; set; }
 
         /// <summary>
-        /// <para>The source language. The value must be a valid BCP-47 language code.</para>
+        /// <para>The source language.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>The target language. The value must be a valid BCP-47 language code.</para>
+        /// <para>The target language.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.AnyTrans20250707.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Model Studio workspace.</para>
+        /// <para>The ID of the Model Studio workspace used for the current request.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
