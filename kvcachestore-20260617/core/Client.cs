@@ -622,7 +622,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions where KVCacheStore is available.</para>
+        /// <para>Queries the regions where KVCacheStore is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -642,6 +642,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -664,7 +668,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions where KVCacheStore is available.</para>
+        /// <para>Queries the regions where KVCacheStore is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -684,6 +688,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -706,7 +714,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions where KVCacheStore is available.</para>
+        /// <para>Queries the regions where KVCacheStore is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -724,7 +732,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions where KVCacheStore is available.</para>
+        /// <para>Queries the regions where KVCacheStore is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -762,6 +770,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -804,6 +816,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

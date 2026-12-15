@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         [Validation(Required=false)]
         public string RegionId { get; set; }
 
+        /// <summary>
+        /// <para>The resource type. Only g3pool is supported. If this parameter is not specified, all available zones are returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>g3pool</para>
+        /// </summary>
+        [NameInMap("ResourceType")]
+        [Validation(Required=false)]
+        public string ResourceType { get; set; }
+
     }
 
 }

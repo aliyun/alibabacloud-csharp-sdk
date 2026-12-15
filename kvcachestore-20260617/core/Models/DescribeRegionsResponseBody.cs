@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
 {
     public class DescribeRegionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The regions.</para>
+        /// <para>The list of regions.</para>
         /// </summary>
         [NameInMap("Regions")]
         [Validation(Required=false)]
         public List<DescribeRegionsResponseBodyRegions> Regions { get; set; }
         public class DescribeRegionsResponseBodyRegions : TeaModel {
             /// <summary>
-            /// <para>The local name of the region.</para>
+            /// <para>The localized name of the region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             public string LocalName { get; set; }
 
             /// <summary>
-            /// <para>The endpoint of the region.</para>
+            /// <para>The region endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>kvcachestore.cn-hangzhou.aliyuncs.com</para>
@@ -46,10 +46,17 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             [Validation(Required=false)]
             public string RegionId { get; set; }
 
+            /// <summary>
+            /// <para>The resource types supported in the region.</para>
+            /// </summary>
+            [NameInMap("ResourceTypes")]
+            [Validation(Required=false)]
+            public List<string> ResourceTypes { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The request ID. A request ID is returned regardless of whether the API call is successful.</para>
+        /// <para>The request ID. A request ID is returned regardless of whether the API call succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019F6DDC-3845-542D-8E2C-60C4CC733BBD</para>

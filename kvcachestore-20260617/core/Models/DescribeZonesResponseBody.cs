@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
 {
     public class DescribeZonesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID. This ID is returned regardless of whether the API operation is successful.</para>
+        /// <para>The request ID. This ID is returned regardless of whether the API call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6AA27F1A-A62C-59C3-BCC7-D1DFA4E7EEA0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public List<DescribeZonesResponseBodyZones> Zones { get; set; }
         public class DescribeZonesResponseBodyZones : TeaModel {
             /// <summary>
-            /// <para>The localized name of the zone.</para>
+            /// <para>The local name of the zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou Zone A</para>
@@ -35,6 +35,13 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             [NameInMap("LocalName")]
             [Validation(Required=false)]
             public string LocalName { get; set; }
+
+            /// <summary>
+            /// <para>The list of resource types supported in the zone.</para>
+            /// </summary>
+            [NameInMap("ResourceTypes")]
+            [Validation(Required=false)]
+            public List<string> ResourceTypes { get; set; }
 
             /// <summary>
             /// <para>The zone ID.</para>
