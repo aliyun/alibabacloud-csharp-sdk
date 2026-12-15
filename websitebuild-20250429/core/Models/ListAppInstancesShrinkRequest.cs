@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class ListAppInstancesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The application type. Valid values: PC_WebSite for web applications and Mini_Program for mini programs. If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are treated as PC_WebSite.</para>
+        /// <para>The application type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>PC_WebSite: Web application.</description></item>
+        /// <item><description>Mini_Program: Mini program.
+        /// If this parameter is not specified or left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>PC_WebSite</para>
@@ -37,7 +42,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The attached domain name. Used only in the CONTENT_CREATION pattern. This parameter requires an exact match for the fully attached domain name, and is mutually exclusive with Query. It does not include the protocol, port, or path.</para>
+        /// <para>The bound domain name. This parameter is used only in CONTENT_CREATION mode for exact matching of the full bound domain name and is mutually exclusive with Query. It does not include the protocol, port, or path.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -47,7 +52,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Domain { get; set; }
 
         /// <summary>
-        /// <para>The expiration start time.</para>
+        /// <para>The start time of the expiration period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-12-18T14:30:00Z</para>
@@ -57,7 +62,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string EndTimeBegin { get; set; }
 
         /// <summary>
-        /// <para>The expiration end time.</para>
+        /// <para>The end time of the expiration period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-12-31T14:30:00Z</para>
@@ -77,7 +82,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Extend { get; set; }
 
         /// <summary>
-        /// <para>The number of results per query. Valid values: 10 to 100. Default value: 20.</para>
+        /// <para>The maximum number of results per query.</para>
+        /// <para>Valid values: 10 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -87,7 +93,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to start the next query. This parameter is empty if no subsequent query is required.</para>
+        /// <para>The token for the next query. This parameter is empty if no next query exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAARbaCuN6hiD08qrLdwJ9Fh3BFw8paIJ7ylB6A7Qn9JjM</para>
@@ -127,7 +133,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The page size. Default value: 10.</para>
+        /// <para>The number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -137,7 +143,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The query parameter. In CONTENT_CREATION mode, this parameter matches the application name or keywords of valid bound domain names, and is mutually exclusive with Domain.</para>
+        /// <para>The query parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;RequestId&quot;:&quot;&quot;}</para>
@@ -147,7 +153,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>The query mode. CONTENT_CREATION is used for SEO and content creation site selection. BRAND_KNOWLEDGE is used for brand knowledge base site selection and returns the preferred public domain name and its type. Both modes are lightweight queries that only query published sites and do not load aggregated information such as profiles, services, and AI staff.</para>
+        /// <para>The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, or AI staff.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CONTENT_CREATION</para>

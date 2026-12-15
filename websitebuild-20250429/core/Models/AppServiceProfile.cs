@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
+        /// <para>The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>V2.0</para>
+        /// </summary>
+        [NameInMap("DesignDeliveryVersion")]
+        [Validation(Required=false)]
+        public string DesignDeliveryVersion { get; set; }
+
+        /// <summary>
         /// <para>The design type.</para>
         /// 
         /// <b>Example:</b>

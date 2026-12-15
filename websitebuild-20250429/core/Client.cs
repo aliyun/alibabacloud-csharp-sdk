@@ -3907,6 +3907,150 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDesignLoginTicketForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDesignLoginTicketForPartnerResponse
+        /// </returns>
+        public CreateDesignLoginTicketForPartnerResponse CreateDesignLoginTicketForPartnerWithOptions(CreateDesignLoginTicketForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeliveryFlowId))
+            {
+                query["DeliveryFlowId"] = request.DeliveryFlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesignerId))
+            {
+                query["DesignerId"] = request.DesignerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceBizId))
+            {
+                query["ServiceBizId"] = request.ServiceBizId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDesignLoginTicketForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDesignLoginTicketForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDesignLoginTicketForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDesignLoginTicketForPartnerResponse
+        /// </returns>
+        public async Task<CreateDesignLoginTicketForPartnerResponse> CreateDesignLoginTicketForPartnerWithOptionsAsync(CreateDesignLoginTicketForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeliveryFlowId))
+            {
+                query["DeliveryFlowId"] = request.DeliveryFlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesignerId))
+            {
+                query["DesignerId"] = request.DesignerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceBizId))
+            {
+                query["ServiceBizId"] = request.ServiceBizId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDesignLoginTicketForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDesignLoginTicketForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDesignLoginTicketForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDesignLoginTicketForPartnerResponse
+        /// </returns>
+        public CreateDesignLoginTicketForPartnerResponse CreateDesignLoginTicketForPartner(CreateDesignLoginTicketForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDesignLoginTicketForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDesignLoginTicketForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDesignLoginTicketForPartnerResponse
+        /// </returns>
+        public async Task<CreateDesignLoginTicketForPartnerResponse> CreateDesignLoginTicketForPartnerAsync(CreateDesignLoginTicketForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDesignLoginTicketForPartnerWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Generates and distributes channel drafts.</para>
         /// </summary>
         /// 
@@ -8827,12 +8971,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8878,12 +9022,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8929,12 +9073,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8952,12 +9096,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8980,7 +9124,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9027,7 +9171,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9074,7 +9218,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9097,7 +9241,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10655,6 +10799,134 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppServiceForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppServiceForPartnerResponse
+        /// </returns>
+        public GetAppServiceForPartnerResponse GetAppServiceForPartnerWithOptions(GetAppServiceForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppServiceForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppServiceForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppServiceForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppServiceForPartnerResponse
+        /// </returns>
+        public async Task<GetAppServiceForPartnerResponse> GetAppServiceForPartnerWithOptionsAsync(GetAppServiceForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppServiceForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppServiceForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppServiceForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppServiceForPartnerResponse
+        /// </returns>
+        public GetAppServiceForPartnerResponse GetAppServiceForPartner(GetAppServiceForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAppServiceForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppServiceForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppServiceForPartnerResponse
+        /// </returns>
+        public async Task<GetAppServiceForPartnerResponse> GetAppServiceForPartnerAsync(GetAppServiceForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAppServiceForPartnerWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the sitemap.</para>
         /// </summary>
         /// 
@@ -11491,6 +11763,126 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetAppTokenServiceWithOptionsAsync(runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the website requirement analysis details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppWebsiteRequirementAnalysisForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppWebsiteRequirementAnalysisForPartnerResponse
+        /// </returns>
+        public GetAppWebsiteRequirementAnalysisForPartnerResponse GetAppWebsiteRequirementAnalysisForPartnerWithOptions(GetAppWebsiteRequirementAnalysisForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppWebsiteRequirementAnalysisForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppWebsiteRequirementAnalysisForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the website requirement analysis details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppWebsiteRequirementAnalysisForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppWebsiteRequirementAnalysisForPartnerResponse
+        /// </returns>
+        public async Task<GetAppWebsiteRequirementAnalysisForPartnerResponse> GetAppWebsiteRequirementAnalysisForPartnerWithOptionsAsync(GetAppWebsiteRequirementAnalysisForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppWebsiteRequirementAnalysisForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppWebsiteRequirementAnalysisForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the website requirement analysis details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppWebsiteRequirementAnalysisForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppWebsiteRequirementAnalysisForPartnerResponse
+        /// </returns>
+        public GetAppWebsiteRequirementAnalysisForPartnerResponse GetAppWebsiteRequirementAnalysisForPartner(GetAppWebsiteRequirementAnalysisForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAppWebsiteRequirementAnalysisForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the website requirement analysis details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppWebsiteRequirementAnalysisForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppWebsiteRequirementAnalysisForPartnerResponse
+        /// </returns>
+        public async Task<GetAppWebsiteRequirementAnalysisForPartnerResponse> GetAppWebsiteRequirementAnalysisForPartnerAsync(GetAppWebsiteRequirementAnalysisForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAppWebsiteRequirementAnalysisForPartnerWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -15431,7 +15823,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application instances.</para>
+        /// <para>Queries a list of application instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15543,7 +15935,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application instances.</para>
+        /// <para>Queries a list of application instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15655,7 +16047,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application instances.</para>
+        /// <para>Queries a list of application instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15673,7 +16065,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application instances.</para>
+        /// <para>Queries a list of application instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
