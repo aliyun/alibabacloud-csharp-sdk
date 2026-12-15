@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string MemberUid { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable strict mode.</para>
+        /// <para>Specifies whether to enable strict mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>1: strict mode</para>
-        /// </description></item>
-        /// <item><description><para>0: loose mode</para>
-        /// </description></item>
+        /// <item><description>1: strict mode</description></item>
+        /// <item><description>0: loose mode</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string StrictMode { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the VPC border firewall.</para>
+        /// <para>The instance ID of the virtual private cloud (VPC) firewalls.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

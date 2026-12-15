@@ -4456,6 +4456,270 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>For a TLS inspection policy to take effect, all the following conditions must be met:</para>
+        /// <ol>
+        /// <item><description>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</description></item>
+        /// <item><description>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</description></item>
+        /// <item><description>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</description></item>
+        /// <item><description>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+        /// Requirements for the PCA certificate used for TLS inspection:</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</description></item>
+        /// <item><description>Supports the ECC encryption algorithm with a key length of 256 bits.</description></item>
+        /// <item><description>Does not support the SM2 encryption algorithm.</description></item>
+        /// <item><description>Does not support expired certificates.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTlsInspectRuleResponse
+        /// </returns>
+        public CreateTlsInspectRuleResponse CreateTlsInspectRuleWithOptions(CreateTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaCertId))
+            {
+                query["CaCertId"] = request.CaCertId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CertVerifyMode))
+            {
+                query["CertVerifyMode"] = request.CertVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainMatchMode))
+            {
+                query["DomainMatchMode"] = request.DomainMatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domains))
+            {
+                query["Domains"] = request.Domains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeBuiltInDomains))
+            {
+                query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailBypassTtl))
+            {
+                query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailPolicy))
+            {
+                query["HandshakeFailPolicy"] = request.HandshakeFailPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SniVerifyMode))
+            {
+                query["SniVerifyMode"] = request.SniVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTlsInspectRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>For a TLS inspection policy to take effect, all the following conditions must be met:</para>
+        /// <ol>
+        /// <item><description>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</description></item>
+        /// <item><description>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</description></item>
+        /// <item><description>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</description></item>
+        /// <item><description>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+        /// Requirements for the PCA certificate used for TLS inspection:</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</description></item>
+        /// <item><description>Supports the ECC encryption algorithm with a key length of 256 bits.</description></item>
+        /// <item><description>Does not support the SM2 encryption algorithm.</description></item>
+        /// <item><description>Does not support expired certificates.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTlsInspectRuleResponse
+        /// </returns>
+        public async Task<CreateTlsInspectRuleResponse> CreateTlsInspectRuleWithOptionsAsync(CreateTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaCertId))
+            {
+                query["CaCertId"] = request.CaCertId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CertVerifyMode))
+            {
+                query["CertVerifyMode"] = request.CertVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainMatchMode))
+            {
+                query["DomainMatchMode"] = request.DomainMatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domains))
+            {
+                query["Domains"] = request.Domains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeBuiltInDomains))
+            {
+                query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailBypassTtl))
+            {
+                query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailPolicy))
+            {
+                query["HandshakeFailPolicy"] = request.HandshakeFailPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SniVerifyMode))
+            {
+                query["SniVerifyMode"] = request.SniVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateTlsInspectRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>For a TLS inspection policy to take effect, all the following conditions must be met:</para>
+        /// <ol>
+        /// <item><description>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</description></item>
+        /// <item><description>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</description></item>
+        /// <item><description>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</description></item>
+        /// <item><description>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+        /// Requirements for the PCA certificate used for TLS inspection:</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</description></item>
+        /// <item><description>Supports the ECC encryption algorithm with a key length of 256 bits.</description></item>
+        /// <item><description>Does not support the SM2 encryption algorithm.</description></item>
+        /// <item><description>Does not support expired certificates.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTlsInspectRuleResponse
+        /// </returns>
+        public CreateTlsInspectRuleResponse CreateTlsInspectRule(CreateTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateTlsInspectRuleWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>For a TLS inspection policy to take effect, all the following conditions must be met:</para>
+        /// <ol>
+        /// <item><description>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</description></item>
+        /// <item><description>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</description></item>
+        /// <item><description>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</description></item>
+        /// <item><description>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+        /// Requirements for the PCA certificate used for TLS inspection:</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</description></item>
+        /// <item><description>Supports the ECC encryption algorithm with a key length of 256 bits.</description></item>
+        /// <item><description>Does not support the SM2 encryption algorithm.</description></item>
+        /// <item><description>Does not support expired certificates.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateTlsInspectRuleResponse
+        /// </returns>
+        public async Task<CreateTlsInspectRuleResponse> CreateTlsInspectRuleAsync(CreateTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateTlsInspectRuleWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a VPC firewall for a transit router. Before you begin: (1) Purchase Cloud Firewall. (2) A CEN instance is created and an Enterprise Edition forward routing transit router is enabled. (3) The synchronization of the TR to Cloud Firewall is complete.</para>
         /// </summary>
         /// 
@@ -9308,6 +9572,158 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteSecurityProxyWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</description></item>
+        /// <item><description>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTlsInspectRuleResponse
+        /// </returns>
+        public DeleteTlsInspectRuleResponse DeleteTlsInspectRuleWithOptions(DeleteTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTlsInspectRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</description></item>
+        /// <item><description>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTlsInspectRuleResponse
+        /// </returns>
+        public async Task<DeleteTlsInspectRuleResponse> DeleteTlsInspectRuleWithOptionsAsync(DeleteTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteTlsInspectRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</description></item>
+        /// <item><description>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTlsInspectRuleResponse
+        /// </returns>
+        public DeleteTlsInspectRuleResponse DeleteTlsInspectRule(DeleteTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteTlsInspectRuleWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</description></item>
+        /// <item><description>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteTlsInspectRuleResponse
+        /// </returns>
+        public async Task<DeleteTlsInspectRuleResponse> DeleteTlsInspectRuleAsync(DeleteTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteTlsInspectRuleWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -41768,6 +42184,190 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries TLS inspection policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListTlsInspectRulesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTlsInspectRulesResponse
+        /// </returns>
+        public ListTlsInspectRulesResponse ListTlsInspectRulesWithOptions(ListTlsInspectRulesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssociationStatus))
+            {
+                query["AssociationStatus"] = request.AssociationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleStatus))
+            {
+                query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectScopeId))
+            {
+                query["TlsInspectScopeId"] = request.TlsInspectScopeId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTlsInspectRules",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTlsInspectRulesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries TLS inspection policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListTlsInspectRulesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTlsInspectRulesResponse
+        /// </returns>
+        public async Task<ListTlsInspectRulesResponse> ListTlsInspectRulesWithOptionsAsync(ListTlsInspectRulesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssociationStatus))
+            {
+                query["AssociationStatus"] = request.AssociationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleStatus))
+            {
+                query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectScopeId))
+            {
+                query["TlsInspectScopeId"] = request.TlsInspectScopeId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListTlsInspectRules",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListTlsInspectRulesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries TLS inspection policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListTlsInspectRulesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTlsInspectRulesResponse
+        /// </returns>
+        public ListTlsInspectRulesResponse ListTlsInspectRules(ListTlsInspectRulesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListTlsInspectRulesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries TLS inspection policies.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListTlsInspectRulesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListTlsInspectRulesResponse
+        /// </returns>
+        public async Task<ListTlsInspectRulesResponse> ListTlsInspectRulesAsync(ListTlsInspectRulesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListTlsInspectRulesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.</para>
         /// </summary>
         /// 
@@ -46964,13 +47564,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ACL engine mode for a VPC firewall.</para>
+        /// <para>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>QPS limit</h2>
-        /// <para>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47020,13 +47620,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ACL engine mode for a VPC firewall.</para>
+        /// <para>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>QPS limit</h2>
-        /// <para>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47076,13 +47676,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ACL engine mode for a VPC firewall.</para>
+        /// <para>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>QPS limit</h2>
-        /// <para>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47100,13 +47700,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ACL engine mode for a VPC firewall.</para>
+        /// <para>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>QPS limit</h2>
-        /// <para>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -51936,6 +52536,222 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateSecurityProxyWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTlsInspectRuleResponse
+        /// </returns>
+        public UpdateTlsInspectRuleResponse UpdateTlsInspectRuleWithOptions(UpdateTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaCertId))
+            {
+                query["CaCertId"] = request.CaCertId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CertVerifyMode))
+            {
+                query["CertVerifyMode"] = request.CertVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearDomains))
+            {
+                query["ClearDomains"] = request.ClearDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainMatchMode))
+            {
+                query["DomainMatchMode"] = request.DomainMatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domains))
+            {
+                query["Domains"] = request.Domains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeBuiltInDomains))
+            {
+                query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailBypassTtl))
+            {
+                query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailPolicy))
+            {
+                query["HandshakeFailPolicy"] = request.HandshakeFailPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SniVerifyMode))
+            {
+                query["SniVerifyMode"] = request.SniVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleStatus))
+            {
+                query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateTlsInspectRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateTlsInspectRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTlsInspectRuleResponse
+        /// </returns>
+        public async Task<UpdateTlsInspectRuleResponse> UpdateTlsInspectRuleWithOptionsAsync(UpdateTlsInspectRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CaCertId))
+            {
+                query["CaCertId"] = request.CaCertId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CertVerifyMode))
+            {
+                query["CertVerifyMode"] = request.CertVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearDomains))
+            {
+                query["ClearDomains"] = request.ClearDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainMatchMode))
+            {
+                query["DomainMatchMode"] = request.DomainMatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domains))
+            {
+                query["Domains"] = request.Domains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeBuiltInDomains))
+            {
+                query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailBypassTtl))
+            {
+                query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandshakeFailPolicy))
+            {
+                query["HandshakeFailPolicy"] = request.HandshakeFailPolicy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SniVerifyMode))
+            {
+                query["SniVerifyMode"] = request.SniVerifyMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleDescription))
+            {
+                query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleId))
+            {
+                query["TlsInspectRuleId"] = request.TlsInspectRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleName))
+            {
+                query["TlsInspectRuleName"] = request.TlsInspectRuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TlsInspectRuleStatus))
+            {
+                query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateTlsInspectRule",
+                Version = "2017-12-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateTlsInspectRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTlsInspectRuleResponse
+        /// </returns>
+        public UpdateTlsInspectRuleResponse UpdateTlsInspectRule(UpdateTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateTlsInspectRuleWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies a TLS inspection policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateTlsInspectRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateTlsInspectRuleResponse
+        /// </returns>
+        public async Task<UpdateTlsInspectRuleResponse> UpdateTlsInspectRuleAsync(UpdateTlsInspectRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateTlsInspectRuleWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
