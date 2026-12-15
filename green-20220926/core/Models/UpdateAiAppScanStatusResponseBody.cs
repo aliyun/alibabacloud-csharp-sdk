@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <summary>
         /// <para>The status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SUCCESS: Success.</description></item>
-        /// <item><description>PARTIAL_SUCCESS: Partial success.</description></item>
-        /// <item><description>FAILED: Failure.</description></item>
+        /// <item><description>SUCCESS: Succeeded.</description></item>
+        /// <item><description>PARTIAL_SUCCESS: Partially succeeded.</description></item>
+        /// <item><description>FAILED: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

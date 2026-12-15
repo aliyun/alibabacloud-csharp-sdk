@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The configuration details.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;agentItemConfigs&quot;: &quot;[{\&quot;agentId\&quot;:\&quot;ag.abcxxx\&quot;,\&quot;enable\&quot;:true,\&quot;name\&quot;:\&quot;Agent 1\&quot;}]&quot;}</para>
+        /// <para>{&quot;agentItemConfigs&quot;: &quot;[{&quot;agentId&quot;:&quot;ag.abcxxx&quot;,&quot;enable&quot;:true,&quot;name&quot;:&quot;Agent 1&quot;}]&quot;}</para>
         /// </summary>
         [NameInMap("CustomConfig")]
         [Validation(Required=false)]

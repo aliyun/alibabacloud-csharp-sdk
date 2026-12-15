@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public List<string> IllegalLengthKeywords { get; set; }
 
             /// <summary>
-            /// <para>The invalid count.</para>
+            /// <para>The number of invalid keywords.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public int? Progress { get; set; }
 
             /// <summary>
-            /// <para>The duplicate count.</para>
+            /// <para>The number of duplicate keywords.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public List<string> RepeatKeywords { get; set; }
 
             /// <summary>
-            /// <para>The success count.</para>
+            /// <para>The number of successful keywords.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             /// <para>The prompt message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Keyword import completed. Total: 10, Succeeded: 8, Duplicates: 1, Invalid: 1</para>
+            /// <para>Keyword import completed. Total: 10, Succeeded: 8, Duplicated: 1, Invalid: 1</para>
             /// </summary>
             [NameInMap("Tips")]
             [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string Msg { get; set; }
 
         /// <summary>
-        /// <para>The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The success indicator.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

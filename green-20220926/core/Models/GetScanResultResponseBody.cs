@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public List<GetScanResultResponseBodyDataItems> Items { get; set; }
             public class GetScanResultResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The AccountId parameter provided by the customer.</para>
+                /// <para>The AccountId input parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>accountIdtest123</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ApiLabels { get; set; }
 
                 /// <summary>
-                /// <para>The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.</para>
+                /// <para>The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1755501226</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string AppId { get; set; }
 
                 /// <summary>
-                /// <para>The attack level. The value is returned based on the configured high and low risk scores. Valid values:</para>
+                /// <para>The attack level, which is returned based on the configured risk score thresholds. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>high: High risk.</description></item>
                 /// <item><description>medium: Medium risk.</description></item>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string AttackLevel { get; set; }
 
                 /// <summary>
-                /// <para>The Model Studio request ID.</para>
+                /// <para>The Model Studio RequestId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>93a2f484-ac61-9b2e-9765-88600c83c1ea</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 /// <para>The content.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>This is a sample text content for detection</para>
+                /// <para>This is sample text content to be moderated</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
@@ -183,14 +183,14 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 /// <para>The feedback information.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Violating content was detected, and the review conclusion is a violation</para>
+                /// <para>The scan detected violating content, and the manual review conclusion is a violation</para>
                 /// </summary>
                 [NameInMap("ExtFeedback")]
                 [Validation(Required=false)]
                 public string ExtFeedback { get; set; }
 
                 /// <summary>
-                /// <para>The reserved parameter.</para>
+                /// <para>The reserved parameters.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string Labels { get; set; }
 
                 /// <summary>
-                /// <para>The LiveId parameter provided by the customer.</para>
+                /// <para>The LiveId input parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>liveIdtest123</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string MaliciousUrlLevel { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the task is exclusively manually reviewed.</para>
+                /// <para>Specifies whether the moderation is exclusively manual.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public List<string> NoLabels { get; set; }
 
                 /// <summary>
-                /// <para>The frame capture offset value.</para>
+                /// <para>The frame capture offset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -385,14 +385,14 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The returned collection.</para>
+                /// <para>The returned result set.</para>
                 /// </summary>
                 [NameInMap("Result")]
                 [Validation(Required=false)]
                 public List<GetScanResultResponseBodyDataItemsResult> Result { get; set; }
                 public class GetScanResultResponseBodyDataItemsResult : TeaModel {
                     /// <summary>
-                    /// <para>The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.</para>
+                    /// <para>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50.0</para>
@@ -424,7 +424,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 }
 
                 /// <summary>
-                /// <para>The review labels.</para>
+                /// <para>The manual review labels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>porn</para>
@@ -434,7 +434,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ReviewLabels { get; set; }
 
                 /// <summary>
-                /// <para>The review status.</para>
+                /// <para>The manual review status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>high</para>
@@ -444,7 +444,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ReviewRiskLevel { get; set; }
 
                 /// <summary>
-                /// <para>The review time. The value is a UNIX/POSIX timestamp in milliseconds.</para>
+                /// <para>The manual review time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1755501226</para>
@@ -454,7 +454,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ReviewTime { get; set; }
 
                 /// <summary>
-                /// <para>The reviewer.</para>
+                /// <para>The manual reviewer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234567890123456</para>
@@ -464,7 +464,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string ReviewUid { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the task has been reviewed.</para>
+                /// <para>Specifies whether the task has been manually reviewed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -474,7 +474,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public bool? Reviewed { get; set; }
 
                 /// <summary>
-                /// <para>The risk level. The value is returned based on the configured high and low risk scores. Valid values:</para>
+                /// <para>The risk level, which is returned based on the configured risk score thresholds. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>high: High risk.</description></item>
                 /// <item><description>medium: Medium risk.</description></item>
@@ -490,7 +490,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string RiskLevel { get; set; }
 
                 /// <summary>
-                /// <para>The details of the hit risk.</para>
+                /// <para>The details of the matched risk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Pornographic services</para>
@@ -500,7 +500,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public string RiskTips { get; set; }
 
                 /// <summary>
-                /// <para>The hit risk keywords.</para>
+                /// <para>The matched risk keywords.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Pornography_vulgar words</para>
@@ -530,12 +530,12 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public float? Score { get; set; }
 
                 /// <summary>
-                /// <para>The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:</para>
+                /// <para>The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>S1</b>: Low sensitivity.</description></item>
                 /// <item><description><b>S2</b>: Medium sensitivity.</description></item>
-                /// <item><description><b>S3</b>: Relatively high sensitivity.</description></item>
-                /// <item><description><b>S4</b>: High sensitivity.</description></item>
+                /// <item><description><b>S3</b>: High sensitivity.</description></item>
+                /// <item><description><b>S4</b>: Extremely high sensitivity.</description></item>
                 /// <item><description><b>S0</b>: Non-sensitive.</description></item>
                 /// </list>
                 /// 
@@ -631,7 +631,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
                 public List<Dictionary<string, object>> VoiceLabels { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether audio detection is enabled.</para>
+                /// <para>Specifies whether audio scanning is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>True</para>
@@ -695,7 +695,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string Msg { get; set; }
 
         /// <summary>
-        /// <para>The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>

@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The query parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Lang\&quot;:\&quot;zh\&quot;}</para>
+        /// <para>{&quot;Lang&quot;:&quot;zh&quot;}</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

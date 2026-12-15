@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The configuration item. Note: This parameter is actually required. If it is not provided, the service returns a 400 error (config may not be empty).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;enable\&quot;:false}</para>
+        /// <para>{&quot;enable&quot;:false}</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]

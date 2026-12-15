@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The query conditions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Lang\&quot;:\&quot;zh\&quot;,\&quot;CategoryType\&quot;:1,\&quot;Default\&quot;:false,\&quot;ParentCategoryId\&quot;:1720}</para>
+        /// <para>{&quot;Lang&quot;:&quot;zh&quot;,&quot;CategoryType&quot;:1,&quot;Default&quot;:false,&quot;ParentCategoryId&quot;:1720}</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Note: This parameter is required. If it is not specified, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.</para>
+        /// <para>The resource type. Note: This parameter is required. If it is not provided, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>image</para>

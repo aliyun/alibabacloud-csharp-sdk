@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The buckets.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;Bucket\&quot;:\&quot;aileshijie\&quot;,\&quot;Region\&quot;:\&quot;cn-hangzhou\&quot;}]</para>
+        /// <para>[{&quot;Bucket&quot;:&quot;aileshijie&quot;,&quot;Region&quot;:&quot;cn-hangzhou&quot;}]</para>
         /// </summary>
         [NameInMap("Buckets")]
         [Validation(Required=false)]

@@ -31,11 +31,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The status. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>enable: Enabled.</description></item>
-        /// <item><description>disable: Disabled.</description></item>
-        /// </list>
+        /// <para>The status. Valid values: enable: Enabled. disable: Disabled.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

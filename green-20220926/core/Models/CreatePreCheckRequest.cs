@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The filter configuration for each bucket. This parameter can be parsed as a JSON map. The key is the bucket name, and the value is the filter configuration, which includes prefix and suffix filters and a list of filter characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;{\&quot;test-bucket1\&quot;:{\&quot;prefixFilterType\&quot;:\&quot;include\&quot;,\&quot;prefixFilters\&quot;:[\&quot;test1\&quot;]},\&quot;test-bucket2\&quot;:{\&quot;prefixFilterType\&quot;:\&quot;exclude\&quot;,\&quot;prefixFilters\&quot;:[\&quot;test2\&quot;]}}&quot;</para>
+        /// <para>&quot;{&quot;test-bucket1&quot;:{&quot;prefixFilterType&quot;:&quot;include&quot;,&quot;prefixFilters&quot;:[&quot;test1&quot;]},&quot;test-bucket2&quot;:{&quot;prefixFilterType&quot;:&quot;exclude&quot;,&quot;prefixFilters&quot;:[&quot;test2&quot;]}}&quot;</para>
         /// </summary>
         [NameInMap("BucketPrefixFilterConfig")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The buckets.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;Bucket\&quot;:\&quot;bucket01-test\&quot;,\&quot;Region\&quot;:\&quot;cn-beijing\&quot;}]</para>
+        /// <para>[{&quot;Bucket&quot;:&quot;bucket01-test&quot;,&quot;Region&quot;:&quot;cn-beijing&quot;}]</para>
         /// </summary>
         [NameInMap("Buckets")]
         [Validation(Required=false)]

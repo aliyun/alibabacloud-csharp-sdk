@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The query conditions. Note: This parameter is actually required. You must provide a JSON string that contains the TaskId field, such as {&quot;TaskId&quot;:&quot;P_XXX&quot;}. If this parameter is not provided, the API returns a 400 error (oss.check.task.not.exists).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;TaskId\&quot;:\&quot;P_O3SI0I\&quot;}</para>
+        /// <para>{&quot;TaskId&quot;:&quot;P_O3SI0I&quot;}</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

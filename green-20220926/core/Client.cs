@@ -4640,12 +4640,12 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves OSS results v2.</para>
+        /// <para>Retrieves OSS scan results V2.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</para>
+        /// <para>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4711,12 +4711,12 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves OSS results v2.</para>
+        /// <para>Retrieves OSS scan results V2.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</para>
+        /// <para>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4782,12 +4782,12 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves OSS results v2.</para>
+        /// <para>Retrieves OSS scan results V2.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</para>
+        /// <para>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4805,12 +4805,12 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves OSS results v2.</para>
+        /// <para>Retrieves OSS scan results V2.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</para>
+        /// <para>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5692,6 +5692,14 @@ namespace AlibabaCloud.SDK.Green20220926
             {
                 body["EndDate"] = request.EndDate;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportMode))
+            {
+                body["ExportMode"] = request.ExportMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportName))
+            {
+                body["ExportName"] = request.ExportName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 body["PageSize"] = request.PageSize;
@@ -5703,6 +5711,10 @@ namespace AlibabaCloud.SDK.Green20220926
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
             {
                 body["ResourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scene))
+            {
+                body["Scene"] = request.Scene;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortShrink))
             {
@@ -5774,6 +5786,14 @@ namespace AlibabaCloud.SDK.Green20220926
             {
                 body["EndDate"] = request.EndDate;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportMode))
+            {
+                body["ExportMode"] = request.ExportMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExportName))
+            {
+                body["ExportName"] = request.ExportName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 body["PageSize"] = request.PageSize;
@@ -5785,6 +5805,10 @@ namespace AlibabaCloud.SDK.Green20220926
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
             {
                 body["ResourceType"] = request.ResourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scene))
+            {
+                body["Scene"] = request.Scene;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortShrink))
             {
@@ -6156,7 +6180,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics of an AI application.</para>
+        /// <para>Retrieves the statistical data of an AI application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6210,7 +6234,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics of an AI application.</para>
+        /// <para>Retrieves the statistical data of an AI application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6264,7 +6288,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics of an AI application.</para>
+        /// <para>Retrieves the statistical data of an AI application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6282,7 +6306,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics of an AI application.</para>
+        /// <para>Retrieves the statistical data of an AI application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6453,7 +6477,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
+        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6524,7 +6548,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
+        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6595,7 +6619,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
+        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6618,7 +6642,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
+        /// <para>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9816,7 +9840,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS detection user status.</para>
+        /// <para>Retrieves the user status for OSS detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9858,7 +9882,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS detection user status.</para>
+        /// <para>Retrieves the user status for OSS detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9900,7 +9924,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS detection user status.</para>
+        /// <para>Retrieves the user status for OSS detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9918,7 +9942,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the OSS detection user status.</para>
+        /// <para>Retrieves the user status for OSS detection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15513,7 +15537,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</para>
+        /// <para>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15586,7 +15610,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</para>
+        /// <para>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15659,7 +15683,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</para>
+        /// <para>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15682,7 +15706,7 @@ namespace AlibabaCloud.SDK.Green20220926
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</para>
+        /// <para>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16052,7 +16076,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Saves and publishes the application configuration.</para>
+        /// <para>Saves and publishes the app configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16118,7 +16142,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Saves and publishes the application configuration.</para>
+        /// <para>Saves and publishes the app configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16184,7 +16208,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Saves and publishes the application configuration.</para>
+        /// <para>Saves and publishes the app configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16202,7 +16226,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Saves and publishes the application configuration.</para>
+        /// <para>Saves and publishes the app configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17104,7 +17128,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scan status of an AI application.</para>
+        /// <para>Updates the scan status of AI applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17154,7 +17178,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scan status of an AI application.</para>
+        /// <para>Updates the scan status of AI applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17204,7 +17228,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scan status of an AI application.</para>
+        /// <para>Updates the scan status of AI applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17222,7 +17246,7 @@ namespace AlibabaCloud.SDK.Green20220926
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scan status of an AI application.</para>
+        /// <para>Updates the scan status of AI applications.</para>
         /// </summary>
         /// 
         /// <param name="request">

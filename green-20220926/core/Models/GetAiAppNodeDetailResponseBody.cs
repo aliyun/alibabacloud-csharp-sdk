@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>Sample event</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string RiskLevel { get; set; }
 
             /// <summary>
-            /// <para>The time when the event occurred. Specify the time in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The time when the event occurred, in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01 16:08:38</para>
@@ -116,10 +116,10 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string Time { get; set; }
 
             /// <summary>
-            /// <para>The trace ID, which is used to precisely query trace information.</para>
+            /// <para>The trace ID, which is used to accurately query trace information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxx</para>
+            /// <para>0abb7ee117615311812886711e0a15</para>
             /// </summary>
             [NameInMap("TraceId")]
             [Validation(Required=false)]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string NodeType { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID provided by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>

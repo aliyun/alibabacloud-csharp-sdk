@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public List<DescribeOssV2ResultResponseBodyItems> Items { get; set; }
         public class DescribeOssV2ResultResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The bucket.</para>
+            /// <para>The OSS bucket.</para>
             /// 
             /// <b>Example:</b>
             /// <para>buckect_test</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The detection modality type.</para>
+            /// <para>The modality type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>image</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string FreezeType { get; set; }
 
             /// <summary>
-            /// <para>The label details, which correspond to labels.</para>
+            /// <para>The label details, which correspond to the labels.</para>
             /// </summary>
             [NameInMap("LabelDetails")]
             [Validation(Required=false)]
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             /// <para>The operator.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sample reviewer</para>
+            /// <para>Sample moderator</para>
             /// </summary>
             [NameInMap("ManualOperator")]
             [Validation(Required=false)]
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string RiskLevel0 { get; set; }
 
             /// <summary>
-            /// <para>The audio and text risk levels.</para>
+            /// <para>The audio and text risk level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string RiskLevel2 { get; set; }
 
             /// <summary>
-            /// <para>The result details.</para>
+            /// <para>The scan result details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             public string ServiceCode { get; set; }
 
             /// <summary>
-            /// <para>The automatic system freeze operation.</para>
+            /// <para>The automatic freeze operation performed by the system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COPY</para>
@@ -312,7 +312,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
             /// <para>The task URL.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para><a href="https://example.com/sample-image.jpg">https://example.com/sample-image.jpg</a></para>
             /// </summary>
             [NameInMap("Url")]
             [Validation(Required=false)]
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

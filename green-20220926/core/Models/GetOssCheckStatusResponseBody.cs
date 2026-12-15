@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
 {
     public class GetOssCheckStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>Bid。</para>
+        /// <para>The Alibaba Cloud account ID (Bid).</para>
         /// 
         /// <b>Example:</b>
         /// <para>26842</para>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The commodity code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>lvwang_cip_public_cn</para>
         /// </summary>
         [NameInMap("CommodityCode")]
         [Validation(Required=false)]
         public string CommodityCode { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether there is an overdue payment.</para>
+        /// <para>Indicates whether the account has overdue payments.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public bool? Indebt { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether Security Center is authorized.</para>
+        /// <para>Indicates whether RAM authorization is granted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string RamStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.</para>
+        /// <para>The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>

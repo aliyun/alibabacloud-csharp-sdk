@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
 {
     public class DescribeOssV2ResultRequest : TeaModel {
         /// <summary>
-        /// <para>The OSS bucket of the file server.</para>
+        /// <para>The OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>buckect_test</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

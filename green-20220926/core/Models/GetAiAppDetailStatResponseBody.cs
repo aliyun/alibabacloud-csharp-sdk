@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public float? ModelCountDau { get; set; }
 
         /// <summary>
-        /// <para>The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public long? RiskEventCount { get; set; }
 
         /// <summary>
-        /// <para>The number of tokens consumed.</para>
+        /// <para>The number of consumed tokens.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public long? TokenCount { get; set; }
 
         /// <summary>
-        /// <para>The day-over-day comparison of the number of tokens consumed.</para>
+        /// <para>The day-over-day comparison of the number of consumed tokens.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-0.15</para>

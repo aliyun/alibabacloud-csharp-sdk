@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         /// <para>The tag description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Tag 2</para>
+        /// <para>Tag2</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The custom tag value. Valid values for Field must be obtained by calling the GetFeatureConfig API, such as labels and <b>option</b>.</para>
+        /// <para>The custom tag value. Valid values of Field must be obtained by calling the GetFeatureConfig API, such as labels and <b>option</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>labels</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string ServiceCode { get; set; }
 
         /// <summary>
-        /// <para>The type. This parameter is actually required. If it is not provided, the API returns the error \&quot;type may not be empty\&quot;.</para>
+        /// <para>The type. This parameter is required. If it is not provided, the API returns the &quot;type may not be empty&quot; error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom_llm_template</para>

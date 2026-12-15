@@ -30,6 +30,26 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         public string EndDate { get; set; }
 
         /// <summary>
+        /// <para>The export mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>async</para>
+        /// </summary>
+        [NameInMap("ExportMode")]
+        [Validation(Required=false)]
+        public string ExportMode { get; set; }
+
+        /// <summary>
+        /// <para>The export name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Model Protection-2026-12-09 00:00:00 to 2026-12-15 23:59:59</para>
+        /// </summary>
+        [NameInMap("ExportName")]
+        [Validation(Required=false)]
+        public string ExportName { get; set; }
+
+        /// <summary>
         /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
@@ -68,6 +88,16 @@ namespace AlibabaCloud.SDK.Green20220926.Models
         [NameInMap("ResourceType")]
         [Validation(Required=false)]
         public string ResourceType { get; set; }
+
+        /// <summary>
+        /// <para>The export scenario.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>SCAN_RESULT_EXPORT_MODEL_PROTECTION</para>
+        /// </summary>
+        [NameInMap("Scene")]
+        [Validation(Required=false)]
+        public string Scene { get; set; }
 
         /// <summary>
         /// <para>The sort field.</para>
