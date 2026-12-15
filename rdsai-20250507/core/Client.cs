@@ -12357,7 +12357,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
+        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12419,7 +12419,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
+        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12481,7 +12481,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
+        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12499,7 +12499,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
+        /// <para>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14158,7 +14158,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14218,7 +14218,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14278,7 +14278,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 
@@ -14302,7 +14302,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+        /// <para>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
         /// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
         /// </description>
         /// 

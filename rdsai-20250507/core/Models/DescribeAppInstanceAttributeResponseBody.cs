@@ -31,6 +31,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 
         /// <summary>
         /// <para>The reserved parameter.</para>
+        /// </summary>
+        [NameInMap("Archived")]
+        [Validation(Required=false)]
+        public bool? Archived { get; set; }
+
+        /// <summary>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Reserved parameter</para>
@@ -79,7 +86,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>The instance ID of the RDS PostgreSQL database instance associated with the AI application.</para>
+        /// <para>The instance ID of the RDS PostgreSQL database connected to the AI application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pgm-2ze49qv594vi****</para>
@@ -89,7 +96,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>The EIP instance ID.</para>
+        /// <para>The instance ID of the EIP.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip-wz9sfo01afag4hxc0utq0</para>
@@ -289,7 +296,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Reserved parameter</para>
+            /// <para>false</para>
             /// </summary>
             [NameInMap("IsSystemKey")]
             [Validation(Required=false)]
@@ -309,7 +316,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Reserved parameter</para>
+            /// <para>1073741824</para>
             /// </summary>
             [NameInMap("SlsStorageBytes")]
             [Validation(Required=false)]

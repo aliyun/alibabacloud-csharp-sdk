@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The data list.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project Plan&quot;}]</para>
+            /// <para>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project plan&quot;}]</para>
             /// </summary>
             [NameInMap("Items")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string CtxdbDocumentId { get; set; }
 
                 /// <summary>
-                /// <para>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</para>
+                /// <para>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>uploaded</para>
@@ -75,6 +75,26 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 [NameInMap("DecisionCategory")]
                 [Validation(Required=false)]
                 public string DecisionCategory { get; set; }
+
+                /// <summary>
+                /// <para>The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user&quot;s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user&quot;s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("LinkHop")]
+                [Validation(Required=false)]
+                public int? LinkHop { get; set; }
+
+                /// <summary>
+                /// <para>The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user&quot;s selected scope, null is returned.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>doc-1234567890</para>
+                /// </summary>
+                [NameInMap("LinkParentProviderDocumentId")]
+                [Validation(Required=false)]
+                public string LinkParentProviderDocumentId { get; set; }
 
                 /// <summary>
                 /// <para>The source document ID.</para>
@@ -110,7 +130,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 /// <para>The source path.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>/Development Documents/Project Plan</para>
+                /// <para>/R&amp;D Documents/Project plan</para>
                 /// </summary>
                 [NameInMap("SourcePath")]
                 [Validation(Required=false)]
@@ -130,7 +150,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 /// <para>The title.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Project Plan</para>
+                /// <para>Project plan</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]
@@ -149,7 +169,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             }
 
             /// <summary>
-            /// <para>The page number. Pages start from 1.</para>
+            /// <para>The page number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -211,7 +231,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
