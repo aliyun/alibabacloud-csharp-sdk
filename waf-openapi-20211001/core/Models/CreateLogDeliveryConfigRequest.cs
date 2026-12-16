@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class CreateLogDeliveryConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The content of the log delivery configuration. The content is a JSON string constructed from a series of parameters.</para>
+        /// <para>The content of the log delivery configuration, which is a JSON string constructed from a series of parameters.</para>
         /// <remarks>
-        /// <para>The specific parameters vary based on the specified <b>log delivery configuration type</b> (<b>DeliveryType</b>). For more information, see <b>Parameter descriptions for log delivery configuration content</b>.</para>
+        /// <para>The specific parameters vary based on the specified <b>log delivery configuration type</b> (<b>DeliveryType</b>). For more information, see <b>Parameter description of log delivery configuration content</b>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The type of the log delivery configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>syslog</b>: delivers logs to a syslog service.</description></item>
-        /// <item><description><b>kafka</b>: delivers logs to a Kafka service.</description></item>
+        /// <item><description><b>syslog</b>: Forwards logs to a syslog service.</description></item>
+        /// <item><description><b>kafka</b>: Forwards logs to a Kafka service.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

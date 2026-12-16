@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </description></item>
         /// <item><description><para><b>disabled</b>: The member account is not managed.</para>
         /// </description></item>
-        /// <item><description><para><b>disabling</b>: The member account is being removed.</para>
+        /// <item><description><para><b>disabling</b>: The member account is being deleted.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region where the WAF instance is deployed. Valid values:</para>
+        /// <para>The region where the WAF instance resides. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland.</para>
         /// </description></item>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</para>
+        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.0.XX.XX</para>

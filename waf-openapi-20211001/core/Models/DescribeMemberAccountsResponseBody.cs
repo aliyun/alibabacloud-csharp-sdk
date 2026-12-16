@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeMemberAccountsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the member accounts.</para>
+        /// <para>The information about the queried member accounts.</para>
         /// </summary>
         [NameInMap("AccountInfos")]
         [Validation(Required=false)]
@@ -39,11 +39,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The status of the member accounts. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>enabled</b>: The member accounts is managed.</para>
+            /// <item><description><para><b>enabled</b>: The member accounts are managed.</para>
             /// </description></item>
-            /// <item><description><para><b>disabled</b>: The member accounts is not managed.</para>
+            /// <item><description><para><b>disabled</b>: The member accounts are not managed.</para>
             /// </description></item>
-            /// <item><description><para><b>disabling</b>: The member accounts is being deleted.</para>
+            /// <item><description><para><b>disabling</b>: The member accounts are being deleted.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time when the member accounts was added.</para>
+            /// <para>The time when the member accounts were added.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683367751000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50C4A80D-D46C-57E0-9A7D-03C078474852</para>

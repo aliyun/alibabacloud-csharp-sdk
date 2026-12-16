@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class ModifyUserWafLogStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the Logstore in Simple Log Service (SLS).</para>
+        /// <para>The name of the Logstore in Simple Log Service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wafng-logstore</para>
@@ -20,17 +20,28 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string LogStoreName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the Simple Log Service project is created.</para>
+        /// <b>Example:</b>
+        /// <para>wafng-project-xxxxxxx-cn-hangzhou</para>
+        /// </summary>
+        [NameInMap("Project")]
+        [Validation(Required=false)]
+        public string Project { get; set; }
+
+        /// <term><b>Obsolete</b></term>
+        /// 
+        /// <summary>
+        /// <para><b>[Deprecated]</b> This field is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
         /// </summary>
         [NameInMap("ProjectName")]
         [Validation(Required=false)]
+        [Obsolete]
         public bool? ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D7861F61-5B61-<b><b>-A47C-6B19160</b></b>*</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeResourceLogDeliveryStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The log forwarding configurations for the protected objects.</para>
+        /// <para>The list of log delivery configurations for protected objects.</para>
         /// </summary>
         [NameInMap("LogConfigs")]
         [Validation(Required=false)]
         public List<DescribeResourceLogDeliveryStatusResponseBodyLogConfigs> LogConfigs { get; set; }
         public class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs : TeaModel {
             /// <summary>
-            /// <para>The name of the log forwarding configuration.</para>
+            /// <para>The name of the log delivery configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>export-kafka</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string DeliveryName { get; set; }
 
             /// <summary>
-            /// <para>The log forwarding type for the protected object. Valid values:</para>
+            /// <para>The log delivery type of the protected object. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>syslog</b>: syslog service.</description></item>
-            /// <item><description><b>kafka</b>: Kafka service.</description></item>
+            /// <item><description><b>syslog</b>: delivers logs to a syslog service.</description></item>
+            /// <item><description><b>kafka</b>: delivers logs to a Kafka service.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,9 +53,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The log delivery status of the protected object. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Enabled.</para>
+            /// <item><description><para><b>true</b>: enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: shutdown.</para>
+            /// <item><description><para><b>false</b>: disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D7861F61-5B61-46CE-A47C-6B19****5EB0</para>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The list of certificates.</para>
         /// <remarks>
-        /// <para>You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. Services associated with the deleted certificates may be affected.</para>
+        /// <para>You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. If a certificate ID is deleted, the related services may be affected.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>

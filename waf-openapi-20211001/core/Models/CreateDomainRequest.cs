@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string AccessType { get; set; }
 
         /// <summary>
-        /// <para>The name of the domain name.</para>
+        /// <para>The domain name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -139,11 +139,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? ExclusiveIp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:</para>
+            /// <para>Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: enables forced HTTPS redirection.</para>
+            /// <item><description><para><b>true</b>: enables force redirect to HTTPS.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: disables forced HTTPS redirection.</para>
+            /// <item><description><para><b>false</b>: disables force redirect to HTTPS.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -157,9 +157,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: includes subdomains.</para>
+            /// <item><description><para><b>true</b>: enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not include subdomains.</para>
+            /// <item><description><para><b>false</b>: disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? HstsIncludeSubDomain { get; set; }
 
             /// <summary>
-            /// <para>The HSTS expiration time. Unit: seconds.</para>
+            /// <para>The expiration time of HSTS, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>365000</para>
@@ -181,10 +181,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public long? HstsMaxAge { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable HSTS preload. Default value: false. Valid values:</para>
+            /// <para>Specifies whether to enable HSTS preload. Default value: disabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: enables HSTS preload.</description></item>
-            /// <item><description>false: disables HSTS preload.</description></item>
+            /// <item><description>true: enabled.</description></item>
+            /// <item><description>false: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -211,14 +211,14 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? Http2Enabled { get; set; }
 
             /// <summary>
-            /// <para>The listening ports for the HTTP protocol.</para>
+            /// <para>The HTTP listening ports.</para>
             /// </summary>
             [NameInMap("HttpPorts")]
             [Validation(Required=false)]
             public List<int?> HttpPorts { get; set; }
 
             /// <summary>
-            /// <para>The listening ports for the HTTPS protocol.</para>
+            /// <para>The HTTPS listening ports.</para>
             /// </summary>
             [NameInMap("HttpsPorts")]
             [Validation(Required=false)]
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? IPv6Enabled { get; set; }
 
             /// <summary>
-            /// <para>The type of protection resource to be used. Valid values:</para>
+            /// <para>The type of protection resource to use. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>share</b> (default): uses a shared cluster.</para>
             /// </description></item>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string TLSVersion { get; set; }
 
             /// <summary>
-            /// <para>The method used by WAF to obtain the actual IP address of the client. Valid values:</para>
+            /// <para>The method that WAF uses to obtain the actual IP address of the client. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>0</b> (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</para>
             /// </description></item>
@@ -413,9 +413,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
                 /// <summary>
                 /// <para>The protocol of the listening port. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>http</b>: the HTTP protocol.</para>
+                /// <item><description><para><b>http</b>: The protocol of the listening port is HTTP.</para>
                 /// </description></item>
-                /// <item><description><para><b>https</b>: the HTTPS protocol.</para>
+                /// <item><description><para><b>https</b>: The protocol of the listening port is HTTPS.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -471,11 +471,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? ConnectTimeout { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when <b>HttpsPorts</b> is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:</para>
+            /// <para>Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when <b>HttpsPorts</b> is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: enables forced HTTP back-to-origin.</para>
+            /// <item><description><para><b>true</b>: enables force back-to-origin over HTTP.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: disables forced HTTP back-to-origin.</para>
+            /// <item><description><para><b>false</b>: disables force back-to-origin over HTTP.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -487,11 +487,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? FocusHttpBackend { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable HTTP/2 back-to-origin. Valid values:</para>
+            /// <para>Specifies whether to enable back-to-origin over HTTP/2. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: enables HTTP/2 back-to-origin.</para>
+            /// <item><description><para><b>true</b>: enables back-to-origin over HTTP/2.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: disables HTTP/2 back-to-origin.</para>
+            /// <item><description><para><b>false</b>: disables back-to-origin over HTTP/2.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -503,7 +503,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? Http2Origin { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.</para>
+            /// <para>The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.</para>
             /// 
             /// <b>Example:</b>
             /// <para>128</para>
@@ -513,11 +513,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? Http2OriginMaxConcurrency { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to maintain persistent connections. Valid values:</para>
+            /// <para>Specifies whether to keep persistent connections alive. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): maintains persistent connections.</para>
+            /// <item><description><para><b>true</b> (default): keeps persistent connections alive.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not maintain persistent connections.</para>
+            /// <item><description><para><b>false</b>: does not keep persistent connections alive.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -529,7 +529,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? Keepalive { get; set; }
 
             /// <summary>
-            /// <para>The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.</para>
+            /// <para>The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.</para>
             /// <remarks>
             /// <para>The number of requests that can reuse a persistent connection after persistent connections are enabled.</para>
             /// </remarks>
@@ -544,7 +544,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.</para>
             /// <remarks>
-            /// <para>The duration after which an idle persistent connection is released.</para>
+            /// <para>The duration after which an idle reused persistent connection is released.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -587,10 +587,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? MaxBodySize { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the feature of preserving the client source IP address. Valid values:</para>
+            /// <para>Specifies whether the feature to preserve the originating IP address of the client is enabled.</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.</description></item>
-            /// <item><description><b>false</b>: disables the feature.</description></item>
+            /// <item><description><b>true</b>: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.</description></item>
+            /// <item><description><b>false</b>: The feature is disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -621,7 +621,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public List<CreateDomainRequestRedirectRequestHeaders> RequestHeaders { get; set; }
             public class CreateDomainRequestRedirectRequestHeaders : TeaModel {
                 /// <summary>
-                /// <para>The custom request header field.</para>
+                /// <para>The specified custom request header field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aaa</para>
@@ -663,7 +663,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <list type="bullet">
             /// <item><description><para><b>rs</b>: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.</para>
             /// </description></item>
-            /// <item><description><para><b>backupRs</b>: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.</para>
+            /// <item><description><para><b>backupRs</b>: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.</para>
             /// </description></item>
             /// <item><description><para><b>location</b>: String | The name of the protection node.</para>
             /// </description></item>
@@ -709,7 +709,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 
             /// <summary>
             /// <para>The value of the custom SNI extension field. If you do not specify this parameter, the value of the <b>Host</b> field in the request header is used as the value of the SNI extension field by default.
-            /// In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.</para>
+            /// In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.</para>
             /// <remarks>
             /// <para>This parameter is required only when <b>SniEnabled</b> is set to <b>true</b>, which indicates that back-to-origin SNI is enabled.</para>
             /// </remarks>
@@ -722,11 +722,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string SniHost { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:</para>
+            /// <para>Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): allows WAF to overwrite WL-Proxy-Client-IP.</para>
+            /// <item><description><para><b>true</b> (default): allows WAF to overwrite the header.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not allow WAF to overwrite WL-Proxy-Client-IP.</para>
+            /// <item><description><para><b>false</b>: does not allow WAF to overwrite the header.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -738,11 +738,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? WLProxyClientIp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:</para>
+            /// <para>Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): allows WAF to overwrite Web-Server-Type.</para>
+            /// <item><description><para><b>true</b> (default): allows WAF to overwrite the header.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not allow WAF to overwrite Web-Server-Type.</para>
+            /// <item><description><para><b>false</b>: does not allow WAF to overwrite the header.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -766,11 +766,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? WriteTimeout { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:</para>
+            /// <para>Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): allows WAF to overwrite X-Client-IP.</para>
+            /// <item><description><para><b>true</b> (default): allows WAF to overwrite the header.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not allow WAF to overwrite X-Client-IP.</para>
+            /// <item><description><para><b>false</b>: does not allow WAF to overwrite the header.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -782,11 +782,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? XClientIp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to allow WAF to overwrite X-True-IP. Valid values:</para>
+            /// <para>Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): allows WAF to overwrite X-True-IP.</para>
+            /// <item><description><para><b>true</b> (default): allows WAF to overwrite the header.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: does not allow WAF to overwrite X-True-IP.</para>
+            /// <item><description><para><b>false</b>: does not allow WAF to overwrite the header.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -798,7 +798,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? XTrueIp { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:</para>
+            /// <para>Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>true</b> (default): passes the WAF protocol.</para>
             /// </description></item>
@@ -843,7 +843,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. A maximum of 20 tags are supported.</para>
+        /// <para>The list of tags. You can specify up to 20 tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

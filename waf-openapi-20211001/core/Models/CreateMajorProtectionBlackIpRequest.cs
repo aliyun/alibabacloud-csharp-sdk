@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The expiration timestamp, in seconds.</para>
+        /// <para>The expiration timestamp of the rule. Unit: seconds.</para>
         /// <remarks>
-        /// <para>If the value is <b>0</b>, the rule takes effect permanently.</para>
+        /// <para>A value of <b>0</b> indicates that the rule takes effect permanently.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The IP addresses to add to the IP blacklist. Custom IP addresses and CIDR blocks are supported. Both IPv4 and IPv6 are supported. Separate multiple IP addresses with commas (,).
+        /// <para>The IP blacklist to be added. You can specify custom IP addresses or CIDR blocks for the IP blacklist. Both IPv4 and IPv6 addresses are supported. Separate multiple IP addresses with commas (,).
         /// For more information, see <a href="https://help.aliyun.com/document_detail/425591.html">Critical event protection</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string IpList { get; set; }
 
         /// <summary>
-        /// <para>The region where the WAF instance is deployed. Valid values:</para>
+        /// <para>The region where the WAF instance resides. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland.</para>
         /// </description></item>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the critical event protection IP blacklist rule.</para>
+        /// <para>The ID of the IP blacklist rule for critical event protection.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -94,10 +94,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public long? RuleId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the critical event protection rule template.</para>
+        /// <para>The ID of the protection rule template for critical event protection.</para>
         /// <remarks>
-        /// <para>This parameter requires the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase the critical event protection upgrade.</para>
-        /// <para>For more information about how to enable critical event protection and create a critical event protection rule template, see <a href="https://help.aliyun.com/document_detail/425591.html">Critical event protection</a>.</para>
+        /// <para>You must set this parameter to the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase critical event protection through a separate upgrade.</para>
+        /// <para>For more information about how to enable critical event protection and create a protection rule template for critical event protection, see <a href="https://help.aliyun.com/document_detail/425591.html">Critical event protection</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

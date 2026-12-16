@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The log subscription type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>risk</b>: risk information</description></item>
-        /// <item><description><b>event</b>: attack event information</description></item>
-        /// <item><description><b>asset</b>: asset information</description></item>
+        /// <item><description><b>risk</b>: risk information.</description></item>
+        /// <item><description><b>event</b>: attack event information.</description></item>
+        /// <item><description><b>asset</b>: asset information.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -42,9 +42,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The region where the WAF instance resides. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland</para>
+        /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland.</para>
         /// </description></item>
-        /// <item><description><para><b>ap-southeast-1</b>: outside the Chinese mainland</para>
+        /// <item><description><para><b>ap-southeast-1</b>: outside the Chinese mainland.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -66,11 +66,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The enabling status to subscribe to API security logs. Valid values:</para>
+        /// <para>The enabling status of API security log subscribe. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: enabled</para>
+        /// <item><description><para><b>true</b>: enabled.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: shutdown</para>
+        /// <item><description><para><b>false</b>: shutdown.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of your WAF instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,11 +39,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public List<CreateCloudResourceRequestListenCertificates> Certificates { get; set; }
             public class CreateCloudResourceRequestListenCertificates : TeaModel {
                 /// <summary>
-                /// <para>The certificate type for the HTTPS protocol. Valid values:</para>
+                /// <para>The certificate type for HTTPS. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>default</b>: default certificate.</para>
+                /// <item><description><para><b>default</b>: the default certificate.</para>
                 /// </description></item>
-                /// <item><description><para><b>extension</b>: extension certificate.</para>
+                /// <item><description><para><b>extension</b>: the extension certificate.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
                 /// <summary>
                 /// <para>The ID of the certificate to add.</para>
                 /// <remarks>
-                /// <para>Call <a href="https://help.aliyun.com/document_detail/2718120.html">DescribeResourceInstanceCerts</a> to query the IDs of all SSL certificates associated with the cloud service instance.</para>
+                /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2718120.html">DescribeResourceInstanceCerts</a> operation to query the IDs of all SSL certificates associated with the cloud service instance.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -72,11 +72,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The type of cipher suite to add. This parameter is used only when <b>HttpsPorts</b> is not empty, which indicates that the domain name uses HTTPS. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>1</b>: all cipher suites.</para>
+            /// <item><description><para><b>1</b>: adds all cipher suites.</para>
             /// </description></item>
-            /// <item><description><para><b>2</b>: strong cipher suites. This value is available only when <b>TLSVersion</b> is set to <b>tlsv1.2</b>.</para>
+            /// <item><description><para><b>2</b>: adds strong cipher suites. This value is available only when <b>TLSVersion</b> is set to <b>tlsv1.2</b>.</para>
             /// </description></item>
-            /// <item><description><para><b>99</b>: custom cipher suites. This value is available only when TLSVersion is not set to tlsv1.3.</para>
+            /// <item><description><para><b>99</b>: adds custom cipher suites. This value is available only when <b>TLSVersion</b> is not set to tlsv1.3.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public List<string> CustomCiphers { get; set; }
 
             /// <summary>
-            /// <para>The domain name to connect to WAF.</para>
+            /// <para>The domain name that is onboarded to WAF.</para>
             /// <remarks>
-            /// <para>This parameter is required only when the cloud service type is ddos. For other service types, leave this field empty.
-            /// Refer to the Anti-DDoS connection documentation listed in the operation description for the applicable scope of domain names.</para>
+            /// <para>This parameter is required only when the cloud service type is ddos. For other service types, leave this parameter empty.
+            /// For the applicable scope of domain names, see the Anti-DDoS onboarding document listed in the operation description.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -109,15 +109,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether TLS 1.3 is supported. Valid values:</para>
+            /// <para>Specifies whether to support TLS 1.3. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: TLS 1.3 is supported.</para>
+            /// <item><description><para><b>true</b>: supports TLS 1.3.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: TLS 1.3 is not supported.</para>
+            /// <item><description><para><b>false</b>: does not support TLS 1.3.</para>
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this value must be true.</para>
+            /// <para>This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this parameter must be set to true.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -133,9 +133,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>Specifies whether to enable HTTP/2. This parameter is used only when <b>HttpsPorts</b> is not empty, which indicates that the domain name uses HTTPS. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: HTTP/2 is enabled.</para>
+            /// <item><description><para><b>true</b>: enables HTTP/2.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b> (default): HTTP/2 is not enabled.</para>
+            /// <item><description><para><b>false</b> (default): disables HTTP/2.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? Http2Enabled { get; set; }
 
             /// <summary>
-            /// <para>The port of the cloud service connected to WAF.</para>
+            /// <para>The port of the cloud service that is onboarded to WAF.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The ID of the cloud service instance.</para>
             /// <remarks>
-            /// <para>The instance must meet the applicable scope of the corresponding cloud service (instance specifications, region, etc.). Refer to the corresponding product connection documentation listed in the operation description.</para>
+            /// <para>The instance must meet the applicable scope for onboarding the corresponding cloud service, such as instance specifications and region. For more information, see the onboarding document for the corresponding service listed in the operation description.</para>
             /// <para>This parameter is required when <b>ResourceProduct</b> is set to <b>ecs</b>, <b>clb4</b>, <b>clb7</b>, or <b>nlb</b>.</para>
             /// </remarks>
             /// 
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string ResourceInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The cloud service type.</para>
+            /// <para>The type of the cloud service.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -192,10 +192,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public string ResourceProduct { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the cloud service.</para>
+            /// <para>Instance ID of the region where the cloud service resides.</para>
             /// <remarks>
-            /// <para>This parameter is required when the instance ID to be connected has not been synchronized to WAF.
-            /// Call <a href="https://help.aliyun.com/document_detail/2743902.html">SyncProductInstance</a> to synchronize ECS, CLB, and NLB assets, and call <a href="https://help.aliyun.com/document_detail/2743168.html">DescribeProductInstances</a> to query the synchronized cloud service assets and their region IDs.</para>
+            /// <para>This parameter is required when instance ID of the instance to be onboarded is not synchronized to WAF.
+            /// You can call the <a href="https://help.aliyun.com/document_detail/2743902.html">SyncProductInstance</a> operation to synchronize ECS, CLB, and NLB assets, and call the <a href="https://help.aliyun.com/document_detail/2743168.html">DescribeProductInstances</a> operation to query the synchronized cloud service assets and their region IDs.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -208,10 +208,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The TLS version to add. This parameter is used only when <b>HttpsPorts</b> is not empty, which indicates that the domain name uses HTTPS. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>tlsv1</b>: TLS 1.0 and later. Highest compatibility, lower security.</description></item>
-            /// <item><description><b>tlsv1.1</b>: TLS 1.1 and later. Good compatibility, good security.</description></item>
-            /// <item><description><b>tlsv1.2</b>: TLS 1.2 and later. Good compatibility, highest security.</description></item>
-            /// <item><description><b>tlsv1.3</b>: TLS 1.3 only. Highest security, lower compatibility.</description></item>
+            /// <item><description><b>tlsv1</b>: supports TLS 1.0 and later versions. This value provides the highest compatibility but lower security.</description></item>
+            /// <item><description><b>tlsv1.1</b>: supports TLS 1.1 and later versions. This value provides good compatibility and security.</description></item>
+            /// <item><description><b>tlsv1.2</b>: supports TLS 1.2 and later versions. This value provides good compatibility and the highest security.</description></item>
+            /// <item><description><b>tlsv1.3</b>: supports only TLS 1.3. This value provides the highest security but lower compatibility.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -241,11 +241,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public CreateCloudResourceRequestRedirect Redirect { get; set; }
         public class CreateCloudResourceRequestRedirect : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable persistent connections. Valid values:</para>
+            /// <para>Specifies whether to maintain persistent connections. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): Persistent connections are enabled.</para>
+            /// <item><description><para><b>true</b> (default): maintains persistent connections.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: Persistent connections are not enabled.</para>
+            /// <item><description><para><b>false</b>: does not maintain persistent connections.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -257,9 +257,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? Keepalive { get; set; }
 
             /// <summary>
-            /// <para>The number of requests that can reuse a persistent connection. Valid values: 60 to 1000.</para>
+            /// <para>The number of requests that reuse a persistent connection. Valid values: 60 to 1000.</para>
             /// <remarks>
-            /// <para>After persistent connections are enabled, this parameter specifies how many requests can reuse a persistent connection.</para>
+            /// <para>The number of requests that can be processed over a single persistent connection after persistent connections are enabled.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -270,9 +270,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? KeepaliveRequests { get; set; }
 
             /// <summary>
-            /// <para>The idle timeout period for persistent connections. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.</para>
+            /// <para>The timeout period for idle persistent connections. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.</para>
             /// <remarks>
-            /// <para>Specifies how long an idle persistent connection remains open before it is released.</para>
+            /// <para>The period of time after which an idle persistent connection is released.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -283,9 +283,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? KeepaliveTimeout { get; set; }
 
             /// <summary>
-            /// <para>The maximum request body size. Valid values: 2 to 10. Default value: 2. Unit: GB.</para>
+            /// <para>The maximum size of the request body. Valid values: 2 to 10. Default value: 2. Unit: GB.</para>
             /// <remarks>
-            /// <para>Only the Ultimate Edition supports this parameter.</para>
+            /// <para>This parameter is supported only by the Ultimate Edition.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? ReadTimeout { get; set; }
 
             /// <summary>
-            /// <para>The value of this parameter is in the format of [<b>{&quot;k&quot;:&quot;<em>key</em>&quot;,&quot;v&quot;:&quot;<em>value</em>&quot;}</b>], where <b><em>key</em></b> specifies the custom request header field and <b><em>value</em></b> specifies the value set for the field.</para>
+            /// <para>The value format of this parameter is [<b>{&quot;k&quot;:&quot;<em>key</em>&quot;,&quot;v&quot;:&quot;<em>value</em>&quot;}</b>]. <b><em>key</em></b> specifies the custom request header field, and <b><em>value</em></b> specifies the value set for the field.</para>
             /// <remarks>
             /// <para>If the custom header field already exists in the request, the system overwrites the value of the custom field in the request with the specified traffic mark value.</para>
             /// </remarks>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public List<CreateCloudResourceRequestRedirectRequestHeaders> RequestHeaders { get; set; }
             public class CreateCloudResourceRequestRedirectRequestHeaders : TeaModel {
                 /// <summary>
-                /// <para>The custom request header field.</para>
+                /// <para>The specified custom request header field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>key1</para>
@@ -350,15 +350,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? WriteTimeout { get; set; }
 
             /// <summary>
-            /// <para>The method that WAF uses to obtain the originating IP address of the client. Valid values:</para>
+            /// <para>The method that WAF uses to obtain the actual IP address of the client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: No Layer 7 proxy is deployed in front of WAF.</para>
+            /// <item><description><para><b>0</b>: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</para>
             /// </description></item>
-            /// <item><description><para><b>1</b>: WAF reads the first value in the X-Forwarded-For (XFF) header as the client IP address.</para>
+            /// <item><description><para><b>1</b>: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.</para>
             /// </description></item>
-            /// <item><description><para><b>2</b>: WAF reads the value of a custom header field that you specify as the client IP address.</para>
+            /// <item><description><para><b>2</b>: WAF reads the value of the custom field that you specified in the request header as the client IP address.</para>
             /// </description></item>
-            /// <item><description><para><b>3</b>: WAF reads the Client IP from the Proxy Protocol header as the client IP address.</para>
+            /// <item><description><para><b>3</b>: WAF reads the Client IP address in the Proxy Protocol header as the client IP address.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -370,9 +370,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public int? XffHeaderMode { get; set; }
 
             /// <summary>
-            /// <para>The list of custom header fields used to obtain the client IP address, in the format of [<b>&quot;header1&quot;,&quot;header2&quot;,……</b>].</para>
+            /// <para>The list of custom fields used to obtain the client IP address. The format is [<b>&quot;header1&quot;,&quot;header2&quot;,...</b>].</para>
             /// <remarks>
-            /// <para>This parameter is required only when <b>XffHeaderMode</b> is set to 2, which indicates that WAF reads the value of a custom header field that you specify as the client IP address.</para>
+            /// <para>This parameter is required only when <b>XffHeaderMode</b> is set to 2, which indicates that WAF reads the value of the custom field that you specified in the request header as the client IP address.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("XffHeaders")]
@@ -380,11 +380,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public List<string> XffHeaders { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to use X-Forward-For-Proto to pass the protocol used by WAF. Valid values:</para>
+            /// <para>Specifies whether to pass the WAF protocol in the X-Forwarded-Proto header. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b> (default): The protocol used by WAF is passed.</para>
+            /// <item><description><para><b>true</b> (default): passes the WAF protocol.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: The protocol used by WAF is not passed.</para>
+            /// <item><description><para><b>false</b>: does not pass the WAF protocol.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. A maximum of 20 tags can be specified.</para>
+        /// <para>The list of tags. You can add up to 20 tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

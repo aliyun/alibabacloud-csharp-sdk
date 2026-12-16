@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The list of specified header fields.</para>
         /// <remarks>
-        /// <para>When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, it indicates that the first IP address is obtained.</para>
+        /// <para>When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address from the headers in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, the first IP address is obtained.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("CustomHeaders")]
@@ -30,12 +30,12 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The detailed parameter information of the protected object, which is converted into a JSON string constructed from a series of parameters.</para>
+        /// <para>The detailed parameters of the protected object, formatted as a JSON string constructed from a series of parameters.</para>
         /// <remarks>
-        /// <para>The specific parameters involved vary depending on the specified <b>cloud service</b> (<b>Product</b>) and <b>protection mode</b> (<b>Pattern</b>). For more information, see <b>Parameter description of Detail for protected objects</b>.</para>
+        /// <para>The specific parameters vary based on the specified <b>cloud service</b> (<b>Product</b>) and <b>protection mode</b> (<b>Pattern</b>). For more information, see <b>Detail parameter description for protected objects</b>.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>Notice: When <b>Product</b> is set to <b>ecs</b>, <b>clb4</b>, <b>clb7</b>, or <b>nlb</b>, domain names that are connected to regions in the Chinese mainland must have an ICP filing.</notice></para>
+        /// <para>Notice: When <b>Product</b> is set to <b>ecs</b>, <b>clb4</b>, <b>clb7</b>, or <b>nlb</b>, domain names added to WAF in regions in the Chinese mainland must have an ICP filing.</notice></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,13 +73,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The protection mode of the protected object. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>domain</b>: domain name-based protection.</para>
+        /// <item><description><para><b>domain</b>: domain name mode.</para>
         /// </description></item>
-        /// <item><description><para><b>multi_service</b>: hybrid cloud service-based protection.</para>
+        /// <item><description><para><b>multi_service</b>: hybrid cloud service mode.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Currently, only the following combinations are supported: When <b>Product</b> is set to <b>alb</b>, <b>ecs</b>, <b>clb4</b>, <b>clb7</b>, or <b>nlb</b>, <b>Pattern</b> must be set to <b>domain</b>. When <b>Product</b> is set to <b>waf</b>, <b>Pattern</b> must be set to <b>multi_service</b>.</para>
+        /// <para>Only the following combinations are supported: When <b>Product</b> is set to <b>alb</b>, <b>ecs</b>, <b>clb4</b>, <b>clb7</b>, or <b>nlb</b>, <b>Pattern</b> must be set to <b>domain</b>. When <b>Product</b> is set to <b>waf</b>, <b>Pattern</b> must be set to <b>multi_service</b>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -167,9 +167,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The source of the protected object. Valid values:</para>
+        /// <para>The source of the protected object. Valid value:</para>
         /// <list type="bullet">
-        /// <item><description><b>custom</b>: user-defined.</description></item>
+        /// <item><description><b>custom</b>: custom.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceOrigin { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. You can specify up to 20 tags.</para>
+        /// <para>The list of tags. You can add up to 20 tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

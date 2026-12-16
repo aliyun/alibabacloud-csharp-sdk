@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
     public class CreateDefenseRuleRequest : TeaModel {
         /// <summary>
         /// <para>The WAF protection scenario to be created.</para>
-        /// <para>Valid values when the protection rule type <b>DefenseType</b> is set to <b>template</b>:</para>
+        /// <para>Valid values when <b>DefenseType</b> is set to <b>template</b>:</para>
         /// <list type="bullet">
         /// <item><description><para><b>waf_group</b>: basic protection.</para>
         /// </description></item>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </description></item>
         /// <item><description><para><b>region_block</b>: area blocking.</para>
         /// </description></item>
-        /// <item><description><para><b>custom_response</b>: custom response of the old version.</para>
+        /// <item><description><para><b>custom_response</b>: legacy custom response.</para>
         /// </description></item>
         /// <item><description><para><b>cc</b>: HTTP flood protection.</para>
         /// </description></item>
-        /// <item><description><para><b>tamperproof</b>: web tamper-proofing.</para>
+        /// <item><description><para><b>tamperproof</b>: web tamper proofing.</para>
         /// </description></item>
         /// <item><description><para><b>dlp</b>: data leak prevention.</para>
         /// </description></item>
@@ -40,26 +40,26 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <item><description><para><b>bot_manager</b>: bot management.</para>
         /// </description></item>
         /// </list>
-        /// <para>Valid values when the protection rule type <b>DefenseType</b> is set to <b>resource</b>:</para>
+        /// <para>Valid values when <b>DefenseType</b> is set to <b>resource</b>:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>account_identifier</b>: account extraction.</para>
+        /// <item><description><para><b>account_identifier</b>: account fetch.</para>
         /// </description></item>
-        /// <item><description><para><b>custom_response</b>: custom response of the new version.</para>
+        /// <item><description><para><b>custom_response</b>: new version of custom response.</para>
         /// </description></item>
         /// <item><description><para><b>waf_codec</b>: decoding.</para>
         /// </description></item>
         /// <item><description><para><b>websdk</b>: WebSDK integration.</para>
         /// </description></item>
         /// </list>
-        /// <para>Valid values when the protection rule type <b>DefenseType</b> is set to <b>global</b>:</para>
+        /// <para>Valid values when <b>DefenseType</b> is set to <b>global</b>:</para>
         /// <list type="bullet">
         /// <item><description><para><b>regular_custom</b>: custom regular expressions.</para>
         /// </description></item>
         /// <item><description><para><b>address_book</b>: address book.</para>
         /// </description></item>
-        /// <item><description><para><b>custom_response</b>: custom response of the new version.</para>
+        /// <item><description><para><b>custom_response</b>: new version of custom response.</para>
         /// <remarks>
-        /// <para>For globally configured custom responses, you can reference them under protected objects or rules. When custom response rules are referenced at different dimensions, the actual effective priority is: rule level &gt; protected object level &gt; default page.</para>
+        /// <para> For globally configured custom responses, you can reference them in protected objects or rules. If custom response rules are configured and referenced at different dimensions, the actual effective priority is: rule level &gt; protected object level &gt; default page.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The protected object corresponding to the created rule.</para>
+        /// <para>The protected object to which the created rule applies.</para>
         /// <remarks>
         /// <para>This parameter is required only when <b>DefenseType</b> is set to <b>resource</b>.</para>
         /// </remarks>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The type of the protected target. This parameter applies to rules where <b>DefenseType</b> is set to <b>resource</b>. Valid values:</para>
+        /// <para>The type of the protected object. This parameter applies to rules where <b>DefenseType</b> is set to <b>resource</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>single</b> (default): a single protected object.</description></item>
         /// <item><description><b>group</b>: a protection group.</description></item>
@@ -164,9 +164,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The rule configuration content, which is converted into a string in JSON format constructed by a series of parameters.</para>
+        /// <para>The rule configuration content, which is a JSON string constructed from a series of parameters.</para>
         /// <remarks>
-        /// <para>The specific parameters involved vary depending on the specified <b>protection rule type</b> (<b>DefenseScene</b>). For more information, see <b>Protection rule parameter description</b>.</para>
+        /// <para> The specific parameters involved vary depending on the specified <b>protection rule type</b> (<b>DefenseScene</b>). For more information, see <b>Protection rule parameter description</b>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
