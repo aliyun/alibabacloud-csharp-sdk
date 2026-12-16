@@ -3718,6 +3718,126 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetStoryboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetStoryboardResponse
+        /// </returns>
+        public GetStoryboardResponse GetStoryboardWithOptions(GetStoryboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetStoryboard",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetStoryboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetStoryboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetStoryboardResponse
+        /// </returns>
+        public async Task<GetStoryboardResponse> GetStoryboardWithOptionsAsync(GetStoryboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetStoryboard",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetStoryboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetStoryboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetStoryboardResponse
+        /// </returns>
+        public GetStoryboardResponse GetStoryboard(GetStoryboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetStoryboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetStoryboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetStoryboardResponse
+        /// </returns>
+        public async Task<GetStoryboardResponse> GetStoryboardAsync(GetStoryboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetStoryboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the status of storyboard generation tasks.</para>
         /// </summary>
         /// 
@@ -7058,6 +7178,270 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Submits a video composition task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardComposeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardComposeResponse
+        /// </returns>
+        public SubmitStoryboardComposeResponse SubmitStoryboardComposeWithOptions(SubmitStoryboardComposeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ComposeParams))
+            {
+                query["ComposeParams"] = request.ComposeParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardCompose",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardComposeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video composition task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardComposeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardComposeResponse
+        /// </returns>
+        public async Task<SubmitStoryboardComposeResponse> SubmitStoryboardComposeWithOptionsAsync(SubmitStoryboardComposeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ComposeParams))
+            {
+                query["ComposeParams"] = request.ComposeParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardCompose",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardComposeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video composition task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardComposeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardComposeResponse
+        /// </returns>
+        public SubmitStoryboardComposeResponse SubmitStoryboardCompose(SubmitStoryboardComposeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitStoryboardComposeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video composition task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardComposeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardComposeResponse
+        /// </returns>
+        public async Task<SubmitStoryboardComposeResponse> SubmitStoryboardComposeAsync(SubmitStoryboardComposeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitStoryboardComposeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits materials for batch generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardMaterialGenerateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardMaterialGenerateResponse
+        /// </returns>
+        public SubmitStoryboardMaterialGenerateResponse SubmitStoryboardMaterialGenerateWithOptions(SubmitStoryboardMaterialGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GenerateType))
+            {
+                query["GenerateType"] = request.GenerateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaterialIds))
+            {
+                query["MaterialIds"] = request.MaterialIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardMaterialGenerate",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardMaterialGenerateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits materials for batch generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardMaterialGenerateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardMaterialGenerateResponse
+        /// </returns>
+        public async Task<SubmitStoryboardMaterialGenerateResponse> SubmitStoryboardMaterialGenerateWithOptionsAsync(SubmitStoryboardMaterialGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GenerateType))
+            {
+                query["GenerateType"] = request.GenerateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaterialIds))
+            {
+                query["MaterialIds"] = request.MaterialIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardMaterialGenerate",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardMaterialGenerateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits materials for batch generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardMaterialGenerateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardMaterialGenerateResponse
+        /// </returns>
+        public SubmitStoryboardMaterialGenerateResponse SubmitStoryboardMaterialGenerate(SubmitStoryboardMaterialGenerateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitStoryboardMaterialGenerateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits materials for batch generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardMaterialGenerateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardMaterialGenerateResponse
+        /// </returns>
+        public async Task<SubmitStoryboardMaterialGenerateResponse> SubmitStoryboardMaterialGenerateAsync(SubmitStoryboardMaterialGenerateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitStoryboardMaterialGenerateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Submits a storyboard shot script generation task.</para>
         /// </summary>
         /// 
@@ -7246,6 +7630,150 @@ namespace AlibabaCloud.SDK.Yike20260707
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await SubmitStoryboardScriptGenerateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch storyboard generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardShotGenerateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardShotGenerateResponse
+        /// </returns>
+        public SubmitStoryboardShotGenerateResponse SubmitStoryboardShotGenerateWithOptions(SubmitStoryboardShotGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                query["Params"] = request.Params;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotIds))
+            {
+                query["ShotIds"] = request.ShotIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardShotGenerate",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardShotGenerateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch storyboard generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardShotGenerateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardShotGenerateResponse
+        /// </returns>
+        public async Task<SubmitStoryboardShotGenerateResponse> SubmitStoryboardShotGenerateWithOptionsAsync(SubmitStoryboardShotGenerateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                query["Params"] = request.Params;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotIds))
+            {
+                query["ShotIds"] = request.ShotIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitStoryboardShotGenerate",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitStoryboardShotGenerateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch storyboard generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardShotGenerateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardShotGenerateResponse
+        /// </returns>
+        public SubmitStoryboardShotGenerateResponse SubmitStoryboardShotGenerate(SubmitStoryboardShotGenerateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitStoryboardShotGenerateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch storyboard generation.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitStoryboardShotGenerateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitStoryboardShotGenerateResponse
+        /// </returns>
+        public async Task<SubmitStoryboardShotGenerateResponse> SubmitStoryboardShotGenerateAsync(SubmitStoryboardShotGenerateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitStoryboardShotGenerateWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9218,6 +9746,278 @@ namespace AlibabaCloud.SDK.Yike20260707
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateProjectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies materials.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardMaterialRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardMaterialResponse
+        /// </returns>
+        public UpdateStoryboardMaterialResponse UpdateStoryboardMaterialWithOptions(UpdateStoryboardMaterialRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Materials))
+            {
+                query["Materials"] = request.Materials;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateStoryboardMaterial",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateStoryboardMaterialResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies materials.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardMaterialRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardMaterialResponse
+        /// </returns>
+        public async Task<UpdateStoryboardMaterialResponse> UpdateStoryboardMaterialWithOptionsAsync(UpdateStoryboardMaterialRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Materials))
+            {
+                query["Materials"] = request.Materials;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateStoryboardMaterial",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateStoryboardMaterialResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies materials.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardMaterialRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardMaterialResponse
+        /// </returns>
+        public UpdateStoryboardMaterialResponse UpdateStoryboardMaterial(UpdateStoryboardMaterialRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateStoryboardMaterialWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies materials.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardMaterialRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardMaterialResponse
+        /// </returns>
+        public async Task<UpdateStoryboardMaterialResponse> UpdateStoryboardMaterialAsync(UpdateStoryboardMaterialRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateStoryboardMaterialWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a shot.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardShotRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardShotResponse
+        /// </returns>
+        public UpdateStoryboardShotResponse UpdateStoryboardShotWithOptions(UpdateStoryboardShotRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DurationSeconds))
+            {
+                query["DurationSeconds"] = request.DurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotDesc))
+            {
+                query["ShotDesc"] = request.ShotDesc;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotId))
+            {
+                query["ShotId"] = request.ShotId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateStoryboardShot",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateStoryboardShotResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a shot.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardShotRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardShotResponse
+        /// </returns>
+        public async Task<UpdateStoryboardShotResponse> UpdateStoryboardShotWithOptionsAsync(UpdateStoryboardShotRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DurationSeconds))
+            {
+                query["DurationSeconds"] = request.DurationSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotDesc))
+            {
+                query["ShotDesc"] = request.ShotDesc;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ShotId))
+            {
+                query["ShotId"] = request.ShotId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StoryboardId))
+            {
+                query["StoryboardId"] = request.StoryboardId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateStoryboardShot",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateStoryboardShotResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a shot.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardShotRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardShotResponse
+        /// </returns>
+        public UpdateStoryboardShotResponse UpdateStoryboardShot(UpdateStoryboardShotRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateStoryboardShotWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a shot.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateStoryboardShotRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateStoryboardShotResponse
+        /// </returns>
+        public async Task<UpdateStoryboardShotResponse> UpdateStoryboardShotAsync(UpdateStoryboardShotRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateStoryboardShotWithOptionsAsync(request, runtime);
         }
 
     }
