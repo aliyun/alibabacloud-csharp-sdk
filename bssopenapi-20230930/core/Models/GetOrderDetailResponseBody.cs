@@ -112,6 +112,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
                     [Validation(Required=false)]
                     public string Currency { get; set; }
 
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>7.42372</para>
+                    /// </summary>
+                    [NameInMap("ExchangeRate")]
+                    [Validation(Required=false)]
+                    public string ExchangeRate { get; set; }
+
                     [NameInMap("ExtendInfos")]
                     [Validation(Required=false)]
                     public Dictionary<string, string> ExtendInfos { get; set; }
@@ -227,6 +235,30 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
                     [NameInMap("RelatedOrderId")]
                     [Validation(Required=false)]
                     public string RelatedOrderId { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>HKD</para>
+                    /// </summary>
+                    [NameInMap("SettleCurrency")]
+                    [Validation(Required=false)]
+                    public string SettleCurrency { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>104.45</para>
+                    /// </summary>
+                    [NameInMap("SettleTaxFee")]
+                    [Validation(Required=false)]
+                    public string SettleTaxFee { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>8.56</para>
+                    /// </summary>
+                    [NameInMap("SettleTotalPayFee")]
+                    [Validation(Required=false)]
+                    public string SettleTotalPayFee { get; set; }
 
                     [NameInMap("SubOrderId")]
                     [Validation(Required=false)]
