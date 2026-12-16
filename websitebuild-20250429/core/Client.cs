@@ -223,6 +223,218 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>站点内容聚合</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// AggregateAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAppDatabaseRecordsResponse
+        /// </returns>
+        public AggregateAppDatabaseRecordsResponse AggregateAppDatabaseRecordsWithOptions(AggregateAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AggregateAppDatabaseRecordsShrinkRequest request = new AggregateAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GroupBy))
+            {
+                request.GroupByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, "GroupBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Metrics))
+            {
+                request.MetricsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Metrics, "Metrics", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistinctField))
+            {
+                query["DistinctField"] = request.DistinctField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                query["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
+            {
+                query["Metrics"] = request.MetricsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AggregateAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AggregateAppDatabaseRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容聚合</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// AggregateAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<AggregateAppDatabaseRecordsResponse> AggregateAppDatabaseRecordsWithOptionsAsync(AggregateAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AggregateAppDatabaseRecordsShrinkRequest request = new AggregateAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GroupBy))
+            {
+                request.GroupByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, "GroupBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Metrics))
+            {
+                request.MetricsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Metrics, "Metrics", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DistinctField))
+            {
+                query["DistinctField"] = request.DistinctField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                query["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
+            {
+                query["Metrics"] = request.MetricsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AggregateAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AggregateAppDatabaseRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容聚合</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AggregateAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAppDatabaseRecordsResponse
+        /// </returns>
+        public AggregateAppDatabaseRecordsResponse AggregateAppDatabaseRecords(AggregateAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AggregateAppDatabaseRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容聚合</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AggregateAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AggregateAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<AggregateAppDatabaseRecordsResponse> AggregateAppDatabaseRecordsAsync(AggregateAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AggregateAppDatabaseRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Performs resource allocation of a Supabase instance.</para>
         /// </summary>
         /// 
@@ -855,6 +1067,382 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await BatchCheckResourceMeasureWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchUpdateAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpdateAppDatabaseRecordsResponse
+        /// </returns>
+        public BatchUpdateAppDatabaseRecordsResponse BatchUpdateAppDatabaseRecordsWithOptions(BatchUpdateAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchUpdateAppDatabaseRecordsShrinkRequest request = new BatchUpdateAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ExpectedRevisions))
+            {
+                request.ExpectedRevisionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExpectedRevisions, "ExpectedRevisions", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Ids))
+            {
+                request.IdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Ids, "Ids", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Patch))
+            {
+                request.PatchShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, "Patch", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
+            {
+                query["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
+            {
+                query["Ids"] = request.IdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                query["Patch"] = request.PatchShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUpdateAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUpdateAppDatabaseRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchUpdateAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpdateAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<BatchUpdateAppDatabaseRecordsResponse> BatchUpdateAppDatabaseRecordsWithOptionsAsync(BatchUpdateAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchUpdateAppDatabaseRecordsShrinkRequest request = new BatchUpdateAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ExpectedRevisions))
+            {
+                request.ExpectedRevisionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ExpectedRevisions, "ExpectedRevisions", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Ids))
+            {
+                request.IdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Ids, "Ids", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Patch))
+            {
+                request.PatchShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, "Patch", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
+            {
+                query["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
+            {
+                query["Ids"] = request.IdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                query["Patch"] = request.PatchShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUpdateAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUpdateAppDatabaseRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUpdateAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpdateAppDatabaseRecordsResponse
+        /// </returns>
+        public BatchUpdateAppDatabaseRecordsResponse BatchUpdateAppDatabaseRecords(BatchUpdateAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchUpdateAppDatabaseRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUpdateAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpdateAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<BatchUpdateAppDatabaseRecordsResponse> BatchUpdateAppDatabaseRecordsAsync(BatchUpdateAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchUpdateAppDatabaseRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchUpsertAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpsertAppDatabaseRecordsResponse
+        /// </returns>
+        public BatchUpsertAppDatabaseRecordsResponse BatchUpsertAppDatabaseRecordsWithOptions(BatchUpsertAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchUpsertAppDatabaseRecordsShrinkRequest request = new BatchUpsertAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Records))
+            {
+                request.RecordsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Records, "Records", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConflictKey))
+            {
+                query["ConflictKey"] = request.ConflictKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnExisting))
+            {
+                query["OnExisting"] = request.OnExisting;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
+            {
+                query["Records"] = request.RecordsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUpsertAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUpsertAppDatabaseRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchUpsertAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpsertAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<BatchUpsertAppDatabaseRecordsResponse> BatchUpsertAppDatabaseRecordsWithOptionsAsync(BatchUpsertAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchUpsertAppDatabaseRecordsShrinkRequest request = new BatchUpsertAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Records))
+            {
+                request.RecordsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Records, "Records", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConflictKey))
+            {
+                query["ConflictKey"] = request.ConflictKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnExisting))
+            {
+                query["OnExisting"] = request.OnExisting;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
+            {
+                query["Records"] = request.RecordsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUpsertAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUpsertAppDatabaseRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUpsertAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpsertAppDatabaseRecordsResponse
+        /// </returns>
+        public BatchUpsertAppDatabaseRecordsResponse BatchUpsertAppDatabaseRecords(BatchUpsertAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchUpsertAppDatabaseRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Writes site content in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUpsertAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUpsertAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<BatchUpsertAppDatabaseRecordsResponse> BatchUpsertAppDatabaseRecordsAsync(BatchUpsertAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchUpsertAppDatabaseRecordsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2743,6 +3331,162 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateAppChatWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容创建</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAppDatabaseRecordResponse
+        /// </returns>
+        public CreateAppDatabaseRecordResponse CreateAppDatabaseRecordWithOptions(CreateAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAppDatabaseRecordShrinkRequest request = new CreateAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Record))
+            {
+                request.RecordShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Record, "Record", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
+            {
+                query["Record"] = request.RecordShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAppDatabaseRecordResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容创建</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<CreateAppDatabaseRecordResponse> CreateAppDatabaseRecordWithOptionsAsync(CreateAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAppDatabaseRecordShrinkRequest request = new CreateAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Record))
+            {
+                request.RecordShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Record, "Record", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
+            {
+                query["Record"] = request.RecordShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAppDatabaseRecordResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容创建</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAppDatabaseRecordResponse
+        /// </returns>
+        public CreateAppDatabaseRecordResponse CreateAppDatabaseRecord(CreateAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateAppDatabaseRecordWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容创建</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<CreateAppDatabaseRecordResponse> CreateAppDatabaseRecordAsync(CreateAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateAppDatabaseRecordWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5099,6 +5843,158 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateRbacRoleWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容软删</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAppDatabaseRecordResponse
+        /// </returns>
+        public DeleteAppDatabaseRecordResponse DeleteAppDatabaseRecordWithOptions(DeleteAppDatabaseRecordRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckReferences))
+            {
+                query["CheckReferences"] = request.CheckReferences;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAppDatabaseRecordResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容软删</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<DeleteAppDatabaseRecordResponse> DeleteAppDatabaseRecordWithOptionsAsync(DeleteAppDatabaseRecordRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckReferences))
+            {
+                query["CheckReferences"] = request.CheckReferences;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAppDatabaseRecordResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容软删</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAppDatabaseRecordResponse
+        /// </returns>
+        public DeleteAppDatabaseRecordResponse DeleteAppDatabaseRecord(DeleteAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteAppDatabaseRecordWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容软删</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<DeleteAppDatabaseRecordResponse> DeleteAppDatabaseRecordAsync(DeleteAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteAppDatabaseRecordWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8383,6 +9279,194 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetAppConversationLockStatusWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// GetAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppDatabaseRecordResponse
+        /// </returns>
+        public GetAppDatabaseRecordResponse GetAppDatabaseRecordWithOptions(GetAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetAppDatabaseRecordShrinkRequest request = new GetAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Include))
+            {
+                request.IncludeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Include, "Include", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.LookupKey))
+            {
+                request.LookupKeyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.LookupKey, "LookupKey", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                query["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeletedChildren))
+            {
+                query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
+            {
+                query["LookupKey"] = request.LookupKeyShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppDatabaseRecordResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// GetAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<GetAppDatabaseRecordResponse> GetAppDatabaseRecordWithOptionsAsync(GetAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetAppDatabaseRecordShrinkRequest request = new GetAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Include))
+            {
+                request.IncludeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Include, "Include", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.LookupKey))
+            {
+                request.LookupKeyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.LookupKey, "LookupKey", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                query["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeletedChildren))
+            {
+                query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
+            {
+                query["LookupKey"] = request.LookupKeyShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAppDatabaseRecordResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppDatabaseRecordResponse
+        /// </returns>
+        public GetAppDatabaseRecordResponse GetAppDatabaseRecord(GetAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAppDatabaseRecordWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the details of a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<GetAppDatabaseRecordResponse> GetAppDatabaseRecordAsync(GetAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAppDatabaseRecordWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -12427,12 +13511,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询合作商生图任务</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12474,12 +13558,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询合作商生图任务</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12521,12 +13605,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询合作商生图任务</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12544,12 +13628,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询合作商生图任务</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21675,6 +22759,266 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>站点内容查询</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAppDatabaseRecordsResponse
+        /// </returns>
+        public QueryAppDatabaseRecordsResponse QueryAppDatabaseRecordsWithOptions(QueryAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryAppDatabaseRecordsShrinkRequest request = new QueryAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Cursor))
+            {
+                request.CursorShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Cursor, "Cursor", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Include))
+            {
+                request.IncludeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Include, "Include", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Select))
+            {
+                request.SelectShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Select, "Select", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
+            {
+                query["Cursor"] = request.CursorShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                query["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeletedChildren))
+            {
+                query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedTotal))
+            {
+                query["NeedTotal"] = request.NeedTotal;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                query["Page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaginationMode))
+            {
+                query["PaginationMode"] = request.PaginationMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
+            {
+                query["Select"] = request.SelectShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryAppDatabaseRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容查询</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryAppDatabaseRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<QueryAppDatabaseRecordsResponse> QueryAppDatabaseRecordsWithOptionsAsync(QueryAppDatabaseRecordsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryAppDatabaseRecordsShrinkRequest request = new QueryAppDatabaseRecordsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Cursor))
+            {
+                request.CursorShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Cursor, "Cursor", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "Filters", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Include))
+            {
+                request.IncludeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Include, "Include", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.OrderBy))
+            {
+                request.OrderByShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, "OrderBy", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Select))
+            {
+                request.SelectShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Select, "Select", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
+            {
+                query["Cursor"] = request.CursorShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                query["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
+            {
+                query["IncludeDeleted"] = request.IncludeDeleted;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeletedChildren))
+            {
+                query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedTotal))
+            {
+                query["NeedTotal"] = request.NeedTotal;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                query["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                query["Page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaginationMode))
+            {
+                query["PaginationMode"] = request.PaginationMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
+            {
+                query["Select"] = request.SelectShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryAppDatabaseRecords",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryAppDatabaseRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAppDatabaseRecordsResponse
+        /// </returns>
+        public QueryAppDatabaseRecordsResponse QueryAppDatabaseRecords(QueryAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryAppDatabaseRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>站点内容查询</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryAppDatabaseRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryAppDatabaseRecordsResponse
+        /// </returns>
+        public async Task<QueryAppDatabaseRecordsResponse> QueryAppDatabaseRecordsAsync(QueryAppDatabaseRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryAppDatabaseRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.</para>
         /// </summary>
         /// 
@@ -26735,6 +28079,218 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SaveAppProductAtomicRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SaveAppProductAtomicResponse
+        /// </returns>
+        public SaveAppProductAtomicResponse SaveAppProductAtomicWithOptions(SaveAppProductAtomicRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SaveAppProductAtomicShrinkRequest request = new SaveAppProductAtomicShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CategoryIds))
+            {
+                request.CategoryIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CategoryIds, "CategoryIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Product))
+            {
+                request.ProductShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Product, "Product", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Skus))
+            {
+                request.SkusShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Skus, "Skus", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
+            {
+                query["CategoryIds"] = request.CategoryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExternalSyncKey))
+            {
+                query["ExternalSyncKey"] = request.ExternalSyncKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
+            {
+                query["Product"] = request.ProductShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductId))
+            {
+                query["ProductId"] = request.ProductId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
+            {
+                query["Skus"] = request.SkusShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncMode))
+            {
+                query["SyncMode"] = request.SyncMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SaveAppProductAtomic",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SaveAppProductAtomicResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SaveAppProductAtomicRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SaveAppProductAtomicResponse
+        /// </returns>
+        public async Task<SaveAppProductAtomicResponse> SaveAppProductAtomicWithOptionsAsync(SaveAppProductAtomicRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SaveAppProductAtomicShrinkRequest request = new SaveAppProductAtomicShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CategoryIds))
+            {
+                request.CategoryIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CategoryIds, "CategoryIds", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Product))
+            {
+                request.ProductShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Product, "Product", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Skus))
+            {
+                request.SkusShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Skus, "Skus", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
+            {
+                query["CategoryIds"] = request.CategoryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExternalSyncKey))
+            {
+                query["ExternalSyncKey"] = request.ExternalSyncKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
+            {
+                query["Product"] = request.ProductShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductId))
+            {
+                query["ProductId"] = request.ProductId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
+            {
+                query["Skus"] = request.SkusShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncMode))
+            {
+                query["SyncMode"] = request.SyncMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SaveAppProductAtomic",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SaveAppProductAtomicResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SaveAppProductAtomicRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SaveAppProductAtomicResponse
+        /// </returns>
+        public SaveAppProductAtomicResponse SaveAppProductAtomic(SaveAppProductAtomicRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SaveAppProductAtomicWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SaveAppProductAtomicRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SaveAppProductAtomicResponse
+        /// </returns>
+        public async Task<SaveAppProductAtomicResponse> SaveAppProductAtomicAsync(SaveAppProductAtomicRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SaveAppProductAtomicWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Saves a requirement.</para>
         /// </summary>
         /// 
@@ -28159,12 +29715,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交合作商异步批量生图任务</para>
+        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</para>
+        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28218,12 +29774,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交合作商异步批量生图任务</para>
+        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</para>
+        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28277,12 +29833,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交合作商异步批量生图任务</para>
+        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</para>
+        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28300,12 +29856,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交合作商异步批量生图任务</para>
+        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</para>
+        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29515,6 +31071,170 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateAppCodeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAppDatabaseRecordResponse
+        /// </returns>
+        public UpdateAppDatabaseRecordResponse UpdateAppDatabaseRecordWithOptions(UpdateAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateAppDatabaseRecordShrinkRequest request = new UpdateAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Patch))
+            {
+                request.PatchShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, "Patch", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                query["Patch"] = request.PatchShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAppDatabaseRecordResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateAppDatabaseRecordRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<UpdateAppDatabaseRecordResponse> UpdateAppDatabaseRecordWithOptionsAsync(UpdateAppDatabaseRecordRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateAppDatabaseRecordShrinkRequest request = new UpdateAppDatabaseRecordShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Patch))
+            {
+                request.PatchShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, "Patch", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                query["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["Id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                query["Patch"] = request.PatchShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAppDatabaseRecord",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAppDatabaseRecordResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAppDatabaseRecordResponse
+        /// </returns>
+        public UpdateAppDatabaseRecordResponse UpdateAppDatabaseRecord(UpdateAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateAppDatabaseRecordWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a site content record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAppDatabaseRecordRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAppDatabaseRecordResponse
+        /// </returns>
+        public async Task<UpdateAppDatabaseRecordResponse> UpdateAppDatabaseRecordAsync(UpdateAppDatabaseRecordRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateAppDatabaseRecordWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
